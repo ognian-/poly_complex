@@ -1,0 +1,567 @@
+ITEM 81 2610.20649 Cotangent cohomology and higher-order obstructions of matroids
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/main.tex SHA256 bf616cfc99c8af35899c11b3c3e74eeb3e492fbf613a6f85a783dcfa3b9607ef LINES 74-102
+74: 
+75: The primary cup product records quadratic compatibility of first-order deformations, but it need not determine whether several classes integrate simultaneously in the fine-multigraded category. For matroid Stanley--Reisner rings this distinction already appears at fixed corank three: arbitrarily many individually integrable directions can have all pairwise cup products zero and nevertheless encounter an essential obstruction at an arbitrarily late order. Our main construction gives the flat family explicitly and proves that its specified jet cannot be lifted, even by nonhomogeneous correction terms. Alongside this construction, we compute every fine-multigraded component of the obstruction module and determine the primary image in every fine degree.
+76: 
+77: The relevant algebraic input is the relative-cohomology and cup-product description of Altmann and Christophersen \cite[Proposition~11, Theorem~13, and Section~6]{AltmannChristophersen}. For matroids, Brehm and Constantinescu described $T^1$ \cite[Theorem~4.7]{BrehmConstantinescu}; in dual terms its nonzero negative supports have rank one. Constantinescu, Klein, Nguyen, Singh, and Venturello computed $T^2$ for uniform matroids and established vanishing in corank at most two. They conjectured that these are the only connected matroids with vanishing $T^2$ \cite[Proposition~21 and Conjecture~22]{CKNSV}. Thus the full module, its vanishing locus, and the actual lifting obstructions are related but distinct questions.
+78: 
+79: Altmann and Christophersen constructed formal deformation bases for specified combinatorial surfaces and explicit normal forms for polygon cones \cite[Theorem~6.4 and Proposition~6.6]{AltmannChristophersenDeforming}. Here the dual two-line matroids keep corank equal to three while the first failed extension of a specified jet has arbitrary order; the argument also excludes nonhomogeneous corrections. Ilten, Meazzini, and Petracci \cite[Theorem~4.1]{IltenMeazziniPetracci} extended link localization to higher cotangent cohomology in characteristic zero and described $T^3$ and $T^4$ for flag complexes. Our higher-order result concerns the order of a lifting obstruction taking values in $T^2$, not a higher cotangent-cohomology index. Its mechanism is a cyclic relation among circuit generators, with an integral flatness proof and a socle calculation excluding every correction of the specified jet.
+80: 
+81: \begin{theorem}[Unbounded obstruction order at corank three]\label{thm:intro-higher}
+82: For every $m\ge3$ there is a connected cosimple matroid $M$ of rank $m$ and corank three with nonzero classes $\alpha_i\in T^1_{-\ee_i}(M)$, $0\le i<m$, over every field, such that:
+83: \begin{enumerate}[label=\textup{(\arabic*)}]
+84: \item every proper subcollection admits a joint deformation over its polynomial parameter ring;
+85: \item all the classes admit a flat joint deformation over $k[t_0,\ldots,t_{m-1}]/(t_0\cdots t_{m-1})$;
+86: \item the resulting deformation modulo $(t_0,\ldots,t_{m-1})^m$ cannot lift modulo $(t_0,\ldots,t_{m-1})^{m+1}$, even in the ungraded category.
+87: \end{enumerate}
+88: Within the fine-multigraded category, with $\deg t_i=\ee_i$, the jet in \textup{(3)} is uniquely determined by its first-order classes. Its first essential obstruction has order $m$, although all pairwise primary cup products vanish.
+89: \end{theorem}
+90: 
+91: The matroid in Theorem~\ref{thm:intro-higher} is dual to the rank-three truncation of $U_{2,m}\oplus U_{2,3}$. The family is governed by explicit cyclic polynomials and a telescoping identity whose residual is the product of all parameters. Two circuit relations force contradictory corrections of its coefficient, proving nonliftability. Section~\ref{sec:higher-obstructions} gives the construction and its proof. Here an essential obstruction of order $m$ means a nonzero obstruction to extending the specified $(m-1)$-jet to order $m$. The uniqueness statement is graded; we do not identify all ungraded higher jets with the same tangent classes or a full miniversal base.
+92: 
+93: Theorem~\ref{thm:homogeneous-realization} strengthens this construction
+94: to every nonzero homogeneous class of the complete primary quotient
+95: $T^2(M_{m,n})/\Omega$, including degrees with positive coordinates.
+96: Here $M_{m,n}$ is dual to $\operatorname{Tr}_3(U_{2,m}\oplus U_{2,n})$,
+97: whose two disjoint lines $L,H$ have sizes $m,n$; put $R=k[M_{m,n}]$,
+98: and let $\Omega$ be the image of $T^1\otimes_R T^1\to T^2$.
+99: A prescribed class whose negative support has size $r$ occurs as the
+100: only nonzero order-$r$ obstruction coefficient of a specified joint jet
+101: in $r$ parameters.
+102: All its selected tangent classes have zero primary products, and every
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/main.tex SHA256 bf616cfc99c8af35899c11b3c3e74eeb3e492fbf613a6f85a783dcfa3b9607ef LINES 125-192
+125: 
+126: Let $N$ have rank $s$, let $\varnothing\ne B\subseteq E(N)$, and let $H$ be a hyperplane disjoint from $B$.  Define $\mathcal G_B(H)$ to be the rank-$(s-2)$ flats $G\subset H$ such that $\rk_N(G\cup B)=s$.  Make this set the vertex set of a graph $\Gamma_B(H)$ by joining distinct $G,G'$ when
+127: \[
+128: \rk_N\bigl((G\cap G')\cup B\bigr)=s.
+129: \]
+130: Empty graphs contribute zero to reduced zeroth cohomology.
+131: 
+132: \begin{theorem}[Complete hyperplane-graph formula]\label{thm:intro-graph}
+133: Write a fine degree uniquely as $\mathbf c=\mathbf a-\mathbf b$, where $\mathbf a,\mathbf b\in\NN^{E(M)}$ have disjoint supports.  A component $T^2_{\mathbf c}(M)$ vanishes unless $\mathbf b=\one_B$ is nonzero and squarefree, $A=\supp\mathbf a$ is independent, and $B$ consists of actual vertices of $L=\lk_M A$.  Under these conditions, set $N=L^*$.  Then, over every field,
+134: \[
+135: T^2_{\mathbf c}(M)
+136: \cong
+137: \bigoplus_{\substack{H\text{ hyperplane of }N\\H\cap B=\varnothing}}
+138: \wtH^0(\Gamma_B(H);k).
+139: \]
+140: The analogous formula for $T^1$, which recovers in dual form the description of Brehm and Constantinescu \cite{BrehmConstantinescu}, is given in Theorem~\ref{thm:universal-graph}.
+141: \end{theorem}
+142: 
+143: In fact these graphs are empty, discrete, or connected according as the negative support has dual rank at most one, two, or at least three (Lemma~\ref{lem:graph-trichotomy}). Hence only rank-two supports contribute to $T^2$, and its dimensions are flat counts rather than connectivity computations. The dual rank of the negative support is unchanged by passing to the relevant link. This gives the complete fine Hilbert series over every field (Theorem~\ref{thm:rank-two-support}).
+144: 
+145: When $B=\{p,q\}$, the graph $\Gamma_B(H)$ is discrete.  This special case detects vanishing.
+146: 
+147: \begin{theorem}[Vanishing and the excluded minor]\label{thm:intro-vanishing}
+148: For a finite matroid $M$, the following are equivalent:
+149: \begin{enumerate}[label=\textup{(\arabic*)}]
+150: \item $T^2(M)=0$;
+151: \item $T^2_{-\ee_p-\ee_q}(M)=0$ for all distinct $p,q\in E(M)$;
+152: \item every connected component of $M$ has corank at most two;
+153: \item every cocircuit of $M$ has size at most three;
+154: \item $M$ has no minor isomorphic to $U_{1,4}$.
+155: \end{enumerate}
+156: \end{theorem}
+157: 
+158: We next identify actual quadratic obstructions rather than merely nonzero ambient obstruction spaces.  The singleton part of the graph model identifies $T^1_{-\ee_p}(M)$ with functions on certain dual hyperplanes, modulo constants.  Substitution in the Altmann--Christophersen cup formula gives explicit block coordinates and a universal surjectivity statement.
+159: 
+160: \begin{theorem}[Universal pure-pair cup product]\label{thm:intro-cup}
+161: For every matroid $M$, every pair of distinct actual vertices $p,q$, and every field $k$, the cup product
+162: \[
+163: T^1_{-\ee_p}(M)\otimes_k T^1_{-\ee_q}(M)
+164: \longrightarrow T^2_{-\ee_p-\ee_q}(M)
+165: \]
+166: is surjective.
+167: \end{theorem}
+168: 
+169: The proof constructs every coordinate delta vector as a decomposable cup product.  It uses only coefficients $0,\pm1$ in the monomial presentation, and therefore works in every characteristic.  Iterated link localization transports the statement to arbitrary positive support.
+170: 
+171: \begin{theorem}[Degree-zero obstructions in every rank]\label{thm:intro-all-rank}
+172: Let $M$ be connected with $\rk M\ge2$ and $\corank M\ge3$.  There are distinct $e,p,q\in E(M)$ for which
+173: \[
+174: T^1_{\ee_e-\ee_p}(M)\otimes_kT^1_{\ee_e-\ee_q}(M)
+175: \twoheadrightarrow
+176: T^2_{2\ee_e-\ee_p-\ee_q}(M)\ne0.
+177: \]
+178: All three fine degrees have standard total degree zero.  Over every field, some standard-degree-zero first-order deformation fails to lift from $k[\epsilon]/(\epsilon^2)$ to $k[\epsilon]/(\epsilon^3)$.
+179: \end{theorem}
+180: 
+181: No characteristic restriction is needed.  The primary obstruction map is quadratic with the cup product as polarization, and it doubles fine degrees.  Every nonzero fine component of $T^1$ has nonzero negative support, so the doubled degree fails the squarefree support criterion and the self-obstruction of every fine-homogeneous class vanishes.  The mixed cup term is therefore the entire primary obstruction, in every characteristic, including two (Lemma~\ref{lem:graded-polarization}).  Combining this with the vanishing classification yields a complete smoothness criterion.
+182: 
+183: \begin{corollary}[Smoothness dichotomy]\label{cor:intro-dichotomy}
+184: For every field $k$ and every matroid $M$, the affine deformation functor of $k[M]$ is formally smooth if and only if every connected component of $M$ has corank at most two, if and only if $M$ has no $U_{1,4}$-minor.
+185: \end{corollary}
+186: 
+187: Formal smoothness is in principle sensitive to the ground field; for matroids, Corollary~\ref{cor:intro-dichotomy} decides it by one excluded minor, uniformly in the characteristic.
+188: 
+189: These primary results coexist with the higher obstructions of Theorem~\ref{thm:intro-higher}. Every fine-homogeneous class has an all-order formal representative. If two classes have disjoint negative supports and positive supports avoiding their union, their sum admits an all-order formal arc whenever their cup product vanishes (Theorem~\ref{thm:arcs}). This one-parameter assertion is distinct from joint integration over independent parameters. The cyclic family shows that pairwise vanishing does not guarantee extension of a specified joint jet. Theorem~\ref{thm:full-primary-image} determines the primary image in every fine degree: it fills supports meeting exactly two dual parallel classes, and misses every support meeting at least three, regardless of the positive exponents. The lifting argument uses the circuit description of $T^1$ from \cite{BrehmConstantinescu} to show that first cohomology is generated in purely negative degrees. Corollary~\ref{cor:primary-quotient} then gives the degreewise quotient by the primary image and its characteristic-independent dimensions. For a connected matroid, the standard-degree-preserving functor is formally smooth precisely when $\rk M\le1$ or $\corank M\le2$ (Corollary~\ref{cor:graded-dichotomy}).
+190: 
+191: The proof of Theorem~\ref{thm:intro-vanishing} is constructive.  A connected matroid of corank at least three has a cocircuit $D$ of size at least four.  If $A$ is a basis of its complementary hyperplane, every pair $p,q\in D$ gives
+192: \[
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/main.tex SHA256 bf616cfc99c8af35899c11b3c3e74eeb3e492fbf613a6f85a783dcfa3b9607ef LINES 334-362
+334: \begin{equation}\label{eq:graph-adjacency}
+335: G\sim G'
+336: \quad\Longleftrightarrow\quad
+337: \rk_N((G\cap G')\cup B)=s.
+338: \end{equation}
+339: An empty graph contributes zero to $\wtH^0$.
+340: 
+341: \begin{theorem}[Universal hyperplane-graph formula]\label{thm:universal-graph}
+342: Let $M$ be a matroid, write $\mathbf c=\mathbf a-\mathbf b$ with disjoint nonnegative parts, and put $A=\supp\mathbf a$.  If $\mathbf b=0$, if $\mathbf b$ is not squarefree, or if $A\notin M$, then $T^i_{\mathbf c}(M)=0$ for $i=1,2$.  Suppose $\mathbf b=\one_B$ is nonzero, set $L=\lk_MA$, and assume that $B$ lies in the actual vertex set of $L$.  Put $N=L^*$.
+343: 
+344: If $|B|\ge2$, then
+345: \begin{align}
+346: T^1_{\mathbf c}(M)
+347: &\cong
+348: \bigoplus_{\substack{H\text{ hyperplane of }N\\
+349: H\cap B=\varnothing\\\mathcal G_B(H)=\varnothing}}k,
+350: \label{eq:universal-T1}\\
+351: T^2_{\mathbf c}(M)
+352: &\cong
+353: \bigoplus_{\substack{H\text{ hyperplane of }N\\H\cap B=\varnothing}}
+354: \wtH^0(\Gamma_B(H);k).
+355: \label{eq:universal-T2}
+356: \end{align}
+357: Consequently,
+358: \begin{equation}\label{eq:universal-dimension}
+359: \dim_kT^2_{\mathbf c}(M)=
+360: \sum_{\substack{H\text{ hyperplane of }N\\H\cap B=\varnothing}}
+361: \bigl(\kappa(\Gamma_B(H))-1\bigr)_+.
+362: \end{equation}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/main.tex SHA256 bf616cfc99c8af35899c11b3c3e74eeb3e492fbf613a6f85a783dcfa3b9607ef LINES 529-608
+529: If $\{p,q\}$ is dependent in $N$, this component vanishes.
+530: \end{corollary}
+531: 
+532: \begin{proof}
+533: Only the last assertion needs comment.  If $p,q$ are parallel nonloops, a rank-$(s-2)$ flat together with $\{p,q\}$ cannot span rank $s$, so all vertex sets are empty.  If one is a loop, no hyperplane avoids the pair.
+534: \end{proof}
+535: 
+536: \begin{proposition}[Purely negative cocircuit witnesses]\label{prop:pure-cocircuit}
+537: Let $D$ be a cocircuit of $M$, let $d=|D|\ge4$, and let $p,q\in D$ be distinct.  Then
+538: \[
+539: \dim_kT^2_{-\ee_p-\ee_q}(M)\ge d-3.
+540: \]
+541: \end{proposition}
+542: 
+543: \begin{proof}
+544: In $N=M^*$, the set $D$ is a circuit.  Put $I=D\setminus\{p,q\}$ and extend $I\cup\{p\}$ to a basis $I\cup\{p\}\cup Z$.  Let
+545: \[
+546: H=\cl_N(I\cup Z),\qquad
+547: G_x=\cl_N((I\setminus\{x\})\cup Z),\quad x\in I.
+548: \]
+549: The fundamental circuit of $q$ with respect to this basis is $D$. Removing
+550: $p$ from the basis gives the independent set $I\cup Z$ of rank $\rk N-1$;
+551: neither $p$ nor $q$ belongs to its closure, the latter because its fundamental
+552: circuit contains $p$. For $x\in I$, the set $(I\setminus\{x\})\cup Z$ has
+553: rank $\rk N-2$, while adjoining $p,q$ gives a basis: this is fundamental
+554: exchange at $x\in D$. Thus $G_x$ is a vertex of
+555: $\Gamma_{\{p,q\}}(H)$. If $x\ne y$, then $x\in G_y$ but $x\notin G_x$,
+556: so these vertices are distinct. There are $d-2$ of them, and
+557: \eqref{eq:pair-dim} gives the bound.
+558: \end{proof}
+559: 
+560: \begin{proposition}[Exact rank-one-link component]\label{prop:exact-cocircuit}
+561: Let $D$ be a cocircuit of $M$, let $A$ be a basis of the complementary hyperplane, and put $d=|D|$.  For distinct $p,q\in D$,
+562: \begin{equation}\label{eq:exact-cocircuit}
+563: \dim_kT^2_{\one_A-\ee_p-\ee_q}(M)=(d-3)_+.
+564: \end{equation}
+565: \end{proposition}
+566: 
+567: \begin{proof}
+568: The link $\lk_MA$ is the zero-dimensional complex on $D$.  Apply \eqref{eq:link-formula} and Lemma~\ref{lem:zero-dimensional}.
+569: \end{proof}
+570: 
+571: \section{Large cocircuits and the vanishing classification}\label{sec:vanishing}
+572: 
+573: \begin{lemma}[A bipartite graph lemma]\label{lem:bipartite}
+574: Let $G$ be a connected bipartite graph with bipartition $L\sqcup R$, where $|L|\ge2$ and $|R|\ge3$.  There are distinct $x,y\in L$ such that
+575: \[
+576: N_G(x)\cap N_G(y)\ne\varnothing,
+577: \qquad |N_G(x)\cup N_G(y)|\ge3.
+578: \]
+579: \end{lemma}
+580: 
+581: \begin{proof}
+582: Choose three vertices of $R$, a spanning tree of $G$, and the minimal subtree $T$ containing the chosen vertices.  Every leaf of $T$ is one of the chosen vertices and hence lies in $R$.
+583: 
+584: If some $z\in R\cap V(T)$ has degree at least two in $T$, choose distinct neighbors $x,y\in L$.  Neither is a leaf, so each has a further neighbor in $R$; the two further neighbors are distinct because $T$ has no cycle.  Otherwise every $R$-vertex of $T$ has degree one.  Bipartiteness then forces $T$ to be a star with center $x\in L$, adjacent to all three chosen vertices.  Since $|L|\ge2$ and $G$ is connected, a path from $x$ to another $L$-vertex begins $x,z,y$.  Thus $x,y$ have a common neighbor, while $x$ already has the three chosen neighbors.
+585: \end{proof}
+586: 
+587: \begin{proposition}[Rank-two reduction]\label{prop:rank-two-reduction}
+588: Let $M$ be connected of rank $r\ge2$ and corank at least three.  From any basis $B$ one can find distinct $x,y\in B$ such that, after contracting $A_0=B\setminus\{x,y\}$ and deleting loops, the resulting rank-two matroid has at least five elements and at least three parallel classes; in particular, it is connected.
+589: \end{proposition}
+590: 
+591: \begin{proof}
+592: Apply Lemma~\ref{lem:bipartite} to the connected fundamental graph $G_B(M)$, with sides $B$ and $E\setminus B$.  The chosen $x,y$ have a common nonbasis neighbor and at least three nonbasis neighbors in total.  After contracting $A_0$, all these neighbors remain nonloops, so together with $x,y$ there are at least five elements.  If $e$ is a common neighbor, then
+593: \[
+594: C_{M/A_0}(e;\{x,y\})=\{x,y,e\},
+595: \]
+596: so $x,y,e$ lie in three different parallel classes.  Finally, a loopless rank-two matroid with at least three parallel classes is connected: a disconnected one is a direct sum of two nonempty loopless matroids of rank one and has exactly two parallel classes.
+597: \end{proof}
+598: 
+599: \begin{theorem}[Constructive large-cocircuit lemma]\label{thm:large-cocircuit}
+600: Every connected matroid of corank at least three has a cocircuit of size at least four.  If $r=\rk M\ge2$, there is an independent $(r-1)$-set $A$ such that
+601: \[
+602: D=E(M)\setminus\cl_MA
+603: \]
+604: is such a cocircuit.
+605: \end{theorem}
+606: 
+607: \begin{proof}
+608: A connected rank-zero matroid has at most one element, so the corank
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/hyperplane-graph-wang-base-revision-new-results.tex SHA256 9c5cdfb5e943b1c852bd62a130dc02e4903c9429a3d92ca788207fd3f9b9c93e LINES 12-40
+12: \]
+13: where $\kappa$ denotes the number of connected components and an empty graph
+14: contributes zero.  Thus, by the complete hyperplane-graph formula,
+15: \[
+16: \omega_M(A,B)=\dim_kT^2_{-\one_B}(L_A).
+17: \]
+18: 
+19: \begin{theorem}[Standard-degree-zero master formula]
+20: \label{thm:degree-zero-master}
+21: For every finite matroid $M$ and every field $k$,
+22: \begin{equation}\label{eq:degree-zero-master}
+23: \dim_kT^2(M)_0=
+24: \sum_{\substack{\varnothing\ne A\in M}}
+25: \sum_{\substack{B\subseteq V(L_A)\\|B|\ge2}}
+26: \binom{|B|-1}{|A|-1}\,\omega_M(A,B).
+27: \end{equation}
+28: In particular, the standard-degree-zero obstruction dimension is
+29: characteristic-independent and is computable from finitely many flat graphs
+30: in the links of independent sets.
+31: \end{theorem}
+32: 
+33: \begin{proof}
+34: Fix a positive support $A$ of size $s$ and a negative support $B$ of size
+35: $b$.  The link localization formula identifies the corresponding fine
+36: component with $T^2_{-\one_B}(L_A)$, and hence its dimension is
+37: $\omega_M(A,B)$.  The standard total degree is zero exactly when the sum of
+38: the positive exponents is $b$.  The number of positive exponent vectors with
+39: support exactly $A$ and total sum $b$ is
+40: \[
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/hyperplane-graph-wang-base-revision-new-results.tex SHA256 9c5cdfb5e943b1c852bd62a130dc02e4903c9429a3d92ca788207fd3f9b9c93e LINES 99-127
+99: &+\sum_{i<j}m_{e,i}m_{e,j}
+100: \sum_{k\ne i,j}m_{e,k}(n-4-m_{e,k})_+\nonumber\\
+101: &+(n-5)_+
+102: \sum_{\substack{i<j<k\\\rho_e(\{i,j,k\})\le1}}
+103: m_{e,i}m_{e,j}m_{e,k}.\nonumber
+104: \end{align}
+105: 
+106: \begin{theorem}[Complete rank-three degree-zero formula]
+107: \label{thm:rank-three-formula}
+108: For every simple rank-three matroid $M$ on $n$ elements and every field $k$,
+109: \begin{equation}\label{eq:rank-three-formula}
+110: \dim_kT^2(M)_0=\Theta_3(M)+\sum_{e\in E(M)}\Phi_e(M).
+111: \end{equation}
+112: Consequently the entire standard-degree-zero dimension is determined by the
+113: global line sizes and the line-pencil partitions at the points.
+114: \end{theorem}
+115: 
+116: \begin{proof}
+117: The support criterion allows positive support of size at most two.  If
+118: $|A|=2$, simplicity makes $A$ independent and its link has rank one.  Degree
+119: zero forces a negative pair, and the rank-one-link formula contributes
+120: $f(n-|\cl_M(A)|)$.  Grouping pairs $A$ with the same line closure gives
+121: $\Theta_3(M)$.
+122: 
+123: If $A=\{e\}$, the link $M/e$ is rank two and its parallel classes are
+124: $L_i(e)\setminus\{e\}$ of sizes $m_{e,i}$.  The rank-two formula has three
+125: possible negative supports.  A pair in one class gives the first line of
+126: \eqref{eq:rank-three-point-formula}; a pair in two different classes gives
+127: the second line; and a triple from three classes survives exactly when,
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/hyperplane-graph-wang-base-revision-new-results.tex SHA256 9c5cdfb5e943b1c852bd62a130dc02e4903c9429a3d92ca788207fd3f9b9c93e LINES 184-238
+184: than their total dimension.  For a rank-$r$ matroid define the witness profile
+185: \[
+186: \mathscr W_M(A;p,q)=
+187: \dim_kT^2_{\one_A-\ee_p-\ee_q}(M),
+188: \]
+189: where $A$ ranges over $(r-1)$-subsets and $p\ne q$ are outside $A$.
+190: 
+191: \begin{theorem}[Cocircuit reconstruction]
+192: \label{thm:cocircuit-reconstruction-new}
+193: Let $M$ be loopless of rank $r\ge2$ and suppose every cocircuit has size at
+194: least four.  Then the labeled profile $\mathscr W_M$ determines $M$ up to
+195: relabeling.  More precisely, for every independent $(r-1)$-set $A$, if
+196: \[
+197: D_A=\{p:\mathscr W_M(A;p,q)>0\text{ for some }q\},
+198: \]
+199: then $D_A=E(M)\setminus\cl_M(A)$, and these sets recover all cocircuits.
+200: \end{theorem}
+201: 
+202: \begin{proof}
+203: The rank-one-link formula gives
+204: \[
+205: \mathscr W_M(A;p,q)=
+206: \begin{cases}
+207: |D_A|-3,&A\in M,\ p,q\in D_A,\\
+208: 0,&\text{otherwise}.
+209: \end{cases}
+210: \]
+211: The cocircuit hypothesis makes the first case nonzero for every independent
+212: $A$, so the union of the negative-coordinate supports is exactly $D_A$.
+213: Every hyperplane has a basis of size $r-1$, and cocircuits determine the
+214: matroid.  Hence the profile reconstructs $M$.
+215: \end{proof}
+216: 
+217: \begin{theorem}[Rank-three obstruction rigidity]
+218: \label{thm:rank-three-rigidity-new}
+219: Let $M$ and $M'$ be simple rank-three matroids on the same labeled ground set
+220: $E$, with $|E|=n\ge7$.  If
+221: \[
+222: \dim_kT^2_{\ee_a+\ee_b-\ee_p-\ee_q}(M)
+223: =\dim_kT^2_{\ee_a+\ee_b-\ee_p-\ee_q}(M')
+224: \]
+225: for all disjoint unordered pairs $\{a,b\}$ and $\{p,q\}$, then
+226: $M=M'$.  In fact, only the nonvanishing pattern is needed.
+227: \end{theorem}
+228: 
+229: \begin{proof}
+230: Fix $A=\{a,b\}$.  Its closure is a line $L_A$, and the rank-one-link
+231: formula says that the profile is nonzero precisely when
+232: $|E\setminus L_A|\ge4$; in that case the union of the negative supports is
+233: $E\setminus L_A$.  Thus every detected line is recovered.
+234: 
+235: Define the zero-profile graph on $E$ by joining $a,b$ when all the
+236: components with positive support $\{a,b\}$ in the statement vanish.
+237: Its edges are exactly the pairs contained in undetected lines.
+238: An undetected line has size at least $n-3$. For $n\ge8$ two distinct such
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/hyperplane-graph-wang-base-revision-new-results.tex SHA256 9c5cdfb5e943b1c852bd62a130dc02e4903c9429a3d92ca788207fd3f9b9c93e LINES 503-531
+503: \bigl(I_j(u-q(\lambda))+\varphi_n(l-1,\lambda)\bigr),
+504: \]
+505: produces the displayed finite table, with $\mathsf I=I_l(\binom d2)$.
+506: Relaxing line compatibility can only
+507: decrease the minima, so they remain valid lower bounds.
+508: \end{proof}
+509: 
+510: \begin{theorem}[Sharp rank-three extremum]
+511: \label{thm:rank-three-sharp-extremum}
+512: For every simple rank-three matroid $M$ on $n\ge8$ elements,
+513: \begin{equation}\label{eq:rank-three-sharp-bound}
+514: \dim_kT^2(M)_0\ge
+515: \frac32(n-1)(n-2)(n-3)(n-5).
+516: \end{equation}
+517: Equality holds if and only if $M$ is a near-pencil, that is, it has one line
+518: of size $n-1$.
+519: \end{theorem}
+520: 
+521: \begin{proof}
+522: The near-pencil calculation gives equality.  Suppose that $M$ is not a
+523: near-pencil and let $L$ be a longest line, with $l=|L|$ and $d=n-l\ge2$.
+524: The cases $d=2$ and $d=3$ are covered by
+525: Lemma~\ref{lem:rank-three-small-complement-new}.  Assume $d\ge4$.  Since
+526: line pairs partition the pairs of points and every line distinct from $L$
+527: has size at most $d+1$,
+528: \[
+529: \Theta_3(M)\ge A(l,d),\qquad
+530: \Theta_3(M)\ge B(l,d).
+531: \]
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/hyperplane-graph-wang-base-revision-new-results.tex SHA256 9c5cdfb5e943b1c852bd62a130dc02e4903c9429a3d92ca788207fd3f9b9c93e LINES 622-650
+622: a $0$ otherwise.  For $0\le t\le c$, let $g_t(M)$ be the coefficient of
+623: \[
+624: w_t=1^{r-1}0^t1\,0^{c-t}
+625: \]
+626: in $\mathcal G(M)$, and write
+627: $(m)_t=m(m-1)\cdots(m-t+1)$.
+628: 
+629: \begin{theorem}[Rank-word transform for the cocircuit profile]
+630: \label{thm:valuative-profile-new}
+631: For every matroid of positive rank,
+632: \begin{equation}\label{eq:rank-word-profile-new}
+633: g_t(M)=(r-1)!(c-t)!
+634: \sum_{m=t}^{c}a_m(M)(m)_t(c+1-m),
+635: \qquad0\le t\le c.
+636: \end{equation}
+637: Consequently, with
+638: \[
+639: R_M(x)=\frac{1}{(r-1)!c!}
+640: \sum_{t=0}^{c}\binom ct g_t(M)(x-1)^t,
+641: \]
+642: one has
+643: \begin{equation}\label{eq:profile-inversion-new}
+644: R_M(x)=\sum_{m=0}^{c}a_m(M)(c+1-m)x^m,
+645: \qquad
+646: a_m(M)=\frac{[x^m]R_M(x)}{c+1-m}.
+647: \end{equation}
+648: In particular, $\mathscr C_M$, the full vector $(a_0,\ldots,a_c)$, and
+649: $\Theta(M)$ are linear specializations of $\mathcal G(M)$.  For fixed rank
+650: and ground-set size they are valuative under matroid base-polytope
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/hyperplane-graph-wang-base-revision-new-results.tex SHA256 9c5cdfb5e943b1c852bd62a130dc02e4903c9429a3d92ca788207fd3f9b9c93e LINES 690-718
+690: Tutte polynomial.
+691: \end{proof}
+692: 
+693: The next proposition separates two layers of the obstruction data:
+694: the rank-one-link profile is valuative, whereas the purely negative
+695: pair rank is not.
+696: 
+697: \begin{proposition}[The boundary of valuativity]
+698: \label{prop:valuativity-boundary}
+699: Let $p_d(M)$ denote the number of independent $(r-1)$-sets $A$ with
+700: $d_A=|E\setminus\cl_M A|=d$.
+701: \begin{enumerate}[label=\textup{(\arabic*)}]
+702: \item $p_d(M)=a_{c+1-d}(M)$ for all $d$.  Hence the obstruction profile is
+703: valuative for fixed rank and ground-set size, although it is not
+704: log-concave.
+705: \item The global pair rank $\mathfrak q$ is not valuative.  In the split
+706: subdivision of the base polytope of $U_{2,6}$ along $x_1+x_2+x_3=1$, the
+707: maximal cells are the polytopes of the two rank-two matroids with class
+708: profile $(3,1,1,1)$, and their common face is the polytope of
+709: $U_{1,3}\oplus U_{1,3}$.  The valuative relation
+710: $f(U_{2,6})=f(M_1)+f(M_2)-f(M_{12})$ holds for $\Theta$, with
+711: $120=60+60-0$, but fails for $\mathfrak q$, with $120\ne51+51-0$.
+712: \item $\mathfrak q$ is not determined by the Tutte polynomial: the two
+713: Tutte-equivalent graphic matroids of Theorem~\ref{thm:Tutte-contrast} have
+714: $\mathfrak q=2009$ and $\mathfrak q=2165$.
+715: \end{enumerate}
+716: \end{proposition}
+717: 
+718: \begin{proof}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/higher-order-obstructions.tex SHA256 58eba68332d53eeaec994c6cf54fc11f882312c5f25f0c4e22d8e92eb123a27c LINES 29-57
+29: Extend their closure inside $H$ to a rank-$(s-2)$ flat $K$.
+30: It contains both bases and is a vertex of $\Gamma_B(H)$, joining the
+31: two cliques. Every vertex belongs to one of these cliques. Extending
+32: any basis of $Q$ also proves nonemptiness. If $d=0$, all vertices lie
+33: in the clique corresponding to the empty basis.
+34: \end{proof}
+35: 
+36: \begin{theorem}[Rank-two negative support]\label{thm:rank-two-support}
+37: Let $N=M^*$. A nonzero component $T^2_{\mathbf a-\one_B}(M)$ has
+38: $\rk_N B=2$. Subject to the support conditions of
+39: Theorem~\ref{thm:universal-graph}, put $N_A=(\lk_M A)^*$, where
+40: $A=\supp\mathbf a$. If $\rk_N B=2$, then
+41: \begin{equation}\label{eq:rank-two-flat-count}
+42: T^2_{\mathbf a-\one_B}(M)\cong
+43: \bigoplus_{\substack{H\text{ hyperplane of }N_A\\H\cap B=\varnothing}}
+44: k^{\mathcal G_B(H)}/k\one,
+45: \qquad
+46: \dim_kT^2_{\mathbf a-\one_B}(M)=
+47: \sum_{H\cap B=\varnothing}(|\mathcal G_B(H)|-1)_+.
+48: \end{equation}
+49: Empty blocks contribute zero. Every nonzero $T^1$ component has negative
+50: support of rank one in $N$.
+51: \end{theorem}
+52: 
+53: \begin{proof}
+54: Apply Lemma~\ref{lem:graph-trichotomy} to the universal graph formula.
+55: Singleton negative supports have zero $T^2$ by
+56: \eqref{eq:singleton-formula}; dual ranks below two are covered by the
+57: same formula. To compare the dual ranks before and after passing to a
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/higher-order-obstructions.tex SHA256 58eba68332d53eeaec994c6cf54fc11f882312c5f25f0c4e22d8e92eb123a27c LINES 67-95
+67: \cite[Theorem~4.7]{BrehmConstantinescu}, not an additional $T^1$ theorem.
+68: \end{proof}
+69: 
+70: Write $R=k[M]$ and $\Omega=\im(T^1(R)\otimes_R T^1(R)\to T^2(R))$.
+71: The image here includes every homogeneous factorization of a target degree,
+72: not only products of singleton classes.
+73: 
+74: \begin{theorem}[The purely negative primary image]\label{thm:negative-primary-image}
+75: Let $N=M^*$ and let $\mathbf c=\mathbf a-\one_B$ have disjoint
+76: nonnegative parts. If $B$ meets at least three nonloop parallel classes
+77: of $N$, then $\Omega_{\mathbf c}=0$. If $B$ contains a loop of $N$,
+78: then $T^2_{-\one_B}=0$. Otherwise,
+79: \[
+80: \Omega_{-\one_B}=
+81: \begin{cases}
+82: T^2_{-\one_B}(M),&B\text{ meets exactly two parallel classes},\\
+83: 0,&\text{otherwise}.
+84: \end{cases}
+85: \]
+86: In particular, for simple $N$ every purely negative support of size at
+87: least three is invisible to the primary cup product.
+88: \end{theorem}
+89: 
+90: \begin{proof}
+91: By Theorem~\ref{thm:rank-two-support}, the negative support of a nonzero
+92: $T^1$ class is confined to one nonloop parallel class of $N$.
+93: Every element of $B$ must occur in a negative support of one of the two
+94: factors. Two factors can therefore cover at most two parallel classes,
+95: even when positive and negative supports cancel outside $B$.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/higher-order-obstructions.tex SHA256 58eba68332d53eeaec994c6cf54fc11f882312c5f25f0c4e22d8e92eb123a27c LINES 169-197
+169: $(C\setminus B)\cup\supp\mathbf a\in M$. Multiplication by
+170: $x^{\mathbf a}$ is the coordinate projection and is surjective.
+171: The map $\operatorname{Der}_k(S,R)\to\operatorname{Hom}_S(I_M,R)$
+172: is $R$-linear, so this surjection descends to its cokernel $T^1$.
+173: All other fine degrees of $T^1$ vanish by the support criterion.
+174: \end{proof}
+175: 
+176: \begin{theorem}[The primary image in every fine degree]\label{thm:full-primary-image}
+177: Let $N=M^*$, and let $p_N(B)$ be the number of nonloop parallel
+178: classes of $N$ met by $B$. For every fine degree
+179: $\mathbf c=\mathbf a-\one_B$ with disjoint nonnegative parts,
+180: \[
+181: \Omega_{\mathbf c}=\begin{cases}
+182: T^2_{\mathbf c}(M),&p_N(B)=2,\\
+183: 0,&p_N(B)\ne2.
+184: \end{cases}
+185: \]
+186: Degrees excluded by the support criterion have zero target, including
+187: degrees with nonsquarefree negative part. The target also vanishes
+188: if $B$ contains a loop of $N$.
+189: \end{theorem}
+190: 
+191: \begin{proof}
+192: The argument in Theorem~\ref{thm:negative-primary-image} excludes
+193: every factorization when $p_N(B)\ge3$. Each element of $B$ must
+194: belong to the negative support of a factor, and two nonzero $T^1$
+195: factors cover at most two dual parallel classes. This remains true
+196: with cancellation outside $B$. Homogeneous tensors span the image;
+197: an $R$-multiple can be absorbed into one factor.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/higher-order-obstructions.tex SHA256 58eba68332d53eeaec994c6cf54fc11f882312c5f25f0c4e22d8e92eb123a27c LINES 287-315
+287: \begin{equation}\label{eq:cyclic-polynomials}
+288: F_j=\sum_{a=0}^{m-1}(-1)^a
+289: \left(\prod_{b=1}^a t_{j-b}\right)
+290: \left(\prod_{i\notin\{j,j-1,\ldots,j-a\}}x_i\right).
+291: \end{equation}
+292: Empty products are one. Give $t_i$ fine degree $\ee_i$.
+293: 
+294: \begin{theorem}[Cyclic higher obstruction]\label{thm:cyclic-higher-obstruction}
+295: For every field $k$, the ideal
+296: \begin{equation}\label{eq:cyclic-family}
+297: J=(X,Y,F_jW_{h_0}:j\in L,
+298:               (X/x_j)W_h:j\in L,\ h\ne h_0)
+299: \end{equation}
+300: defines a flat fine-multigraded deformation over $k[t_0,\ldots,t_{m-1}]/(P)$.
+301: Its first-order classes $\alpha_i\in T^1_{-\ee_i}(M_{m,n})$ are nonzero.
+302: Every proper subcollection integrates over its unrestricted polynomial
+303: parameter ring, and all pairwise primary cup products vanish.
+304: 
+305: Put $\mathfrak m=(t_0,\ldots,t_{m-1})$. The induced deformation over
+306: $k[t]/\mathfrak m^m$ has no lift to $k[t]/\mathfrak m^{m+1}$, even
+307: without requiring the lift to preserve the fine grading. In the
+308: fine-multigraded category its jet modulo $\mathfrak m^m$ is uniquely
+309: determined, up to the usual equivalence, by the first-order classes.
+310: Its first essential obstruction has order $m$ and lies in
+311: $T^2_{-\one_L}(M_{m,n})$, a space of dimension $n-1$.
+312: \end{theorem}
+313: 
+314: \begin{proof}
+315: Shifting the summation index in \eqref{eq:cyclic-polynomials} gives
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20649/source/higher-order-obstructions.tex SHA256 58eba68332d53eeaec994c6cf54fc11f882312c5f25f0c4e22d8e92eb123a27c LINES 425-453
+425: \]
+426: For example $x_0F_0+t_2F_2=X+t_0t_1t_2$.
+427: Any two of the three classes integrate jointly, but the specified
+428: second-order deformation has a nonzero cubic lifting obstruction.
+429: The critical block $T^2_{-\one_L}$ has dimension two.
+430: \end{example}
+431: 
+432: \begin{proposition}[The quotient missed by the primary cup]\label{prop:two-line-primary-quotient}
+433: For $M=M_{m,n}$, let $\Omega$ be its full primary image. If
+434: $B\subseteq L$ and $|B|\ge2$, then $\dim_kT^2_{-\one_B}(M)=n-1$;
+435: if $B\subseteq H$ and $|B|\ge2$, the dimension is $m-1$. Moreover,
+436: \begin{equation}\label{eq:two-line-primary-quotient}
+437: \sum_{\varnothing\ne B\subseteq L\sqcup H}
+438: \dim_k(T^2/\Omega)_{-\one_B}
+439: =(n-1)\left(2^m-1-m-\binom m2\right)
+440:  +(m-1)\left(2^n-1-n-\binom n2\right).
+441: \end{equation}
+442: \end{proposition}
+443: 
+444: \begin{proof}
+445: For $B\subseteq L$ with $|B|\ge2$, the opposite hyperplane $H$
+446: contributes its $n$ rank-one flats as discrete vertices. Each other
+447: hyperplane avoiding $B$ is a cross pair and contributes exactly one
+448: qualifying vertex. This gives dimension $n-1$; interchange the lines
+449: for the second assertion. Every support of size at least three not
+450: confined to one line spans $N_{m,n}$ and has zero $T^2$ by
+451: Theorem~\ref{thm:rank-two-support}. Pair degrees are in $\Omega$,
+452: whereas supports of size at least three are not, by
+453: Theorem~\ref{thm:negative-primary-image}. Counting the remaining

@@ -1,0 +1,106 @@
+%======================================================================
+\section{Global linearization in \texorpdfstring{$\zeta_A$}{zeta\_A}}\label{sec:layer2}
+%======================================================================
+
+This section proves the linearization used in Section~\ref{sec:mainproof}. Throughout, $g$ is quadratic, i.e.\ every exponent of
+$\red(g)$ has binary weight at most $2$; APN and bijectivity are not used in this section.
+
+\subsection{Dickson matrices and the polar tensor}
+For $\F_2$-linear $A(x)=\sum_k\alpha_kx^{2^k}$ let $\mathcal D_A[c,j]=\alpha_{j-c}^{2^c}$ (indices mod $n$), so that
+$m(Ax)=\mathcal D_A\,m(x)$, and put
+\[\zeta_A:=\mathcal D_Ae_0,\qquad(\zeta_A)_c=\alpha_{-c}^{2^c}=[x^1]\,(Ax)^{2^c}.\]
+The map $A\mapsto\zeta_A$ is a bijection from $\mathrm{End}_{\F_2}(F)$ onto $F^n$ (it is a coordinatewise
+Frobenius twist of $(\alpha_k)_k$). We use three standard facts.
+\begin{enumerate}
+\item[(F1)] $\mathcal D_A$ is invertible iff $A$ is bijective, and $\det\mathcal D_A\in\F_2$. \emph{Proof.} For an
+$\F_2$-basis $x_1,\dots,x_n$ of $F$ the Moore matrix $X=[m(x_1)\cdots m(x_n)]$ is invertible
+\cite{Moore}, and $\mathcal D_AX=[m(Ax_1)\cdots m(Ax_n)]$ is invertible iff the $Ax_k$ are $\F_2$-independent.
+Squaring every entry of $\mathcal D_A$ permutes rows and columns by the same cyclic shift, so
+$\det(\mathcal D_A)^2=\det\mathcal D_A$.
+\item[(F2)] For quadratic $\varphi$ with reduced coefficients $c_e(\varphi)$,
+$\varphi(x+y)+\varphi(x)+\varphi(y)+\varphi(0)=\sum_{a\ne c}c_{2^a+2^c}(\varphi)\,x^{2^a}y^{2^c}$ (ordered pairs);
+constant and weight-one monomials contribute nothing.
+\item[(F3)] For quadratic $h$ and $\varphi=L_\ell\circ h$: $c_{1+2^j}(\varphi)=(N_h\ell)_j$ and
+$c_1(\varphi)=p_h\cdot\ell$ (definition of $N_h,p_h$, \S\ref{ss:data}).
+\end{enumerate}
+
+Let $c_e$ be the reduced coefficients of $g$. Put $\Gamma_{a,c,i}=c_{2^{a-i}+2^{c-i}}^{\,2^i}$ for $a\ne c$,
+$\Gamma_{a,a,i}=0$, and for $\xi,\chi\in F^n$ let $\Gamma(\xi,\chi)_i=\sum_{a,c}\xi_a\chi_c\Gamma_{a,c,i}$.
+
+\begin{lemma}\label{lem:gamma}
+$\Gamma$ is $F$-bilinear, symmetric and alternating, and for $x,y\in F$, $\ell\in F^n$:
+$\Gamma(m(x),m(y))\cdot\ell=L_\ell(B_g(x,y))$, $B_g(x,y)=g(x+y)+g(x)+g(y)+g(0)$.
+\end{lemma}
+\begin{proof}
+Symmetry is $\Gamma_{a,c,i}=\Gamma_{c,a,i}$; then $\Gamma(\xi,\xi)_i=2\sum_{a<c}\xi_a\xi_c\Gamma_{a,c,i}=0$.
+By (F2), $B_g(x,y)^{2^i}=\sum_{a\ne c}c_{2^a+2^c}^{2^i}x^{2^{a+i}}y^{2^{c+i}}=\sum_{a\ne c}\Gamma_{a,c,i}x^{2^a}y^{2^c}$
+after the shift $(a,c)\mapsto(a-i,c-i)$ and $x^{2^n}=x$. Multiply by $\ell_i$ and sum over $i$.
+\end{proof}
+
+Let $G(\zeta)$ be the $n\times n$ matrix with rows $G(\zeta)_c=\Gamma(\zeta,e_c)$, and $\bG_\ell$ the alternating
+matrix $\bG_\ell[a,c]=\sum_i\Gamma_{a,c,i}\ell_i$. Then $G$ is linear in $\zeta$, $\bG$ is linear in $\ell$, and
+\begin{equation}\label{eq:GGbar}
+\chi^\top G(\zeta)\ell=\Gamma(\zeta,\chi)\cdot\ell=\zeta^\top\bG_\ell\chi,\qquad G(\zeta)\ell=\bG_\ell\zeta,\qquad
+\zeta^\top G(\zeta)=0 .
+\end{equation}
+
+\subsection{The linearization theorem}
+\begin{theorem}[global linearization]\label{thm:lin}
+Let $A$ be $\F_2$-linear, $h=g\circ A$ and $\zeta=\zeta_A$.
+\begin{enumerate}
+\item[(a)] $\binom{0}{N_h}=\mathcal D_A^\top G(\zeta)$.
+\item[(b)] If $A$ is invertible, $\ker_FN_h=\ker G(\zeta)=\{\ell:\bG_\ell\zeta=0\}$. So $W_A$, $d(A)$, $U_A$ and
+$s(A)$ depend on $A$ only through $[\zeta_A]\in\mathbb P^{n-1}(F)$.
+\item[(c)] There is $\omega(Z)\in F[Z_0,\dots,Z_{n-1}]^n$, each coordinate zero or homogeneous of degree $n-2$, with
+$\mathrm{minor}_{i,k}G(Z)=Z_i\,\omega_k(Z)$ for all $i,k$ ($\mathrm{minor}_{i,k}$ deletes row $i$ and column $k$).
+For every $\F_2$-linear $A$ the vector $C(N_h)$ of maximal minors of $N_h$ (column $k$ deleted in coordinate $k$)
+equals $\det(\mathcal D_A)\,\omega(\zeta_A)$; for invertible $A$ it equals $\omega(\zeta_A)$.
+\item[(d)] (label formula) $p_h=\lambda(\zeta)+\kappa(\zeta)^{2^{n-1}}$ coordinatewise, where
+$\lambda_i(Z)=\sum_ac_{2^{a-i}}^{\,2^i}Z_a$ and $\kappa_i(Z)=\sum_{a<c}\Gamma_{a,c,i}^{\,2}Z_{a+1}Z_{c+1}$.
+This holds for every $\F_2$-linear $A$, invertible or not.
+\item[(e)] $\Phi(Z):=(\lambda(Z)\cdot\omega(Z))^2+\sum_i\kappa_i(Z)\,\omega_i(Z)^2$ is zero or homogeneous of degree
+$2n-2$, and for every $\F_2$-linear $A$: $\Phi(\zeta_A)=\bigl(p_{g\circ A}\cdot\omega(\zeta_A)\bigr)^2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) $h$ is quadratic and $B_h(w,x)=B_g(Aw,Ax)$. Fix $\ell$, put $\varphi=L_\ell\circ h$, so $B_\varphi=L_\ell\circ B_h$.
+By (F2)--(F3) the coefficient of $w^1x^{2^k}$ in $B_\varphi$ (degrees $<q$ in each variable) is $(N_h\ell)_k$ for
+$k\ne0$ and $0$ for $k=0$. By Lemma~\ref{lem:gamma},
+$B_\varphi(w,x)=\Gamma(\mathcal D_Am(w),\mathcal D_Am(x))\cdot\ell=\sum_{j,k}w^{2^j}x^{2^k}\,\Gamma(\mathcal D_Ae_j,\mathcal D_Ae_k)\cdot\ell$,
+whose $w^1x^{2^k}$-coefficient is $\Gamma(\zeta,\mathcal D_Ae_k)\cdot\ell=\sum_c\mathcal D_A[c,k]\,G(\zeta)_c\cdot\ell$,
+the $k$-th row of $\mathcal D_A^\top G(\zeta)$ applied to $\ell$.
+
+(b) By (F1) $\mathcal D_A^\top$ is invertible, so $\ker\binom0{N_h}=\ker G(\zeta)$; the second description is
+\eqref{eq:GGbar}. $G(t\zeta)=tG(\zeta)$ gives the projective statement.
+
+(c) Over $K=F(Z)$ we have $Z^\top G(Z)=0$ with $Z\ne0$, so $\det G(Z)=0$ and $\mathrm{adj}(G)G=0$: every row of
+the adjugate lies in the left kernel of $G(Z)$. If $\rank_KG(Z)=n-1$ this kernel is $KZ^\top$, so row $k$ of
+$\mathrm{adj}(G)$ is $\omega_kZ^\top$ with $\omega_k\in K$, i.e.\ $\mathrm{minor}_{i,k}=Z_i\omega_k$ (no signs in
+characteristic $2$); if $\rank_KG(Z)<n-1$ all minors vanish and $\omega:=0$. From
+$Z_1\,\mathrm{minor}_{0,k}=Z_0\,\mathrm{minor}_{1,k}$ and unique factorization, $Z_0\mid\mathrm{minor}_{0,k}$, so
+$\omega_k=\mathrm{minor}_{0,k}/Z_0$ is a polynomial, zero or homogeneous of degree $(n-1)-1$. Let $Y$ be rows
+$1,\dots,n-1$ of $\mathcal D_A^\top$, so $N_h=YG(\zeta)$ by (a). Cauchy--Binet gives
+$C_k(YG)=\sum_iC_i(Y)\,\mathrm{minor}_{i,k}G=\bigl(C(Y)\cdot\zeta\bigr)\omega_k(\zeta)$, and
+$C(Y)\cdot\zeta=\det\binom{\zeta^\top}{Y}=\det\mathcal D_A^\top$ since row $0$ of $\mathcal D_A^\top$ is $\zeta^\top$.
+For invertible $A$ this determinant is $1$ by (F1).
+
+(d) $p_{h,i}=[x^1]\red(g(Ax)^{2^i})$. The reduced coefficients of $g^{2^i}$ are $c_{e2^{-i}}^{2^i}$, so
+$g(y)^{2^i}=\mathrm{const}+\sum_ac_{2^{a-i}}^{2^i}y^{2^a}+\sum_{a<c}\Gamma_{a,c,i}y^{2^a}y^{2^c}$. Put $y=Ax$. The
+$x^1$-coefficient of $(Ax)^{2^a}=\sum_j\mathcal D_A[a,j]x^{2^j}$ is $\zeta_a$. In
+$(Ax)^{2^a}(Ax)^{2^c}=\sum_{j,k}\mathcal D_A[a,j]\mathcal D_A[c,k]x^{2^j+2^k}$ the only term reducing to $x^1$ is
+$j=k=n-1$: for $j\ne k$ the exponent has weight two, and for $j=k<n-1$ it is $x^{2^{j+1}}\ne x$. Finally
+$\mathcal D_A[a,n-1]^2=\alpha_{n-1-a}^{2^{a+1}}=\zeta_{a+1}$, so $\mathcal D_A[a,n-1]=\zeta_{a+1}^{2^{n-1}}$, and
+$p_{h,i}=\lambda_i(\zeta)+\sum_{a<c}\Gamma_{a,c,i}(\zeta_{a+1}\zeta_{c+1})^{2^{n-1}}=\lambda_i(\zeta)+\kappa_i(\zeta)^{2^{n-1}}$.
+Nothing here uses invertibility.
+
+(e) Homogeneity is clear. For $\zeta\in F^n$, squaring is additive and $\kappa_i(\zeta)^{2^n}=\kappa_i(\zeta)$, so
+$\bigl((\lambda(\zeta)+\kappa(\zeta)^{2^{n-1}})\cdot\omega(\zeta)\bigr)^2=(\lambda(\zeta)\cdot\omega(\zeta))^2+\sum_i\kappa_i(\zeta)\omega_i(\zeta)^2=\Phi(\zeta)$;
+now use (d).
+\end{proof}
+
+\begin{remark}
+For invertible $A$, (c) and (e) give $\Phi(\zeta_A)=(\det\binom{p_h}{N_h})^2$, which is nonzero iff $d(A)=1$ and
+$\eta(A)=1$ (the reverse implication is not needed below). We prove $\Phi\not\equiv0$ in
+Section~\ref{sec:cofactor} by evaluating at Moore points.
+\end{remark}
+

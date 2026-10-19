@@ -1,0 +1,1963 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz-cd}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\linespread{1.05}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{plain}
+\newtheorem*{beckmannconjecture}{Conjecture (Beckmann)}
+
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\HT}{\mathrm{HT}}
+\newcommand{\At}{\operatorname{At}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\D}{\operatorname{D}}
+\newcommand{\red}{\textcolor{red}}
+
+\title{Stable Atomic Vector Bundles Are $1$-Obstructed}
+\author{Hanfei Guo}
+\address{Tongji University, 1239 Siping Road, Shanghai 200092, China}
+\email{hanfeiguo23@gmail.com, hfguo@tongji.edu.cn}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We prove that every stable atomic (twisted) vector bundle on a projective
+hyper-K\"ahler manifold is $1$-obstructed. In the appendix, we construct a
+simple atomic object that is not $1$-obstructed, providing a counterexample
+to Beckmann's conjecture.
+\end{abstract}
+
+\maketitle
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+
+Let $X$ be a projective hyper-K\"ahler manifold of dimension $2n$.
+Denote by $\HH^2(X)$ the degree-two Hochschild cohomology group of $X$,
+which is the space of natural transformations from the identity functor
+of $\D^b(X)$ to its shift by two. For every object $E\in\D^b(X)$,
+evaluation at $E$ defines the natural morphism
+\begin{equation}\label{originalobsmap}
+  \chi_E\colon \HH^2(X)\longrightarrow \Ext_X^2(E,E),
+  \qquad \gamma\longmapsto \gamma_E.
+\end{equation}
+
+The Hochschild--Kostant--Rosenberg (HKR) isomorphism identifies $\HH^2(X)$ with the group of degree-two polyvector fields
+\[
+  I^{HKR}\colon \HH^2(X)\cong\HT^2(X)
+  :=H^2(X,\cO_X)\oplus H^1(X,T_X)\oplus
+    H^0(X,{\wedge^2}T_X).
+\]
+The group $\HT^2(X)$ parametrizes first-order deformations of $\D^b(X)$,
+and its three summands correspond, respectively, to gerby, commutative, and
+Poisson deformations. By \cite[Proposition~6.1]{TodaDeformations}, an
+object~$E$ lifts along a deformation $\eta\in\HT^2(X)$ if and only if
+$\chi_E(\eta)=0$. The evaluation morphism $\chi_E$ is called the
+\emph{obstruction map} of $E$. In
+\cite{MarkmanModular}, Markman studies objects whose obstruction maps have
+one-dimensional image; such objects are called \emph{$1$-obstructed} objects.
+
+At the same time, \emph{cohomologically $1$-obstructed} objects, also called
+\emph{atomic objects}, were introduced by Markman \cite{MarkmanModular}
+and independently studied by Beckmann \cite{BeckmannAtomic}.
+The \emph{cohomological obstruction map} of $E$ is the natural contraction map
+\[
+  \chi^{\mathrm{coh}}_{v(E)}\colon
+  \HT^2(X)\longrightarrow H^*(X,\mathbb{C}),
+  \qquad
+  \mu\longmapsto \mu\mathbin{\lrcorner}v(E),
+\]
+where~$v(E)\in H^*(X,\mathbb{Q})$ is the Mukai vector of $E$.
+This map measures the obstruction to lifting~$v(E)$ along first-order
+deformations of $\D^b(X)$. We call $E$ \emph{atomic} if this map has rank one.
+
+Every $1$-obstructed object with a nonzero
+cohomological obstruction map is atomic (cf.~\cite[Lemma~6.10]{MarkmanModular}
+and \cite{BeckmannAtomic}). In particular, every $1$-obstructed sheaf is
+atomic. Beckmann conjectures that the converse holds for simple atomic
+objects \cite[Conjecture~4.5 and Corollary~4.8]{BeckmannAtomic}
+(cf.~\cite[Conjecture~4.13]{BottiniMacriStellariSurvey}).
+
+\begin{beckmannconjecture}
+Let $E\in\D^b(X)$ be a simple atomic object. Then $E$ is
+$1$-obstructed.
+\end{beckmannconjecture}
+
+Beckmann's conjecture does not hold in full generality. In
+Proposition~\ref{app:prop:counterexample}, we construct a simple complex
+on a generalized Kummer fourfold with the same Grothendieck class as a
+skyscraper sheaf, but whose obstruction map has rank at least two.
+It is therefore atomic and not $1$-obstructed.
+
+We prove that Beckmann's conjecture holds for stable atomic vector bundles.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a projective hyper-K\"ahler manifold, and let $E$ be a stable atomic
+vector bundle. Then $E$ is $1$-obstructed.
+\end{theorem}
+
+The notions of $1$-obstructed and atomic objects are motivated by the search
+for sheaves on hyper-K\"ahler manifolds with rich geometric and deformation
+properties, and by the study of their moduli spaces. Recent developments
+in this direction include
+\cite{OGradyModular,OGradyRigidKummer,OGradyRigidK3n,OGradyProjectiveBundles,OGradyManyModuli,MarkmanModular,BeckmannExtendedMukai,BeckmannAtomic,GuoLiuAtomic,BottiniStableBundles,BottiniOG10}.
+For an overview, see the recent surveys
+\cite{BottiniMacriStellariSurvey,OGradySurvey}.
+
+A vector bundle that is slope stable with respect to a K\"ahler class deforms along the associated twistor deformation whenever its
+first two Chern classes remain of Hodge type along that deformation.
+This is the basic deformation principle for hyperholomorphic bundles
+(cf.~\cite[Theorem~2.5]{VerbitskyHyperholomorphic}).
+Theorem~\ref{thm:main} is a noncommutative analogue: if the Mukai vector
+of a stable vector bundle extends along a codimension-one subspace of
+first-order deformations of $\D^b(X)$, then the bundle lifts in
+codimension one as an object of the corresponding deformed category.
+
+In Section~\ref{sec:twisted-atomic}, we generalize Theorem~\ref{thm:main}
+to stable atomic twisted vector bundles
+(Theorem~\ref{thm:twisted-main}). Together with
+\cite[Theorem~1.2]{GuoLiuAtomic}, this yields non-rigid $1$-obstructed
+twisted sheaves on families of projective hyper-K\"ahler manifolds
+of $\mathrm{K3}^{[n]}$-type for infinitely many $n$; see
+Example~\ref{ex:guo-liu}.
+
+The proof of Theorem~\ref{thm:main} proceeds in three steps.
+In Section~\ref{sec:poisson-obstruction}, we show that, for a stable
+atomic vector bundle $E$, the image of the obstruction map $\chi_E$
+is generated by the gerby obstruction and the traceless Poisson
+obstruction~$o_E$. This reduces the theorem to the vanishing of $o_E$.
+In Section~\ref{sec:quadratic-relation}, we use atomicity to establish
+a quadratic relation for $o_E$. In Section~\ref{sec:vanishing},
+we combine this relation with the hyperholomorphic structure on the bundle
+$\End_0(E)$ of traceless endomorphisms and the Hodge--Riemann relations
+to deduce the required vanishing.
+
+Section~\ref{sec:twisted-atomic} establishes the Hochschild
+compatibility needed for the twisted case. In
+Appendix~\ref{app:counterexample}, we construct the counterexample
+to Beckmann's conjecture.
+
+Throughout the paper, stability means slope stability with respect to a
+K\"ahler class, and a hyper-K\"ahler manifold means a compact irreducible
+hyper-K\"ahler manifold.
+
+\medskip
+\noindent\textbf{Acknowledgements.}
+The author is grateful to Zhiyu Liu for many useful suggestions on the first draft of this paper. The author also thanks Zhiyuan Li for helpful comments. 
+
+\medskip
+\noindent\textbf{AI disclosure.}
+We began work on this project during a visit to ShanghaiTech
+University in November 2025 and are grateful to Zhiyu Liu and Junwu Tu
+for helpful discussions. The initial aim was to prove Beckmann's
+conjecture directly. Even in dimension four, however, we could
+not control the image of the obstruction map using the cohomological
+obstruction map. Inspired by the deformation theory of hyperholomorphic
+bundles, we turned to the weaker statement of
+Theorem~\ref{thm:main}. Under its hypotheses, we proved that the
+obstruction map has rank at most two, but could not prove the vanishing
+of the remaining traceless Poisson obstruction.
+
+In August 2026, we submitted the draft to GPT-5.6 Sol. The proof
+of Proposition~\ref{prop:definite} was obtained through this interaction.
+It uses projective hyperholomorphicity to establish a definiteness
+property for the remaining obstruction. Together with the quadratic
+relation, this forces the obstruction to vanish. In our view,
+this proposition is the key step in the proof.
+
+In the weeks after completing the first draft, we generalized
+the main theorem to twisted vector bundles with assistance from
+GPT-6 Astra in proving the Hochschild compatibility in
+Lemma~\ref{lem:twisted-compatibility}.
+The counterexample in Appendix~\ref{app:counterexample} was constructed
+entirely by GPT-6 Astra. Our only input was a request for a
+counterexample on a generalized Kummer variety.
+
+The author wrote the paper and is responsible for its correctness.
+
+\section{The traceless Poisson obstruction}
+\label{sec:poisson-obstruction}
+In this section, we recall the obstruction map defined by contraction
+with the exponential of the Atiyah class
+(see~\cite{MarkmanModular, BeckmannAtomic}). We then prove that, for a
+stable atomic vector bundle, its image is spanned by the gerby obstruction
+and the traceless Poisson obstruction.
+
+Let $X$ be a projective hyper-K\"ahler manifold of dimension $2n$, and let $\sigma\in H^0(X,\Omega_X^2)$ be the holomorphic symplectic two-form of $X$. Then
+\[H^2(X,\cO_X)\cong\mathbb{C}\bar{\sigma},
+  \qquad
+  H^0(X,{\textstyle\wedge^2}T_X)\cong\mathbb{C}\sigma^{\vee},
+\]
+where $\sigma^{\vee}$ is the Poisson bivector dual to $\sigma$ and $\bar{\sigma}$ is the complex conjugate of $\sigma$.
+
+
+Let $E\in\D^b(X)$ be a vector bundle, and set $r:=\rk(E)$.
+Consider the bundle of traceless endomorphisms of $E$
+\[
+  \End_0(E):=\ker\!\left(
+    \tr\colon\End(E)\longrightarrow\cO_X
+  \right)
+\]
+and let
+\[
+  \pr_0\colon\End(E)\longrightarrow\End_0(E),
+  \qquad
+  a\longmapsto a-\frac1r\tr(a)\id_E
+\]
+denote the traceless projection.
+
+Fix an element
+\[
+  (\eta,\kappa,P)\in\HT^2(X)=H^2(X,\cO_X)\oplus H^1(X,T_X)\oplus
+    H^0(X,{\wedge^2}T_X)
+\]
+and let $A:=\At(E)\in H^1(X,\Omega_X^1\otimes\End(E))$
+be the Atiyah class of $E$.
+Throughout the paper, we normalize Atiyah classes so that
+$\ch(F)=\tr\exp(\At(F))$ for every vector bundle $F$,
+and use the corresponding normalization of the HKR maps.
+We define an obstruction map on $\HT^2(X)$ by contraction with
+the exponential of $A$
+\begin{equation}\label{eq:obstruction-map}
+  \chi_E'\colon \HT^2(X)\longrightarrow \Ext_X^2(E,E),
+  \qquad (\eta,\kappa,P)\longmapsto \eta\id_E+\kappa\mathbin{\lrcorner}A
+   +\frac12P\mathbin{\lrcorner}(A\smile A).
+\end{equation}
+Under the HKR isomorphism, this map agrees with the evaluation map
+defined in \eqref{originalobsmap}; see \cite[Theorem~A]{HuangMarkman} and
+\cite[Diagram~(1.3)]{BeckmannAtomic}. More precisely, the following diagram
+commutes
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+  \HH^2(X)
+    \arrow[r, "\chi_E=(-)_E"]
+    \arrow[d, "I^{HKR}"']
+  & \Ext_X^2(E,E) \\
+  \HT^2(X)
+    \arrow[ur, "\chi_E'=(-)\mathbin{\lrcorner}\exp(A)"']
+  &
+\end{tikzcd}.
+\]
+Set
+\[
+  A^\circ:=A-\frac1r\tr(A)\id_E
+  \in H^1(X,\Omega_X^1\otimes\End_0(E)).
+\]
+Denote by $P_E$ the principal $\operatorname{PGL}_r$-bundle associated with $\mathbb{P}(E)$.
+Its adjoint bundle is
+\[
+  \operatorname{ad}(P_E)
+  :=P_E\times_{\operatorname{Ad}}\mathfrak{pgl}_r.
+\]
+By \cite{Atiyah1957}, the trace splitting induces the identification
+\[
+  \operatorname{ad}(P_E)\xrightarrow{\sim}\End_0(E),
+  \qquad [a]\longmapsto a-r^{-1}\tr(a)\id_E.
+\]
+The Atiyah class of $P_E$ is the image of $A=\At(E)$ under the
+traceless projection; hence
+\[
+  \At(P_E)=A^\circ
+  \quad\text{in}\quad
+  H^1\bigl(X,\Omega_X^1\otimes\End_0(E)\bigr).
+\]
+
+
+\begin{lemma}\label{lem:geometric}
+If $E$ is a stable atomic vector bundle, then for every
+$\kappa\in H^1(X,T_X)$,
+\[
+  \kappa\mathbin{\lrcorner}A^\circ=0
+  \quad\text{in}\quad H^2(X,\End_0(E)).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a K\"ahler class $\omega_0$ with respect to which $E$ is stable.
+Since stability of a vector bundle is open in the real K\"ahler cone,
+there is a neighborhood $U$ of $\omega_0$, open in
+$H^{1,1}(X,\mathbb R)$ and contained in the K\"ahler cone, such that
+$E$ is $\omega$-stable for every $\omega\in U$. For each such $\omega$,
+$E$ is $\omega$-projectively hyperholomorphic by atomicity and
+\cite[Proposition~1.6]{BeckmannAtomic}. Hence $P_E$ extends
+holomorphically along the twistor deformation associated with $\omega$.
+
+For $\kappa\in H^1(X,T_X)$, set
+\[
+  \delta_{P_E}(\kappa)
+  :=\kappa\mathbin{\lrcorner}A^\circ
+  \in H^2(X,\End_0(E)),
+\]
+which is the first-order obstruction to extending $P_E$ in the
+direction $\kappa$. For $\omega\in U$, let
+$\kappa_\omega\in H^1(X,T_X)$ be the Kodaira--Spencer class of the
+associated twistor deformation, evaluated on a nonzero tangent vector
+at the point corresponding to $X$. The extension of $P_E$ implies
+\[
+  \delta_{P_E}(\kappa_\omega)
+  =\kappa_\omega\mathbin{\lrcorner}A^\circ=0.
+\]
+Under the symplectic isomorphism
+\[
+  H^1(X,T_X)\xrightarrow{\ \kappa\mapsto\kappa\mathbin{\lrcorner}\sigma\ }
+  H^1(X,\Omega_X^1)=H^{1,1}(X),
+\]
+the class $\kappa_\omega$ corresponds to a nonzero complex multiple
+of $\omega$.
+Consequently, the classes $\kappa_\omega$, for $\omega\in U$, span
+$H^1(X,T_X)$ over $\mathbb C$. The $\mathbb C$-linearity of
+$\delta_{P_E}$ implies $\delta_{P_E}(\kappa)=0$ for every
+$\kappa\in H^1(X,T_X)$.
+\end{proof}
+
+We now consider the Poisson obstruction defined by
+$\sigma^\vee$. By \eqref{eq:obstruction-map}, we have
+\[
+  \chi_E'(0,0,\sigma^\vee)
+  =\frac12\sigma^\vee\mathbin{\lrcorner}(A\smile A).
+\]
+Denote the traceless part of $\chi_E'(0,0,\sigma^\vee)$ by
+\begin{equation}\label{eq:poisson-obstruction}
+  o_E:=\pr_0\!\left(\chi_E'(0,0,\sigma^\vee)\right)
+  =\pr_0\!\left(
+    \frac12\sigma^\vee\mathbin{\lrcorner}(A\smile A)
+  \right)
+  \in H^2(X,\End_0(E)).
+\end{equation}
+Thus $o_E$ is the traceless Poisson obstruction to deforming $E$. The next
+lemma shows that, for a stable atomic vector bundle $E$, the traceless
+Poisson obstruction depends only on the traceless Atiyah class of $E$.
+
+\begin{lemma}\label{lem:projective-atiyah}
+If $E$ is a stable atomic vector bundle, then
+\[
+  o_E
+  =\pr_0\!\left(
+    \frac12\sigma^\vee\mathbin{\lrcorner}(A^\circ\smile A^\circ)
+  \right).
+\]
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+  \alpha:=\frac1r\tr(A)\in H^1(X,\Omega_X^1),
+  \qquad A=A^\circ+\alpha\id_E.
+\]
+The bivector $\sigma^\vee$ defines an isomorphism
+\[
+  (\sigma^\vee)^\sharp\colon\Omega_X^1\longrightarrow T_X,
+  \qquad (\sigma^\vee)^\sharp(\beta):=\sigma^\vee(\beta,-),
+\]
+and we use the same notation for the induced map on first cohomology.
+In particular,
+\[
+  (\sigma^\vee)^\sharp(\alpha)\in H^1(X,T_X).
+\]
+With the contraction convention of \eqref{eq:obstruction-map}, we have
+\begin{equation}\label{obs_of_sigma_vee}
+    \chi_E'(0,0,\sigma^\vee)
+  =\frac12\sigma^\vee\mathbin{\lrcorner}(A^\circ\smile A^\circ)
+   +(\sigma^\vee)^\sharp(\alpha)\mathbin{\lrcorner}A^\circ
+   +\frac12\sigma^\vee\mathbin{\lrcorner}(\alpha\smile\alpha)\id_E.
+\end{equation}
+
+The middle term
+$(\sigma^\vee)^\sharp(\alpha)\mathbin{\lrcorner}A^\circ$ vanishes by
+Lemma~\ref{lem:geometric}. Applying $\pr_0$ to
+\eqref{obs_of_sigma_vee}, we obtain
+\[
+  o_E
+  =\pr_0\!\left(
+    \frac12\sigma^\vee\mathbin{\lrcorner}
+    (A^\circ\smile A^\circ)
+  \right),
+\]
+as claimed.
+\end{proof}
+
+\begin{corollary}\label{cor:image}
+Let $E$ be a stable atomic vector bundle. Then
+\begin{equation}\label{eq:image}
+  \operatorname{Im}(\chi_E)=\operatorname{Im}(\chi_E')
+  =\mathbb{C}(\bar\sigma\id_E)\oplus\mathbb{C}o_E.
+\end{equation}
+Consequently, $E$ is $1$-obstructed if and only if $o_E=0$.
+\end{corollary}
+
+\begin{proof}
+Since $E$ is a vector bundle, the trace splitting induces the decomposition
+\[
+  \Ext_X^2(E,E)=H^2(X,\End(E))
+  =H^2(X,\cO_X)\id_E\oplus H^2(X,\End_0(E)).
+\]
+By \eqref{eq:obstruction-map}, Lemma~\ref{lem:geometric}, and Lemma~\ref{lem:projective-atiyah}, we have
+\begin{align*}
+  \chi_E'(\bar{\sigma},0,0)&\in\mathbb{C}(\bar\sigma\id_E),\\
+  \chi_E'(0,\kappa,0)&\in\mathbb{C}(\bar\sigma\id_E),\\
+  \chi_E'(0,0,\sigma^\vee)&\in\mathbb{C}(\bar\sigma\id_E)\oplus\mathbb{C}o_E.
+\end{align*}
+We have
+\[
+  \chi_E'(0,0,\sigma^\vee)
+  =\tau\bar\sigma\id_E+o_E
+\]
+for some $\tau\in\mathbb{C}$. Since
+$\chi_E'(\bar\sigma,0,0)=\bar\sigma\id_E$, it follows that
+\[
+  o_E=\chi_E'(0,0,\sigma^\vee)
+  -\tau\chi_E'(\bar\sigma,0,0)
+  \in\operatorname{Im}(\chi_E').
+\]
+Consequently,
+\[
+  \operatorname{Im}(\chi_E')
+  =\mathbb{C}(\bar\sigma\id_E)\oplus\mathbb{C}o_E.
+\]
+Moreover,
+$r>0$ implies $\bar\sigma\id_E\neq 0$. Therefore, the image of
+$\chi_E$ has dimension one if and only if $o_E=0$.
+\end{proof}
+
+\section{Atomicity and a quadratic relation}
+\label{sec:quadratic-relation}
+In this section, we prove Proposition~\ref{prop:quadratic}, which shows that
+the traceless Poisson obstruction of a stable atomic vector bundle satisfies
+a quadratic equation. To this end, we compare the cohomological obstruction map
+with the Hochschild action on the Hochschild Chern character of the
+bundle.
+
+Let $X$ be a projective hyper-K\"ahler manifold of dimension $2n$, and let
+$E\in\D^b(X)$.
+Set
+\[
+  \HT^{k}(X):=\bigoplus_{p+q=k}H^{q}\!\left(X,\Lambda^{p}T_{X}\right),
+  \qquad
+  H\Omega_k(X):=\bigoplus_{p-q=k}H^q(X,\Omega_X^p).
+\]
+Denote the graded Hochschild cohomology and homology of $X$ by
+$\HH^*(X)$ and $\HH_*(X)$, respectively. Let
+$I_{HKR}\colon\HH_*(X)\xrightarrow{\sim}H\Omega_*(X)$ denote the HKR
+isomorphism on Hochschild homology. Recall
+that the Todd-modified HKR isomorphisms are defined by
+\begin{equation}\label{ToddHKR}
+\begin{split}
+  I^K(\gamma)&:=\operatorname{td}_X^{-1/2}
+    \mathbin{\lrcorner}I^{HKR}(\gamma),
+    \qquad \gamma\in\HH^*(X),\\
+  I_K(\xi)&:=\operatorname{td}_X^{1/2}\wedge I_{HKR}(\xi),
+    \qquad \xi\in\HH_*(X),
+\end{split}
+\end{equation}
+with $I^K\colon\HH^*(X)\xrightarrow{\sim}\HT^*(X)$
+and $I_K\colon\HH_*(X)\xrightarrow{\sim}H\Omega_*(X)$; see
+\cite[Theorem~1.4]{CalaqueRossiVdB}.
+Let~$\ch_{\HH}(E)\in\HH_0(X)$ be the Hochschild Chern character of $E$.
+By \cite[Theorem~4.5]{CaldararuII},
+\[
+  I_{HKR}\bigl(\ch_{\HH}(E)\bigr)=\ch(E).
+\]
+It follows from the definition of $I_K$ that
+\[
+  I_K\bigl(\ch_{\HH}(E)\bigr)
+  =\ch(E)\sqrt{\operatorname{td}_X}=v(E).
+\]
+Recall that the cohomological obstruction map of $E$ is
+\[
+  \chi^{\mathrm{coh}}_{v(E)}\colon
+  \HT^2(X)\longrightarrow H^*(X,\mathbb{C}),
+  \qquad
+  \mu\longmapsto\mu\mathbin{\lrcorner}v(E).
+\]
+Consider the cap-product map
+\[
+  c_E\colon \HH^2(X)\longrightarrow\HH_{-2}(X),
+  \qquad
+  \gamma\longmapsto\gamma\circ\ch_{\HH}(E).
+\]
+
+By \cite[Theorem~1.4]{CalaqueRossiVdB}, the isomorphisms in \eqref{ToddHKR} are compatible
+with the Hochschild ring and module structures, so
+\begin{equation}\label{eq:cap-product}
+  I_K\bigl(c_E(\gamma)\bigr)
+  =\chi^{\mathrm{coh}}_{v(E)}\bigl(I^K(\gamma)\bigr).
+\end{equation}
+\begin{lemma}\label{lem:cap-rank}
+If $E$ is atomic, then the map $c_E$ has rank one.
+\end{lemma}
+\begin{proof}
+Equation~\eqref{eq:cap-product} identifies $c_E$, through the
+isomorphisms $I^K$ and $I_K$, with the cohomological obstruction map
+$\chi^{\mathrm{coh}}_{v(E)}$. The latter has rank one by atomicity.
+\end{proof}
+
+Let $E$ be a vector bundle of rank $r$.
+Choose $\gamma_{\bar\sigma}\in\HH^2(X)$ and
+$\gamma_{\sigma^\vee}\in\HH^2(X)$ such that
+\[
+  I^{HKR}(\gamma_{\bar\sigma})=\bar\sigma,
+  \qquad
+  I^{HKR}(\gamma_{\sigma^\vee})=\sigma^\vee.
+\]
+Then
+\[
+  \chi_E(\gamma_{\bar\sigma})=(\gamma_{\bar\sigma})_E
+  =\bar\sigma\id_E,
+  \qquad
+  \chi_E(\gamma_{\sigma^\vee})=(\gamma_{\sigma^\vee})_E=\chi_E'(0,0,\sigma^\vee).
+\]
+There is a unique $\tau\in\mathbb{C}$ such that
+\[
+  \chi_E'(0,0,\sigma^\vee)=o_E+\tau\bar\sigma\id_E.
+\]
+Set
+$u:=\gamma_{\sigma^\vee}-\tau\gamma_{\bar\sigma}\in\HH^2(X)$. Then
+\begin{equation}\label{eq:u-evaluation}
+  u_E=o_E.
+\end{equation}
+
+We use the trace identity
+\begin{equation}\label{eq:trace-identity}
+  \Tr_{X\times X}\!\left(
+    \mu\circ\ch_{\HH}(E)
+  \right)=\Tr_X(\mu_E),
+  \qquad \mu\in\HH^{2n}(X),
+\end{equation}
+which characterizes the Hochschild Chern character
+\cite{CaldararuI}; see also
+\cite[Equation~(2.2)]{BeckmannAtomic}.
+
+\begin{lemma}\label{lem:cap-zero}
+Let $E$ be an atomic vector bundle of rank $r$. Then
+\[
+  c_E(u)=u\circ\ch_{\HH}(E)=0\in \HH_{-2}(X).
+\]
+\end{lemma}
+
+\begin{proof}
+The map $c_E$ has rank one by Lemma~\ref{lem:cap-rank}. Moreover,
+$c_E(\gamma_{\bar\sigma})$ is nonzero. Indeed,
+\[
+  I^K(\gamma_{\bar\sigma})=\bar\sigma
+\]
+because the Todd correction cannot change a class of polyvector degree zero. By
+\eqref{eq:cap-product},
+\[
+  I_K(c_E(\gamma_{\bar\sigma}))=\bar\sigma\lrcorner v(E)
+  =r\bar\sigma+\text{terms of cohomological degree greater than two}.
+\]
+Thus $c_E(\gamma_{\bar\sigma})\neq0$.
+
+It follows that there is a constant $\lambda\in\mathbb{C}$ such that
+\[
+  (u-\lambda\gamma_{\bar\sigma})\circ\ch_{\HH}(E)=0.
+\]
+Multiplying by $\gamma_{\bar\sigma}^{n-1}$ and applying
+\eqref{eq:trace-identity}, we obtain
+\[
+  \Tr_X\!\left(
+    (\bar\sigma\id_E)^{n-1}
+    (o_E-\lambda\bar\sigma\id_E)
+  \right)=0.
+\]
+The first term vanishes because
+\[
+  \Tr_X\!\left((\bar\sigma\id_E)^{n-1}o_E\right)
+  =\int_X\sigma^n\wedge\bar\sigma^{n-1}\wedge\tr(o_E)=0,
+\]
+whereas
+\[
+  \Tr_X\bigl((\bar\sigma\id_E)^n\bigr)
+  =r\int_X\sigma^n\wedge\bar\sigma^n\neq0.
+\]
+Thus $\lambda=0$ and $u\circ\ch_{\HH}(E)=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:quadratic}
+Let $E$ be an atomic vector bundle. If $n\geq2$, then
+\begin{equation}\label{eq:quadratic-relation}
+  \Tr_X\!\left(
+    (\bar\sigma\id_E)^{n-2}
+    (o_E\smile o_E)
+  \right)=0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:cap-zero},
+\[
+  \gamma_{\bar\sigma}^{n-2}u^2\circ\ch_{\HH}(E)
+  =\gamma_{\bar\sigma}^{n-2}u\circ c_E(u)=0.
+\]
+By \eqref{eq:u-evaluation} and \eqref{eq:trace-identity}, we obtain
+\[
+  \Tr_X((\gamma_{\bar\sigma}^{n-2}u^2)_E)
+  =\Tr_X\!\left(
+    (\bar\sigma\id_E)^{n-2}
+    (o_E\smile o_E)
+  \right)=0.
+\]
+\end{proof}
+
+\section{Vanishing of the traceless Poisson obstruction}
+\label{sec:vanishing}
+
+In this section, we prove that, for $n\geq2$, the left-hand side of the
+quadratic relation in Proposition~\ref{prop:quadratic} is a nonzero
+multiple of the squared $L^2$-norm of $o_E$
+(Proposition~\ref{prop:definite}). The quadratic relation then implies
+$o_E=0$, completing the proof of Theorem~\ref{thm:main}.
+
+We recall the degree-two Hodge--Riemann relation for hyperholomorphic
+bundles. Fix a hyper-K\"ahler metric $g$ on $X$ and a quaternionic triple
+$(I,J,K)$ with $I$ the original complex structure. Set
+\[
+  \sigma:=\omega_J+\sqrt{-1}\,\omega_K,
+  \qquad
+  L_{\bar\sigma}:=\bar\sigma\wedge-,
+  \qquad
+  \Lambda_{\bar\sigma}:=L_{\bar\sigma}^*,
+\]
+where $\omega_J$ and $\omega_K$ are the associated K\"ahler forms.
+
+Let $(B,\nabla_B)$ be a hyperholomorphic bundle equipped with a
+nondegenerate symmetric complex bilinear form $b$ and a real structure
+$T_B$ (an antilinear involution), both parallel with respect to
+$\nabla_B$, such that
+$h_B(v,w):=b(v,T_Bw)$ is a positive-definite Hermitian form.
+On $B$-valued forms, define
+\[
+  T(\alpha\otimes v):=\bar\alpha\otimes T_Bv,
+  \qquad
+  \rho:=J\circ T.
+\]
+The quaternionic operators act by pullback on covectors, dually on
+vectors, and trivially on $B$; their actions on forms and polyvectors
+are $\mathbb{C}$-linear and multiplicative. On $B$-valued forms, we use
+the same notation $b$ for the pairing
+\[
+  b(\alpha\otimes v,\beta\otimes w)
+  :=b(v,w)\,\alpha\wedge\beta.
+\]
+All adjoints and norms are determined by $g$ and $h_B$, and $*$ denotes
+the $\mathbb{C}$-linear Hodge star.
+The operator $\rho$ is antiunitary and preserves $B$-valued $(0,2)$-forms.
+By the quaternionic K\"ahler identities,
+$\Lambda_{\bar\sigma}$ and $\rho$ preserve $\bar\partial_B$-harmonic
+forms; see \cite[Section~4, Theorem~4.1 and Corollary~4.3]{VerbitskyHyperholomorphic}.
+
+For complex-valued differential forms, $T$ is complex conjugation.
+With our conventions, the symplectic Weil identity on a primitive
+$(0,2)$-form $\eta$ is
+\begin{equation}\label{eq:star-identity}
+  *T\eta
+  =c_n\,\sigma^n\wedge\bar\sigma^{n-2}\wedge\rho\eta,
+  \qquad c_n\in\mathbb{C}^{\times}.
+\end{equation}
+
+\begin{lemma}\label{lem:pointwise-hr}
+Assume that $n\geq2$. For every $\Lambda_{\bar\sigma}$-primitive
+harmonic $B$-valued $(0,2)$-form $\eta$, we have
+\begin{equation}\label{eq:hr-norm}
+  \int_X\sigma^n\wedge\bar\sigma^{n-2}\wedge b(\eta,\rho\eta)
+  =a_n\lVert\eta\rVert_{L^2}^2,
+  \qquad a_n\in\mathbb{C}^{\times}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the degree-two specialization of
+\cite[Theorem~4.2]{VerbitskyHyperholomorphic}.
+Choose a local frame $(e_i)$ of $B$ such that
+$T_Be_i=e_i$ and $b(e_i,e_j)=\delta_{ij}$, and let
+$\eta=\sum_i\eta_i\otimes e_i$.
+Each $\eta_i$ is a primitive complex-valued $(0,2)$-form.
+Applying \eqref{eq:star-identity} to each $\eta_i$, tensoring with $e_i$,
+and taking the sum over $i$, we obtain the same identity for the
+$B$-valued form $\eta$.
+Using $b(\eta,*T\eta)=\lVert\eta\rVert^2\operatorname{vol}_X$ and
+integrating, we obtain \eqref{eq:hr-norm} with $a_n=c_n^{-1}$.
+\end{proof}
+
+For the next proposition, we fix the following metric conventions.
+For a stable atomic vector bundle $E$ on $X$, choose a K\"ahler class
+$\omega$ with respect to which $E$ is stable. Let $g$ be the associated
+Ricci-flat hyper-K\"ahler metric, and choose a quaternionic triple
+$(I,J,K)$ with $I$ the original complex structure. Normalize $\sigma$ so that
+\[
+  \sigma=\omega_J+\sqrt{-1}\,\omega_K.
+\]
+Let $h$ be the Hermitian--Einstein metric on $E$
+\cite{UhlenbeckYau}, and equip $B:=\End_0(E)$ with the induced metric
+$h_B(a,c):=\tr(ac^\dagger)$, where $\dagger$ is the $h$-adjoint.
+If $\Psi_h$ is the $\bar\partial_B$-harmonic representative of $o_E$
+with respect to $g$ and $h_B$, set
+$\lVert o_E\rVert_{L^2}:=\lVert\Psi_h\rVert_{L^2}$.
+
+\begin{proposition}\label{prop:definite}
+Let $X$ be a projective hyper-K\"ahler manifold of dimension $2n$ with
+$n\geq2$, and let~$E$ be a stable atomic vector bundle on $X$.
+There is a constant $C_{X,E}\in\mathbb{C}^{\times}$ such that
+\begin{equation}\label{eq:definite}
+  \Tr_X\!\left(
+    (\bar\sigma\id_E)^{n-2}
+    (o_E\smile o_E)
+  \right)
+  =C_{X,E}\lVert o_E\rVert_{L^2}^2.
+\end{equation}
+In particular, the left-hand side vanishes only if $o_E=0$.
+\end{proposition}
+
+\begin{proof}
+\setlength{\parskip}{3pt plus 1pt}
+By \cite[Proposition~1.6]{BeckmannAtomic}, $E$ is
+$\omega$-projectively hyperholomorphic. Let $\nabla_E$ be the
+Chern connection of the metric $h$ fixed above.
+Denote by $\nabla_{\End(E)}$ and $\nabla_B$ the connections induced on
+$\End(E)$ and $B$, respectively. The induced connection $(B,\nabla_B)$ is
+hyperholomorphic. On $B$, set
+\[
+  b(a,c):=-\tr(ac),
+  \qquad
+  T_B(a):=-a^\dagger.
+\]
+Both $b$ and $T_B$ are parallel with respect to $\nabla_B$, and
+$b(a,T_Bc)=\tr(ac^\dagger)=h_B(a,c)$.
+Thus $B$ satisfies the hypotheses of Lemma~\ref{lem:pointwise-hr}.
+On all $\End(E)$-valued forms, define
+$T(\alpha\otimes a):=-\bar\alpha\otimes a^\dagger$ and let $\rho:=J\circ T$.
+
+The trace splitting is parallel for $\nabla_E$, so
+\begin{equation}\label{eq:connection-traceless}
+  d_{\nabla_B}\circ\pr_0
+  =\pr_0\circ d_{\nabla_{\End(E)}}.
+\end{equation}
+
+\medskip
+\noindent\emph{Step 1. Prove that $\Psi_h$ is
+$\Lambda_{\bar\sigma}$-primitive.}
+\par\nobreak\smallskip\noindent
+Since $\Lambda_{\bar\sigma}$ preserves harmonic forms,
+$\Lambda_{\bar\sigma}\Psi_h$ is a harmonic $B$-valued function and hence
+a holomorphic section of $B$. By the stability of $E$, we have
+$H^0(X,B)=0$. Hence
+\begin{equation}\label{eq:primitive-obstruction}
+  \Lambda_{\bar\sigma}\Psi_h=0.
+\end{equation}
+
+\medskip
+\noindent\emph{Step 2. Prove that $\rho\Psi_h=-\Psi_h$.}
+\par\nobreak\smallskip\noindent
+We first prove the identity for a curvature representative of $o_E$.
+Let $\Theta$ be the
+$\End(E)$-valued curvature two-form of $\nabla_E$, and set
+$\Theta_0:=\pr_0(\Theta)$. With our normalization,
+\[
+  A^\circ=[(2\pi\sqrt{-1})^{-1}\Theta_0].
+\]
+Lemma~\ref{lem:projective-atiyah} identifies $o_E$ with the Dolbeault class
+of the form
+\begin{equation}\label{eq:curvature-representative}
+  \Psi:=-\frac{1}{8\pi^2}\,
+  \pr_0\!\left(
+    \sigma^\vee\mathbin{\lrcorner}(\Theta_0\wedge\Theta_0)
+  \right).
+\end{equation}
+The Bianchi identity for $\nabla_E$ states that
+\begin{equation}\label{eq:bianchi}
+  d_{\nabla_{\End(E)}}\Theta=0.
+\end{equation}
+The curvature of a Chern connection has type $(1,1)$, so the $(1,2)$-part
+of \eqref{eq:bianchi} is
+\[
+  \bar\partial_{\End(E)}\Theta=0.
+\]
+Taking the traceless part and using \eqref{eq:connection-traceless}, we obtain
+\[
+  \bar\partial_B\Theta_0=0.
+\]
+Moreover,
+\[
+  \nabla^{\mathrm{LC}}\sigma^\vee=0,
+\]
+where $\nabla^{\mathrm{LC}}$ denotes the Levi-Civita connection of $g$. By the
+Leibniz rule and the identity $\bar\partial_B\Theta_0=0$, we obtain
+$\bar\partial_B\Psi=0$. Thus $\Psi$ is a Dolbeault representative of $o_E$.
+
+If $\alpha$ and $\beta$
+are homogeneous $\End(E)$-valued forms of degrees $p$ and $q$, taking
+Hermitian adjoints reverses the endomorphism product, so
+\begin{equation}\label{eq:T-product}
+  T\!\left(\pr_0(\alpha\wedge\beta)\right)
+  =-(-1)^{pq}\pr_0(T\beta\wedge T\alpha).
+\end{equation}
+Since $\nabla_E$ is unitary, its curvature satisfies
+$\Theta_0^\dagger=-\Theta_0$. By the definition of $T$, this is equivalent to
+$T\Theta_0=\Theta_0$. Taking $p=q=2$ in \eqref{eq:T-product} and using the
+antilinearity of $T$, we obtain
+\[
+  T\Psi=\frac{1}{8\pi^2}\,
+  \pr_0\!\left(
+    \overline{\sigma^\vee}\mathbin{\lrcorner}
+    (\Theta_0\wedge\Theta_0)
+  \right).
+\]
+The traceless curvature of a projectively hyperholomorphic connection is
+invariant under the quaternionic action; in particular,
+$J\Theta_0=\Theta_0$. Our choice
+$\sigma=\omega_J+\sqrt{-1}\,\omega_K$ also implies that
+$J\overline{\sigma^\vee}=\sigma^\vee$. Comparing with
+\eqref{eq:curvature-representative}, we obtain
+\begin{equation}\label{eq:rho-representative}
+  \rho\Psi=-\Psi.
+\end{equation}
+
+Let $H$ be the orthogonal projection onto the space of
+$\bar\partial_B$-harmonic forms. Since $\rho$ is antiunitary and preserves
+this space, it also preserves its orthogonal complement. Hence
+$H\rho=\rho H$. As $\Psi$ is $\bar\partial_B$-closed, we have
+$\Psi_h=H\Psi$. Combining this equality with
+\eqref{eq:rho-representative}, we obtain
+\begin{equation}\label{eq:rho-obstruction}
+  \rho\Psi_h=H\rho\Psi=-H\Psi=-\Psi_h.
+\end{equation}
+
+\medskip
+\noindent\emph{Step 3. Apply the Hodge--Riemann relation.}
+\par\nobreak\smallskip\noindent
+The class $(\bar\sigma\id_E)^{n-2}(o_E\smile o_E)$ is represented by
+$\bar\sigma^{n-2}\wedge\Psi_h\wedge\Psi_h$. Taking the trace, we obtain
+\begin{align}
+  &\Tr_X\!\left(
+    (\bar\sigma\id_E)^{n-2}(o_E\smile o_E)
+  \right) \notag\\
+  &\hspace{2cm}=
+  \int_X\sigma^n\wedge\bar\sigma^{n-2}\wedge
+    \tr(\Psi_h\wedge\Psi_h).
+  \label{eq:trace-as-integral}
+\end{align}
+By \eqref{eq:rho-obstruction} and the identity $b=-\tr$, we have
+\[
+  b(\Psi_h,\rho\Psi_h)=\tr(\Psi_h\wedge\Psi_h).
+\]
+Since $\Psi_h$ is primitive by \eqref{eq:primitive-obstruction}, we can
+apply the Hodge--Riemann relation \eqref{eq:hr-norm} to $\Psi_h$.
+Together with \eqref{eq:trace-as-integral}, this proves
+\[
+  \Tr_X\!\left(
+    (\bar\sigma\id_E)^{n-2}(o_E\smile o_E)
+  \right)
+  =a_n\lVert o_E\rVert_{L^2}^2.
+\]
+Thus \eqref{eq:definite} holds with
+$C_{X,E}:=a_n\neq0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose first that $n=1$. By Serre duality and stability,
+\[
+  H^2(X,\End_0(E))
+  \cong H^0(X,\End_0(E))^\vee=0,
+\]
+so $o_E=0$.
+
+Now let $n\geq2$. Combining Propositions~\ref{prop:quadratic} and
+\ref{prop:definite}, we obtain
+\[
+  0=C_{X,E}\lVert o_E\rVert_{L^2}^2.
+\]
+Thus $o_E=0$, and the result follows from Corollary~\ref{cor:image}.
+\end{proof}
+
+
+\begin{example}\label{ex:symmetric-quotient}
+Let $Y$ be a very general cubic fourfold, and let $X:=F(Y)$ be its
+Fano variety of lines. Denote by $\mathcal Q$ the restriction to $X$
+of the tautological quotient bundle on
+$\operatorname{Gr}(2,6)$.
+By~\cite[Theorem~2.1]{FatighentiOnorati},
+$\operatorname{Sym}^m\mathcal Q$ is stable, atomic, and rigid for every
+$m\geq 1$. Theorem~\ref{thm:main} therefore implies that
+$\operatorname{Sym}^m\mathcal Q$ is $1$-obstructed.
+\end{example}
+
+
+
+\section{Stable atomic twisted vector bundles}
+\label{sec:twisted-atomic}
+In this section, we prove Theorem~\ref{thm:twisted-main}, which generalizes
+Theorem~\ref{thm:main} to twisted vector bundles. The key step is to
+establish the compatibility of the obstruction maps with the Hochschild
+action in the twisted setting; see Lemma~\ref{lem:twisted-compatibility}.
+
+Let $X$ be a projective hyper-K\"ahler manifold of dimension $2n$, and let
+$\alpha\in\operatorname{Br}(X)$, where $\operatorname{Br}(X)$ denotes
+the Brauer group of $X$.
+Let $\D^b(X,\alpha)$ denote the bounded derived category of $\alpha$-twisted
+coherent sheaves and $\operatorname{Perf}(X,\alpha)$ its full subcategory
+of perfect complexes.
+Denote the diagonal embedding by
+\[
+  \Delta\colon X\hookrightarrow X\times X.
+\]
+Let $p_1,p_2\colon X\times X\to X$ be the two projections.
+With the canonical trivialization of
+$\alpha^{-1}\boxtimes\alpha$ along $\Delta$, $\Delta_*\cO_X$ is the identity kernel in
+$\D^b(X\times X,\alpha^{-1}\boxtimes\alpha)$.
+Following \cite[Definitions~4.1 and~4.3]{ReineckeThesis}, we define
+\[
+  \HH^k(X,\alpha)
+  :=\operatorname{Hom}(\Delta_*\cO_X,\Delta_*\cO_X[k]),
+  \qquad
+  \HH_k(X,\alpha)
+  :=\operatorname{Hom}
+  (\Delta_*\omega_X^{-1}[k-2n],\Delta_*\cO_X),
+\]
+where all Hom spaces are taken in
+$\D^b(X\times X,\alpha^{-1}\boxtimes\alpha)$.
+
+Let $E\in\D^b(X,\alpha)$ be an $\alpha$-twisted vector bundle of
+rank $r>0$. As in the untwisted case, we define the obstruction map
+\begin{equation}\label{eq:tw-characteristic}
+  \chi_{E,\alpha}\colon\HH^2(X,\alpha)
+  \longrightarrow\Ext^2_X(E,E),
+  \qquad \gamma\longmapsto\gamma_E
+\end{equation}
+by evaluation at $E$. We say that $E$ is \emph{$1$-obstructed} if
+$\chi_{E,\alpha}$ has rank one.
+
+
+For a cohomology class $u$, denote by $u_k$ its degree-$k$ component.
+To define atomicity, we use the characteristic class of $E$
+\[
+  \kappa(E):=
+  \sqrt[r]{\ch\bigl(E^{\otimes r}\otimes(\det E)^{-1}\bigr)},
+  \qquad \kappa(E)_0=r,
+\]
+as in \cite[Equation~(2.6)]{MarkmanBBClass}, and set
+$\bar v(E):=\kappa(E)\sqrt{\operatorname{td}_X}$.
+We define the cohomological obstruction map of $E$ by
+\begin{equation}\label{eq:tw-atomicity}
+  \chi^{\mathrm{coh}}_{\bar v(E)}\colon
+  \HT^2(X)\longrightarrow H^*(X,\mathbb{C}),
+  \qquad \mu\longmapsto\mu\mathbin{\lrcorner}\bar v(E)
+\end{equation}
+and say that $E$ is \emph{atomic} if
+$\chi^{\mathrm{coh}}_{\bar v(E)}$ has rank one.
+
+We denote by $\ch_{\HH,\alpha}(E)\in\HH_0(X,\alpha)$ the
+Hochschild Chern character of $E$; see
+\cite[Section~6.1]{CaldararuWillerton}.
+The following lemma establishes the required compatibility.
+
+\begin{lemma}[Twisted Hochschild compatibility]\label{lem:twisted-compatibility}
+Let $E$ be an $\alpha$-twisted vector bundle of rank~$r>0$, and let
+$P_E$ be the principal $\operatorname{PGL}_r$-bundle associated with
+$\mathbb P(E)$. Set $A^\circ=\At(P_E)$. There are $E$-dependent HKR
+isomorphisms
+\[
+ I_E^{HKR}\colon\HH^*(X,\alpha)\cong\HT^*(X),\qquad
+ I_{E,HKR}\colon\HH_*(X,\alpha)\cong H\Omega_*(X)
+\]
+with the following properties.
+\begin{enumerate}
+\item The diagram
+\begin{equation}\label{eq:tw-evaluation}
+ \begin{tikzcd}[column sep=large,row sep=large]
+ \HH^2(X,\alpha) \arrow[r,"\chi_{E,\alpha}"]
+     \arrow[d,"I_E^{HKR}"',"\sim"]
+ &\Ext_X^2(E,E)\\
+ \HT^2(X) \arrow[ur,"\chi_E'"']
+ &
+ \end{tikzcd}
+\end{equation}
+commutes, where $\chi_E'=(-)\mathbin{\lrcorner}\exp(A^\circ)$.
+\item The Todd-modified maps
+\[
+ I_E^K=(\operatorname{td}_X^{-1/2}\mathbin{\lrcorner}-)\circ I_E^{HKR},
+ \qquad
+ I_{E,K}=(\sqrt{\operatorname{td}_X}\wedge-)\circ I_{E,HKR}
+\]
+preserve the ring and module structures, and
+\begin{equation}\label{eq:tw-cap}
+ \begin{split}
+ I_{E,K}\bigl(\ch_{\HH,\alpha}(E)\bigr)&=\bar v(E),\\
+ I_{E,K}\bigl(\gamma\circ\ch_{\HH,\alpha}(E)\bigr)
+   &=I_E^K(\gamma)\mathbin{\lrcorner}\bar v(E).
+ \end{split}
+\end{equation}
+\item For $\mu\in\HH^{2n}(X,\alpha)$,
+\begin{equation}\label{eq:tw-trace}
+ \Tr_{X\times X}\bigl(\mu\circ\ch_{\HH,\alpha}(E)\bigr)
+ =\Tr_X(\mu_E).
+\end{equation}
+\end{enumerate}
+Consequently, the map
+\[
+ c_{E,\alpha}\colon\HH^2(X,\alpha)\longrightarrow\HH_{-2}(X,\alpha),
+ \qquad \gamma\longmapsto\gamma\circ\ch_{\HH,\alpha}(E)
+\]
+satisfies
+\[
+ \operatorname{rank}c_{E,\alpha}
+ =\operatorname{rank}\chi^{\mathrm{coh}}_{\bar v(E)}.
+\]
+\end{lemma}
+
+\begin{proof}
+\setlength{\parskip}{3pt plus 1pt}
+We first replace $E$ by a twisted bundle $\mathcal F$ with trivial
+determinant. Its Atiyah class is $A^\circ$, and its trace exponential
+is $\kappa(E)$. We then compute evaluation and the Hochschild Chern
+character using $\mathcal F$, and apply the Todd correction.
+
+\medskip
+\noindent\emph{Step 1. Replace $E$ by a bundle $\mathcal F$ with trivial determinant.}
+\par\nobreak\smallskip\noindent
+Let $\Gamma\to X$ be the $\mu_r$-gerbe of
+$\operatorname{SL}_r$-lifts of $P_E$, with class $\beta$ mapping to
+$\alpha$ in $\operatorname{Br}(X)$. Its tautological weight-one
+bundle $\mathcal F$ satisfies $\det\mathcal F\cong\cO$, and its
+endomorphism algebra descends to
+\[
+ \End(\mathcal F)=\mathcal A:=\End(E)
+\]
+on $X$.
+Let $\operatorname{Perf}(X,\beta)$ denote the weight-one category
+of perfect complexes on $\Gamma$.
+
+By \cite[Proposition~2.2.2.3]{Lieblich}, the common endomorphism
+algebra $\mathcal A$ induces the $X$-linear Morita equivalence
+\[
+ \begin{aligned}
+ \mathcal T_E\colon\operatorname{Perf}(X,\alpha)
+     &\xrightarrow{\sim}\operatorname{Perf}(X,\beta),\\
+ G&\longmapsto
+ R\mathcal Hom(E,G)\otimes^L_{\mathcal A}\mathcal F.
+ \end{aligned}
+\]
+It sends $E$ to $\mathcal F$ and preserves evaluation, Hochschild
+products, and the action on homology
+\cite[Proposition~4.6]{ReineckeThesis}, as well as categorical
+Chern characters \cite[Theorem~10]{CaldararuWillerton}.
+We can therefore compute the required identities using $\mathcal F$.
+
+\medskip
+\noindent\emph{Step 2. Identify $A^\circ$ with the Atiyah class of $\mathcal F$.}
+\par\nobreak\smallskip\noindent
+Let $g$ be a local transition matrix for $E$, and choose $\lambda$
+with $\lambda^r=(\det g)^{-1}$. The corresponding transition matrix
+for $\mathcal F$ is $\lambda g$, and
+\[
+ (\lambda g)^{-1}d(\lambda g)
+ =g^{-1}dg-\frac1r\tr(g^{-1}dg)\id.
+\]
+Thus, under $\mathfrak{pgl}_r\cong\mathfrak{sl}_r$,
+\[
+ \At_\beta(\mathcal F)=\At(P_E)=A^\circ.
+\]
+
+We also compute the trace exponential, whose coefficients descend
+to $X$. Since
+\[
+ (\lambda g)^{\otimes r}
+ =(\det g)^{-1}g^{\otimes r},
+\]
+the bundle $\mathcal F^{\otimes r}$ descends to
+$E^{\otimes r}\otimes(\det E)^{-1}$.
+The tensor-product formula for the Atiyah class therefore shows that
+$h:=\tr\exp(\At_\beta(\mathcal F))$ satisfies
+\[
+ h^r=\ch\bigl(E^{\otimes r}\otimes(\det E)^{-1}\bigr),
+ \qquad h_0=r.
+\]
+By the definition of $\kappa(E)$, we obtain
+\[
+ \tr\exp(\At_\beta(\mathcal F))=\kappa(E).
+\]
+
+\medskip
+\noindent\emph{Step 3. Construct HKR maps and prove (1).}
+\par\nobreak\smallskip\noindent
+Set $d=2n$ and $\delta=p_1^*\beta^{-1}\otimes p_2^*\beta$.
+We first compare $\delta$-twisted and ordinary kernels supported
+on the diagonal.
+
+Since $\mu_r$ is finite \'{e}tale, invariance of the small
+\'{e}tale site under nilpotent thickenings
+\cite[Tag~04DZ]{stacks-project} identifies the fixed diagonal
+trivialization with a compatible trivialization on all infinitesimal
+neighborhoods of $\Delta$, uniquely up to coherent isomorphism
+relative to $\Delta$.
+Hence $\delta$ is trivialized on
+$\widehat{X\times X}_\Delta$.
+
+For perfect kernels supported on $\Delta$, completion preserves
+derived Hom: completion is flat, derived Hom commutes with this
+base change, and the coherent cohomology of these Hom complexes
+is locally annihilated by a power of the diagonal ideal
+\cite[Tags~00MB and~0A6A]{stacks-project}.
+The formal trivialization thus identifies the derived Hom complexes
+of twisted and ordinary diagonal-supported kernels, compatibly with
+composition. In particular, it induces ring and module isomorphisms
+\[
+ \HH^*(X,\beta)\cong\HH^*(X),\qquad
+ \HH_*(X,\beta)\cong\HH_*(X).
+\]
+
+We also need this comparison to preserve the diagonal adjunctions.
+In local Koszul resolutions, it fixes the augmentation, evaluation,
+and conormal bundle, and hence the top exterior pairing.
+Thus it preserves
+\[
+ L\Delta^*\dashv\Delta_*,
+ \qquad
+ \Delta_!\dashv L\Delta^*,
+ \qquad
+ \Delta_!M=\Delta_*(M\otimes\omega_X^{-1})[-d],
+\]
+with their Serre-duality normalization.
+
+Let $a_\beta$ be the universal Atiyah class, defined by the boundary
+map of the first infinitesimal neighborhood of $\Delta$ using the
+trivialization above. Set
+\[
+ C_\beta=L\Delta^*\Delta_*\cO_X,
+ \qquad
+ \eta_\beta\colon\Delta_*\cO_X\longrightarrow\Delta_*C_\beta.
+\]
+Here $\eta_\beta$ is the adjunction unit.
+By \cite[Definition~4.14 and Lemma~4.15]{ReineckeThesis}, the adjoint
+of $\exp(a_\beta)$ is an isomorphism
+\[
+ \mathcal I_\beta\colon C_\beta\xrightarrow{\sim}
+ \bigoplus_p\Omega_X^p[p],
+\]
+and
+\begin{equation}\label{eq:tw-universal-hkr}
+ \Delta_*\mathcal I_\beta\circ\eta_\beta=\exp(a_\beta).
+\end{equation}
+Under the comparison above, this is the ordinary HKR isomorphism
+in our normalization
+\cite[Proposition~4.4]{CaldararuII}.
+It defines $I_\beta^{HKR}$ and $I_{\beta,HKR}$.
+Composition with the maps induced by $\mathcal T_E$ defines
+$I_E^{HKR}$ and $I_{E,HKR}$.
+
+We now compute evaluation. For a kernel $D$, let
+\[
+ \Phi_D(\mathcal F)
+ =Rp_{2*}(p_1^*\mathcal F\otimes^L D).
+\]
+A polyvector class
+\[
+ \nu\colon\bigoplus_p\Omega_X^p[p]\longrightarrow\cO_X[k]
+\]
+corresponds under HKR to
+\[
+ \gamma_\nu=\Delta_*\nu\circ\exp(a_\beta).
+\]
+Applying the first infinitesimal neighborhood sequence to
+$\mathcal F$ produces its first-jet sequence, so that
+\[
+ \Phi_{a_\beta}(\mathcal F)=\At_\beta(\mathcal F)
+\]
+by \cite[Definition~4.8 and Remark~4.9]{ReineckeThesis}.
+Consequently,
+\[
+ (\gamma_\nu)_{\mathcal F}
+ =(\id_{\mathcal F}\otimes\nu)\circ
+       \exp(\At_\beta(\mathcal F))
+ =\nu\mathbin{\lrcorner}\exp(A^\circ).
+\]
+The compatibility of $\mathcal T_E$ with evaluation proves (1).
+
+\medskip
+\noindent\emph{Step 4. Prove (3) and identify the Hochschild Chern character.}
+\par\nobreak\smallskip\noindent
+The categorical trace identity
+\cite[Proposition~11 and Lemma~12]{CaldararuWillerton}
+applies to $\mathcal F\in\operatorname{Perf}(X,\beta)$.
+Since
+\[
+ S_{X\times X}(\Delta_*\omega_X^{-1}[-d])
+ =\Delta_*\omega_X[d],
+\]
+we obtain
+\begin{equation}\label{eq:tw-categorical-trace}
+ \Tr_{X\times X,\delta}
+ \bigl(\mu\circ\ch_{\HH,\beta}(\mathcal F)\bigr)
+ =
+ \Tr_{X,\beta}\bigl(\Phi_\mu(\mathcal F)\bigr)
+\end{equation}
+for every
+$\mu\colon\Delta_*\cO_X\to\Delta_*\omega_X[d]$.
+Trivializing $\omega_X$ by $\sigma^n$ proves (3) for $\mathcal F$.
+Under $\End(E)=\End(\mathcal F)$, the equivalence $\mathcal T_E$
+preserves the matrix trace and hence the Serre trace.
+This proves (3) for $E$.
+
+To compute the Chern character, let
+$c'\colon\cO_X\to C_\beta$ be the adjoint of
+$\ch_{\HH,\beta}(\mathcal F)$ under
+$\Delta_!\dashv L\Delta^*$.
+The projection formula identifies
+$\Phi_{\eta_\beta}(\mathcal F)$ with a morphism
+$\mathcal F\to\mathcal F\otimes C_\beta$.
+Let $\tr_{\mathcal F}$ denote the induced map
+\[
+ \End(\mathcal F)\otimes C_\beta\longrightarrow C_\beta.
+\]
+For every $\lambda\colon C_\beta\to\omega_X[d]$, applying
+\eqref{eq:tw-categorical-trace} to
+$\mu=\Delta_*\lambda\circ\eta_\beta$ yields
+\[
+ \Tr_X(\lambda\circ c')
+ =
+ \Tr_X\bigl(\lambda\circ
+       \tr_{\mathcal F}\Phi_{\eta_\beta}(\mathcal F)\bigr).
+\]
+By Serre duality, these equalities determine $c'$:
+\[
+ c'=\tr_{\mathcal F}\Phi_{\eta_\beta}(\mathcal F).
+\]
+This is the argument of
+\cite[Theorem~4.5]{CaldararuII}, using the compatible adjunctions
+from Step~3.
+
+Applying $\mathcal I_\beta$ and
+\eqref{eq:tw-universal-hkr}, we obtain
+\[
+ \begin{aligned}
+ I_{\beta,HKR}\bigl(\ch_{\HH,\beta}(\mathcal F)\bigr)
+ &=\mathcal I_\beta\circ c'\\
+ &=\tr_{\mathcal F}
+       \Phi_{\Delta_*\mathcal I_\beta\circ\eta_\beta}(\mathcal F)\\
+ &=\tr\exp(\At_\beta(\mathcal F))\\
+ &=\kappa(E).
+ \end{aligned}
+\]
+
+\medskip
+\noindent\emph{Step 5. Apply the Todd correction to prove (2).}
+\par\nobreak\smallskip\noindent
+By the ring and module comparisons of Step~3, the ordinary
+Todd-modified HKR theorem
+\cite[Theorem~1.4]{CalaqueRossiVdB}
+shows that
+\[
+ I_E^K=(\operatorname{td}_X^{-1/2}\mathbin{\lrcorner}-)
+          \circ I_E^{HKR},
+ \qquad
+ I_{E,K}=(\sqrt{\operatorname{td}_X}\wedge-)
+          \circ I_{E,HKR}
+\]
+preserve the ring and module structures.
+
+Since $\mathcal T_E$ preserves categorical Chern characters,
+Step~4 implies
+\[
+ I_{E,K}\bigl(\ch_{\HH,\alpha}(E)\bigr)
+ =\sqrt{\operatorname{td}_X}\wedge\kappa(E)
+ =\bar v(E).
+\]
+Module compatibility then yields
+\[
+ I_{E,K}\bigl(\gamma\circ\ch_{\HH,\alpha}(E)\bigr)
+ =I_E^K(\gamma)\mathbin{\lrcorner}\bar v(E),
+\]
+which proves (2).
+
+Restricting to degree two, we obtain
+\[
+ I_{E,K}\circ c_{E,\alpha}
+ =\chi^{\mathrm{coh}}_{\bar v(E)}\circ I_E^K,
+\]
+where $H\Omega_{-2}(X)$ is identified with its image in
+$H^*(X,\mathbb C)$ under the Hodge decomposition.
+Since both HKR maps are isomorphisms,
+\[
+ \operatorname{rank}c_{E,\alpha}
+ =\operatorname{rank}\chi^{\mathrm{coh}}_{\bar v(E)}.
+ \qedhere
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:twisted-main}
+Let $X$ be a projective hyper-K\"ahler manifold of dimension $2n$, and let
+$\alpha\in\operatorname{Br}(X)$. Every slope-stable atomic
+$\alpha$-twisted vector bundle $E$ is $1$-obstructed.
+
+\end{theorem}
+
+\begin{proof}
+Set $r=\rk(E)$. Since $E$ is stable and locally free,
+for every integer $k\geq0$ we have
+\[
+ \Ext^k_X(E,E)\cong H^k(X,\End(E)),\qquad
+ H^0(X,\End_0(E))=0.
+\]
+By atomicity and Lemma~\ref{lem:twisted-compatibility}, we have
+$\operatorname{rank}c_{E,\alpha}=1$.
+
+Since $\bar v(E)_0=r$ and $\bar v(E)_2=0$, for every
+$\xi\in H^1(X,T_X)$ we have
+\[
+ (\bar\sigma\mathbin{\lrcorner}\bar v(E))_2=r\bar\sigma\neq0,
+ \qquad (\xi\mathbin{\lrcorner}\bar v(E))_2=0.
+\]
+Since $E$ is atomic,
+\[
+ \operatorname{Im}(\chi^{\mathrm{coh}}_{\bar v(E)})
+ =\mathbb C\,\chi^{\mathrm{coh}}_{\bar v(E)}(\bar\sigma),
+\]
+and comparison of the degree-two components shows that
+$\chi^{\mathrm{coh}}_{\bar v(E)}(\xi)=0$.
+The class $\sqrt{\operatorname{td}_X}$ is invertible and of Hodge
+type along any deformation; hence
+$\xi\mathbin{\lrcorner}\kappa(E)=0$.
+By~\cite[Lemma~2.3]{MarkmanModular},
+$\kappa(E)_4\in H^{2,2}(X,\mathbb Q)$ remains of Hodge type
+under any K\"ahler deformation.
+
+The discriminant of $E$ satisfies
+$\Delta(E):=c_2(\End(E))=-2r\kappa(E)_4$.
+By this identity and the generalized Fujiki relation, $E$ is
+modular in the sense of
+\cite[Definition~2.13]{OGradyProjectiveBundles}.
+By~\cite[\S2.3.3, Proposition~2.18]{OGradyProjectiveBundles},
+$E$ is $\omega$-stable for every $\omega$ in an open subcone $U$
+of the K\"ahler cone of $X$.
+As in~\cite[Corollary~6.12(1)]{MarkmanBBClass}, $E$ is therefore
+projectively hyperholomorphic with respect to every $\omega\in U$.
+
+We next determine the image of the obstruction map.
+The argument in the proof of Lemma~\ref{lem:geometric} implies
+$\xi\mathbin{\lrcorner}A^\circ=0$ for every
+$\xi\in H^1(X,T_X)$. Combining the description of $\chi_E'$ in
+Lemma~\ref{lem:twisted-compatibility} with the argument of
+Corollary~\ref{cor:image}, we obtain
+\[
+ o_E=\pr_0\!\left(\tfrac12\sigma^\vee\mathbin{\lrcorner}
+          (A^\circ\smile A^\circ)\right),\qquad
+ \operatorname{Im}(\chi_{E,\alpha})
+ =\mathbb C(\bar\sigma\id_E)\oplus\mathbb C o_E.
+\]
+
+It remains to show that $o_E=0$.
+The rank-one cap-product condition and trace compatibility established in
+Lemma~\ref{lem:twisted-compatibility} allow us to apply the arguments of
+Lemma~\ref{lem:cap-zero} and Proposition~\ref{prop:quadratic}
+in the twisted setting. For $n\geq2$, we obtain
+\[\Tr_{X,\alpha}\!\left(
+       (\bar\sigma\id_E)^{n-2}(o_E\smile o_E)\right)=0.\]
+
+To apply the analytic argument, we use the algebra-preserving
+hyperholomorphic connection on $\End(E)$. Its holonomy has compact
+closure in $\operatorname{PGL}_r$, so the connection admits a parallel
+$\operatorname{PU}(r)$-reduction.
+The trace pairing, Hermitian adjoint, and traceless curvature used in
+Section~\ref{sec:vanishing} are globally defined on $\End_0(E)$.
+Hence the proof of Proposition~\ref{prop:definite}
+generalizes to the twisted setting and yields, for $n\geq2$,
+\[
+ 0=\Tr_{X,\alpha}\!\left(
+       (\bar\sigma\id_E)^{n-2}(o_E\smile o_E)\right)
+  =C_{X,E}\lVert o_E\rVert_{L^2}^2,
+ \qquad C_{X,E}\neq0.
+\]
+
+For $n=1$, Serre duality implies
+$H^2(X,\End_0(E))\cong H^0(X,\End_0(E))^\vee=0$.
+Thus $o_E=0$ in every dimension, and
+\begin{equation}\label{eq:tw-main-image}
+  \operatorname{Im}(\chi_{E,\alpha})
+  =\mathbb{C}(\bar\sigma\id_E).
+\end{equation}
+This proves that $E$ is $1$-obstructed.
+\end{proof}
+
+\begin{example}\label{ex:guo-liu}
+Let $a,b$ be coprime integers, set $n=a^2+b^2+1$, and let $X$ be a
+projective hyper-K\"ahler manifold of $\mathrm{K3}^{[n]}$-type.
+By \cite[Theorem~1.2]{GuoLiuAtomic}, there exists a non-rigid stable
+atomic (twisted) vector bundle $E$ on $X$.
+By Theorem~\ref{thm:twisted-main}, $E$ is $1$-obstructed. We thus obtain
+non-rigid $1$-obstructed (twisted) bundles on an infinite series of
+families of projective hyper-K\"ahler manifolds.
+\end{example}
+
+
+\appendix
+
+\providecommand{\Hom}{\operatorname{Hom}}
+\providecommand{\Sym}{\operatorname{Sym}}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\td}{\operatorname{td}}
+\providecommand{\C}{\mathbb{C}}
+
+\section{A simple atomic complex on a generalized Kummer fourfold}
+\label{app:counterexample}
+In this appendix, we construct a simple atomic object on a generalized
+Kummer fourfold that is not $1$-obstructed. The construction uses the
+relative McKay equivalence and the representation theory of the symmetric
+group $S_3$.
+
+Let $A$ be a projective abelian surface, and let $A^{[3]}$ denote the
+Hilbert scheme of length-three subschemes of $A$. Set $X:=K_2(A)$,
+the fiber over the origin of the summation morphism $A^{[3]}\to A$.
+Choose an arbitrary length-three subscheme of $A$ supported at the
+origin, and let $\xi\in X$ be the corresponding point. Denote by
+$\cO_\xi$ the skyscraper sheaf at $\xi$.
+
+\begin{proposition}\label{app:prop:counterexample}
+There is an object~$E\in\D^b(X)$ such that
+\[
+  \End_X(E)=\C,\qquad [E]=[\cO_\xi]\ \text{in }K_0(X),
+  \qquad \rk\chi_E\geq2.
+\]
+Here $K_0(X)$ denotes the Grothendieck group of $\D^b(X)$, and $[E]$
+denotes the class of $E$ in this group.
+In particular, $E$ is simple and atomic, but is not $1$-obstructed.
+\end{proposition}
+
+We first compute the equivariant Grothendieck class corresponding to
+$\cO_\xi$ and construct a simple equivariant sheaf with that class.
+We then construct two global
+Hochschild classes whose evaluations are linearly independent by a local
+calculation. Finally, we apply the McKay equivalence to conclude the proof.
+
+\subsection{The relative McKay equivalence}\label{app:sec:mckay}
+
+We recall the relative McKay equivalence and determine the image of
+$\cO_\xi$.
+
+Set
+\[
+  P:=\{(a_1,a_2,a_3)\in A^3:a_1+a_2+a_3=0\},\qquad G:=S_3.
+\]
+The group $G$ acts on the abelian fourfold $P$ by permutations,
+and $p:=(0,0,0)$ is a fixed point.
+For a $G$-variety $Z$, let $\D^b_G(Z)$ denote the bounded derived
+category of $G$-equivariant coherent sheaves on $Z$.
+
+Let $i\colon X\hookrightarrow A^{[3]}$ and $j\colon P\hookrightarrow A^3$ be the
+inclusions. Denote the usual McKay equivalence on the Hilbert scheme by
+\[
+ \Phi_A\colon\D^b(A^{[3]})\xrightarrow{\sim}\D^b_G(A^3).
+\]
+Its kernel is the structure sheaf of the isospectral Hilbert scheme
+\cite{BridgelandKingReid,Haiman}. We use the equivalence
+\[
+ \Phi\colon\D^b(X)\xrightarrow{\sim}\D^b_G(P)
+\]
+constructed in \cite[Lemma~6.2]{MeachanKummer}. These equivalences satisfy
+\begin{equation}\label{app:eq:pushforward}
+ j_*\Phi\cong\Phi_A i_*.
+\end{equation}
+
+\begin{samepage}
+\begin{lemma}\label{app:lem:point}
+The object $\Phi(\cO_\xi)$ is a finite-length equivariant sheaf
+supported at $p$, and its underlying $G$-representation is the regular
+representation.
+\end{lemma}
+\begin{proof}
+Using Haiman's finite flat family of $G$-clusters
+\cite[Theorem~6 and \S5.1]{Haiman}, we obtain
+$\Phi_A(i_*\cO_\xi)=\cO_{Z_\xi}$, where $Z_\xi\subset A^3$
+is a length-six cluster supported at $p$. Its space of functions
+carries the regular $G$-representation. By~\eqref{app:eq:pushforward},
+\[
+ j_*\mathcal H^q(\Phi(\cO_\xi))
+   =\mathcal H^q(\cO_{Z_\xi}).
+\]
+Thus $\Phi(\cO_\xi)$ is a sheaf with the asserted support and
+representation.
+\end{proof}
+\end{samepage}
+
+\subsection{A simple equivariant sheaf}\label{app:sec:module}
+
+We construct a simple $G$-equivariant sheaf $M$ of finite length
+supported at $p$ such that $\mathfrak m_p^2M=0$.
+Its underlying $G$-representation is the regular representation, so
+$[M]=[\Phi(\cO_\xi)]$.
+
+Let $W$ be the standard representation of $G=S_3$, with basis
+$e_1:=(1,0,-1)$ and $e_2:=(0,1,-1)$.
+Let $\sgn$ denote the sign character and its one-dimensional
+representation. Set
+\[
+ J:=\begin{pmatrix}1&2\\-2&-1\end{pmatrix},
+ \qquad \langle v,w\rangle:=v^t
+ \begin{pmatrix}2&1\\1&2\end{pmatrix}w.
+\]
+The form $\langle-,-\rangle$ is $G$-invariant, and
+\begin{equation}\label{app:eq:identities}
+ \begin{gathered}
+ \langle Jv,w\rangle=-\langle v,Jw\rangle,\qquad
+ \langle Jv,Jw\rangle=3\langle v,w\rangle,\\
+ gJ=\sgn(g)Jg\quad(g\in G).
+ \end{gathered}
+\end{equation}
+In particular, $J$ intertwines the standard representation with its
+sign twist.
+
+Let $\mathfrak m_p\subset\cO_{P,p}$ be the maximal ideal. Using the
+invariant form to identify $W^\vee$ with $W$, we have
+\[
+ U:=\mathfrak m_p/\mathfrak m_p^2=T_p^*P
+   \cong W\otimes T_0^*A.
+\]
+Choose a basis $x,y$ of $T_0^*A$ and set
+$x(v):=v\otimes x$ and $y(v):=v\otimes y$ for $v\in W$.
+
+Let $C_0:=\C f_1\oplus\C f_2$ be a trivial $G$-representation, and set
+\[
+ T:=\C u_+\oplus\C u_-,\qquad
+ S:=W\otimes C_0,\qquad M:=T\oplus S,
+\]
+where $u_+$ and $u_-$ span the trivial and sign representations,
+respectively. For $v\in W$, define endomorphisms $N_x(v)$ and $N_y(v)$
+of $M$ to vanish on $S$ and to act on $T$ by
+\begin{equation}\label{app:eq:module}
+ \begin{array}{ll}
+ N_x(v)u_+:=v\otimes f_1,&N_x(v)u_-:=Jv\otimes f_1,\\[2pt]
+ N_y(v)u_+:=v\otimes f_2,&N_y(v)u_-:=2Jv\otimes f_2.
+ \end{array}
+\end{equation}
+These operators map $T$ to $S$ and vanish on $S$, so their pairwise
+compositions are zero. Thus $x(v)\mapsto N_x(v)$ and
+$y(v)\mapsto N_y(v)$ define an action of
+$\cO_{P,p}/\mathfrak m_p^2\cong\C\oplus U$ on $M$. Moreover,
+by \eqref{app:eq:identities}, we have
+\[
+ gN_x(v)g^{-1}=N_x(gv),\qquad
+ gN_y(v)g^{-1}=N_y(gv).
+\]
+Hence $M$ is a finite-length $G$-equivariant sheaf on $P$, supported at
+$p$, with $\mathfrak m_pM=S$, $\mathfrak m_pS=0$, and $M/S\cong T$.
+As a $G$-representation,
+\[
+ M\cong\mathbf 1\oplus\sgn\oplus W^{\oplus2}\cong\C[G].
+\]
+Here $\mathbf 1$ denotes the trivial representation.
+The coefficient $2$ in $N_y(v)u_-$ will be used in the local calculation
+of Section~\ref{app:sec:local}.
+
+\begin{lemma}\label{app:lem:simple}
+We have $\End_{\D^b_G(P)}(M)=\C$.
+\end{lemma}
+\begin{proof}
+The three isotypic summands are distinct. A $G$-equivariant endomorphism
+$F$ therefore has the form $(a,b,\id_W\otimes D)$ with
+$D\in\End(C_0)$. Applying the relations $FN_x(v)=N_x(v)F$ and
+$FN_y(v)=N_y(v)F$ to $u_+$, we obtain $Df_1=af_1$ and $Df_2=af_2$,
+so $D=a\id_{C_0}$. Applying the first relation to $u_-$, we obtain $b=a$.
+\end{proof}
+
+\begin{lemma}\label{app:lem:atomic}
+Set $E:=\Phi^{-1}(M)$. Then
+\[
+  [E]=[\cO_\xi]\in K_0(X).
+\]
+In particular, the object $E$ is simple and atomic.
+\end{lemma}
+\begin{proof}
+The $\mathfrak m_p$-adic filtration of a finite-length equivariant sheaf
+supported at $p$ has quotients that are sums of $\cO_p\otimes\rho$,
+where $\rho$ runs through the irreducible representations of $G$.
+Since $\C[G]$ is semisimple, the Grothendieck class of the sheaf is
+determined by its underlying $G$-representation. By construction and
+Lemma~\ref{app:lem:point}, the underlying $G$-representations of $M$ and
+$\Phi(\cO_\xi)$ are both isomorphic to $\C[G]$. Hence
+\[
+ [M]=[\Phi(\cO_\xi)]\quad\text{in }K_0(\D^b_G(P)).
+\]
+Applying $\Phi^{-1}$ proves the equality in $K_0(X)$, and hence
+$v(E)=v(\cO_\xi)$. Since atomicity depends only on the Mukai vector
+and skyscraper sheaves are atomic, $E$ is atomic
+\cite{MarkmanModular,BeckmannAtomic}; simplicity follows from
+Lemma~\ref{app:lem:simple}.
+\end{proof}
+
+\subsection{Two global Hochschild classes}\label{app:sec:global}
+
+We first construct two local Hochschild classes using a first-order
+symplectic reflection algebra. We then identify global classes in
+$\HH^2([P/G])$ whose restrictions are the local classes.
+
+Recall that $U=\mathfrak m_p/\mathfrak m_p^2$ is the cotangent space
+of $P$ at $p$. Set
+\[
+Q:=\widehat{\Sym}(U),\qquad B:=Q\rtimes G,
+\]
+where $Q$ is the completion of $\Sym(U)$ at the ideal generated by $U$,
+and $B$ is the corresponding skew group algebra. We use the $G$-equivariant
+isomorphism $Q\cong\widehat{\cO}_{P,p}$ induced by the formal logarithm.
+Throughout the appendix, $\HH^\bullet(B)$ denotes continuous Hochschild
+cohomology for the $(U)B$-adic topology. Its cochains are
+$C^n_{\mathrm{cont}}(B,B):=
+\Hom_\C^{\mathrm{cont}}(B^{\widehat\otimes n},B)$, with the usual
+Hochschild differential. Here $B^{\widehat\otimes n}$ denotes the
+completion of $B^{\otimes_\C n}$ with respect to the $(U)B$-adic
+topology on each factor
+(cf.~\cite[\S1]{YekutieliContinuous}).
+
+Let $\omega$ be the $G$-invariant symplectic form on $U$ defined by
+\[
+\omega(x(v),y(w)):=\langle v,w\rangle,\qquad
+\omega(x(v),x(w))=\omega(y(v),y(w))=0
+\quad(v,w\in W).
+\]
+Let $\pi$ be the translation-invariant Poisson bivector on $P$ with
+$\pi_p=\omega$.
+
+For each transposition $s$, set $P_s:=\frac{1-s}{2}$ on $W$.
+Define an alternating form $\omega_s$ by
+\[
+\omega_s(x(v),y(w)):=\langle v,P_sw\rangle,\qquad
+\omega_s(x(v),x(w))=\omega_s(y(v),y(w))=0
+\quad(v,w\in W).
+\]
+The transpositions are precisely the symplectic reflections on $U$.
+The form $\omega_s$ agrees with $\omega$ on $\operatorname{im}(1-s)$
+and has radical $\ker(1-s)$, as in
+\cite[Definition~1.2]{EtingofGinzburg}.
+
+Let $h$ be a parameter and set
+\[
+R:=\C[h]/(h^2),\qquad D:=\Sym(U)\rtimes G.
+\]
+For $t,c\in\C$, define an $R$-algebra generated by $U$ and $G$,
+subject to the relations
+\begin{equation}\label{app:eq:relations}
+\begin{aligned}
+gug^{-1}&=g(u),\\
+[u,v]&=h\left(t\omega(u,v)1+
+c\sum_{s\text{ transposition}}\omega_s(u,v)s\right),
+\end{aligned}
+\end{equation}
+for $g\in G$ and $u,v\in U$.
+
+By \cite[Theorem~1.3]{EtingofGinzburg},
+symmetrization identifies this algebra with $D\otimes R$ as an
+$R$-module. Under this PBW identification, let
+$\mu_{t,c}\colon D\times D\to D$ be the $\C$-bilinear map for which
+the deformed product of $a,b\in D$ is
+\[
+ab+h\mu_{t,c}(a,b).
+\]
+
+We assign degrees $1$, $0$, and $2$ to $U$, $G$, and $h$,
+respectively. The relations are homogeneous for this grading, so
+$\mu_{t,c}$ has degree $-2$. Each homogeneous component of the product
+is therefore a finite sum. Thus the same formula defines a continuous
+multiplication on $B\oplus hB$.
+
+The map $\mu_{t,c}$ depends linearly on the parameters:
+$\mu_{t,c}=t\mu_{1,0}+c\mu_{0,1}$. By associativity, it is a
+Hochschild $2$-cocycle. Set
+\[
+\theta_t:=[\mu_{1,0}],\qquad
+\theta_c:=[\mu_{0,1}]
+\quad\text{in }\HH^2(B).
+\]
+
+\begin{lemma}\label{app:lem:global}
+There is a restriction map
+\[
+\mathrm{res}\colon\HH^2([P/G])\longrightarrow\HH^2(B),
+\]
+and classes $\widetilde\theta_t,\widetilde\theta_c\in\HH^2([P/G])$
+such that $\mathrm{res}(\widetilde\theta_t)=\theta_t$ and
+$\mathrm{res}(\widetilde\theta_c)=\theta_c$.
+\end{lemma}
+\begin{proof}
+Let $\Delta\subset P\times P$ be the diagonal and $\Gamma_g$ the graph
+of $g\in G$. Under the sector decomposition
+\[
+\HH^2([P/G])\cong
+\left(\bigoplus_{g\in G}
+\Ext^2_{P\times P}(\cO_\Delta,\cO_{\Gamma_g})\right)^G,
+\]
+each summand maps to the corresponding completed local Ext group.
+Since completion is flat and $\cO_\Delta$
+is perfect, these completed Ext groups are computed by the completed
+diagonal Koszul resolution. Their $G$-invariant direct sum is identified
+with $\HH^2(B)$, so the completion maps define $\mathrm{res}$.
+
+For each transposition $s$, the fixed locus $P^s\cong A$ has codimension
+two; let $N_s:=N_{P^s/P}$ be its normal bundle in $P$. By orbifold HKR
+\cite[Corollary~1.17(3)]{ArinkinCaldararuHablicsek},
+the identity sector contains $H^0(P,\wedge^2T_P)^G$, while the
+transposition sectors in degree two are
+\[
+\left(\bigoplus_{s\text{ transposition}}
+H^0(P^s,\det N_s)\right)^G.
+\]
+The latter identification is the edge map of the local-to-global Ext
+spectral sequence.
+
+The bivector $\pi$ defines a class in the identity sector.
+Let $\pi_s$ denote the normal component of $\pi|_{P^s}$ under the
+eigenspace splitting of $s$. The sections $\pi_s\in H^0(P^s,\det N_s)$
+form a $G$-invariant family and thus define a class in the transposition
+sectors. Denote these two global classes, after normalization below, by
+$\widetilde\theta_t$ and $\widetilde\theta_c$.
+
+In formal coordinates, $\pi$ has constant coefficients.
+Normalize the two classes so that their completed Koszul representatives
+are
+\[
+(u,v)\longmapsto\omega(u,v)1,
+\qquad
+(u,v)\longmapsto\sum_{s\text{ transposition}}\omega_s(u,v)s.
+\]
+The Koszul--bar comparison map
+\cite[\S5, (5.4)]{SheplerWitherspoonHochschild} sends $u\wedge v$ to
+$[u\mid v]-[v\mid u]$. This map is $G$-equivariant and is compatible
+with completion. Thus a continuous Hochschild $2$-cocycle $\mu$ has
+Koszul representative
+\[
+u\wedge v\longmapsto\mu(u,v)-\mu(v,u).
+\]
+By \eqref{app:eq:relations}, the Koszul representatives of $\mu_{1,0}$
+and $\mu_{0,1}$ are the two maps above. Hence
+$\mathrm{res}(\widetilde\theta_t)=\theta_t$ and
+$\mathrm{res}(\widetilde\theta_c)=\theta_c$.
+\end{proof}
+
+\subsection{The local obstruction calculation}\label{app:sec:local}
+
+Let
+\[
+ \chi_M^{\mathrm{loc}}\colon\HH^2(B)\longrightarrow\Ext_B^2(M,M)
+\]
+denote the obstruction map obtained by evaluating Hochschild classes at
+$M$, as in \eqref{originalobsmap}. We compute the images of $\theta_t$
+and $\theta_c$ under this map using a finite Koszul complex.
+
+Let $\rho\colon B\to\End_\C(M)$ be the module action. Set
+\[
+  C^k:=\Hom_G(\wedge^kU,\End_\C(M)).
+\]
+Equip $C^\bullet$ with the differential
+\begin{equation}\label{app:eq:koszul-differential}
+  (df)(u_0,\ldots,u_k)
+  :=\sum_{i=0}^k(-1)^i
+    [\rho(u_i),f(u_0,\ldots,\widehat{u_i},\ldots,u_k)].
+\end{equation}
+
+\begin{lemma}\label{app:lem:action}
+We have $H^*(C^\bullet)\cong\Ext_B^*(M,M)$.
+Under this identification, for $t,c\in\C$, the class
+$\chi_M^{\mathrm{loc}}(t\theta_t+c\theta_c)$ is represented by the
+degree-two cocycle
+\begin{equation}\label{app:eq:characteristic-cocycle}
+  \kappa_{t,c}(u,v)
+  :=t\omega(u,v)\id_M
+    +c\sum_{s\text{ transposition}}\omega_s(u,v)\rho(s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Tensoring the completed Koszul resolution of
+the diagonal on the right with $M$ yields a resolution of $M$ with terms
+\[
+  Q\otimes_\C\wedge^kU\otimes_\C M
+  \cong B\otimes_{\C[G]}(\wedge^kU\otimes_\C M).
+\]
+The differential is the alternating sum of multiplication by $u_i$ on
+$Q$ minus its action $\rho(u_i)$ on $M$, and the $G$-action is diagonal.
+Since $\C[G]$ is semisimple, these induced modules are projective over
+$B$. Applying $\Hom_B(-,M)$ yields the complex
+$C^\bullet$ with the differential in \eqref{app:eq:koszul-differential}.
+
+Set $\mu:=\mu_{t,c}$. By the bar resolution,
+$\chi_M^{\mathrm{loc}}([\mu])$ is represented by
+$(a,b)\mapsto\rho(\mu(a,b))$. Using the comparison map of
+Section~\ref{app:sec:global}, we obtain the Koszul representative
+\[
+  \rho\bigl(\mu(u,v)-\mu(v,u)\bigr)=\kappa_{t,c}(u,v).
+\]
+This proves the asserted formula.
+\end{proof}
+
+\begin{proposition}\label{app:prop:local}
+The obstruction map $\chi_M^{\mathrm{loc}}$ is injective on
+$\C\theta_t\oplus\C\theta_c$.
+\end{proposition}
+\begin{proof}
+\setlength{\parskip}{3pt plus 1pt}
+Suppose that $\chi_M^{\mathrm{loc}}(t\theta_t+c\theta_c)=0$ for some $t,c\in\C$.
+By Lemma~\ref{app:lem:action}, there is an equivariant linear map
+$K\in C^1$ such that $dK=\kappa_{t,c}$. More precisely,
+\begin{equation}\label{app:eq:linear}
+ [\rho(u),K(v)]+[K(u),\rho(v)]
+ =t\omega(u,v)\id_M+c\sum_s\omega_s(u,v)\rho(s).
+\end{equation}
+We first take the trace to prove that $t=0$. The block on $T$ then
+determines the coefficients needed to prove that $c=0$ by a trace on
+$W\otimes f_1$.
+
+\medskip
+\noindent\emph{Step 1. Take the trace on $M$.}
+\par\nobreak\smallskip\noindent
+The left-hand side of \eqref{app:eq:linear} has trace zero. The regular character
+of $M$ implies that $\tr_M\rho(s)=0$ for every transposition. Hence
+$6t\omega(u,v)=0$ for all $u,v$, and $t=0$.
+
+\medskip
+\noindent\emph{Step 2. Compute the block on $T$.}
+\par\nobreak\smallskip\noindent
+With respect to $M=T\oplus S$, only the $T\to S$ block of $\rho(u)$
+can be nonzero. Thus the diagonal blocks on the left-hand side of
+\eqref{app:eq:linear} depend only on the reverse block
+$\pr_T\circ K(u)|_S\colon S\to T$.
+For $a\in\{x,y\}$ and $v\in W$, set
+\[
+K_a(v):=\operatorname{pr}_T\circ K(v\otimes a)|_S
+\colon S\longrightarrow T.
+\]
+
+We need only the restrictions of $K_x(v)$ to $W\otimes f_2$ and
+of $K_y(v)$ to $W\otimes f_1$. By $G$-equivariance, there are
+$p_{ak},q_{ak}\in\C$ such that, for $(a,k)=(x,2)$ or $(y,1)$,
+\begin{equation}\label{app:eq:reverse}
+K_a(v)(w\otimes f_k)
+=p_{ak}\langle v,w\rangle u_+
+ +q_{ak}\langle Jv,w\rangle u_-.
+\end{equation}
+Indeed, the spaces $\Hom_G(W\otimes W,\C)$ and
+$\Hom_G(W\otimes W,\sgn)$ are one-dimensional, spanned respectively
+by the pairings $(v,w)\mapsto\langle v,w\rangle$ and
+$(v,w)\mapsto\langle Jv,w\rangle$.
+
+For the pair $x(v),y(w)$, the $T\to T$ block on the left-hand side is
+$K_x(v)N_y(w)-K_y(w)N_x(v)$. Set
+$\alpha:=\langle v,w\rangle$ and $\beta:=\langle Jv,w\rangle$.
+Using \eqref{app:eq:module}, \eqref{app:eq:reverse}, and
+$\sum_sP_s=3\id_W/2$, we obtain the matrix equation in the basis
+$(u_+,u_-)$
+\begin{equation}\label{app:eq:four}
+ \begin{pmatrix}
+ (p_{x2}-p_{y1})\alpha & -(2p_{x2}+p_{y1})\beta\\
+ (q_{x2}+q_{y1})\beta & 3(2q_{x2}-q_{y1})\alpha
+ \end{pmatrix}
+ =\frac{3c}{2}\alpha
+ \begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{equation}
+The factor $3$ and the sign in the upper-right entry follow from
+\eqref{app:eq:identities}. Comparing the coefficients of the symmetric
+and alternating pairings and solving, we obtain
+\begin{equation}\label{app:eq:coefficients}
+ p_{y1}=-c,\qquad q_{y1}=c/6.
+\end{equation}
+
+\medskip
+\noindent\emph{Step 3. Take the trace on $S_1$.}
+\par\nobreak\smallskip\noindent
+Set $S_1:=W\otimes f_1$ and choose $v\in W$ with
+$\langle v,v\rangle\ne0$. Consider the $S_1\to S_1$ block of
+\eqref{app:eq:linear} for the pair $x(v),y(v)$. The term
+$N_y(v)K_x(v)$ has image in $W\otimes f_2$ and does not contribute
+to this block. By \eqref{app:eq:reverse}, \eqref{app:eq:identities}, and
+\eqref{app:eq:coefficients}, the trace of the remaining term is
+\[
+ \begin{aligned}
+ \tr_{S_1}\bigl(N_x(v)K_y(v)\bigr)
+ &=p_{y1}\langle v,v\rangle+q_{y1}\langle Jv,Jv\rangle\\
+ &=(p_{y1}+3q_{y1})\langle v,v\rangle
+ =-\frac c2\langle v,v\rangle.
+ \end{aligned}
+\]
+On the right-hand side, every transposition has trace zero on $W$, so the
+same diagonal block has trace zero. Hence $c=0$.
+
+We have shown that $\chi_M^{\mathrm{loc}}(t\theta_t+c\theta_c)=0$ only when
+$(t,c)=(0,0)$. This proves the proposition.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{app:prop:counterexample}}\label{app:sec:conclusion}
+
+\begin{proof}[Proof of Proposition~\ref{app:prop:counterexample}]
+Recall that $E=\Phi^{-1}(M)$ is simple and atomic by
+Lemma~\ref{app:lem:atomic}.
+It remains to prove that $\rk\chi_E\geq2$.
+
+Let $\chi_M$ denote the obstruction map of $M$ in $\D^b_G(P)$.
+The Fourier--Mukai equivalence $\Phi$ induces isomorphisms on Hochschild
+cohomology and self-Ext groups compatible with the obstruction maps
+\cite[\S5.4]{Keller2006OnDG}
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+  \HH^2(X) \arrow[r, "\chi_E"] \arrow[d, "\sim"']
+    & \Ext_X^2(E,E) \arrow[d, "\sim"] \\
+  \HH^2([P/G]) \arrow[r, "\chi_M"']
+    & \Ext_{\D^b_G(P)}^2(M,M)
+\end{tikzcd}.
+\]
+
+Thus it suffices to prove that $\rk\chi_M\geq2$.
+
+Since $M$ is supported at $p$, the first isomorphism below follows from
+the local-to-global Ext spectral sequence and flatness of completion.
+Taking $G$-invariants then proves the second isomorphism.
+\[
+ \begin{aligned}
+ \Ext_P^2(M,M)&\cong\Ext_Q^2(M,M),\\
+ \Ext_{\D^b_G(P)}^2(M,M)&\cong\Ext_B^2(M,M).
+ \end{aligned}
+\]
+Using the map $\mathrm{res}$ of Lemma~\ref{app:lem:global} and flat base change,
+we obtain the commutative diagram
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+  \HH^2([P/G])
+    \arrow[r, "\mathrm{res}"]
+    \arrow[d, "\chi_M"']
+  & \HH^2(B)
+    \arrow[d, "\chi_M^{\mathrm{loc}}"] \\
+  \Ext_{\D^b_G(P)}^2(M,M)
+    \arrow[r, "\sim"']
+  & \Ext_B^2(M,M)
+\end{tikzcd}.
+\]
+
+The global classes $\widetilde\theta_t,\widetilde\theta_c$ of
+Lemma~\ref{app:lem:global} restrict to $\theta_t,\theta_c$.
+By Proposition~\ref{app:prop:local},
+$\chi_M^{\mathrm{loc}}(\theta_t)$ and $\chi_M^{\mathrm{loc}}(\theta_c)$
+are linearly independent. By the diagram, their global evaluations are
+also linearly independent. Hence $\rk\chi_M\geq2$, as required.
+\end{proof}
+
+\bibliographystyle{amsalpha}
+\bibliography{stable_atomic}
+
+\par\vspace{2\baselineskip}
+
+\end{document}

@@ -1,0 +1,660 @@
+\subsection{Hermitian vector bundles}\label{her-vec-bundle}
+We recall some basics on stacky degrees of Hermitian line bundles,
+which is summarized and specialized from \cite[$\S$4.1]{Chen2024}.
+
+Given a smooth algebraic stack $\mathcal{X}$ over $\Spec\mathbb{C}$, a Hermitian vector bundle
+$\widehat{\mathcal{L}}$ on $\mathcal{X}$ is the following functorial assignment: for every morphism $S\rightarrow\mathcal{X}$ with $S$ a scheme smooth over $\Spec\mathbb{C}$, the assignment gives a vector bundle on $S$ with a smooth Hermitian metric on the analytification. We sometimes write $\widehat{\mathcal{L}} = (\mathcal{L},\|-\|)$ where $\mathcal{L}$ is the underlying line bundle on $\mathcal{X}$ and $\|-\|$ is the norm associated with the smooth Hermitian metric (on the analytification), defined functorially.
+
+Given an algebraic stack $\mc{X}$ which is flat and finite type over $\Spec \Z$
+with smooth generic fiber, a \emph{Hermitian vector bundle} on $\mc{X}$ is a vector bundle
+$\mc{L}$ on $\mc{X}$ equipped with a smooth Hermitian metric on $\mc{E}|_{\mc{X}_{\C}}$
+which is complex conjugation invariant.
+\par
+Next, we discuss stacky degrees of Hermitian line bundles along the lines of \cite[$\S$4.1]{Chen2024}.
+Assume that $\mc{Z}$ is a reduced 1-dimensional Deligne--Mumford stack which is proper and flat over $\Spec\mathbb{Z}$. Let $\widehat{\mathcal{L}} = (\mathcal{L},\|-\|)$ be a Hermitian line bundle on $\mc{Z}$. The Arakelov arithmetic degree $\widehat{\deg}(\widehat{\mathcal{L}})$ of $\widehat{\mathcal{L}}$ on $\mc{Z}$ is valued in $\mathbb{R}$, and may be described as follows.  If $\mc{Z} = \Spec \mathcal{O}_E$ for a number field $E$, we have the standard definition
+\begin{equation}\label{ari-degree}
+    \widehat{\deg}(\widehat{\mathcal{L}})\coloneqq-\sum\limits_{v}\log\|s\|_v\,\,\,\textup{with}\,\,\,\|s\|\coloneqq q_v^{-\textup{ord}_v(s)}\,\,\textup{if}\,\,v<\infty,
+\end{equation}
+where the sum runs over all places $v$ of $E$, the quantity $q_v$ is the cardinality of the residue field at $v$, and $s$ is any rational section of the line bundle $\mathcal{L}$.
+\par
+If $\mc{Z}$ is integral (equivalently, reduced and irreducible by quasi-separatedness), there exists a finite surjection $\operatorname{Spec} \mathcal{O}_E \to \mc{Z}$ and set
+\begin{equation}
+    \widehat{\deg}(\widehat{\mathcal{L}}):= \frac{1}{\deg(E/\mc{Z}_\mathbb{Q})} \widehat{\deg}\left(\mathcal{L}|_{\operatorname{Spec} \mathcal{O}_E}\right)
+\end{equation}
+where $\deg(E/\mc{Z}_\mathbb{Q})$ denotes the degree of the finite étale morphism $\operatorname{Spec} E \to \mc{Z}_K$. This definition does not depend on the choice of $E$ or the morphism $\operatorname{Spec} \mathcal{O}_E \to \mc{Z}$,
+since any two such choices may be covered by finite surjections
+from a third such choice $\operatorname{Spec} \mathcal{O}_{E'}$
+(and these finite surjections can be made compatible with the maps to $\mc{Z}$).
+If $\mc{Z}$ is not necessarily irreducible, we define $\widehat{\deg}(\widehat{\mc{L}})$
+by summing over the irreducible components of $\mc{Z}$.
+If $\mc{X}$ a Deligne--Mumford stack which is flat, finite type,
+and quasi-separated over $\Spec \Z$, equipped with a Hermitian line bundle $\widehat{\mc{L}}$,
+and if $Z$ is a cycle on $\mc{X}$
+whose components satisfy the conditions imposed on $\mc{Z}$ from above,
+then we define $\widehat{\deg}(\widehat{\mc{L}}|_Z)$ by summing
+over the components of $Z$.
+
+\subsection{Green currents on $\M$}
+    \label{ssec:Green_current_def}
+Now we are going to construct Green currents for $\mathcal{Z}(T)$ following \cite{GS19}. For a positive definite matrix $y=a\cdot{^ta}\in\textup{Sym}_r(\mathbb{R})$ where $a\in\textup{GL}_r(\mathbb{R})$ and a complex number $\rho\in\mathbb{C}$ such that $\textup{Re}(\rho)>-1/2$, consider the following summation of currents on $\mathbb{D}$:
+    \begin{equation}\label{green-currents-T}
+        \mathfrak{g}^{\circ}(T,\msf{y},\rho)=\sum\limits_{\boldsymbol{x}\in\Omega_T(V)\cap\textup{M}_2(\mathbb{Z})^{r}}\mf{g}_{r}^{\circ}(\boldsymbol{x}\cdot a,\rho).
+    \end{equation}
+The goal of this section is to prove the convergence and the meromorphic continuation property of the above summation. The summation \eqref{green-currents-T} is closely related to another summation:
+\begin{align}\label{nuT}
+         \nu^{\circ}(T,\msf{y})\coloneqq\sum\limits_{\boldsymbol{x}\in\Omega_T(V)\cap\textup{M}_2(\mathbb{Z})^{r}}e^{2\pi \textup{tr}(T\msf{y})}
+             \nu_{r}(\boldsymbol{x}\cdot a),
+     \end{align}
+the above summation \eqref{nuT} converges to a $\textup{SL}_2(\mathbb{Z})\times\textup{SL}_2(\mathbb{Z})$-invariant smooth $(r-1,r-1)$-form on $\mathbb{D}$ since $\nu_r$ is a $(r-1,r-1)$ smooth form on $\mathbb{D}$ with coefficients in the polynomial Fock space.
+
+
+We have the following convergence lemma, 
+as in \cite[Proposition 4.3]{GS19}.
+For completeness, we give a self-contained proof, with an explicit bound
+on $\opn{Re}(\rho)$, and also give the interchangeability of the $\bsm{x}$
+sum and $t$ integral.
+
+\begin{lemma}\label{sum-con-current}
+\begin{itemize}
+    \item [(a).]The summation (\ref{green-currents-T}) converges for $\textup{Re}(\rho)>0$ to a $\textup{SL}_2(\mathbb{Z})\times\textup{SL}_2(\mathbb{Z})$-invariant locally integrable form on $\mathbb{D}$, and 
+\begin{equation}\label{int-first-sum}
+         \mathfrak{g}^{\circ}(T,\msf{y},\rho)=\int_{1}^{+\infty}\nu^{\circ}(T,t\msf{y})\frac{\textup{d}t}{t^{1+\rho}}.
+     \end{equation}
+    \item[(b).] The summation \eqref{green-currents-T} extends meromorphically\footnote{
+        For the purpose of this paper, the notion of ``meromorphic family of currents''
+        is as in \cite[{Footnote 2}]{GS19}.
+    }
+    to the right half-plane $\textup{Re}(\rho)>-1/2$ as a current on $\mathbb{D}$,
+    which is holomorphic except for a possible simple pole at $\rho = 0$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+    Let $U\subset\mathbb{D}$ be an open subset whose closure $\overline{U}$ is compact. The following set is finite by Lemma \ref{finite-bound}:
+    \begin{equation*}
+        S=\{\boldsymbol{x}\in \textup{M}_2(\mathbb{Z})^{r}: T(\boldsymbol{x})=T\,\,\textup{and}\,\,\mathbb{D}_{\boldsymbol{x}}\cap \overline{U}\neq\varnothing\}.
+    \end{equation*}
+    Let $S^\pr=\Omega_T(V)\cap\textup{M}_2(\mathbb{Z})^{r}\setminus S$, so that $S \sqcup S^\pr$ indexes the non-zero terms appearing on the right hand side of (\ref{green-currents-T}). By Lemma \ref{finite-bound}, there exists a number $C > 0$ such that for all $\boldsymbol{x}=(x_1,\cdots,x_r)\in S^\pr$,
+    \begin{equation}\label{R>C}
+        R(\boldsymbol{x},z)=\sum\limits_{i=1}^rR(x_i,z)>C,\,\,z\in\overline{U}.
+    \end{equation}
+    Similar inequality also holds with $\boldsymbol{x}$ replaced by $\boldsymbol{x}\cdot a$ and $C$ by another positive number $C^{\pr}$.
+    
+    Consider the following sums:
+    \begin{align}\label{sum-partial}
+        A=\sum\limits_{\boldsymbol{x}\in S}\mf{g}^{\circ}_r(\boldsymbol{x}\cdot a,\rho),\quad\quad B=\sum\limits_{\boldsymbol{x}\in S^{\pr}}\mf{g}^{\circ}_r(\boldsymbol{x}\cdot a,\rho)
+    \end{align}
+   
+    For the summation $A$, it converges to a locally integrable form when $\textup{Re}(\rho)>0$ and extends meromorphically to the right half-plane $\textup{Re}(\rho)>-1/2$ as a current by the finiteness of the set $S$ and Lemma \ref{mod-green-converge}. Lemma \ref{mod-green-converge} also implies that for $\mrm{Re}(\rho)>0$,
+    \begin{equation*}
+        A=\sum\limits_{\boldsymbol{x}\in S}\int_{1}^{+\infty}\nu^\circ(\sqrt{t}\boldsymbol{x}\cdot a)\frac{\mrm{d}t}{t^{1+\rho}}=\int_{1}^{+\infty}\sum\limits_{\boldsymbol{x}\in S}\nu^\circ(\sqrt{t}\boldsymbol{x}\cdot a)\frac{\mrm{d}t}{t^{1+\rho}}
+    \end{equation*}
+    
+    For the summation $B$, each term $\mf{g}^{\circ}_r(\boldsymbol{x}\cdot a,\rho)$
+    is a smooth form over $U$ (because $\boldsymbol{x}\notin S$) for all $\rho\in\mathbb{C}$
+    by Lemma \ref{Fock-green-converge}. Let $z\in\overline{U}$ be a point, and fix a basis of
+    the vector space $\bigwedge^{r-1,r-1}T_z^{\ast}\mathbb{D}$.
+    The coordinates of the smooth forms $\mf{g}^{\circ}_r(\boldsymbol{x}\cdot a,\rho)$
+    under this basis are bounded by finite linear combinations of
+integrals of the following type:
+        \begin{equation}\label{coordinate-bound-z}
+            \int_1^{+\infty}\left(R(\sqrt{t}\boldsymbol{x}\cdot a,z)+t\cdot\mrm{tr}(T\msf{y})\right)^{k}\times e^{-2\pi t R(\boldsymbol{x}\cdot a,z)}\frac{\textup{d}t}{t^{1+\rho}},\quad\quad k\in\mathbb{Z}_{>0}.
+        \end{equation} 
+    Now we try to estimate these coordinates by
+    estimating (\ref{coordinate-bound-z}). Firstly, we have $R(\boldsymbol{x},z)>0$ since $\boldsymbol{x}\in S'$, then each integral \eqref{coordinate-bound-z} converges for all $\rho\in\mathbb{C}$.
+    
+    Moreover, by the compactness of $\overline{U}$, there exist positive numbers $a_U$ and $b_U$ such that
+    \begin{equation*}
+        a_U\cdot\|\boldsymbol{x}\|^2\leq R(\boldsymbol{x}\cdot a,z)+\mrm{tr}(T\msf{y})\leq b_U\cdot\|\boldsymbol{x}\|^2.
+    \end{equation*}
+    Then except finitely many $\boldsymbol{x}$, we have $R(\boldsymbol{x},z)\geq a_U/2\cdot\|\boldsymbol{x}\|^2$ for all the other $\boldsymbol{x}\in S'$. For those $\boldsymbol{x}$, the integral (\ref{coordinate-bound-z}) is bounded in the following way:
+    \begin{align*}
+        &\int_1^{+\infty}t^{k}\left(R(\boldsymbol{x}\cdot a,z)+\mrm{tr}(T\msf{y})\right)^{k}\times e^{-2\pi t R(\boldsymbol{x}\cdot a,z)}\frac{\textup{d}t}{t^{1+\rho}}\leq\int_{1}^{+\infty}b_U^k\|\boldsymbol{x}\|^{2k}\times e^{-a_U\pi t \|\boldsymbol{x}\|^2}\frac{\textup{d}t}{t^{1+\rho-k}}\\
+        &\leq C_{\rho,k}b_U^k\|\boldsymbol{x}\|^{2k}\int_{1}^{+\infty} e^{-a_U\pi t \|\boldsymbol{x}\|^2/2}\textup{d}t=2C_{\rho,k}b_U^k(a_U\pi)^{-1}\|\boldsymbol{x}\|^{2k-2}\cdot e^{-a_U\pi\|\boldsymbol{x}\|^2/2},
+    \end{align*}
+    where $C_{\rho,k}$ is a positive number such that
+    \begin{equation*}
+        \frac{1}{t^{1+\rho-k}}\leq C_{\rho,k}\cdot e^{a_U\pi t\|\boldsymbol{x}\|^2/2},\,\,\textup{for all}\,\,t\geq1.
+    \end{equation*}
+    Then we can find a positive number $C_{\rho,U}$ depending only on $\rho$ and $U$, such that for all $\boldsymbol{x}\in S^\pr$, the coordinates of $\mf{g}^{\circ}_r(\boldsymbol{x}\cdot a,\rho)$ are bounded by the following function
+    \begin{equation*}
+        C_{\rho, U}\cdot e^{-\frac{a_U\pi}{4}\cdot\|\boldsymbol{x}\|^2},\,\,\,\textup{for all}\,\,z\in\overline{U}.
+    \end{equation*}
+    Therefore the sum $B$ converges absolutely for all $\rho\in\mathbb{C}$ to a smooth form on $U$ by standard arguments for the convergence of theta series. Hence the following identity holds for all $\rho\in\mathbb{C}$,
+    \begin{equation*}
+        B=\sum\limits_{\boldsymbol{x}\in S'}\int_{1}^{+\infty}\nu^\circ(\sqrt{t}\boldsymbol{x}\cdot a)\frac{\mrm{d}t}{t^{1+\rho}}=\int_{1}^{+\infty}\sum\limits_{\boldsymbol{x}\in S'}\nu^\circ(\sqrt{t}\boldsymbol{x}\cdot a)\frac{\mrm{d}t}{t^{1+\rho}}.
+    \end{equation*}
+\end{proof}
+
+The summation \eqref{green-currents-T} is independent of the choice of $a\in\mrm{GL}_r(\mathbb{R})$ by the $\textup{O}_r(\mathbb{R})$-invariance of the forms $\nu_r(\boldsymbol{x})$ (\cite[Proposition 2.12(ii)]{GS19}). It is also easy to verify that for $\gamma\in\textup{GL}_r(\mathbb{Z})$,
+\begin{equation}
+    \mathfrak{g}^{\circ}({^{t}\gamma}T\gamma,\msf{y},\rho)=\mathfrak{g}^{\circ}({T,\gamma \msf{y}{^{t}\gamma}},\rho).
+\end{equation}
+
+The current $\mathfrak{g}^{\circ}(T,\msf{y},\rho)$
+descends to a current on $\mc{M}(\mathbb{C})$
+by its invariance under $\textup{SL}_2(\mathbb{Z})\times\textup{SL}_2(\mathbb{Z})$.
+This descended current will also be denoted $\mathfrak{g}^{\circ}(T,\msf{y},\rho)$,
+and can be calculated using the following ``quotient intgral'' procedure:
+any compactly supported smooth form $\eta \in A^{3 - r, 3 - r}_c(\mc{M}(\C))$
+is specified by an $(\opn{SL}_2(\Z) \times \opn{SL}_2(\Z))$-invariant
+form $\tilde{\eta} \in A^{3 - r, 3 - r}(\mbb{D})$,
+which can be written as $\tilde{\eta} = \sum_{\gamma \in \opn{SL}_2(\Z) \times \opn{SL}_2(\Z)} \gamma^* \alpha$
+for some $\alpha \in A^{3 - r, 3 - r}_c(\mbb{D})$ via a partition of unity argument.
+We then have
+    \begin{equation}
+    \int_{\mc{M}(\C)} \mathfrak{g}^{\circ}(T,\msf{y},\rho) \wedge \eta
+    =
+    \int_{\mbb{D}} \mathfrak{g}^{\circ}(T,\msf{y},\rho) \wedge \alpha.
+    \end{equation}
+Equivalently, if $\mc{F} \subseteq \mbb{D}$ is a fundamental domain
+(say, the self-product of the usual fundamental domain for $\mbb{H}_1$),
+we have
+    \begin{equation}\label{equation:KM_forms_currents_part2_new:fundamental_domain}
+    \int_{\mc{M}(\C)} \mathfrak{g}^{\circ}(T,\msf{y},\rho) \wedge \eta
+    =
+    \frac{1}{4} \int_{\mc{F}} \mathfrak{g}^{\circ}(T,\msf{y},\rho) \wedge \eta
+    \end{equation}
+for $\opn{Re}(\rho) > 0$, where $\mathfrak{g}^{\circ}(T,\msf{y},\rho)$ is represented
+by a locally $L^1$ form on $\mbb{D}$.
+The factor $\frac{1}{4}$ accounts for the trivial action of $\{ \pm 1 \} \times \{ \pm 1 \}
+\subseteq \opn{SL}_2(\Z) \times \opn{SL}_2(\Z)$ on $\mbb{D}$.
+For $\opn{Re}(\rho) > -1/2$, the current $\mathfrak{g}^{\circ}(T,\msf{y},\rho)$
+can then be calculated from \eqref{equation:KM_forms_currents_part2_new:fundamental_domain}
+via unique meromorphic continuation in $\rho$.
+
+
+
+
+By Lemma \ref{sum-con-current} and its proof, the constant term in the Laurent expansion
+\begin{equation}\label{g-T-ct}
+    \mf{g}^{\circ}(T,\msf{y})\coloneqq\ct\,\mf{g}^{\circ}(T,\msf{y},\rho)
+\end{equation}
+descends to a current on $\mc{M}(\mathbb{C})$.
+The meaning of (\ref{g-T-ct}) is: for an element $\eta\in A^{3-r,3-r}_c(\mc{M}(\mathbb{C}))$, the pairing $\int_{\mc{M}(\mathbb{C})}\mf{g}^{\circ}(T,\msf{y},\rho)\wedge\eta$ defines a meromorphic function in $\rho$ for $\textup{Re}(\rho)>-1/2$,
+and then
+\begin{equation}
+    \int_{\mc{M}(\mathbb{C})}\mf{g}^{\circ}(T,\msf{y})\wedge\eta\coloneqq\ct\,\int_{\mc{M}(\mathbb{C})}\mf{g}^{\circ}(T,\msf{y},\rho)\wedge\eta.
+\end{equation}
+
+
+\subsection{Extension to the compactification}
+\label{ssec: extending to compactification}
+We seek to extend the current $\mf{g}^{\circ}(T,\msf{y},\rho)$ on $\mc{M}(\mathbb{C})$
+to a current on the compactification $\overline{\mc{M}}(\mathbb{C})$.
+At least for $\opn{Re}(\rho) > 0$, where $\mf{g}^{\circ}(T, \msf{y}, \rho)$
+is represented by a locally $L^1$ form on $\mc{M}(\C)$, 
+one can attempt to define the value of $\mf{g}^{\circ}(T,\msf{y},\rho)$
+on $\eta\in A_c^{3-r,3-r}(\overline{\mc{M}}(\mathbb{C}))$
+by the integral
+\begin{equation}\label{eq:extended current def}
+    \int_{\overline{\mc{M}}(\mathbb{C})}
+    \mf{g}^{\circ}(T,\msf{y},\rho)\wedge\eta
+    =
+    \int_{\mc{M}(\mathbb{C})}
+    \mf{g}^{\circ}(T,\msf{y},\rho)\wedge\eta|_{\mathcal{M}(\mathbb{C})}.
+\end{equation}
+The convergence of this integral, however,
+is not automatic since the restriction $\eta|_{\mathcal{M}(\mathbb{C})}$ need not be compactly supported.
+
+For $r=3$, Theorem \ref{thm:extension}
+shows that $\mf{g}^{\circ}(T, \msf{y}, \rho)$
+is in fact $L^1$ on $\mc{M}(\C)$ at least if $\opn{Re}(\rho) > 2$,
+so that $\mf{g}^{\circ}(T, \msf{y}, \rho)$ defines a current on $\overline{\mc{M}}(\C)$
+for such $\rho$.
+That theorem also explains the unique meromorphic continuation of $\mf{g}^{\circ}(T, \msf{y}, \rho)$
+to a family of currents on $\overline{\mc{M}}(\C)$ for $\opn{Re}(\rho) > -1/2$,
+with at most a simple pole at $\rho = 0$.
+The constant term at $\rho = 0$ is then a current on $\overline{\mc{M}}(\C)$
+which extends the previously defined current $\mf{g}^{\circ}(T, \msf{y})$ on $\mc{M}(\C)$.
+We simplify notation and also write $\mf{g}^{\circ}(T, \msf{y})$ for this extension to $\overline{\mc{M}}(\C)$.
+
+
+
+
+
+
+We expect an analogue of Theorem \ref{thm:extension} to hold for $r=1$ and $r = 2$ as well.
+In particular, we expect a meromorphic extension of $\mf{g}(T, \msf{y}, \rho)$
+on $\overline{\mc{M}}(\C)$ to $\mrm{Re}(\rho)>-1/2$, with a possible pole at $\rho = 0$.
+Since these cases are not needed for the present paper, we do not pursue them here.
+
+However, in the special case where $r=1$ and $T=(t)\neq\boldsymbol{0}_1$,
+the proof of \cite[{Proposition 4.3}]{GS19}
+and the calculation \cite[{Example 2.10}]{GS19}
+shows that $\mf{g}^{\circ}(T, \msf{y}) = \mf{g}^{\circ}(T, \msf{y}, 0)$
+is represented by a locally $L^1$ function on $\mc{M}(\C)$.
+In this case, the pairing
+\eqref{eq:extended current def} already converges absolutely at
+$\rho=0$, as follows from
+\cite[Theorem 4.2]{BerndtKuehn2012b}.
+Indeed, the function $\mathfrak{g}^{\circ}(T,\msf{y})$ is two times the Kudla's Green function
+studied by Berndt and K\"uhn. This function is nonnegative,
+since each summand in its defining series is an integral
+of a nonnegative Gaussian. Hence
+\cite[Theorem 4.2]{BerndtKuehn2012b} implies
+\begin{equation}\label{eq:genus 1 converge}
+    \int_{\mc{M}(\mathbb{C})}
+    \abs{\mf{g}^{\circ}(T,\msf{y})}
+    \,\Omega^2<\infty.
+\end{equation}
+The absolute convergence of $\int_{\mc{M}(\C)} \mf{g}^{\circ}(T, \msf{y}) \wedge \eta$
+for any continuous $(2,2)$-form $\eta$ on $\overline{\mc{M}}(\C)$ then follows from the following lemma.
+
+\begin{lemma}
+    Let $\eta$ be a continuous $(2,2)$-form on $\overline{\mc{M}}(\C)$.
+    Write $\eta|_{\mc{M}(\C)} = f \cdot \Omega^2$ for some continuous function
+    $f$ on $\overline{\mc{M}}(\C)$. Then $f$ is bounded.
+\end{lemma}
+\begin{proof}
+    Points on the boundary $\overline{\mc{M}}(\C) \setminus \mc{M}(\C)$
+    are of the form $(\infty, z_2)$ or $(z_1, \infty)$ or $(\infty, \infty)$
+    for $z_1, z_2$ in $\mc{E}ll(\C)$.
+    By compactness of $\overline{\mathcal{M}}(\C)$, it suffices to show that
+    the coefficients of $\Omega^2$ are bounded away from $0$
+    on any orbifold chart near any given boundary point.
+    For points on $\mc{E}ll(\C)$, we use the usual orbifold chart
+    $\mbb{H}_1 \ra \mc{E}ll(\C)$ with the upper half-plane $\mbb{H}_1$.
+    Near $\infty$, we use the usual coordinate $q = e^{2 \pi i z}$,
+    for $|q| \ll 1$, which gives an orbifold chart near $\infty$ for $q$ in a complex disc
+    of radius $\ll 1$ equippped with the trivial action by $\Z / 2 \Z$.
+    See for instance \cite[{\S 4}]{Hain14} for this orbifold description near the cusp $\infty$.
+    
+    On the above orbifold chart near a boundary point $(\infty, z_2)$ for $z_2 \neq \infty$, the form $\Omega^2$
+    is a constant multiple of $(|q_1| \log |q_1|)^{-2} y_2^{-2} \dd q_1 \wedge \dd \overline{q_1} \wedge \dd x_2 \wedge \dd y_2$,
+    where $q_1 = e^{2 \pi i z_1}$ is the usual local coordinate near $\infty$,
+    and where $x_2 + i y_2$ are coordinates in the upper-half plane.
+    This expression for $\Omega^2$ is clearly bounded away from $0$ near $q_1 = 0$
+    and near (a lift in $\mbb{H}_1$ of) a fixed $z_2$.
+    A similar argument applies near a boundary point $(z_1,\infty)$.
+    For the boundary point $(\infty, \infty)$,
+    the form $\Omega^2$ is a constant multiple of
+    $(|q_1| \log |q_1|)^{-2} (|q_1| \log |q_1|)^{-2} \dd q_1 \wedge \dd \overline{q}_1
+    \wedge \dd q_2 \wedge \dd \overline{q}_2$,
+    which is also bounded away from $0$ for small $q_1, q_2$.
+\end{proof}
+
+
+
+
+
+
+\subsection{Theta series associated to currents}
+Let $1\leq r \leq3$ be an integer.
+Consider the theta series associated to a Schwartz function $\boldsymbol{\varphi}\in\mathscr{S}(\mathbb{V}^{r})$,
+with $\omega$ the Weil representation from 
+\begin{equation*}
+    \theta\left(g,h,\boldsymbol{\varphi}\right)=\sum\limits_{\boldsymbol{x}\in V^{r}}\left(\omega(g)\boldsymbol{\varphi}\right)\left(h^{-1}\boldsymbol{x}\right).
+\end{equation*}
+For $T\in\textup{Sym}_r(\mathbb{Q})$, define $\theta_T\left(g,h,\boldsymbol{\varphi}\right)=\sum\limits_{\boldsymbol{x}\in \Omega_T(V)}\left(\omega(g)\boldsymbol{\varphi}\right)\left(h^{-1}\boldsymbol{x}\right)$.
+
+Now assume that $\bsm{\varphi}$ is $O_r(\R)$-invariant,
+where $O_r(\R) \subseteq K_{r,\infty}$ is the diagonally embedded
+orthogonal group for the Gram matrix $1_r$, with
+$K_{r, \infty} \subseteq \Sp_{2r}(\R)$
+the standard maximal compact as in \eqref{maximalcompact}.
+For $g_{\msf{z}}\in\textup{Sp}(\msf{W}_r)(\mathbb{A})$ as in (\ref{def_gy})
+where $\msf{z}=\msf{x}+i\msf{y}\in\mathbb{H}_r$ and $\msf{y}=a\cdot{^{t}a}$,
+we define $\theta\left(\msf{z},h,\boldsymbol{\varphi}\right)\coloneqq\det(\msf{y})^{-1}\cdot\theta\left(g_{\msf{z}},h,\boldsymbol{\varphi}\right)$ and for all $T\in\textup{Sym}_r(\mathbb{Q})$,
+set
+\begin{align*}
+    C_{\theta,T}(\msf{y},h,\boldsymbol{\varphi})\coloneqq\det(\msf{y})^{-1}\cdot\theta_T\left(g_{\msf{z}},h,\boldsymbol{\varphi}\right)\cdot q^{-T},\,\,q^{T}=e^{2\pi i\textup{tr}(T\msf{z})}.
+\end{align*}
+The $O_r(\R)$-invariance ensures that this does not depend on the choice of $g_{\msf{z}}$.
+In particular, if $\bsm{\varphi}$ is moreover factorizable
+as $\boldsymbol{\varphi}=\varphi_{\infty}\otimes\boldsymbol{1}_{\textup{M}_2(\hat{\mathbb{Z}})^{r}}\in\mathscr{S}(\mathbb{V}^{r})$,
+then for $h=(h_{\infty},e_f)$, we have
+\begin{equation}\label{T-coefficient}
+    C_{\theta,T}\left(\msf{y},h,\boldsymbol{\varphi}\right)=\sum\limits_{\boldsymbol{x}\in\Omega_T(V)\cap\textup{M}_2(\mathbb{Z})^{r}}e^{2\pi\textup{tr}(T\msf{y})}\varphi_{\infty}\left(h_\infty^{-1}\boldsymbol{x}\cdot a\right).
+\end{equation}
+\par
+For a matrix $T\in\textup{Sym}_r(\mathbb{Q})$,
+a matrix $\msf{y}\in\textup{Sym}_r(\mathbb{R})_{>0}$,
+a point $z\in\mathbb{D}$,
+and $\rho \in \C$ with $\mrm{Re}(\rho)>0$, using the formula (\ref{int-first-sum}),
+definitions \eqref{nuT} and \eqref{sch-func-green},
+and the $O(V)(\R)$-invariance of $\nu_r$ from \cite[{Proposition 2.6(d)}]{GS19}
+gives
+\begin{align}\label{wedge-omega}
+    \left(\mf{g}^{\circ}(T,\msf{y},\rho)\wedge\Omega^{3-r}\right)_z=&\int_{1}^{+\infty}\nu^{\circ}(T,t\msf{y})_z\wedge\Omega^{3-r}_z\frac{\textup{d}t}{t^{1+\rho}}\\=
+    &\int_{1}^{+\infty}C_{\theta,T}\left(t\msf{y},h_z,\tilde{\nu}_r\otimes\boldsymbol{1}_{\textup{M}_2(\hat{\mathbb{Z}})^{r}}\right)\frac{\textup{d}t}{t^{1+\rho}}\cdot\Omega^{2}_z\notag
+\end{align}
+for any $h_z \in O(V)(\R)$ with $h_z \cdot (i,i) = z$.
+Note that the Schwartz function $\tilde{\nu}_r \in \ms{S}(V_{\infty}^r)$
+is $O_r(\R)$-invariant by \cite[{Proposition 2.6(f)}]{GS19},
+and is $\opn{Stab}_{O(V)(\R)}(i,i)$-invariant by \cite[{Proposition 2.6(d)}]{GS19}.
+
+
+\subsection{Green current equation}\label{ssec: green cureents equation}
+Define
+\begin{equation}
+    \varphi_\km^\circ(T,\mathsf{y})=e^{2\pi\textup{tr}(T\mathsf{y})}\sum\limits_{\boldsymbol{x}\in\Omega_T(V)\cap\textup{M}_2(\mathbb{Z})^{r}} 
+        \varphi_\km(\boldsymbol{x}\cdot a).
+\end{equation}
+
+If $T=(t)$ is a $1\times1$ matrix where $t\in\mathbb{Q}^{\times}$,
+it is proved that we have the following identity of currents on $M(\mathbb{C})$
+\cite[Proposition 2.4]{BerndtKuehn2012a}:
+\begin{equation}\label{green-currents-equation-rk1-coarse}
+    \frac{1}{2}\textup{dd}^c\mathfrak{g}^{\circ}(T,\mathsf{y})_{\mrm{coarse}}
+    +
+    \delta_{T_t}=
+    \frac{1}{2}\varphi_\km^\circ(T,\mathsf{y})_{\mrm{coarse}},
+\end{equation}
+Where $\varphi_\km^\circ(T,\mathsf{y})_{\mrm{coarse}}$ is the current
+on the $M(\C)$ defined by \eqref{equation:KM_forms_currents_part2_new:fundamental_domain}
+without the $1/4$ factor. Similarly, $\textup{dd}^c\mathfrak{g}^{\circ}(T,\mathsf{y})_{\mrm{coarse}}$
+is defined on invariant forms on $\mbb{D}$ with compact support modulo $\opn{SL}_2(\Z) \times \opn{SL}_2(\Z)$
+as $4$ times the stacky count defined in loc. cit.
+Recall that $T_t \subseteq M$ denotes the (reduced, scheme-theoretic)
+image of $\mc{T}_t \subseteq \mc{M}$
+under the coarse moduli map $\mc{M} \ra M$.
+This $T_t$ is nonempty if and only if $t\in\mathbb{Z}_{>0}$.
+Acting on invariant forms on $\mbb{D}$, we have $\delta_{T_t} = 4 \delta_{\mc{T}_t} = 2 \delta_{\mc{Z}(t)}$.
+
+The formula (\ref{green-currents-equation-rk1-coarse}) thus implies
+the following current identity on $\mc{M}(\mathbb{C})$:
+\begin{equation}\label{green-currents-equation-rk1}
+    \textup{dd}^c\mathfrak{g}^{\circ}(T,\mathsf{y})+\delta_{\mc{Z}(T)}=\varphi_\km^\circ(T,\mathsf{y}).
+\end{equation}
+
+Garc\'ia and Sankaran give a much more general form of (\ref{green-currents-equation-rk1}).
+We record the case relevant for this paper.
+\begin{lemma}
+    For $1 \leq r \leq 3$, let $T\in\textup{Sym}_{r}(\mathbb{Q})$ be any matrix.
+    The following equality of currents holds on $\mc{M}(\mathbb{C})$:
+    \begin{equation}\label{g-c-e-full-version}
+        \textup{dd}^c\mathfrak{g}^{\circ}(T,\mathsf{y})+\delta_{\mc{Z}(T)}\wedge\Omega^{r-\textup{rk}T}=\varphi_\km^\circ(T,\mathsf{y}).
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    The claimed
+    equality of currents on $\mc{M}(\C)$ can be checked locally on the orbifold chart $\mbb{D} \ra \mc{M}(\C)$,
+    via partitions of unity. 
+    Using the complex uniformization of $\mc{Z}(T)$ from \eqref{equation:complex_uniformization:special_cycle},
+    the claimed current identity now
+    follows from the corresponding Green current identity on $\mbb{D}$,
+    which appears in \eqref{equ: GS original}.
+    See also the proof of \cite[{Proposition 4.4}]{GS19}.
+
+
+
+
+\end{proof}
+
+
+
+
+\subsection{Arithmetic special cycle classes}
+    \label{ssec:arithmetic_special_cycles}
+For $1\leq r\leq 3$, let $T\in\textup{Sym}_r(\mathbb{Q})$ be a matrix and $\mathsf{y}\in\textup{Sym}_r(\mathbb{R})$ be a positive definite matrix.
+Given such a pair $(T, \mathsf{y})$,
+we define a number $\det(\mathsf{y}_1) \in \R_{>0}$ as follows.
+Let $\alpha\in\textup{GL}_r(\mathbb{Z})$ be a matrix such that
+\begin{equation}\label{reduce-to-diagonal}
+    {^{t}\alpha}T\alpha=\begin{pmatrix}
+        \boldsymbol{0}_{r-\textup{rk}(T)} & \\
+         & T^\flat
+    \end{pmatrix}
+\end{equation}
+is block diagonal, where $T^\flat\in\textup{Sym}_{\textup{rk}(T)}(\mathbb{Q})$ is a nonsingular matrix. Such $\alpha$ are unique up to right multiplication
+by elements of the form
+    \begin{equation}
+    \begin{pmatrix}
+    * & *
+    \\
+    0 & *
+    \end{pmatrix}
+    \end{equation}
+with block diagonal entries in $\GL_{r - \textup{rk}(T)}(\Z)$
+and $\GL_{\textup{rk}(T)}(\Z)$, respectively. Therefore the following number is well-defined:
+\begin{equation}\label{det'}
+    \textup{det}'\,T=\det T^\flat.
+\end{equation}
+As elements in $Z^{\textup{rk}(T)}(\mathcal{M})$,
+we also have
+\begin{equation}\label{special-cycle-true-allT}
+\mathcal{Z}(T) = \mathcal{Z}(T^{\flat})
+\end{equation}
+
+
+
+By Gram--Schmidt, we may decompose
+\begin{equation}\label{equation:y_decomp_for_current}
+    \alpha^{-1}\mathsf{y}{^{t}\alpha}^{-1} =
+    \begin{pmatrix}
+    1 & c
+    \\
+    0 & 1
+    \end{pmatrix}
+    \begin{pmatrix}
+        \mathsf{y}_1 & 0 \\
+         0 & \mathsf{y}^\flat
+    \end{pmatrix}
+    \begin{pmatrix}
+    1 & 0
+    \\
+    {}^t c & 1
+    \end{pmatrix}
+\end{equation}
+for $c \in \mrm{M}_{r-\textup{rk}(T), \textup{rk}(T)}(\mathbb{R})$, and
+where $\mathsf{y}_1\in\textup{Sym}_{r-\textup{rk}(T)}(\mathbb{R})$ and $\mathsf{y}^\flat\in\textup{Sym}_{\textup{rk}(T)}(\mathbb{R})$.
+The matrix $c$ is uniquely determined by
+$\alpha^{-1}\mathsf{y}{^{t}\alpha}^{-1}$,
+and both $\mathsf{y}_1$ and $\mathsf{y}^\flat$ must be
+positive definite.
+The above discussion on uniqueness of $\alpha$
+up to right translation by block upper triangular matrices
+shows that $\det(\mathsf{y}_1)$ and $\det(\mathsf{y}^\flat)$
+are both independent of the choice of $\alpha$.
+Given $(T, \mathsf{y})$, the $\GL_{\opn{rk}(T)}(\Z)$-orbit
+of the pair $(T^\flat, \mathsf{y}^\flat)$ is also well-defined,
+where $\gamma \in \GL_{\opn{rk}(T)}(\Z)$
+acts as $\gamma \cdot (T^\flat, \mathsf{y}^\flat) = \left({}^t \gamma^{-1} T^\flat \gamma^{-1}, \gamma \mathsf{y}^\flat \left({^t \gamma}\right)\right)$.
+
+
+By construction, we find that
+the quantities $\det(\mathsf{y}_1)$ and $\det(\mathsf{y}^\flat)$
+do not change if the pair $(T, \mathsf{y})$ is replaced by $({}^t \alpha T \alpha, \alpha^{-1} \mathsf{y} {}^t \alpha^{-1})$
+for any $\alpha \in \GL_r(\Z)$.
+The $\GL_{\opn{rk}(T)}(\Z)$-orbit of $(T^\flat, \mathsf{y}^\flat)$ also does not change. Moreover, the Fourier coefficient is also unchanged under the above operations.
+
+\begin{lemma}\label{reduce-both-diagonal}
+    Let $T\in\textup{Sym}_r(\mathbb{Q})$ be a matrix and $\mathsf{y}\in\textup{Sym}_r(\mathbb{R})$ be a positive definite matrix. Let $\tilde{T}$ be the right hand side of (\ref{reduce-to-diagonal}). Let $\tilde{\msf{y}}=\diag\{\msf{y}_1,\msf{y}^\flat\}$ be the middle matrix on the right hand side of (\ref{equation:y_decomp_for_current}),
+    \begin{equation}\label{simplify-C_T}
+        C_T^{r}(\msf{y},s)=C_{\tilde{T}}^{r}(\tilde{\msf{y}},s)
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    It's easy to show that $C_T^{r}(\msf{y},s)=C_{\tilde{T}}^r(\alpha^{-1}\mathsf{y}{^{t}\alpha}^{-1},s)$, so it suffices to prove
+    \begin{equation*}
+        C_{\tilde{T}}^r(\alpha^{-1}\mathsf{y}{^{t}\alpha}^{-1},s)=C_{\tilde{T}}^{r}(\tilde{\msf{y}},s).
+    \end{equation*}
+    By \eqref{equation:y_decomp_for_current},
+    an easy calculation implies that for the matrix $c\in\mrm{M}_{r-\mrm{rk}(T),\mrm{rk}(T)}(\mathbb{R})$,
+    \begin{equation*}
+        g_{i\alpha^{-1}\msf{y}{^t\alpha^{-1}}}=m(\theta) g_{i\tilde{\msf{y}}},\quad\quad\theta=\begin{pmatrix}
+            1 & c\\
+            0 & 1
+        \end{pmatrix}\in\mrm{GL}_r(\mathbb{A}).
+    \end{equation*}
+    By \cite[(5.56)]{GS19}, for all $\Phi\in I_r(s)$,
+    \begin{equation*}
+        E_{\tilde{T}}(m(\theta)g,s,\Phi)=E_{\tilde{T}}(g,s,\Phi).
+    \end{equation*}
+    By the definition of the coefficient $C_T$, we have
+    \begin{equation*}
+        C_{\tilde{T}}^r(\alpha^{-1}\mathsf{y}{^{t}\alpha}^{-1},s)e^{-2\pi\textup{tr}(\tilde{T}\alpha^{-1}\mathsf{y}{^{t}\alpha}^{-1})}=C_{\tilde{T}}^{r}(\tilde{\msf{y}},s)e^{-2\pi\textup{tr}(\tilde{T}\tilde{\mathsf{y}})}.
+    \end{equation*}
+    It's easy to verify that $\textup{tr}(\tilde{T}\alpha^{-1}\msf{y}{^t\alpha^{-1}})=\textup{tr}(\tilde{T}\tilde{\msf{y}})$. Then (\ref{simplify-C_T}) follows.
+\end{proof}
+
+\begin{definition}\label{green-currents-T2}
+    For $1\leq r\leq 3$, let $T\in\textup{Sym}_r(\mathbb{Q})$ be a matrix and $\mathsf{y}\in\textup{Sym}_r(\mathbb{R})$ be a positive definite matrix. Define the following current on $\mc{M}(\mathbb{C})$
+    \begin{equation}\label{eq: corrected currents}
+        \mathfrak{g}(T,\mathsf{y})\coloneqq\begin{cases}
+            \mathfrak{g}^{\circ}(T,\mathsf{y}), &\textup{if $\det(T)\neq0$;}\\
+            \mathfrak{g}^{\circ}(T,\mathsf{y})-\log(\det \mathsf{y}_1)\delta_{\mathcal{Z}(T)}\wedge\Omega^{r-\textup{rk}(T)-1}, &\textup{if $\det(T)=0$.}
+        \end{cases}        
+    \end{equation}
+    where $\det(\mathsf{y}_1) \in \R_{>0}$ is associated to the pair
+    $(T,\mathsf{y})$ as in \eqref{equation:y_decomp_for_current}.
+\end{definition}
+
+\begin{remark}\label{remark:Green_currents:GS_modification}
+There is a similar modification of $\mf{g}^{\circ}(T,\msf{y})$
+which appears in \cite[{Definition 4.5}]{GS19}, but our definition is not identical to theirs.
+Our modification of $\mf{g}^{\circ}(T, \msf{y})$ is closer to the construction of \cite[{\S 12.4}]{Chen2024},
+but without the complications of loc. cit. involving class number issues.
+\end{remark}
+
+\begin{remark}
+    The current $\delta_{\mc{Z}(T)}\wedge\Omega^{r-\mrm{rk}(T)-1}$ extends naturally to the compactification as follows. For $\eta\in A_c^{3-r,3-r}(\overline{\mc{M}}(\mathbb{C}))$, define
+\begin{equation*}
+\int_{\overline{\mc{M}}(\mathbb{C})}
+\left(\delta_{\mc{Z}(T)}\wedge\Omega^{r-\mrm{rk}(T)-1}\right)\wedge\eta
+\coloneqq
+\int_{\mc{Z}(T)(\mathbb{C})}
+\left.(\eta\wedge\Omega^{r-\mrm{rk}(T)-1})\right|_{\mc{Z}(T)(\mathbb{C})}.
+\end{equation*}
+The integral on the right is finite. Indeed, if $T$ is positive semidefinite of rank $1$, it is an integral over a finite union of modular curves, and convergence follows from their finite volume. If $T$ is positive semidefinite of rank $2$, it is a finite sum of values of the function $\eta$ at CM point.
+
+Therefore for $r=3$, the current $\mf{g}(T,\msf{y})$ extends to a current on $\overline{\mc{M}}(\mathbb{C})$ by our discussion in $\S$\ref{ssec: extending to compactification}. 
+\end{remark}
+
+
+In the situation of  Definition \ref{green-currents-T2}, the above discussion shows that we also have $\mathfrak{g}({^{t}\gamma}T\gamma,\mathsf{y})=\mathfrak{g}({T,\gamma\mathsf{y}{^{t}\gamma}})$ for any $\gamma\in\textup{GL}_r(\mathbb{Z})$.
+Note that $\mf{g}(T,\mathsf{y}) = \mathfrak{g}^{\circ}(T,\mathsf{y})$ if $\det T \neq 0$. Moreover, the following green current equation holds on $\mc{M}(\mathbb{C})$,
+\begin{equation}
+    \textup{dd}^c\mathfrak{g}(T,\mathsf{y})+\delta_{\mathcal{Z}(T)}\wedge\Omega^{r-\textup{rk}(T)}=\varphi_\km^\circ(T,\mathsf{y}).
+\end{equation}
+
+
+
+
+
+
+
+With notation as in Section \ref{ssec:Green_current_def},
+we define an arithmetic special cycle class
+$[\hz(T,\mathsf{y})] \in \widehat{\opn{Ch}}^3(\mc{M})$
+by
+    \begin{equation}\label{full-definition-ari-cycle}
+        [\hz(T,\mathsf{y})] \coloneqq\begin{cases}
+            \left(\mathcal{Z}(T^\flat),\mathfrak{g}(T^\flat,\mathsf{y}^\flat)\right)\cdot\hc(\widehat{\mc{E}}^{\vee})^{r-\textup{rk}(T)}+\left(0,\mathfrak{g}(T,\mathsf{y})-\mathfrak{g}(T^\flat,\mathsf{y}^\flat)\wedge\Omega^{r-\textup{rk}(T)}\right), &\textup{if $T\neq\boldsymbol{0}_r$}\\
+            \hc(\widehat{\mc{E}}^{\vee})^{r}+\left(0,\mathfrak{g}(\boldsymbol{0}_r,\mathsf{y})\right), &\textup{if $T=\boldsymbol{0}_r$},
+        \end{cases}
+    \end{equation}
+for the pair $(T,\msf{y})$.
+This construction \eqref{full-definition-ari-cycle}
+is essentially \cite[{(5.158)}]{GS19},
+except we have the additional complication
+that $\mc{M}$ is not proper,
+and also an additional complication from stackiness of $\mc{M}$.
+There is also the discrepancy from
+Remark \ref{remark:Green_currents:GS_modification}.
+Due to the local complete intersection property
+for the special cycles $\mc{Z}(T)$ as explained in
+Lemma \ref{correct-codim} and its proof,
+we do not make the additional derived modifications
+discussed in \cite[{\S 4.4}]{Chen2024}.
+
+To remedy the non-properness, it should be preferable
+to work with $\overline{\mc{M}}$ instead of $\mc{M}$,
+and to replace the Gillet--Soul\'e arithmetic intersection theory
+with a version of the theory from \cite{Burgos2007}.
+On the other hand, one can formulate the arithmetic intersection
+numbers more directly, as we explain next.
+We take this simpler approach,
+as the technical issues in defining the arithmetic cycle classes
+on the compactified stack $\overline{\mc{M}}$
+are largely separate from the main ideas of this paper.
+
+
+
+
+
+
+
+\subsection{Arithmetic degrees of special cycles}
+\label{ssec: height of arithmetic_special_cycles}
+For regular proper Deligne–Mumford stacks,
+there is a well-defined notion of arithmetic degree
+on the top-codimension arithmetic Chow group \cite{gillet2009arithmeticintersectiontheorydelignemumford}.
+However, the stack $\mc{M}$ is not proper over $\mathbb{Z}$.
+Although the line bundle underlying the Hermitian line bundle $\widehat{\mc{E}}^{\vee}$
+extends to $\overline{\mc{M}}$, its metric has logarithmic singularities along the
+boundary $\overline{\mc{M}}\setminus \mc{M}$,
+while its first Chern form has log-log growth \cite[(7.60)]{Burgos2007}.
+Thus it seems natural to expect that the arithmetic special cycles should define
+classes in arithmetic Chow groups allowing log-log singularities along the
+boundary $\overline{\mc{M}}\setminus \mc{M}$,
+though there is a technical complication due to stackiness.
+Moreover, by the analysis in \cite[Proposition 2.16]{BerndtKuehn2012a}, Kudla’s Green function $\mathfrak{g}^{\circ}(T,\msf{y})$ also fails to be a Green function with log-log singularities in the sense of Burgos–Kramer–Kühn \cite{Burgos2007}.
+
+Nonetheless, one can make a precise definition
+for the expected arithmetic degrees of the
+cycles $\widehat{\mc{Z}}(T,\msf{y})$,
+for example as in \cite[{\S 4.7}]{Chen2024}.
+
+
+
+If $\opn{rk}(T) = 3$, the special cycle $\mathcal{Z}(T)$ is an Artinian Deligne--Mumford stack supported over at most one prime. Let's say $\mc{Z}(T)$ is supported over $p$, define
+\begin{equation*}
+    \widehat{\deg}\left(\left(\widehat{\mc{E}}^{\vee}\right)^{0}\big|_{\mc{Z}(T)}\right)=\log p\cdot\left(\textup{the stacky length of the Artinian Deligne--Mumford stack $\mathcal{Z}(T)$}\right)
+\end{equation*}
+More precisely, choose a finite \'etale cover $Z\to\mc{Z}(T)$ of constant degree $d$, where $Z$ is a scheme. The stacky length is the $\Z$-length of $Z$ divided by $d$, and the arithmetic degree is obtained by multiplying this quantity by $\log p$.
+
+
+Next consider the case $\opn{rk}(T) = 2$.
+By Lemma \ref{correct-codim}, we know that $\mc{Z}(T) \ra \Spec \Z$
+is proper quasi-finite flat with \'etale generic fiber.
+The number $\widehat{\deg}((\widehat{\mc{E}}^{\vee})|_{\mc{Z}(T)})$ was defined in Section \ref{her-vec-bundle}.
+
+If $\opn{rk}(T)=1$, let $T^{\flat}=(t)$ be the matrix obtained in (\ref{reduce-to-diagonal}).
+In \cite[$\S$7.8]{Burgos2007}, the authors showed that the
+metrized tautological bundle on the coarse space $M$ (in the sense of loc. cit.)
+extends to a Hermitian $\mathbb{Q}$-line bundle with \textit{good metric} (we refer to \cite[Definition 7.4]{Burgos2007} for the notion of \textit{good metric}) along $\overline{M}\backslash M$.
+Denote by $\widehat{\mc{E}}^{\vee}_{\overline{M}}$ this metrized $\mathbb{Q}$-line bundle on $\overline{M}$. Define
+\begin{equation}\label{height-rank1-to-hecke}
+    \widehat{\deg}\left(\left(\widehat{\mc{E}}^{\vee}\right)^{2}|_{\mc{Z}(T)}\right)=2^{-1}\cdot\widehat{\deg}\left(\left(\widehat{\mc{E}}_{\overline{M}}^{\vee}\right)^{2}|_{\overline{T_t}}\right).
+\end{equation}
+The factor $2^{-1}$ is inserted because we divide by $4$
+for stacky considerations,
+and then multiply by $2$ since $\mathcal{Z}(T)\rightarrow\mathcal{T}_t$
+has degree $2$ as in Example \ref{sti-rank1}.
+
+Finally if $\opn{rk}(T)=0$, we have $\mc{Z}(T)=\mc{M}$. Define
+\begin{equation}\label{height-rank0-to-hecke}
+    \widehat{\deg}\left(\left(\widehat{\mc{E}}^{\vee}\right)^{3}|_{\mc{Z}(\boldsymbol{0}_r)}\right)=4^{-1}\cdot\widehat{\deg}\left(\left(\widehat{\mc{E}}_{\overline{M}}^{\vee}\right)^{3}|_{\overline{M}}\right).
+\end{equation}
+The factor $4^{-1}$ is inserted for
+stacky considerations.
+
+
+
+
+Motivated by the \eqref{full-definition-ari-cycle}
+on the expected arithmetic special cycle class $\widehat{\mc{Z}}(T,\msf{y})$,
+define
+\begin{equation}\label{def: arithmetic degree}
+    \widehat{\deg}[\widehat{\mc{Z}}(T,\msf{y})]\coloneq\widehat{\deg}\left(\left(\widehat{\mc{E}}^{\vee}\right)^{3-\textup{rk}(T)}\big|_{\mc{Z}(T)}\right)+\frac{1}{2}\int_{\mc{M}(\mathbb{C})}\mathfrak{g}(T,\msf{y})\wedge\Omega^{3-r}.
+\end{equation}
+Since $\mc{M}(\mathbb{C})$ is noncompact, convergence of the integral is not automatic.
+For $r=3$, however, convergence follows
+from the estimates in Appendix \ref{sec append: genus 3 convergence},   
+as discussed in $\S$\ref{ssec: extending to compactification}.
+Thus the arithmetic degree in \eqref{def: arithmetic degree}
+is well defined in this case.
+Our main theorem explains that these arithmetic degrees
+appear in the Fourier coefficients of the classical
+genus 3 Siegel Eisenstein series.
+\begin{theorem}\label{thm: first time}
+    For every $T\in\textup{Sym}_3(\mathbb{Q})$ and $\msf{y}\in\textup{Sym}_3(\mathbb{R})_{>0}$, we have
+    \begin{equation}\label{equ: ari-SW-rk3}
+        \widehat{\deg}[\widehat{\mc{Z}}(T,\msf{y})]=-(32\pi^{2})^{-1}\left(C_T^3\right)^\prime(\msf{y},0).
+    \end{equation}
+\end{theorem}
+The proof will be completed in Section \ref{sec:proof}.
+
+
+

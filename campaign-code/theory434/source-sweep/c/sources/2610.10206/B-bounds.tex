@@ -1,0 +1,615 @@
+\section{Bounds}
+\label{sec:bounds}
+
+The environment we developed, presented in Section~\ref{sec:env}, produces \emph{upper} bounds on the invariants we are interested in, in the form of an explicit sequence of moves.
+What turns an upper bound into an exact value is a matching lower bound, computed independently.
+This appendix collects the bounds we evaluate before computing explicit band paths using some agent.
+We assume the invariants themselves ($\sigma$, $\tau$, $s$, $\genSeif$) are known to the reader, and we provide references for each bound rather than restating the definitions.
+
+\subsection{Relations between the three invariants}
+
+The following proposition is well known and connects the unknotting number and the slice genus; see e.g.\ \cite[Section 1.1]{applebaum2025unknottingrl}.
+
+\begin{proposition}
+\label{prop:g4-lower-bound-unknotting}
+For any link $L$, we have $\gen{L} \leq \unk{L}$.
+\end{proposition}
+
+Therefore, every lower bound on the smooth slice genus automatically gives a lower bound on the unknotting number, and we will not recompute those bounds for both invariants.
+Note that, on the other hand, the strong slice genus does \emph{not} satisfy $\sgen{L} \leq \unk{L}$.
+
+\begin{remark}[Orientation dependence]
+\label{rmk:orientation-dependence-g4}
+The weak slice genus depends on the choice of orientation of $L$, since the bounding surface $F$ must be oriented compatibly with $L$, while the strong slice genus is independent of the orientation.
+Since $\unk{L}$ is also orientation-independent (Remark~\ref{rmk:u-orientation-independent}), the strongest lower bounds from the slice genus are
+\[
+\sgen{L} \geq \max_{\vec{o}} \gen{L_{\vec{o}}}, \qquad \unk{L} \geq \max_{\vec{o}} \gen{L_{\vec{o}}},
+\]
+where $\vec{o} \in \{ +1, -1 \}^{\ell}$ is a choice of orientation.
+\end{remark}
+
+
+Let us present a lower bound for the unknotting number of links that does not factor through the slice genus.
+The following inequality is not stated explicitly by Collari~\cite{collari2021slicetoruspositive}, but it appears in the proof of \cite[Lemma~2.8]{collari2021slicetoruspositive}.
+The statement of \cite[Lemma~2.8]{collari2021slicetoruspositive} comes with the additional hypothesis that the strong splitting number equals the absolute linking number; however, that is needed to produce an equality. 
+
+\begin{proposition}[From the proof of {\cite[Lemma 2.8]{collari2021slicetoruspositive}}]
+    \label{prop:lower-bound-unknotting-link}
+    Let $L = K_1 \cup \dots \cup K_{\ell}$ be a link.
+    Then, we have
+    \[
+        \abslk{L} + \sum_{i=1}^{\ell} \unk{K_i} \leq \unk{L},
+    \]
+    where $\abslk{L}$ denotes the absolute linking number of $L$, which is the sum of the absolute values of the linking numbers between the components of $L$.
+\end{proposition}
+
+
+\begin{remark}
+The inequality of Proposition \ref{prop:lower-bound-unknotting-link} is an equality whenever $L$ is \emph{simply-linked}.
+See Theorem \ref{thm:unknotting-simply-linked-links} for details.
+\end{remark}
+
+Lastly, let us state the following trivial lower bound on the strong slice genus.
+
+\begin{lemma}[Lower bound on the strong slice genus]
+    \label{lem:lower-bound-strong-genus-link-components}
+    Given a link $L = K_1 \cup \dots \cup K_{\ell}$, we have
+    \[
+    \sum_{i = 1}^{\ell} \gen{K_i} \leq \sgen{L}.
+    \]
+\end{lemma}
+Indeed, given a strong slice surface $F$ of minimal genus for $L$, we get that $F = \sqcup_{i=1}^{\ell} F_i$ with $\partial F_i = K_i$ and $g_4(K_i) \le g(F_i)$.
+Using existing databases and possibly new computations of the slice genera of $K_1,\dots,K_{\ell}$, we might derive a non-trivial lower bound from this inequality.
+
+
+
+
+\subsection{Upper bounds}
+\label{subs:upper-bounds}
+
+We have the following elementary bounds on the smooth slice genus.
+
+\begin{proposition}
+\label{prop:genera-relations}
+For any link $L$,
+\[
+\gentop{L} \leq \gen{L} \leq \genSeif{L}.
+\]
+\end{proposition}
+
+Indeed, any smoothly embedded surface is also locally flat; hence, any smooth slice surface for $L$ is also a topological slice surface for $L$. Furthermore, we can push the interior of any Seifert surface for $L$ in $\S^3$ into $B^4$, resulting in a properly embedded surface bounding $L$ in the $4$-ball.
+
+We can compute $\genSeif{K}$ via knot Floer homology, which, for knots, was implemented by Ozsv\'ath and Szab\'o~\cite{culler2024snappy}. This gives us a practical slice genus upper bound for knots.
+While we do not have an implementation of knot Floer homology for links, we can compute an upper bound on the Seifert genus of links, which results in an upper bound on the weak slice genus.
+
+\begin{theorem}[Upper bound from Seifert surfaces, {\cite[Proposition 4.1]{cavallo2015links}}]
+\label{thm:diagramUpperBoundLinks}
+Given a link $L$ with $\ell$ components and a diagram $D$, Seifert's algorithm produces a surface $\Sigma$ with $\chi(\Sigma) = O(D) - c(D)$, where $O(D)$ is the number of Seifert circles and $c(D)$ is the number of crossings.
+If the Seifert surface has $r(D)$ components, then
+\begin{equation}
+\label{eq:seifert-upper}
+\gen{L} \leq \genSeif{L} \leq g(\Sigma) = \frac{2r(D) - \ell - O(D) + c(D)}{2}.
+\end{equation}
+\end{theorem}
+
+We have the following simple upper bound on the unknotting number given by the crossing number.
+
+\begin{proposition}[Trivial upper bound]
+\label{prop:trivial-upper-bound}
+For any link $L$,
+\[
+\unk{L} \leq \left\lfloor \frac{\mathrm{c}(L)}{2} \right\rfloor.
+\]
+\end{proposition}
+
+\begin{proof}[Proof from {\cite[Discussion after Theorem 1.1]{akimoto2020unknottinggraph}}]
+It is a known fact that any diagram $D$ of $L$ with $c$ crossings can be turned into a diagram of the unlink by changing some of its crossings.
+Let $\mathcal{C}(D)$ be the set of crossings of $D$ and $A \subset \mathcal{C}(D)$ be the subset of crossings that yields a diagram $U$ of the unlink if changed.
+Let now $S$ be the diagram we obtain from $D$ if we change all the crossings in $B = \mathcal{C}(D) \smallsetminus A$. This is the mirror of $U$, which is again the unlink.
+Therefore, we get the unlink with at most $\min \{ \lvert A \rvert, \lvert B \rvert \} \leq \frac{c(D)}{2}$ crossing changes.
+\end{proof}
+
+No upper bound on the strong slice genus is available to us. A Seifert surface is not a strong slice surface, so every finite upper bound on $\sgen{L}$ comes from an explicitly exhibited surface, which is precisely what the agents of Section~\ref{sec:agents} produce.
+
+
+\subsection{Lower bounds, by technique}
+\label{subs:lower-bounds}
+
+\subsubsection{Signature-based}
+\label{subsubs:signature}
+
+The signature is a classical and computationally cheap link invariant. Given any Seifert surface $S$ for a link $L$, obtained for instance by Seifert's algorithm applied to a diagram of $L$, it is the signature of $A + A^{T}$, where $A$ is a Seifert matrix associated with $S$.
+It was introduced by Trotter~\cite{trotter1962homology} for knots and extended to links by Murasugi~\cite[Theorem 3.1]{murasugi1965numerical}, who also showed that it bounds the (weak) slice genus of links.
+
+\begin{theorem}[Signature bound {\cite[Theorem 9.1]{murasugi1965numerical}}]
+\label{thm:murasugi-signature-bound}
+For any link $L$ with $\ell$ components,
+\[
+\frac{ \lvert \sigma(L) \rvert - \ell + 1}{2} \leq \gen{L},
+\]
+where $\sigma(L)$ is the signature of $L$.
+For a knot $K$, this reads $\tfrac{1}{2}\abs{\sigma(K)} \leq \gen{K}$.
+\end{theorem}
+
+Sharper bounds come from ``signature-like'' quantities, the main one being the Levine--Tristram signature $\sigma_L(\omega)$ and nullity $\eta_L(\omega)$ at $\omega \in \S^1$, introduced independently by Levine~\cite{levine1969cobordism} and Tristram~\cite{tristram1969cobordism}. We refer to \cite[Definition 1]{conway2019signature} for the definition and for a complete survey.
+That they give slice genus bounds was originally proved by Tristram for $\omega = -1$ or $\omega = \exp(\nicefrac{2q \pi i}{2q+1})$ with $2q+1$ an odd prime, and extended by Kauffman~\cite{kauffman1978signature} to prime power order roots of unity at the cost of requiring the surface to be connected.
+Note that Tristram and Kauffman's nullity $\eta_\omega(L)$ equals our $\eta_L(\omega) + 1$, as defined in \cite[Definition~2$\cdot$14]{tristram1969cobordism} and \cite[above Theorem~4.1]{kauffman1978signature}.
+The case $\omega = -1$ recovers the signature.
+
+\begin{theorem}[Murasugi--Tristram inequality {\cite[Theorem~2$\cdot$27]{tristram1969cobordism}\cite[Theorem~4.1]{kauffman1978signature}}]
+\label{thm:murasugi-tristram}
+Let $L$ be an $\ell$-component link and $\omega \in \S^1 \subset \C$ be a primitive $a$-th root of unity, where $a = p^s$ with $p$ prime.
+Then, we have
+\[
+\frac{ \lvert \sigma_L(\omega) \rvert + \eta_L(\omega) - (\ell-1)}{2} \leq \gen{L}.
+\footnote{%
+  \label{foot:kauf-misprint}
+  Kauffman's Theorem 4.1 is misprinted as $ \lvert \sigma_\omega(L) \rvert \le \mathbf{g(F)} + \mu(L) - \eta_\omega(L)$, but the final display of his own proof gives $ \lvert \sigma_\omega(L) \rvert \le \mathbf{2g(F)} + \mu(L) - \eta_\omega(L)$; hence, the factor $2$ is missing from the statement and we use the corrected form.}
+\]
+\end{theorem}
+
+
+
+\begin{remark}[Disconnected surfaces and the strong slice genus]
+\label{rmk:disconnected-mt}
+Tristram's Theorem~2$\cdot$27 holds for $\omega = -1$ and for $\omega = \exp(\nicefrac{2q \pi i}{2q+1})$ with $2q+1$ an odd prime \cite[Definitions~2$\cdot$3, 2$\cdot$14]{tristram1969cobordism} and is stated for an arbitrary, possibly disconnected, spanning surface $F \subset B^{4}$. If $F$ has $m$ connected components, it reads
+\[
+  \lvert \sigma_L(\omega) \rvert + \lvert (\eta_L(\omega)+ 1) - m \rvert \leq 2g(F) + \ell - m.
+\]
+Theorem~\ref{thm:murasugi-tristram} is the case $m = 1$, which Kauffman extended to all roots of unity of prime power order.
+In the strong slice case, the surface $F = F_1 \sqcup \dots \sqcup F_{\ell}$ is a disjoint union of $\ell$ surfaces, one per component of $L$, so $m = \ell$ and the inequality becomes a bound on the strong slice genus:
+\[
+    \frac{\lvert \sigma_L(\omega) \rvert + \lvert (\eta_L(\omega)+ 1) - \ell \rvert}{2} \leq \sgen{L}.
+\]
+In particular, if $L$ is strongly slice, then $\sigma_L(\omega) = 0$ and $\eta_L(\omega) = \ell - 1$.
+See \cite[Theorem~3]{conway2019signature} for a version valid for locally flat surfaces and for all $\omega$ outside the set of \emph{Knotennullstellen}, and \cite[Theorem~2.1]{florensgilmer2003links} for the connected case.
+\end{remark}
+
+
+
+\paragraph{Lower bound specific to \texorpdfstring{$\unk{L}$}{u(L)}.}
+The Levine--Tristram signature for links provides a lower bound directly on $\unk{L}$ without factoring through $\gen{L}$.
+It rests on a lemma of Nagel and Owens \cite[Lemma 2.1]{nagelowens2015unlinking}, which describes how the signature and nullity behave when a single crossing is changed, extending the results of Cochran and Lickorish \cite[Proposition 2.1]{cochranlickorish1986unknotting} and Stoimenow \cite[Theorem 5.1]{stoimenow2004polynomial} for knots to the multi-component case.
+Conway \cite[Proof of Proposition 3]{conway2019signature} noted that this lemma and its proof hold not only for $\omega = -1$, as Nagel and Owens stated, but for any $\omega \in \S^1_{\ast} = \S^1 \smallsetminus \{1\}$, and deduced the following bound.
+
+\begin{theorem}[{\cite[Theorem 1]{conway2019signature}}]
+\label{thm:levine-tristram-unknotting-links}
+Let $L$ be an oriented $\ell$-component link and let $\omega \in \S^1_{\ast}$. Then
+\[
+  \frac{\lvert \sigma_L(\omega) \rvert + \lvert \eta_L(\omega) - \ell + 1 \rvert}{2} \leq \unk{L}.
+  \footnote{%
+  The statement as printed in \cite[Theorem 1]{conway2019signature} reads $\abs{\sigma_L(\omega)} + \abs{\eta_L(\omega) + \ell - 1} \le 2\unk{L}$; this is a misprint.
+  Indeed, for the $\ell$-component unlink $U_\ell$ one has $\unk{U_\ell} = 0$, $\sigma_{U_\ell}(\omega) = 0$, and $\eta_{U_\ell}(\omega) = \ell - 1$, so the printed inequality would give $|2\ell - 2| \le 0$, which is false for $\ell \ge 2$.
+  The term $-\ell+1$ is moreover the one consistent with the Murasugi--Tristram inequality \cite[Theorem~3]{conway2019signature}, whose nullity term is $\abs{\eta_L(\omega) - m + 1}$ with $m$ the number of components of the bounding surface.}
+\]
+\end{theorem}
+
+
+\subsubsection{Knot Floer homology}
+\label{subsubs:floer-homology}
+
+Knot Floer homology was first introduced independently by Ozsv\'ath and Szab\'o~\cite{ozsvath2004knotfloer} and Rasmussen~\cite{rasmussen2003floerhomologyknotcomplements}.
+They defined a concordance invariant $\tau$; see~\cite{ozsvath2003fourball}.
+
+\begin{theorem}[{\cite[Corollary 1.3]{ozsvath2003fourball}}]
+\label{thm:tau-bound}
+The $\tau$-invariant satisfies
+\[
+\abs{\tau(K)} \leq \gen{K}.
+\]
+\end{theorem}
+
+Ozsv{\'a}th and Szab{\'o}~\cite[Definition~9.1]{ozsvath2011rationalsurgery} introduced a refinement $\nu$ of $\tau$, which satisfies $\nu(K) \in \{\tau(K), \tau(K)+1\}$ and also bounds the slice genus from below.
+
+\begin{proposition}[{\cite[Proposition 2.3 and Proposition 2.4]{hom2016nuplus}}]
+\label{prop:nu-bound}
+For a knot $K$,
+\[
+  \nu(K) \leq \gen{K}.
+\]
+\end{proposition}
+
+Both $\tau$ and $\nu$ can be computed for knots via the \texttt{knot\_floer\_homology} module of \cite{culler2024snappy}.
+
+\paragraph{An extension of \texorpdfstring{$\tau$}{tau} to links.}
+Cavallo~\cite{cavallo2018concordancetau} introduced a version of $\tau$ for links via link grid homology, and is a strong concordance invariant that yields a lower bound on the weak slice genus of a link.
+However, as of now, there is no publicly available implementation that computes $\tau$ for links.
+
+\begin{theorem}[{\cite[Proposition 1.4]{cavallo2018concordancetau}}]
+\label{thm:tau-links}
+For an $\ell$-component link $L$,
+\[
+\abs{\tau(L)}  +1 - \ell \leq \gen{L}.
+\]
+\end{theorem}
+
+
+\subsubsection{Khovanov homology}
+\label{subsubs:khovanov-hom}
+
+Khovanov~\cite{khovanov2000categorification} categorified the Jones polynomial and introduced Khovanov homology.
+Building on the work of Lee~\cite{lee2005endomorphism}, Rasmussen~\cite[Definition 3.4]{rasmussen2010slice} introduced a new knot invariant $s$, later called the \emph{Rasmussen $s$-invariant}, that provides a lower bound on the slice genus.
+This invariant was subsequently extended to multi-component links by Beliakova and Wehrli~\cite[Section 7.1]{beliakova2008categorification}.
+
+\begin{theorem}[Rasmussen's $s$-invariant lower bound {\cite[Theorem 1]{rasmussen2010slice}\cite[Equation (4.1)]{cavallo2015links}}]
+\label{thm:rasmussen-lower-bound}
+For an $\ell$-component link $L$, we have
+\[
+\frac{\abs{s(L)} + 1 - \ell}{2} \leq \gen{L}.
+\]
+\end{theorem}
+
+One of the properties proved for the link version is of particular interest to us.\footnote{Beliakova and Wehrli~\cite[equation~(7.1)]{beliakova2008categorification} only assume that each component of $F$ intersects $L_1$, but the cobordism from a 2-component to a 1-component unlink consisting of a disc and a product cylinder provides a counterexample. However, their proof works if we assume that each component of $F$ also intersects $L_2$.}
+
+\begin{lemma}[{\cite[equation~(7.1)]{beliakova2008categorification}}]
+    \label{lem:cobordims_bound_s}
+    Let $F$ be a smooth oriented cobordism from $L_1$ to $L_2$ such that every connected component of $F$ intersects both $L_1$ and $L_2$.
+    Then
+    \[
+        \abs{s(L_1) - s(L_2)} \leq -\chi(F).
+    \]
+\end{lemma}
+
+Applying this cobordism estimate to the case of a strong cobordism, we can produce a lower bound for the strong slice genus of a link.
+
+\begin{corollary}[Strong slice genus bound]
+\label{cor:strong-slice-rasmussen}
+Let $L$ be an $\ell$-component, algebraically split link.
+Then
+\[
+    \frac{\abs{s(L) + \ell - 1}}{2} \leq \sgen{L}.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $F = \bigsqcup_{i=1}^{\ell} F_i$ be a minimal genus strong cobordism between $L$ and $U$, the $\ell$-component unlink.
+Then $\sum_i g(F_i) = \sgen{L}$.
+Assume that $\partial F_i = -K_i \sqcup U_i$, where $U_i$ is the $i$-th component of $U$.
+As $F$ has $\ell$ connected components and $2\ell$ boundary circles, by equation~\eqref{eq:genus-bound-surface}, we get that its Euler characteristic is
+\[
+\chi(F) = \sum_{i=1}^{\ell} \chi(F_i) = \sum_{i=1}^{\ell} (2 -2g(F_i) - \abs{\partial F_i}) =  2\ell - 2\sgen{L} - 2\ell = -2\sgen{L}.
+\]
+Since every component of $F$ intersects $L$ and $U$, Lemma~\ref{lem:cobordims_bound_s} applies.
+As $s(U) = 1 - \ell$, we get
+\[
+    \abs{s(L) + \ell - 1} \leq - \chi(F) = 2 \sgen{L},
+\]
+which concludes the proof.
+\end{proof}
+
+
+\paragraph{On the computability of the Rasmussen $s$-invariant.}
+Several pieces of software were created to compute the $s$-invariant for knots.
+In our codebase, we integrated the implementation by Sch{\"u}tz~\cite{schuetz2025knotjob}, which, to our knowledge, is the only one able to compute the $s$-invariant for links.
+Details on the algorithm used for knots can be found in Sch{\"u}tz~\cite{schuetz2021algorithm, schuetz2021errataalgorithm}, and for links in \cite{schuetz2025links}.
+
+
+\subsubsection{Slice-torus link invariants}
+\label{subsubs:slice-torus-invariants}
+
+Livingston~\cite{livingston2004computations} defined a class of knot invariants that Lewark~\cite{lewark2014spectral} later called \emph{slice-torus invariants}, and he observed that they could be generalised from taking values in even integers to reals.
+They were extended to links by Cavallo and Collari~\cite{cavallocollari2020links}, and they proved several results concerning weak and strong sliceness.
+What follows is a short survey of these results and the bounds they yield on the weak and strong slice genera of a link.
+
+\begin{example}[Known slice-torus link invariants {\cite[Examples 2.3--2.4]{cavallocollari2020links}}]
+\label{ex:slice-torus-invariants}
+The following are slice-torus link invariants for an $\ell$-component link $L$:
+\begin{enumerate}
+    \item the Ozsv\'ath--Szab\'o $\tau$-invariant for links (Section~\ref{subsubs:floer-homology}): $\nu_{\tau}(L) := \tau(L)$;
+    \item the Rasmussen $s$-invariant for links (Section~\ref{subsubs:khovanov-hom}): $\nu_s(L) := \tfrac{s(L) + \ell - 1}{2}$.
+\end{enumerate}
+\end{example}
+
+The following result generalises what we already stated for $s$ and $\tau$ in this framework.
+
+\begin{theorem}[Slice-torus bound on the weak slice genus {\cite[Proposition~1.2]{cavallocollari2020links}}]
+\label{thm:slice-torus-bound}
+If $\nu$ is a slice-torus link invariant and $L$ is an $\ell$-component link, then:
+\[
+-\gen{L} \leq \nu(L) \leq \gen{L} + \ell - 1.
+\]
+Furthermore, if $L$ is \emph{strongly slice}, then $\nu(L) = 0$.
+\end{theorem}
+
+We state the bound on the slice genus that we obtain from the above theorem.
+Since the slice genus is invariant under mirroring and orientation reversal, we can also consider the values we obtain from the slice-torus invariant applied to $-\mir{L}$.
+
+\begin{corollary}[Lower bound on the weak slice genus]
+\label{cor:lower-bound-nu}
+For any slice-torus link invariant $\nu$ and $\ell$-component link $L$,
+\[
+\gen{L} \geq \max\left\{ -\nu(L), \,\, \nu(L) - \ell + 1, \,\, -\nu(-\mir{L}), \,\, \nu(-\mir{L}) - \ell + 1 \right\}.
+\]
+\end{corollary}
+
+Theorem~\ref{thm:slice-torus-bound} follows from the following cobordism bound.
+
+\begin{theorem}[Cobordism bound {\cite[Proposition~2.11]{cavallocollari2020links}}]
+\label{thm:cobordism-bound}
+Let $\nu$ be a slice-torus link invariant. If $\Sigma \subset \S^3 \times [0,1]$ is a cobordism from $L_0$ to $L_1$ with $n$ connected components, each intersecting both $L_0$ and $L_1$, then
+\[
+\nu(L_1) - g(\Sigma) - \ell_1 + n \leq \nu(L_0) \leq \nu(L_1) + g(\Sigma) + \ell_0 - n,
+\]
+where $\ell_i$ denotes the number of components of $L_i$.
+\end{theorem}
+
+Indeed, by taking a slice surface for a link $L$ (i.e., a cobordism between $L$ and the unknot), one obtains the inequalities of Theorem~\ref{thm:slice-torus-bound}.
+Moreover, we can get a better bound on the strong slice genus by taking a minimal genus strong slice surface for $L$; i.e., a cobordism between $L$ and the $\ell$-component unlink $U_{\ell}$, and recalling that $g(F) = \sgen{L}$. Various terms cancel, and we obtain the following corollary.
+
+\begin{corollary}
+\label{cor:strong-cobordism-bound}
+Let $L$ be an $\ell$-component algebraically split link.
+Then, for any slice-torus link invariant $\nu$,
+\[
+\abs{\nu(L)} \leq \sgen{L}.
+\]
+Since the strong slice genus is invariant under mirroring and orientation reversal, we obtain
+\[
+\max\{\abs{\nu(L)}, \abs{\nu(-\mir{L})}\} \leq \sgen{L}.
+\]
+\end{corollary}
+
+By Lemma~\ref{lem:lower-bound-strong-genus-link-components}, if we denote by $K_1, \dots, K_{\ell}$ the components of the link $L$, then
+\begin{equation}\label{eqn:strong-genus-bound}
+\max\left\{\abs{\nu(L)}, \abs{\nu(-\mir{L})}, \sum_{i=1}^{\ell} \abs{\nu(K_i)}\right\} \leq \sgen{L}.
+\end{equation}
+Indeed, $\gen{K} = \sgen{K}$ for a knot $K$. By Corollary~\ref{cor:strong-cobordism-bound}, we have $\abs{\nu(K)} \leq \gen{K}$. Together with $\sum_{i = 1}^{\ell} \gen{K_i} \leq \sgen{L}$, we obtain inequality~\eqref{eqn:strong-genus-bound}.
+
+\paragraph{Bounds on the unknotting number.}
+By studying the behaviour of slice-torus invariants under crossing changes, we can also obtain bounds on the unknotting number that do not factor through the slice genus.
+
+The first result gives a lower bound on the unknotting number of a link by studying a splitting sequence.
+Recall that the splitting number of a link, denoted $\widetilde{sp}$ by Cavallo and Collari\footnote{
+    Note that in subsequent work of Collari~\cite{collari2021slicetoruspositive}, the notation is swapped and $\widetilde{sp}$ denotes the \emph{strong splitting number} of a link; that is, only mixed-crossing changes are allowed.
+    We use the notation from \cite{cavallocollari2020links}.
+    },
+is the minimum number of crossing changes needed to change an $\ell$-component link into a disjoint union of $\ell$ knots.
+Clearly, $\widetilde{sp}(L) \leq \unk{L}$ since an unknotting sequence is also a splitting sequence.
+
+\begin{theorem}[{\cite[Theorem 1.5]{cavallocollari2020links}}]
+\label{thm:splitting-number-bound}
+    Suppose that $\nu$ is a slice-torus link invariant and $L$ is a link with components $K_1, \dots , K_{\ell}$.
+    Then
+    \[
+    \abs{\nu(L) - \sum_{i=1}^{\ell} \nu(K_i)} \leq \widetilde{sp}(L) \leq \unk{L}.
+    \]
+\end{theorem}
+
+The above theorem is based on the following result, which describes the effect of a crossing change on a slice-torus link invariant.
+
+\begin{proposition}[Crossing changes and slice-torus link invariants {\cite[Proposition 2.10]{cavallocollari2020links}}]
+\label{prop:crossing-change-slice-torus}
+Let $D_{-}$ be obtained from $D_{+}$ by replacing a positive crossing with a negative one, and let $L_{\pm}$ be the corresponding links.
+Then, for every slice-torus link invariant $\nu$,
+\[
+     \quad 0 \leq \nu\left(L_{+}\right) - \nu\left(L_{-}\right) \leq 1.
+\]
+\end{proposition}
+
+Using Proposition \ref{prop:crossing-change-slice-torus}, we can obtain another bound on the unknotting number of a link.
+
+\begin{corollary}[Bound on the unknotting number]
+\label{cor:unlinking-signed-slice-torus}
+Let $\nu$ be a slice-torus link invariant, and let $L$ be a link.
+If $L$ admits an unknotting sequence consisting of $u_+$ changes of a positive crossing into a negative one and $u_-$ changes of a negative crossing into a positive one, then
+\[
+    \nu(L) \leq u_{+} \qquad\text{and}\qquad -\nu(L) \leq u_{-} .
+\]
+Combining the two inequalities, we get $\abs{\nu(L)} \leq \unk{L}$.
+\end{corollary}
+
+\begin{proof}
+    Consider an unknotting sequence from $L$ with $u_{+}$ positive crossing changes, $u_{-}$ negative ones, and $u_{+} + u_{-} = N = \unk{L}$.
+    We can describe the sequence from $L$ to the unlink $U_{\ell}$ as
+    \begin{center}
+        \begin{tikzcd}
+        L = L^{(0)} \arrow[r, "u_1"] & L^{(1)} \arrow[r, "u_2"] & \cdots \arrow[r, "u_N"] & L^{(N)} = U_{\ell}
+        \end{tikzcd}    
+    \end{center}
+    Let $\delta_j \coloneqq \nu(L^{(j)}) - \nu(L^{(j-1)})$.
+    \begin{itemize}
+        \item If $u_j$ turns a positive crossing into a negative one (i.e., is one of the $u_{+}$), then in the notation of Proposition~\ref{prop:crossing-change-slice-torus}, we have $L^{(j-1)} = L_{+}$ and $L^{(j)} = L_{-}$, so $0 \leq \nu(L^{(j-1)}) - \nu(L^{(j)}) \leq 1$, which gives $-1 \leq \delta_j \leq 0$.
+        \item If $u_j$ turns a negative crossing into a positive one (i.e., is one of the $u_{-}$), then with $L^{(j-1)} = L_{-}$ and $L^{(j)} = L_{+}$, we obtain $0 \leq \nu(L^{(j)}) - \nu(L^{(j-1)}) \leq 1$; that is, $0 \leq \delta_j \leq 1$.
+    \end{itemize}
+    In particular, by summing all $N$ inequalities,
+    \[
+        -u_{+} \leq \sum_{j=1}^{N} \delta_j \leq u_{-}.
+    \]
+    Recall that $\nu(U_{\ell}) = 0$, so 
+    \begin{align*}
+        -\nu(L) & = \nu(U_{\ell}) - \nu(L) = \nu(L^{(N)}) - \nu(L^{(0)}) \\
+        & = \nu(L^{(N)}) - \nu(L^{(N-1)}) + \nu(L^{(N-1)}) - \, \ldots \,  -\nu(L^{(1)})  + \nu(L^{(1)}) - \nu(L^{(0)}) \\
+        & = \sum_{j=1}^{N} \delta_j.
+    \end{align*}
+    Hence,
+    \[
+        -u_{+} \leq -\nu(L) \leq u_{-},
+    \]
+    which yields the two stated inequalities.
+    Finally, since $u_{+} \geq \max\{\nu(L), 0\}$ and $u_{-} \geq \max\{-\nu(L), 0\}$, we get $\unk{L} = u_+ + u_- \geq \abs{\nu(L)}$.
+\end{proof}
+
+
+
+
+\subsubsection{The Fox--Milnor condition}
+\label{subsubs:polynomial}
+
+The Alexander polynomial $\Delta_K(t)$ of a knot $K$ is a classical invariant, introduced by Alexander~\cite{alexander1928polynomial}.
+It is a Laurent polynomial that is well-defined up to a factor $\pm t^m$ for some integer $m$.
+Fox and Milnor proved~\cite{foxmilnor1966cobordism} that this polynomial yields an obstruction to sliceness.
+
+\begin{theorem}[{\cite[Theorem 2]{foxmilnor1966cobordism}}]
+    \label{thm:fox-milnor-condition}
+    If $K$ is a slice knot, then its Alexander polynomial $\Delta_K(t)$ is of the form
+    \[
+        \Delta_K(t) = t^m \cdot p \left( t \right) p \left( \nicefrac{1}{t} \right),
+    \]
+    where $p(t)$ is a polynomial with integral coefficients and $m$ is an integer.
+\end{theorem}
+
+The determinant of a knot agrees with $\abs{ \Delta_K(-1) }$. Hence, we obtain the following corollary, which provides a simpler obstruction to sliceness.
+
+\begin{corollary}
+\label{cor:determinant-square}
+    If a knot $K$ is slice, then its determinant is a perfect square.
+\end{corollary}
+
+
+\subsection{Special families}
+\label{subs:special-families}
+
+For certain special families of links, we can give stronger bounds.
+What follows is a short survey on some of these, namely: positive and negative links, torus links, alternating links, and pseudo-thin links.
+
+\subsubsection{Positive and negative links}
+\label{sec:pos_links_slice}
+
+In this section, we study positive and negative links, whose four-genera can be computed exactly and directly from a diagram.
+Recall that an oriented link is \emph{positive} if it admits a diagram where all crossings are positive, and \emph{negative} if it admits a diagram where all crossings are negative.
+
+The positive case was settled in stages.
+Nakamura~\cite[Theorem~1.1]{nakamura2000positive} proved that for a non-split positive link, the slice genus, the Seifert genus, and the genus of the surface produced by Seifert's algorithm all agree, so $\gen{L}$ can be read off from any positive diagram.
+For knots, the same result was later reproved by Rasmussen~\cite[Theorem~4]{rasmussen2010slice}, using a purely combinatorial argument in Khovanov homology, which ties both genera to the $s$-invariant. The resulting diagrammatic formula for $s$ was then extended to positive links by Cavallo~\cite[Proposition~3.3]{cavallo2015links}.
+All of these are instances of a single statement about slice-torus link invariants, due to Cavallo and Collari, which is the form we use.
+
+\begin{theorem}[Positive links and slice-torus invariants {\cite[Theorem~1.3]{cavallocollari2020links}}]
+\label{thm:positive-links-genus}
+Let $L$ be an $\ell$-component positive link with $\ell_s$ split components and positive diagram $D$ that has $c(D)$ crossings and $O(D)$ Seifert circles. Then, for any slice-torus link invariant $\nu$,
+\begin{equation*}
+    \label{eq:slice_torus_positive}
+    \nu(L) = \genSeif{L} + \ell - \ell_s = \frac{c(D) - O(D) + \ell}{2}.
+\end{equation*}
+If $L$ is also non-split, then
+\begin{equation}
+    \label{eq:slice_torus_positive_genus}
+    \nu(L) = \gen{L} + \ell - 1,
+\end{equation}
+and consequently $\gen{L} = \genSeif{L}$.
+\end{theorem}
+
+The negative case follows by mirroring.
+If $D$ is a negative diagram of $L$, then the mirror image $\mir{D}$ is a positive diagram of $\mir{L}$ with the same numbers of crossings and Seifert circles.
+Since the four-genus is invariant under mirroring, one obtains for a non-split negative diagram $D$ of an $\ell$-component link $L$ that
+\[
+\gen{L} = \genSeif{L} = \frac{c(D) - O(D) + 2 - \ell}{2}.
+\]
+
+\paragraph{Unknotting number of positive links.}
+While no formula is known for arbitrary positive links, the following results help us to compute some unknotting numbers.
+We say that a link is \emph{simply-linked} if it admits a diagram where the crossings between any two fixed components have the same sign.
+Clearly, positive links are simply-linked.
+
+\begin{theorem}[Unknotting number of simply-linked links {\cite[Proposition~4.1 and Theorem~1.9]{collari2021slicetoruspositive}}]
+    \label{thm:unknotting-simply-linked-links}
+    If $L = K_1 \cup \dots \cup K_{\ell}$ is a simply-linked link, then
+    \[
+    \abslk{L} = \unk{L} - \sum_{i=1}^{\ell} \unk{K_i},
+    \]
+where $\abslk{L}$ is the \emph{absolute linking number} of $L$; i.e., the sum of the absolute values of $\lk{K_i, K_j}$ for all $i < j$.
+For positive links, we have $\abslk{L} = \lk{L}$.
+\end{theorem}
+
+Therefore, we can quickly compute the unknotting numbers of several positive links with up to 11 crossings by knowing the unknotting numbers of positive knots with up to 9 crossings and identifying the link components using topological invariants.
+
+
+\subsubsection{Torus links}
+\label{subsubs:torus}
+
+Recall that the torus link $\torus{a,b}$ with $\gcd(a,b) = \ell$ is an $\ell$-component link lying on a standard torus in $\S^3$, wrapping $a$ times around the meridian and $b$ times around the longitude. When $\gcd(a,b) = 1$, $\torus{a,b}$ is a knot.
+
+\begin{theorem}[Milnor conjecture]
+\label{thm:milnor}
+For $a$, $b \in \mathbb{Z}_+$ and $\gcd(a,b) = 1$,
+\[
+\gen{\torus{a,b}} = \genSeif{\torus{a,b}} = \unk{\torus{a,b}} = \frac{(a-1)(b-1)}{2}.
+\]
+\end{theorem}
+
+This was originally proved using gauge theory by Kronheimer and Mrowka~\cite{kronheimermrowka1993gauge,kronheimermrowka1995embedded}.
+Subsequently, Ozsv\'ath and Szab\'o~\cite[Corollary 1.7]{ozsvath2003fourball} reproved it using Heegaard Floer homology by showing that $\tau(\torus{a,b}) = (a-1)(b-1)/2$. Rasmussen~\cite[Corollary 1]{rasmussen2010slice} gave a purely combinatorial proof using the $s$-invariant in Khovanov homology.
+The unknotting number, the four-ball genus, and the Seifert genus of torus links are also known.
+
+\begin{theorem}[Unknotting number of positive torus links {\cite[Example 4.1]{kawamura2002unknotting}}]
+\label{thm:torus-link-unknotting}
+Let $\torus{a,b}$ be a torus link with $a$, $b \in \mathbb{Z}_+$ and all components oriented coherently.
+Let $\ell = \gcd(a,b)$.
+Then
+    \[
+    \unk{\torus{a,b}} = \frac{(a-1)(b-1) + \ell - 1}{2}.
+    \]
+\end{theorem}
+
+
+\subsubsection{Alternating links}
+\label{subsubs:alternating}
+
+For alternating links, the Rasmussen $s$-invariant agrees with the signature up to an overall sign (depending on the sign convention for the signature), which is much faster to compute. On an alternating diagram, it can be read off from the chequerboard surface; see Ozsv\'ath and Szab\'o~\cite[Theorem~3.1]{ozsvath2003alternating}.
+
+\begin{proposition}[{{\cite[Theorem~3]{rasmussen2010slice}} for knots, \cite[Corollary~3.2]{cavallo2015links}} for links]
+\label{prop:alternating_link_s_sign}
+If $L$ is a non-split alternating link, then $\abs{s(L)} = \abs{\sigma(L)}$.
+\end{proposition}
+
+Since $\tau(K) = -\sigma(K)/2$ for alternating knots \cite[Theorem~1.4]{ozsvath2003fourball}, the signature, $s$, and $\tau$ all give the same lower bound. Combining Proposition~\ref{prop:alternating_link_s_sign} with Theorem~\ref{thm:rasmussen-lower-bound}, we recover the classical lower bound
+\begin{equation}
+\label{eq:genus-alternating}
+\gen{L} \geq \frac{\abs{\sigma(L)} + 1 - \ell}{2}
+\end{equation}
+for an alternating link $L$.
+This also holds in the broader class of \emph{quasi-alternating} links \cite[Definition~3.1]{ozsvath2005branched}, by using
+\[
+\tau(L) = \frac{\ell - 1 - \sigma(L)}{2}, \quad \tau(\mir{L}) = \ell - 1 - \tau(L)
+\]
+due to Cavallo~\cite[Corollary~3.7]{cavallo2018concordancetau}.
+
+On the unknotting side, McCoy~\cite[Theorem~1]{mccoy2017alternatingunknottingnumber} proved Kohn's conjecture, which states that an alternating knot satisfies $\unk{K} = 1$ if and only if it has an unknotting crossing in every alternating diagram.
+More recently, the signature was shown to determine $\unk{L}$ for \emph{special} alternating links, which admit an alternating diagram where one of the planar spanning surfaces is a Seifert surface for the link.
+
+\begin{theorem}[{\cite[Theorem~1 and Corollary~2]{mccoy2026specialalternatinglinks}}]
+\label{thm:special-alternating}
+Let $L$ be an oriented non-split special alternating link with $\ell$ components.
+Then $\unk{L} = \frac{\abs{\sigma(L)}+\ell-1}{2}$ if and only if $L$ can be unlinked by that many crossing changes in any alternating or minimal diagram. In particular, if $K$ is a special alternating knot, then $\unk{K} = \abs{\sigma(K)}/2$ if and only if $K$ can be unknotted by $\abs{\sigma(K)}/2$ crossing changes in any alternating or minimal diagram.
+\end{theorem}
+
+
+\subsubsection{Pseudo-thin links}
+\label{subsubs:pseudo-thin-links}
+
+Pseudo-thin links form a class for which the Rasmussen $s$-invariant and related bounds can be computed more explicitly.
+This class includes all alternating links (see Ozsv\'ath and Szab\'o~\cite[Lemma~3.2]{ozsvath2005branched}), quasi-alternating links (see Cavallo~\cite[Proposition~3.7]{cavallo2015links}), and positive and negative links (see Cavallo~\cite[after Proposition~3.7]{cavallo2015links}), allowing us to apply the following result to all these classes of links.
+
+\begin{theorem}[Strong slice genus of pseudo-thin links {\cite[Theorem~5.4]{cavallo2015links}}]
+\label{thm:strong-genus-pseudo-thin}
+Let $L = K_1 \cup \cdots \cup K_{\ell}$ be an $\ell$-component non-split pseudo-thin link which is also algebraically split (i.e., $\lk{K_i, K_j} = 0$ for all $i \neq j$). Then
+\[
+\frac{|s(L)| + \ell - 1}{2} \leq \sgen{L}.
+\]
+\end{theorem}
+
+Moreover, $|s(L)| = |\sigma(L)|$ for an alternating link $L$ by Proposition~\ref{prop:alternating_link_s_sign}. Hence, we can compute the signature instead of the Rasmussen $s$-invariant for them, which is computationally cheaper.
+
+
+\subsection{Computational considerations}
+\label{subs:bounds-computational-sublinks}
+
+Some of the results presented above (Proposition~\ref{prop:lower-bound-unknotting-link}, Lemma~\ref{lem:lower-bound-strong-genus-link-components}, and Theorem~\ref{thm:unknotting-simply-linked-links}) require knowing the unknotting numbers or the slice genera of the individual link components.
+This makes them somewhat impractical in a general setting.
+Our implementation addresses this issue using two distinct strategies: one general and one specific to the dataset we investigated.
+
+For the general case, we estimate the required invariants of the components using the other bounds presented in this section. 
+Given a link $L = K_1 \cup \dots \cup K_{\ell}$, we first compute the bounds for each component $K_i$ and then use these estimates in the inequalities for links obtained from the results mentioned above.
+
+For our specific dataset, which considers links with up to 11 crossings, we can often identify the exact link components by querying a comprehensive table of knots with up to ten crossings.
+The table collects all prime knots with up to ten crossings, their mirror images, and all the possible connected sums that stay within this crossing limit.
+Completeness follows from the classification of knot diagrams through ten crossings by Cantarella, Chapman, and Mastin~\cite{Cantarella}. 
+In this range, every composite knot admitting an $n$-crossing diagram has prime summands whose crossing numbers total at most $n$. Hence, the table includes every possible knot type.
+For each entry of the table, we store its PD code, its crossing signs, and a vector of pre-computed invariants: Seifert genus, $\tau$, total rank of the hat version of knot Floer homology, determinant, Alexander polynomial, $\sigma$, and Jones polynomial.
+Given a diagram for a component $K_i$ of our link $L$, the identification proceeds as follows:
+\begin{itemize}
+    \item We simplify the diagram of $K_i$. 
+    If it simplifies to ten crossings or fewer, we proceed. Otherwise, we attempt identification through visible connected summands, each within the table’s crossing limit.
+    \item We compute the invariant vector for $K_i$ and check how many table entries match it.
+    \item If the invariant vector matches a single entry, the knot is uniquely identified. If the remaining candidates differ only by mirroring, it is identified up to mirroring. Otherwise, we retain all matching candidates. For each invariant, we use the minimum of their lower bounds and the maximum of their upper bounds, provided the corresponding bounds are available for every candidate.
+    \item For prime candidates, we retrieve the available lower and upper bounds on the unknotting number and slice genus from our database. For composite candidates, we obtain upper bounds by summing the corresponding upper bounds of their prime summands, using subadditivity. After combining candidates as above, we combine these bounds with the independently computed bounds for $K_i$ and apply the relevant link inequalities.
+\end{itemize}

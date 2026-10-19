@@ -1,0 +1,113 @@
+%======================================================================
+\section{Dimensions three, five and seven}\label{sec:small}
+%======================================================================
+
+For $n=5,7$ the degree bound of Theorem~\ref{thm:count} does not close (Remark~\ref{rem:numbers}). This is not a
+defect of the general argument; these two dimensions are treated with the published classifications and
+finite certificates. For $n=3$ the statement is false (Proposition~\ref{prop:nthree}). Nothing in this section is
+formalized.
+
+\begin{lemma}[permutation system]\label{lem:permsys}
+Let $S$ be a quadratic APN function of $F$ and, for $a\ne0$, let $\nu_a\ne0$ span the orthogonal
+complement (for the standard inner product on $\F_2^n$, with $F$ identified with $\F_2^n$ through a fixed basis) of the image of $B_S(a,\cdot)$. For a linear
+map $L$, $S+L$ is a permutation iff $\langle\nu_a,S(a)+S(0)+La\rangle=1$ for all $a\ne0$. An EA class of
+quadratic APN functions containing $S$ contains a permutation iff this binary linear system in the $n^2$
+entries of $L$ is consistent.
+\end{lemma}
+\begin{proof}
+$(S+L)(x+a)+(S+L)(x)=B_S(a,x)+S(a)+S(0)+La$, and the image of $B_S(a,\cdot)$ is a hyperplane; so $S+L$ is
+injective iff $S(a)+S(0)+La$ lies outside that hyperplane for every $a\ne0$. If $g=A_1\circ S\circ A_2+L_3$
+with $A_1(y)=My+c$ and $A_1,A_2$ affine bijections, then $g$ is a bijection iff
+$z\mapsto S(z)+M^{-1}L_3(A_2^{-1}z)$ is, and the latter is $S$ plus an affine map; constants do not affect
+bijectivity.
+\end{proof}
+
+\begin{lemma}[transport of $s$ along EA-equivalence]\label{lem:transport}
+Let $S,Q$ be quadratic and EA-equivalent, $Q=C\circ S\circ B+L+\gamma$ with $B(x)=B_0x+\beta$, $C(y)=C_0y+\gamma'$,
+$B_0,C_0$ invertible $\F_2$-linear, $L$ linear and $\beta,\gamma,\gamma'\in F$. If $A$ is invertible, then
+$s(Q\circ B_0^{-1}A)=s(S\circ A)$.
+\end{lemma}
+\begin{proof}
+With $A'=B_0^{-1}A$: $(Q\circ A')(x)=C_0\bigl((S\circ A)(x+A^{-1}\beta)\bigr)+(\text{affine in }x)$. The matrix $N$ of a
+quadratic map depends only on its reduced coefficients of weight two, so added affine terms do not change $N$, hence
+not $W,U,s$. The translation $x\mapsto x+A^{-1}\beta$ does not change $N$ (Proposition~\ref{prop:L1Np}),
+and the output map $C_0$ does not change $s$ (Proposition~\ref{prop:L1relabel}).
+Invariance of $\eta$ under added linear terms is \emph{not} claimed (Remark~\ref{rem:L1scope}), and is not needed:
+we only transport inputs with $s=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:57}
+For $n\in\{5,7\}$ the Main Theorem holds: every quadratic APN permutation $Q$ of $\F_{2^n}$ has invertible
+$\F_2$-linear $L,A$ with $L\circ Q\circ A$ optimal. For $n=7$, among the $488$ EA classes of quadratic APN functions exactly three contain a permutation (classes
+$0,1,2$ of the tabulation described below); each of the other $485$ has an explicit XOR inconsistency certificate
+of $7$ to $25$ rows.
+\end{theorem}
+
+\begin{proposition}[input witnesses]\label{prop:small}
+For every quadratic APN permutation $Q$ of $\F_{2^5}$ or $\F_{2^7}$ there is an invertible $\F_2$-linear $A$ with
+$s(Q\circ A)=0$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:57} and Proposition~\ref{prop:small}]
+\emph{$n=5$.} By Brinkmann--Leander~\cite[Theorem~6 and \S5]{BrinkmannLeander} every APN function of $\F_{2^5}$ is CCZ-equivalent to a
+power function, and by Yoshiara~\cite[Theorem~2]{Yoshiara16} a quadratic APN function is CCZ-equivalent to a
+power APN function iff it is EA-equivalent to a Gold function. So every quadratic APN permutation $Q$ of $\F_{2^5}$
+is EA-equivalent to $x^{2^k+1}$ for some $k$ with $\gcd(k,5)=1$; up to the linear equivalence
+$x^{2^{n-k}+1}=(x^{2^k+1})^{2^{n-k}}$ we may take $k\in\{1,2\}$. For $f=x^3$ and $f=x^5$ explicit invertible $A$ with
+$(d,s,\eta)=(1,0,1)$ for $f\circ A$ are listed in Supplement~S3 and were verified by direct interpolation of
+$f\circ A$. Lemma~\ref{lem:transport} gives an
+invertible input with $s=0$ for $Q$.
+
+\emph{$n=7$.} The list of Kalgin and Idrisova is complete up to CCZ-equivalence~\cite[\S5]{KI}; we use it as tabulated
+in the sboxU library~\cite{sboxU} at commit \texttt{826c4292}; the extracted table and its SHA-256 digest are
+part of the supplementary material (Supplement~S3). By Yoshiara~\cite[Theorem~1]{Yoshiara12} CCZ- and EA-equivalence coincide for quadratic APN
+functions, so the $488$ tabulated functions represent all EA classes. For each class the system of
+Lemma~\ref{lem:permsys} was solved: it is consistent for exactly the classes $0,1,2$ (whose tabulated
+representatives are themselves permutations), and for each of the other $485$ an explicit subset of $7$ to $25$
+equations sums to $0=1$. Consistency was decided by Gaussian elimination over $\F_2$ and, in an independent computation,
+with the \texttt{IsConsistent} routine of Magma~\cite{Magma} (version V2.29-7, September 2026); the $485$ certificates were re-verified by independently written code
+that rebuilds each equation from the table (Supplement~S3). For each of the classes $0,1,2$ an invertible $A$ with $(d,s,\eta)=(1,0,1)$ for $S\circ A$, $S$ the tabulated
+representative, was found and verified by direct interpolation (Supplement~S3). The table is read as a map on
+$\F_{2^7}=\F_2[x]/(x^7+x+1)$ in the polynomial basis; another identification changes the map only by linear
+equivalence, along which Lemma~\ref{lem:transport} transports an invertible input with $s=0$ (the input is changed
+together with the map). Lemma~\ref{lem:transport} again transports the input
+to every $Q$ in these classes.
+
+In both dimensions Theorem~\ref{thm:twoinv}(iii) then gives an optimal representative.
+\end{proof}
+
+\begin{remark}[what this rests on]\label{rem:small}
+The proof for $n=7$ does not identify the classes $0,1,2$ with Gold classes; the witnesses are computed on the
+tabulated representatives themselves. The count ``exactly three of the $488$ classes contain a permutation'' is our
+computation and is not taken from~\cite{KI}. The proof rests on: Brinkmann--Leander and
+Yoshiara~2016 ($n=5$); Kalgin--Idrisova and Yoshiara~2012 ($n=7$), together with the fidelity of the sboxU
+tabulation of the Kalgin--Idrisova list; the $485$ XOR certificates; and the five input witnesses ($x^3,x^5$ at
+$n=5$; classes $0,1,2$ at $n=7$). The classifications are cited, not re-proved, and are not formalized.
+
+The dependence on one tabulation is removed by a second computation. The classification~\cite{BLLPR26}, obtained with
+a different algorithm, lists $2$ EA classes of quadratic APN functions at $n=5$ and $488$ at $n=7$. With independently
+written code (standard library only, no code shared with the computation above; Supplement~S3) we solved the system
+of Lemma~\ref{lem:permsys} for each of its representatives: both classes at $n=5$ and exactly $3$ of the $488$ at
+$n=7$ contain a permutation. For each of these $5$ classes an input $A$ with $s=0$ was found, an optimal
+$L\circ Q\circ A'$ was built by Theorem~\ref{thm:twoinv}(iii), and optimality was checked directly (bijective, APN,
+derivative without zero, all nonempty fibres of size two). So Theorem~\ref{thm:57} holds with either tabulation as
+input.
+\end{remark}
+
+\begin{proposition}[$n=3$]\label{prop:nthree}
+No quadratic APN permutation $P$ of $\F_8$ has a reduced representative whose formal derivative is free of zeros on
+$\F_8$. Hence the Main Theorem and Corollary~\ref{cor:bs} fail for $n=3$, and the Reduced Critical-Point Conjecture
+holds for quadratic APN permutations of $\F_8$.
+\end{proposition}
+\begin{proof}
+The reduced exponents of a quadratic map of $\F_8$ lie in $\{0,1,2,4,3,5,6\}$, so there are $8^7$ quadratic maps, and
+$\red(P)'=c_1+c_3X^2+c_5X^4$. Exactly $10752$ of them are APN permutations, and none of these has $\red(P)'$ free of
+zeros. This was checked by exhaustive enumeration in two independent implementations, a standard-library Python
+program and a Magma program with its own field and polynomial arithmetic; both give the same counts (the Magma
+program fixes the constant term, which affects neither bijectivity, nor the APN property, nor $\red(P)'$, and
+multiplies by $8$; Supplement~S3).
+\end{proof}
+The same exhaustive conclusion, for all permutations of $\F_8$, was reported earlier by Stone~\cite{Stone-cx}; our two
+enumerations are an independent re-verification, included to make the boundary case explicit and reproducible within
+the verification package of this paper. The exclusion of $n=3$ is therefore not an artefact of the method; Lemma~\ref{lem:trace4} also fails for $n=3$.
+

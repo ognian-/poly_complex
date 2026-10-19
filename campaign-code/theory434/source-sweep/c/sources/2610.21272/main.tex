@@ -1,0 +1,1545 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!55!black]{hyperref}
+
+\setlength{\parskip}{0.25em}
+\linespread{1.06}
+\setcounter{tocdepth}{1}
+\renewcommand{\S}{\ensuremath{\mathsection}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cTor}{\mathcal{T}\!or}
+\newcommand{\cExt}{\mathcal{E}\!xt}
+\newcommand{\cEnd}{\mathcal{E}\!nd}
+\newcommand{\Hilb}{X^{[2d]}}
+\newcommand{\SD}{\mathrm{SD}_{v,w}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Sym}{Sym}
+
+\begin{document}
+
+\title[A refinement of strange duality on K3 surfaces]{A refinement of the strange duality conjecture\\ on K3 surfaces}
+
+\author{Shizhuo Zhang}
+\address{School of Mathematics, Sun Yat-sen University, Guangzhou 510275, P. R. China}
+\email{zhangshzh28@mail.sysu.edu.cn}
+
+\author{Yu Zhao}
+\address{School of Mathematics and Statistics, Beijing Institute of Technology, Beijing 100081, P. R. China}
+\email{zy199402@live.com}
+
+\date{October 12, 2026}
+
+\subjclass[2020]{Primary 14J28; Secondary 14D20, 14J60}
+\keywords{K3 surface, strange duality, theta line bundle, Picard rank one, Mukai reflection}
+
+\begin{abstract}
+Let $v,w$ be primitive Mukai vectors of positive rank on a polarized K3 surface with $\chi(v\otimes w)=0$. Marian and Oprea conjectured that the strange duality map $H^0(M(v),\Theta_w)^\vee\to H^0(M(w),\Theta_v)$ is either zero or an isomorphism. We give three families of counterexamples to this conjecture. In each of them the map is nonzero but fails to be an isomorphism: in the first (a quartic surface) it is not surjective; in the second (Picard rank one, including very general polarized K3 surfaces) the source has strictly larger dimension than the target; and in the third (an elliptic surface) source and target both have dimension six, yet the map has rank five. The three examples share a common mechanism: one of the moduli spaces carries an effective divisor of square $-2$ on which a theta line bundle has negative degree, so that this theta line bundle is not nef and has nonvanishing higher cohomology, and the theta sections produced by the strange duality map vanish to excess order along this divisor. We therefore propose a refined conjecture, in which both theta line bundles are assumed to be big and nef, for instance ample.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+%==================================================================
+%==================================================================
+\section{Introduction}\label{sec:intro}
+%==================================================================
+
+\subsection{The strange duality conjecture}
+
+Strange duality predicts that spaces of generalized theta functions attached to two different moduli problems are naturally dual. For curves this is Beauville's rank--level duality \cite{Bea95}, proved by Belkale \cite{Bel08} and by Marian and Oprea \cite{MO07}. Marian and Oprea proposed a version for moduli of sheaves on K3 surfaces \cite{MO08}, which we now recall.
+
+Let $(X,H)$ be a polarized K3 surface and let $v,w$ be Mukai vectors with $\chi(v\otimes w)=0$. Write $M_H(v)$ and $M_H(w)$ for the moduli spaces of $H$-Gieseker semistable sheaves, and assume that they consist of stable sheaves. Each moduli space carries a theta line bundle determined by the other vector, $\Theta_w$ on $M_H(v)$ and $\Theta_v$ on $M_H(w)$, and the locus of pairs $(E,F)$ with $H^0(X,E\otimes F)\ne0$ is the zero locus of a canonical section
+\[
+  \vartheta_{v,w}\in H^0\bigl(M_H(v),\Theta_w\bigr)\otimes H^0\bigl(M_H(w),\Theta_v\bigr)
+\]
+(Section~\ref{subsec:theta}). Viewed as a linear map, $\vartheta_{v,w}$ is the \emph{strange duality map}
+\[
+  \SD\colon H^0\bigl(M_H(v),\Theta_w\bigr)^\vee\longrightarrow H^0\bigl(M_H(w),\Theta_v\bigr).
+\]
+Following \cite[\S4.1]{MO08}, a Mukai vector is called \emph{positive} if either its rank is positive, or its rank is zero, its first Chern class is effective, and its square is different from $0$ and $4$.
+
+\begin{conjecture}[{Marian--Oprea \cite[\S4.1, Conjecture~2]{MO08}}]\label{conj:MO}
+Let $X$ be a projective K3 surface with a generic polarization $H$, and let $v,w$ be primitive positive Mukai vectors such that
+\[
+  \chi(v\otimes w)=0\qquad\text{and}\qquad c_1(v\otimes w)\cdot H>0 .
+\]
+Then the strange duality map $\SD\colon H^0(M_H(v),\Theta_w)^\vee\to H^0(M_H(w),\Theta_v)$ is either an isomorphism or zero.
+\end{conjecture}
+
+The conjecture is supported by a striking numerical coincidence: when both moduli spaces are holomorphic symplectic of dimensions $2n_v$ and $2n_w$, the two theta line bundles have the same Euler characteristic $\binom{n_v+n_w}{n_v}$. Marian and Oprea proved it for generic K3 surfaces under additional numerical hypotheses \cite{MO13}. The conjecture itself imposes no vanishing or positivity condition on the theta line bundles.
+
+We give three counterexamples to Conjecture~\ref{conj:MO} as stated, identify the common mechanism behind them, and propose a refined conjecture, Conjecture~\ref{conj:refined-intro}.
+
+\subsection{Three counterexamples}
+
+We show that Conjecture~\ref{conj:MO} fails, in three different ways. In each of the following examples all hypotheses of the conjecture hold: the vectors are primitive of positive rank, the polarization is generic, $\chi(v\otimes w)=0$ and $c_1(v\otimes w)\cdot H>0$. In each, $\SD$ is nonzero but not an isomorphism.
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xccc>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+theorem & surface & $\dim$ source & $\dim$ target & $\rk\SD$ & failure\\
+\midrule
+\ref{introthm:quartic} & quartic, $\Pic(X)=\Z R\oplus\Z Q$ & $\ge4$ & $5$ & $4$ & not surjective\\
+\ref{introthm:picard-one} & $\Pic(X)=\Z H$, $H^2=2d\ge8$ & $\ge\binom{2d+6+t(d-t)}{d+5}$ & $\binom{3d+5}{2d}$ & $\ne0$ & not injective\\
+\ref{introthm:elliptic} & elliptic, $\NS(X)=U\oplus\langle-8\rangle$ & $6$ & $6$ & $5$ & neither\\
+\bottomrule
+\end{tabularx}
+\medskip
+\caption{The three counterexamples, with $t=\lfloor d/2\rfloor$. For $H^2=8$, the source in Theorem~\ref{introthm:picard-one} has dimension at least $48\,620$ and the target has dimension $24\,310$.}
+\label{tab:counterexamples}
+\end{table}
+
+\begin{theorem}[Theorem~\ref{thm:quartic}]\label{introthm:quartic}
+Let $X$ be a quartic K3 surface with $\Pic(X)=\Z R\oplus\Z Q$, where $R,Q$ are conics with $R\cdot Q=4$. Put $H_0=R+Q$, take the polarization $A=2R+3Q$, and let $v=(2,3R+Q,0)$ and $w=(1,0,0)$. Then $M_A(w)=X$, and
+\[
+  \im\SD=s_R^2\cdot H^0\bigl(X,\cO_X(H_0)\bigr)\subsetneq H^0\bigl(X,\cO_X(3R+Q)\bigr),
+\]
+where $s_R$ is a section defining $R$. The image has dimension $4$ and the target has dimension $5$.
+\end{theorem}
+
+\begin{theorem}[Theorem~\ref{thm:picard-one}]\label{introthm:picard-one}
+Let $(X,H)$ be a polarized K3 surface with $\Pic(X)=\Z H$ and $H^2=2d\ge8$, and let $v=(2,H,-2)$, $w=(d-1,H,-1)$ and $t=\lfloor d/2\rfloor$. Then $\SD\ne0$ and
+\[
+  h^0\bigl(M_H(v),\Theta_w\bigr)\ \ge\ \binom{2d+6+t(d-t)}{d+5}\ >\ \binom{3d+5}{2d}\ =\ h^0\bigl(M_H(w),\Theta_v\bigr).
+\]
+\end{theorem}
+
+In particular, the conjecture fails on very general polarized K3 surfaces of every degree $2d\ge8$.
+
+\begin{theorem}[Theorem~\ref{thm:elliptic}]\label{introthm:elliptic}
+Let $X$ be an elliptic K3 surface with $\NS(X)=\Z f\oplus\Z R\oplus\Z T$, where $f$ is the fibre class and $R,T$ are sections with $R\cdot T=2$. Take $A=R+5f$, $v=(4,4R-2T+8f,-5)$ and $w=(4,2T-4f,-3)$. Both moduli spaces are isomorphic to $X$, and both theta line bundles become $\cO_X(4R+4f)$, which has six sections. If $a_0,a_1$ is a basis of $H^0(X,\cO_X(f))$, then, up to a nonzero scalar,
+\[
+  \vartheta_{v,w}=(s_R^4\boxtimes s_R^4)\,(a_0\boxtimes a_1-a_1\boxtimes a_0)^4,
+\]
+a tensor of rank $5$. Thus $\ker\SD$ and $\coker\SD$ are both one-dimensional.
+\end{theorem}
+
+In each of these examples $\SD$ is nonzero, so the conclusion of Conjecture~\ref{conj:MO} would require it to be an isomorphism, and this fails in three different ways. In Theorem~\ref{introthm:quartic}, $\SD$ is not surjective: its image consists of the sections of $\cO_X(3R+Q)$ vanishing to order at least two along $R$, a hyperplane in the five-dimensional target. In Theorem~\ref{introthm:picard-one}, the source has strictly larger dimension than the target, so $\SD$ is not injective. In Theorem~\ref{introthm:elliptic}, source and target have the same dimension, yet $\SD$ has a one-dimensional kernel and a one-dimensional cokernel; here the failure is invisible to any dimension count.
+
+\subsection{The common mechanism}
+
+The three examples fail for the same reason. In each of them, one of the two moduli spaces $M$ carries an effective divisor $\Delta$ whose class has square $-2$, and a theta line bundle $\Theta$ on $M$ has negative degree on it:
+\[
+  (\Theta,\Delta)=-k<0 .
+\]
+In Theorems~\ref{introthm:quartic} and~\ref{introthm:elliptic}, $\Delta$ is the smooth rational curve $R$ on $M\simeq X$, with $k=2$ and $k=4$ respectively. In Theorem~\ref{introthm:picard-one}, $\Delta$ is the Brill--Noether divisor $\{E:H^0(X,E)\ne0\}$ on $M_H(v)$, the zero locus of the theta section of the spherical object $\cO_X$, and $k=d-2$. Consequently $\Theta$ is not nef, and in the second example not even movable; in each example it also has nonvanishing higher cohomology, so that equal Euler characteristics no longer force equal dimensions of the spaces of sections. More precisely, the theta sections produced by the strange duality map vanish along $\Delta$ to order at least $k$: they lie in $s_\Delta^k\cdot H^0(M,\Theta-k\Delta)$, where $\Theta-k\Delta$ is the reflection of $\Theta$ in $\Delta$, whereas in the first and third examples the complete linear system $|\Theta|$ contains $\Delta$ only with multiplicity $k/2$. This excess vanishing is what makes $\SD$ fail to be an isomorphism; see Section~\ref{subsec:mechanism} and Proposition~\ref{prop:B-factorization}.
+
+\subsection{A refined conjecture}
+
+The mechanism above cannot occur when the theta line bundles are nef, since a nef class has nonnegative degree on every effective divisor. This leads to the following refinement of Conjecture~\ref{conj:MO}.
+
+\begin{conjecture}[Refined strange duality; Conjecture~\ref{conj:nef}]\label{conj:refined-intro}
+Let $X$, $H$, $v$, $w$ satisfy the hypotheses of Conjecture~\ref{conj:MO}, and assume in addition that $\Theta_w$ is big and nef on $M_H(v)$ and $\Theta_v$ is big and nef on $M_H(w)$; for instance, that both theta line bundles are ample. Then $\SD$ is either zero or an isomorphism.
+\end{conjecture}
+
+Under this assumption both theta line bundles have no higher cohomology, by Kawamata--Viehweg vanishing, so source and target have the same dimension $\binom{n_v+n_w}{n_v}$, and Conjecture~\ref{conj:refined-intro} is a statement about the rank of $\vartheta_{v,w}$ alone. The additional assumption excludes all three counterexamples above, and it holds in the cases where Marian and Oprea proved strange duality \cite{MO13}. As pointed out to us by Arend Bayer and Yao Yuan, it is reasonable to assume that both theta line bundles are ample (Remark~\ref{rem:ample}). We have not been able to find any counterexample to Conjecture~\ref{conj:refined-intro}. In the example of Picard rank one, Proposition~\ref{prop:B-factorization} shows that $\SD$ factors through the strange duality map of an auxiliary pair whose theta line bundles are big and nef, and Conjecture~\ref{conj:refined-intro} for that pair would imply that $\SD$ is surjective.
+
+\subsection{Strategy of the proof}
+
+For the quartic surface of Theorem~\ref{introthm:quartic}, the second moduli space is $X$ itself, via $x\mapsto I_x$, and $\Theta_v=\cO_X(3R+Q)$. For $E\in M_A(v)$, the restriction of $\vartheta_{v,w}$ to $\{E\}\times X$ is a section $\vartheta_E$ of $\cO_X(3R+Q)$ whose zero locus is $\{x\in X:H^0(E\otimes I_x)\ne0\}$, and the image of $\SD$ is spanned by these sections. If $h^0(E)=2$, then $\vartheta_E$ is the determinant of the evaluation map $H^0(E)\otimes\cO_X\to E$; if $h^0(E)>2$, then $\vartheta_E=0$. Since $\chi(E(-R))=2$ and $H^2(E(-R))=0$, the sheaf $E(-R)$ has at least two sections, so when $h^0(E)=2$ both sections of $E$ vanish along $R$, and $\vartheta_E$ is divisible by $s_R^2$. Hence the image of $\SD$ lies in $s_R^2H^0(\cO_X(R+Q))$, which has dimension four, while $h^0(\cO_X(3R+Q))=5$. To show that the image is all of $s_R^2H^0(\cO_X(R+Q))$, we use Lazarsfeld--Mukai bundles: for a smooth hyperplane section $C$ and a suitable base-point-free pencil on $C$, the associated bundle, twisted by $R$, is a stable sheaf $E$ with $\vartheta_E=s_R^2s_C$.
+
+In Theorem~\ref{introthm:picard-one} we have $\chi(w)=d-2>0$, so the results of \cite{MO13} do not apply to the pair $(v,w)$. Instead we compare $w$ with two auxiliary vectors, using the class $o=v(\cO_X)$, which satisfies $\chi(v\otimes o)=0$ and $\langle v,o\rangle=0$. On the source we write $w=u+k\,o$ with $\chi(u)\le0$. Then $\Theta_w\simeq\Theta_u\otimes\Theta_o^{\otimes k}$, and $\Theta_o$ has a canonical section $\theta_o$ vanishing exactly on the sheaves with a nonzero global section; an Ulrich bundle shows that $\theta_o\ne0$. Multiplication by $\theta_o^k$ embeds $H^0(M_H(v),\Theta_u)$, whose dimension is given by Riemann--Roch, into $H^0(M_H(v),\Theta_w)$. On the target, $w$ is the reflection in $o$ of the vector $g$ of the sheaves $I_Z(H)$, and universal extension by $\cO_X$ identifies open subsets of $M_H(w)$ and of the Hilbert scheme $X^{[2d]}=M_H(g)$ whose complements have codimension at least three. Under this identification $\Theta_v$ corresponds to a big and nef line bundle on $X^{[2d]}$, whose space of sections can be computed. Finally, a complete intersection of two hyperplane sections gives an acyclic pair, so $\SD\ne0$.
+
+For the elliptic surface of Theorem~\ref{introthm:elliptic}, everything reduces to computations on $X$. Let $S$ be the nonsplit extension of $\cO_X(T-2f)$ by $\cO_X$, a spherical bundle of rank two. We show that the sheaves $K_x=\ker(S_x^\vee\otimes S\to k(x))$, $x\in X$, and their twists $K_x(D)$ by $D=R-T+3f$ are stable and exhaust the two moduli spaces. Thus both moduli spaces are isomorphic to $X$, and both theta line bundles become $\cO_X(4R+4f)$. The main computation shows that every section of $S\otimes S(D)$ comes from the summand $\wedge^2S\otimes\cO_X(D)\simeq\cO_X(R+f)$. It follows that the pair $(K_x(D),K_y)$ fails to be acyclic exactly when $x$ or $y$ lies on $R$, or $x$ and $y$ lie on the same fibre, and the corresponding determinant gives the formula for $\vartheta_{v,w}$ in Theorem~\ref{introthm:elliptic}. Its coefficients span the five-dimensional subspace $s_R^4H^0(\cO_X(4f))$ of the six-dimensional space $H^0(\cO_X(4R+4f))$, so $\SD$ has rank five.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} recalls theta line bundles, the determinant section and the known positive results. Sections~\ref{sec:quartic}, \ref{sec:picard-one} and~\ref{sec:elliptic} prove Theorems~\ref{introthm:quartic}, \ref{introthm:picard-one} and~\ref{introthm:elliptic}, and Section~\ref{sec:discussion} compares the examples with the hypotheses of the known theorems, analyses the common mechanism, and formulates the refined conjecture.
+
+\subsection{Acknowledgements}
+
+We thank Arend Bayer, Weiping Li, Qingyuan Jiang and Yao Yuan for useful conversations. Shizhuo Zhang gratefully acknowledges support from the Sun Yat-sen University Starting Grant (No.~34000-12256019).
+
+\subsection{AI disclosure}
+
+The counterexamples in this paper were suggested by GPT-6 Pro and GPT-Astra in ChatGPT during discussions with the authors. All details of the arguments have been carefully checked by the authors. The exposition and writing were developed through repeated interactions between the authors and Chat GPT-6. The authors also carried out several rounds of exploratory testing to examine possible corrected formulations of the conjecture. The authors take full responsibility for the mathematical content and the final manuscript.
+
+%==================================================================
+\section{Preliminaries}\label{sec:prelim}
+%==================================================================
+
+\subsection{Mukai vectors}
+
+All varieties are over $\C$. For a coherent sheaf $E$ on a K3 surface $X$, the Mukai vector is
+\[
+  v(E)=\mathrm{ch}(E)\sqrt{\mathrm{td}(X)}=(r,c,a),\qquad r=\rk E,\quad c=c_1(E),\quad a=r+\frac{c^2}{2}-c_2(E),
+\]
+so that $\chi(E)=r+a$. For $v=(r,c,a)$ and $w=(s,e,b)$ the Mukai pairing and the Euler characteristic of the tensor product are
+\begin{equation}\label{eq:pairing}
+  \langle v,w\rangle=c\cdot e-rb-sa,\qquad \chi(v\otimes w)=rb+sa+c\cdot e=-\langle v^\vee,w\rangle,
+\end{equation}
+where $v^\vee=(r,-c,a)$. We write $v^2=\langle v,v\rangle=c^2-2ra$. In particular, $\chi(v\otimes w)=0$ if and only if $\langle v^\vee,w\rangle=0$. Twisting by a line bundle acts by $v(E\otimes\cO_X(D))=v(E)\cdot e^{D}$, that is,
+\begin{equation}\label{eq:twist}
+  (r,c,a)\longmapsto\Bigl(r,\ c+rD,\ a+c\cdot D+\tfrac r2D^2\Bigr).
+\end{equation}
+$M_H(v)$ denotes the moduli space of $H$-Gieseker semistable sheaves with Mukai vector $v$. In all our examples it consists of stable sheaves only.
+
+\subsection{Theta line bundles and the determinant section}\label{subsec:theta}
+
+\emph{Theta line bundles.} Let $v$ be a Mukai vector such that $M_H(v)$ consists of stable sheaves. Suppose first that $M_H(v)$ carries a universal sheaf $\cE$, and let $p,q$ be the projections of $M_H(v)\times X$. For a class $x\in K(X)$, put
+\[
+  \lambda_v(x)=\bigl(\det Rp_*(\cE\otimes^Lq^*x)\bigr)^{-1}.
+\]
+If $\chi(v\otimes x)=0$, this line bundle does not depend on the choice of universal sheaf: replacing $\cE$ by $\cE\otimes p^*N$ for a line bundle $N$ multiplies the determinant by $N^{\otimes\chi(v\otimes x)}$. If no universal sheaf exists, $\lambda_v(x)$ is obtained by descent from a Quot scheme \cite[Section~8.1]{HL10}, \cite[\S1.1]{MO13}. This is Le Potier's determinant homomorphism.
+
+\begin{lemma}\label{lem:theta-properties}
+Assume $H^1(M_H(v),\cO)=0$; this holds in all our examples, where $M_H(v)$ is a K3 surface or an irreducible holomorphic symplectic variety. Let $x,y\in K(X)$ satisfy $\chi(v\otimes x)=\chi(v\otimes y)=0$.
+\begin{enumerate}[(a)]
+  \item $\lambda_v(x+y)\simeq\lambda_v(x)\otimes\lambda_v(y)$.
+  \item $\lambda_v(x)$ depends only on the Mukai vector of $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The determinant of a perfect complex is multiplicative in exact triangles, and $Rp_*(\cE\otimes^Lq^*(-))$ is exact.
+
+(b) On a K3 surface, two classes in $K(X)$ with the same Mukai vector differ by a sum of classes $[\cO_x]-[\cO_y]$ with $x,y\in X$. The line bundles $\lambda_v([\cO_x]-[\cO_y])$ form a family parametrized by the connected variety $X\times X$, trivial over the diagonal. Since $H^1(M_H(v),\cO)=0$, the Picard group of $M_H(v)$ is discrete, so all members of the family are trivial.
+\end{proof}
+
+For a Mukai vector $w$ with $\chi(v\otimes w)=0$ we write $\Theta_w=\lambda_v(w)$, and for a sheaf $F$ we write $\Theta_F=\Theta_{v(F)}$. By Lemma~\ref{lem:theta-properties}, $\Theta_{w+w'}\simeq\Theta_w\otimes\Theta_{w'}$ whenever both sides are defined.
+
+\emph{The determinant section.} Let $M=M_H(v)\times M_H(w)$ and $\pi\colon M\times X\to M$ the projection. Assume for the moment that both moduli spaces have universal sheaves, and denote their pullbacks to $M\times X$ by $\cE$ and $\cF$. The complex
+\[
+  C=R\pi_*(\cE\otimes^L\cF)
+\]
+is perfect, and by base change its derived fibre at $(E,F)$ is $R\Gamma(X,E\otimes^LF)$.
+
+Suppose that $C$ has Tor-amplitude in $[0,1]$; equivalently, $R\Gamma(X,E\otimes^LF)$ has cohomology only in degrees $0$ and $1$ for every pair $(E,F)$. Then locally on $M$ the complex $C$ is quasi-isomorphic to a two-term complex of vector bundles $A^0\xrightarrow{\delta}A^1$. Since $\chi(v\otimes w)=0$, the bundles $A^0$ and $A^1$ have the same rank, so $\det\delta$ is a section of
+\[
+  \det A^1\otimes(\det A^0)^{-1}\simeq(\det C)^{-1}\simeq\Theta_w\boxtimes\Theta_v .
+\]
+These local sections glue to the canonical determinant section $\vartheta_{v,w}$. It does not vanish at $(E,F)$ precisely when $R\Gamma(X,E\otimes^LF)=0$. In particular:
+\begin{center}
+\emph{a single acyclic pair $(E,F)$ proves that $\vartheta_{v,w}\ne0$.}
+\end{center}
+We keep track of the multiplicities of the zero divisor of $\vartheta_{v,w}$; set-theoretically, it is the locus where $H^0(E\otimes F)\ne0$. Without universal sheaves, the same construction is carried out on Quot schemes and descends to $M$ \cite[\S1.1]{MO13}. The construction also works if the required vanishings hold only away from a subset of codimension two \cite[\S1.1]{MO13}.
+
+The same construction applies with $M_H(w)$ replaced by a single sheaf $F$. If $R\Gamma(X,E\otimes^LF)$ has amplitude $[0,1]$ for every $E\in M_H(v)$ and $\chi(v\otimes v(F))=0$, it produces a canonical section
+\begin{equation}\label{eq:theta-F}
+  \theta_F\in H^0\bigl(M_H(v),\Theta_F\bigr),\qquad \theta_F(E)\ne0\iff R\Gamma(X,E\otimes^LF)=0 .
+\end{equation}
+
+\emph{Verifying the amplitude condition.} In our examples, Tor-amplitude $[0,1]$ follows from two vanishings on all of $M$.
+\begin{enumerate}[(i)]
+  \item \emph{Higher Tor sheaves vanish.} A torsion-free sheaf on a smooth surface has a locally free resolution of length at most one. Tensoring it with another torsion-free sheaf exhibits $\cTor_1$ as a generically zero subsheaf of a torsion-free sheaf, so it vanishes; the higher Tor sheaves vanish for the same reason.
+  \item \emph{$H^2(E\otimes F)=0$.} By Serre duality,
+  \begin{equation}\label{eq:serre-H2}
+    H^2(E\otimes F)\simeq\Hom(E,F^\vee)^\vee,
+  \end{equation}
+  which vanishes if $E$ and $F^\vee$ are slope semistable with $\mu_H(E)>\mu_H(F^\vee)$.
+\end{enumerate}
+The special case $F=\cO_X$ of (ii) will be used repeatedly.
+
+\begin{lemma}\label{lem:h2-vanishing}
+Let $F$ be a torsion-free, $\mu_H$-semistable sheaf on $X$ with $\mu_H(F)>0$. Then $H^2(X,F)=0$.
+\end{lemma}
+
+\begin{proof}
+By Serre duality $H^2(X,F)\simeq\Hom(F,\cO_X)^\vee$, and there is no nonzero map from a semistable sheaf of positive slope to the stable sheaf $\cO_X$ of slope zero.
+\end{proof}
+
+\subsection{The conjecture}
+
+Conjecture~\ref{conj:MO} was stated in the introduction. We emphasize what it does \emph{not} assume: it does not require the theta line bundles to be nef, nor their higher cohomology to vanish, nor $h^0(M_H(v),\Theta_w)=h^0(M_H(w),\Theta_v)$, nor any positivity of $v^2$ and $w^2$. The discussion preceding the conjecture in \cite{MO08} notes that a vanishing hypothesis is needed to pass from Euler characteristics to dimensions of spaces of sections, but the conjecture itself is stated without it. Our examples address the conjecture exactly as stated. As usual, the polarization is assumed generic for the vectors, so that the moduli spaces contain only stable sheaves.
+
+\subsection{Known cases of strange duality}\label{subsec:known}
+
+We recall the positive results of \cite{MO13}, with the numbering of the authors' manuscript.
+
+\begin{theorem}[{\cite[Theorem~1]{MO13}}]\label{thm:MO-generic}
+Let $(X,H)$ be a generic primitively polarized K3 surface of fixed degree, and let $v,w$ be primitive Mukai vectors of ranks $r\ge2$ and $s\ge3$ such that
+\begin{align}
+  &\chi(v\otimes w)=0,\qquad c_1(v)=c_1(w)=H,\label{eq:MO-c1}\\
+  &\chi(v)\le0,\qquad \chi(w)\le0,\label{eq:MO-chi}\\
+  &v^2\ge2(r-1)(r^2+1),\qquad w^2\ge2(s-1)(s^2+1).\label{eq:MO-square}
+\end{align}
+Then $\SD$ is an isomorphism.
+\end{theorem}
+
+\begin{theorem}[{\cite[Theorem~1A]{MO13}}]\label{thm:MO-rank2}
+Let $(X,H)$ be a generic primitively polarized K3 surface with $H^2\ge8$. If $v,w$ are primitive vectors of rank two satisfying \eqref{eq:MO-c1} and \eqref{eq:MO-chi}, then $\SD$ is an isomorphism.
+\end{theorem}
+
+Here the lower bounds \eqref{eq:MO-square} are not needed.
+
+\begin{proposition}[{\cite[Proposition~4]{MO13}}]\label{prop:MO-nef}
+Assume $\Pic(X)=\Z H$ with $H$ ample. For vectors of positive rank satisfying \eqref{eq:MO-c1} and \eqref{eq:MO-chi}, both theta line bundles are big and nef and have no higher cohomology.
+\end{proposition}
+
+The statement for $\Theta_v$ follows from the one for $\Theta_w$ by exchanging $v$ and $w$. This proposition holds on every Picard-rank-one K3 surface and does not need \eqref{eq:MO-square}. It allows us to compute $h^0$ of the theta line bundles by Riemann--Roch; the remaining content of strange duality is then that the image of $\SD$ has this common dimension. It is the main tool in Section~\ref{sec:picard-one}.
+
+\begin{theorem}[{\cite[Theorem~2]{MO13}}]\label{thm:MO-elliptic}
+Let $X$ be an elliptic K3 surface with a section $\sigma$, at worst nodal fibres, and $\NS(X)=\Z\sigma\oplus\Z f$. Use a generic polarization $\sigma+mf$ with $m$ sufficiently large relative to the vectors. If $v,w$ have ranks $r,s\ge2$ and satisfy
+\[
+  \chi(v\otimes w)=0,\qquad c_1(v)\cdot f=c_1(w)\cdot f=1,\qquad v^2+w^2\ge2(r+s)^2,
+\]
+then $\SD$ is an isomorphism.
+\end{theorem}
+
+\subsection{Numerics on surfaces of Picard rank one}\label{subsec:numerics-rank-one}
+
+Let $\Pic(X)=\Z H$ with $H$ ample, and consider vectors of positive rank
+\[
+  v=(r,H,a),\qquad w=(s,H,b),\qquad \chi_v=\chi(v)=r+a,\qquad \chi_w=\chi(w)=s+b,
+\]
+with $\chi(v\otimes w)=0$. Substituting $a=\chi_v-r$ and $b=\chi_w-s$ into \eqref{eq:pairing} gives
+\begin{equation}\label{eq:numerics-rank-one}
+\begin{aligned}
+  H^2&=2rs-r\chi_w-s\chi_v,\\
+  v^2&=2r(r+s)-r\chi_w-(s+2r)\chi_v,\\
+  w^2&=2s(r+s)-s\chi_v-(r+2s)\chi_w .
+\end{aligned}
+\end{equation}
+Both vectors are primitive since $H$ generates $\Pic(X)$, and both moduli spaces consist of stable sheaves.
+
+Now assume $\chi_v,\chi_w\le0$. Two consequences are worth recording.
+\begin{itemize}[leftmargin=1.5em]
+  \item If $r=s=2$, then \eqref{eq:numerics-rank-one} reads $H^2=8-2(\chi_v+\chi_w)$, so the condition $H^2\ge8$ in Theorem~\ref{thm:MO-rank2} is automatic.
+  \item If $r=2$ and $s\ge3$, then $v^2\ge4(s+2)\ge20$, which exceeds the bound $v^2\ge10$ required by \eqref{eq:MO-square} for a rank-two vector.
+\end{itemize}
+Moreover $a\le-r$ and $b\le-s$, so $v^2=H^2-2ra\ge H^2+2r^2>0$ and likewise $w^2>0$. Put $n_v=v^2/2+1$ and $n_w=w^2/2+1$. By \cite[Theorem~0.1]{Yos99}, $M_H(v)$ and $M_H(w)$ are nonempty, smooth, projective, irreducible holomorphic symplectic varieties of dimensions $2n_v$ and $2n_w$. The Riemann--Roch formula \cite[\S4.1, (20)]{MO08} gives
+\begin{equation}\label{eq:RR}
+  \chi\bigl(M_H(v),\Theta_w\bigr)=\chi\bigl(M_H(w),\Theta_v\bigr)=\binom{n_v+n_w}{n_v},
+\end{equation}
+and by Proposition~\ref{prop:MO-nef} both $h^0$'s equal this number. Thus $\SD$ is an isomorphism exactly when its rank is $\binom{n_v+n_w}{n_v}$. Formula \eqref{eq:RR} uses only Riemann--Roch on manifolds of $\mathrm{K3}^{[n]}$-type and the fact that $\Theta_w$ has Beauville--Bogomolov square $w^2$ \cite[\S4.1]{MO08}; it therefore holds without sign conditions on $\chi(v)$ and $\chi(w)$ whenever the moduli spaces are smooth of $\mathrm{K3}^{[n]}$-type. Only the identification of $\chi$ with $h^0$ uses Proposition~\ref{prop:MO-nef}.
+
+\begin{example}\label{ex:iso}
+Take $H^2=8$ and $v=w=(2,H,-2)$. Then $\chi_v=\chi_w=0$, $v^2=w^2=16$ and $n_v=n_w=9$, so both spaces of sections have dimension $\binom{18}{9}=48\,620$. If $(X,H)$ is generic, Theorem~\ref{thm:MO-rank2} shows that $\SD$ is an isomorphism.
+\end{example}
+
+%==================================================================
+\section{A quartic surface: the map is not surjective}\label{sec:quartic}
+%==================================================================
+
+Let $X$ be a quartic K3 surface with
+\[
+  \Pic(X)=\Z R\oplus\Z Q,\qquad \begin{pmatrix}R^2&R\cdot Q\\R\cdot Q&Q^2\end{pmatrix}=\begin{pmatrix}-2&4\\4&-2\end{pmatrix},
+\]
+where $R$ and $Q$ are smooth conics forming a plane section of $X$. Such a surface is constructed in \cite[Theorem~1.7 and its proof]{vL06}. In that construction the quartic equation has the form $\ell F_3=q_Rq_Q$, with $\ell$ linear, $F_3$ cubic, and $q_R,q_Q$ quadratic. Its intersection with the plane $\ell=0$ is the divisor $R+Q$. Thus
+\[
+  H_0:=R+Q,\qquad \cO_X(H_0)\simeq\cO_X(1),\qquad H_0^2=4,\qquad H_0\cdot R=H_0\cdot Q=2 .
+\]
+In particular, $H_0$ is very ample. Since $K_X=0$, the arithmetic genus of this plane section is $p_a(R+Q)=1+(R+Q)^2/2=3$. A smooth member $C\in|H_0|$ therefore has genus three and $K_C\simeq\cO_C(H_0)$. Let $s_R\in H^0(X,\cO_X(R))$ be a section whose zero divisor is $R$.
+
+\begin{theorem}\label{thm:quartic}
+For the ample polarization $A=2R+3Q$, set
+\[
+  D=3R+Q=H_0+2R,\qquad v=(2,D,0),\qquad w=(1,0,0).
+\]
+The vectors are primitive and satisfy $\chi(v\otimes w)=0$, and $M_A(w)=X$ under the identification $x\mapsto I_x$. The corresponding theta line bundles are $\Theta_w=\Theta_{I_x}$ on $M_A(v)$, for any $x\in X$, and $\Theta_v\simeq\cO_X(D)$ on $X$. The strange duality morphism
+\[
+  \SD\colon H^0\bigl(M_A(v),\Theta_w\bigr)^\vee\longrightarrow H^0(X,\Theta_v)=H^0\bigl(X,\cO_X(D)\bigr)
+\]
+satisfies
+\begin{equation}\label{eq:quartic-image}
+  \im\SD=s_R^2H^0\bigl(X,\cO_X(H_0)\bigr),\qquad \rk\SD=4,\qquad h^0\bigl(X,\cO_X(D)\bigr)=5 .
+\end{equation}
+Consequently, $\SD$ is nonzero but not an isomorphism, and gives a counterexample to Conjecture~\ref{conj:MO}.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the polarization and the moduli spaces.} The intersection matrix gives
+\[
+  A^2=22,\qquad A\cdot R=8,\qquad A\cdot Q=2 .
+\]
+Let $\Gamma$ be an irreducible curve distinct from $R$ and $Q$. Since distinct irreducible curves on a smooth surface have no common component, their intersection numbers are sums of nonnegative local intersection multiplicities; hence $\Gamma\cdot R\ge0$ and $\Gamma\cdot Q\ge0$. Moreover $H_0\cdot\Gamma$ is the degree of $\Gamma$ in the quartic embedding and is strictly positive. Since $A=2H_0+Q$,
+\[
+  A\cdot\Gamma=2H_0\cdot\Gamma+Q\cdot\Gamma>0 .
+\]
+Together with the computations for $R$ and $Q$, this proves that $A$ has positive intersection with every irreducible curve, and the Nakai--Moishezon criterion shows that $A$ is ample.
+
+A sheaf $E$ with Mukai vector $v$ has $\mu_A(E)=D\cdot A/2=13$. For any rank-one torsion-free subsheaf $F\subset E$, write $c_1(F)=aR+bQ$. Then $\mu_A(F)=A\cdot(aR+bQ)=8a+2b$ is an even integer, so it cannot equal $13$. Gieseker semistability implies slope semistability, and the absence of equality shows that every sheaf in $M_A(v)$ is slope stable. The numerical conditions are
+\[
+  v^2=D^2=4,\qquad w^2=0,\qquad \chi(v\otimes w)=0,\qquad c_1(v\otimes w)\cdot A=26>0 .
+\]
+Both vectors have positive rank. The vector $v$ is primitive because $D=3R+Q$ is primitive in $\Pic(X)$, and $w$ is primitive because its rank is one.
+
+If $F$ has vector $w=(1,0,0)$, then $F$ is torsion-free of rank one, $c_1(F)=0$ and $c_2(F)=1$. Its double dual is a line bundle with trivial first Chern class, hence $F^{\vee\vee}\simeq\cO_X$. The quotient $F^{\vee\vee}/F$ has length one, so $0\to F\to\cO_X\to k(x)\to0$ for a unique $x\in X$; thus $F=I_x$. Conversely, each $I_x$ is Gieseker stable for $A$, and this identifies $M_A(w)=X^{[1]}=X$. The polarization is therefore generic for both vectors. In particular, $M_A(v)$ is smooth and projective \cite[Theorem~0.1]{Yos99}; its reducedness will be used below.
+
+\emph{Step 2: the determinant line bundle and its section.} Fix $E\in M_A(v)$. On $X\times X$, let $p$ be the projection to the first factor, which parametrizes points $x$, and let $q$ be the projection to the second factor, on which $E$ is defined. Write $\delta\colon X\hookrightarrow X\times X$ for the diagonal embedding. The ideal sheaf $I_\Delta$ restricts to $I_x$ on $\{x\}\times X$ and fits into $0\to I_\Delta\to\cO_{X\times X}\to\delta_*\cO_X\to0$. Tensoring this sequence in the derived sense with $q^*E$ and applying $Rp_*$ gives an exact triangle
+\[
+  K_E\longrightarrow R\Gamma(X,E)\otimes\cO_X\longrightarrow E\longrightarrow K_E[1],\qquad K_E:=Rp_*(q^*E\otimes^LI_\Delta).
+\]
+Indeed, the derived direct image of $q^*E$ is the constant complex $R\Gamma(X,E)\otimes\cO_X$, while $q^*E\otimes^L\delta_*\cO_X\simeq\delta_*E$ and $p\circ\delta=\mathrm{id}_X$. By derived base change, the fibre of this triangle at $x$ is
+\[
+  R\Gamma(X,E\otimes^LI_x)\longrightarrow R\Gamma(X,E)\longrightarrow E|^L_x\longrightarrow R\Gamma(X,E\otimes^LI_x)[1].
+\]
+Here $E|^L_x=E\otimes^Lk(x)$ is the derived fibre; it equals the ordinary fibre $E_x$ when $E$ is locally free at $x$.
+
+Put $\lambda_E=\det R\Gamma(X,E)$, a one-dimensional vector space. Multiplicativity of the determinant in the preceding triangle gives
+\[
+  \lambda_E\otimes\cO_X\simeq\det K_E\otimes\det E,\qquad (\det K_E)^{-1}\simeq\det E\otimes(\lambda_E^{-1}\otimes\cO_X).
+\]
+Thus the theta line bundle on this copy of $X$ is $\det E=\cO_X(D)$ up to a constant one-dimensional factor, and choosing a basis of that factor gives the stated identification $\Theta_v\simeq\cO_X(D)$.
+
+For every $x\in X$, the derived tensor product $E\otimes^LI_x$ equals the ordinary tensor product $E\otimes I_x$. Indeed, a torsion-free sheaf on a smooth surface has local projective dimension at most one, and the sequence $0\to I_x\to\cO_X\to k(x)\to0$ gives $\cTor_1(E,I_x)\simeq\cTor_2(E,k(x))=0$; the higher Tor sheaves vanish for the same reason. Since $I_x^\vee\simeq\cO_X$, Serre duality gives
+\[
+  H^2(X,E\otimes I_x)\simeq\Hom(E,\cO_X)^\vee=0,
+\]
+the last vanishing following from slope stability and $\mu_A(E)=13>0=\mu_A(\cO_X)$. The construction of Section~\ref{subsec:theta} therefore supplies the determinant section on $M_A(v)\times X$, with descent from a Quot scheme if a universal family is unavailable.
+
+To specify its restriction at $E$, put $U=H^0(M_A(v),\Theta_w)$ and $W=H^0(X,\cO_X(D))$. The global determinant section is a tensor $\vartheta_{v,w}\in U\otimes W$. Its restriction to $\{E\}\times X$ belongs to $(\Theta_w)_E\otimes W$. After choosing a basis $e_E$ of the one-dimensional fibre $(\Theta_w)_E$, write
+\[
+  \vartheta_{v,w}|_{\{E\}\times X}=e_E\otimes\vartheta_E,\qquad \vartheta_E\in W .
+\]
+This defines $\vartheta_E$ up to a nonzero scalar. Locally on the parameter space $X$, the complex $K_E$ is represented by vector bundles $A^0\xrightarrow{d}A^1$ in degrees zero and one, and the cohomology of its fibre at $x$ is $H^i(X,E\otimes I_x)$. Since $\rk A^0-\rk A^1=\chi(E\otimes I_x)=\chi(v\otimes w)=0$, the two bundles have equal rank, and $\vartheta_E$ is locally the determinant of $d$. In particular,
+\[
+  \vartheta_E(x)=0\iff H^0(X,E\otimes I_x)\ne0,
+\]
+because this group is the kernel of $d_x$, and a map between vector spaces of equal dimension has zero determinant precisely when its kernel is nonzero. Equivalently, the section is nonzero exactly when both $H^0(X,E\otimes I_x)$ and $H^1(X,E\otimes I_x)$ vanish.
+
+\emph{Step 3: a common factor and the inclusion of the image.} By \eqref{eq:twist}, $v(E(-R))=(2,D-2R,-D\cdot R+R^2)=(2,H_0,0)$. Moreover $\mu_A(E(-R))=13-A\cdot R=5$ and $\chi(E(-R))=2$. Tensoring with a line bundle preserves slope stability, so $H^2(X,E(-R))=\Hom(E(-R),\cO_X)^\vee=0$. It follows that $h^0(E(-R))=2+h^1(E(-R))\ge2$. Multiplication by $s_R$ is injective on the torsion-free sheaf $E(-R)$, and hence on its global sections; thus $h^0(E)\ge2$.
+
+Suppose first that $h^0(E)>2$, and let $x$ belong to the open set $X^\circ$ where $E$ is locally free. The sequence $0\to E\otimes I_x\to E\to E_x\to0$ identifies $H^0(X,E\otimes I_x)$ with the kernel of $\mathrm{ev}_x\colon H^0(X,E)\to E_x$. The target has dimension two, so $\dim\ker\mathrm{ev}_x\ge h^0(E)-2>0$. Consequently $\vartheta_E(x)=0$ for every $x\in X^\circ$. Since $X^\circ$ is dense in the integral surface $X$, the section $\vartheta_E$ is zero.
+
+Suppose now that $h^0(E)=2$. The injection given by multiplication by $s_R$, together with $h^0(E(-R))\ge2$, gives $H^0(X,E)=s_RH^0(X,E(-R))$. We also have $H^2(X,E)=0$ by stability, so $\chi(E)=2$ implies $H^1(X,E)=0$. On $X^\circ$, the triangle of Step~2 therefore represents $K_E$ by
+\[
+  \bigl(H^0(X,E)\otimes\cO_{X^\circ}\longrightarrow E|_{X^\circ}\bigr)
+\]
+in degrees zero and one. Its differential is the evaluation map, and both terms have rank two. Hence $\vartheta_E$ is its determinant, up to a nonzero scalar. Choose a basis $u_1,u_2$ of $H^0(X,E(-R))$. Then $s_Ru_1,s_Ru_2$ is a basis of $H^0(X,E)$, and
+\[
+  (s_Ru_1)\wedge(s_Ru_2)=s_R^2\,(u_1\wedge u_2).
+\]
+The exterior product on the right defines a global section of $\det(E(-R))=\det E\otimes\cO_X(-2R)=\cO_X(H_0)$; for a torsion-free sheaf, this determinant is the double dual of its top exterior power. Thus both sides are global sections of $\cO_X(D)$ and agree on $X^\circ$, so they agree on $X$. In both cases we have proved
+\[
+  \vartheta_E\in s_R^2H^0\bigl(X,\cO_X(H_0)\bigr).
+\]
+
+It remains to relate these sections to the image of $\SD$. With the basis $e_E$ of $(\Theta_w)_E$ fixed, evaluation at $E$ defines $\ell_E\in U^\vee$ by $s(E)=\ell_E(s)e_E$ for $s\in U$. If $u_1,\dots,u_N$ is a basis of $U$ and $\vartheta_{v,w}=\sum_{i=1}^Nu_i\otimes t_i$ with $t_i\in W$, then, by the definition of the linear map associated with a tensor,
+\[
+  \SD(f)=\sum_{i=1}^Nf(u_i)\,t_i,\qquad \vartheta_E=\sum_{i=1}^N\ell_E(u_i)\,t_i=\SD(\ell_E).
+\]
+The functionals $\ell_E$ span $U^\vee$: otherwise there would be a nonzero $s\in U$ annihilated by every $\ell_E$, so $s$ would vanish in the fibre of $\Theta_w$ at every closed point of $M_A(v)$, which is impossible because $M_A(v)$ is reduced. It follows that
+\[
+  \im\SD=\Span_\C\{\vartheta_E:E\in M_A(v)\}\subseteq s_R^2H^0\bigl(X,\cO_X(H_0)\bigr).
+\]
+This is an upper bound for the image. To obtain equality, we construct sections $\vartheta_E$ that span the space on the right.
+
+\emph{Step 4: a line bundle on a smooth plane section.} Fix a smooth $C\in|H_0|$ and write $i\colon C\hookrightarrow X$ for the inclusion. We construct a stable bundle $E$ whose section $\vartheta_E$ is $s_R^2s_C$, where $s_C$ defines $C$. For a divisor $T$ on $X$, the notation $P(T)$ below means the line bundle $P\otimes i^*\cO_X(T)$ on $C$. We seek $P\in\Pic^0(C)$ such that
+\[
+  P\not\simeq\cO_C,\qquad H^0\bigl(C,P(R)\bigr)=0,\qquad L:=K_C\otimes P^{-1}\ \text{is a base-point-free pencil}.
+\]
+The last condition means that $h^0(C,L)=2$ and that its two independent sections have no common zero. The variety $\Pic^0(C)$ has dimension $g(C)=3$.
+
+First, a nontrivial degree-zero line bundle $P$ has no nonzero section: the zero divisor of a nonzero section would be effective of degree zero, hence empty, giving $\cO_C\simeq P$. For nontrivial $P$, Riemann--Roch and Serre duality therefore give
+\[
+  h^0(C,L)-h^0(C,P)=\deg L+1-g(C)=4+1-3=2,\qquad h^0(C,L)=2 .
+\]
+
+Let $R_C=i^*R$, an effective divisor of degree $R\cdot C=2$. Since $\deg P(R)=2$, the condition $H^0(C,P(R))\ne0$ is equivalent to $P\simeq\cO_C(p+q-R_C)$ for some $p,q\in C$, allowing $p=q$. These line bundles form the image $B_1$ of the morphism $\mathrm{Sym}^2C\to\Pic^0(C)$, $p+q\mapsto\cO_C(p+q-R_C)$. The source is a projective surface, so $B_1$ is closed of dimension at most two, and in particular a proper subset of $\Pic^0(C)$. Equivalently, $B_1$ is the translate to $\Pic^0(C)$ of the degree-two theta divisor $\{J\in\Pic^2(C):H^0(C,J)\ne0\}$.
+
+Next, suppose that $P$ is nontrivial and $p\in C$ is a base point of $L$. Then all sections of $L$ vanish at $p$, so $h^0(C,L(-p))=h^0(C,L)=2$. Riemann--Roch for $L(-p)$ gives
+\[
+  h^0\bigl(C,L(-p)\bigr)-h^0\bigl(C,P(p)\bigr)=\deg L(-p)+1-g(C)=3+1-3=1,
+\]
+so $h^0(C,P(p))=1$. A nonzero section of the degree-one line bundle $P(p)$ vanishes at a single point $q$, so $P(p)\simeq\cO_C(q)$ and $P\simeq\cO_C(q-p)$. All such $P$ belong to the image $B_2$ of $C\times C\to\Pic^0(C)$, $(p,q)\mapsto\cO_C(q-p)$, which is closed of dimension at most two and contains $\cO_C$. Therefore any
+\[
+  P\in\Pic^0(C)\setminus(B_1\cup B_2)
+\]
+has all the required properties, and this complement is nonempty because $\dim(B_1\cup B_2)\le2<3=\dim\Pic^0(C)$.
+
+\emph{Step 5: the construction and stability of the bundle.} The two sections of $L$ generate it, so evaluation on $X$ gives a surjection $H^0(C,L)\otimes\cO_X\to i_*L$. Define its kernel $V^\vee$ by
+\[
+  0\longrightarrow V^\vee\longrightarrow H^0(C,L)\otimes\cO_X\longrightarrow i_*L\longrightarrow0 .
+\]
+This kernel is locally free of rank two. At a point of $C$, choose a local equation $f$ for $C$ and a trivialization of $L$. Over the local ring $\mathcal B=\cO_{X,x}$, evaluation becomes a surjection $\mathcal B^2\to\mathcal B/(f)$; one coefficient is a unit, so after a change of basis it is $(a,b)\mapsto a\bmod f$, with kernel $f\mathcal B\oplus\mathcal B$, free of rank two. Away from $C$, the kernel is $\cO_X^{\oplus2}$.
+
+Apply $\Hom_X(-,\cO_X)$ to the evaluation sequence. There are no maps from $i_*L$, supported on $C$, to the torsion-free sheaf $\cO_X$, and
+\[
+  \cExt^1_X(i_*L,\cO_X)\simeq i_*\bigl(L^{-1}\otimes\cO_C(C)\bigr)\simeq i_*(L^{-1}\otimes K_C)\simeq i_*P,
+\]
+the first isomorphism being the duality formula for a Cartier divisor and the second adjunction on the K3 surface. After choosing a basis of $H^0(C,L)^\vee$, the dual sequence is
+\begin{equation}\label{eq:LM-sequence}
+  0\longrightarrow\cO_X^{\oplus2}\longrightarrow V\longrightarrow i_*P\longrightarrow0 .
+\end{equation}
+This is the construction of \cite[Section~1, (1.1)--(1.2)]{Laz86}. Since $\chi(C,P)=1-g(C)=-2$,
+\[
+  v(i_*P)=(0,H_0,-2),\qquad v(V)=2(1,0,1)+(0,H_0,-2)=(2,H_0,0).
+\]
+The formula for the last component of the Mukai vector gives $0=2+H_0^2/2-c_2(V)$, so $c_2(V)=4$. Also $\mu_A(V)=H_0\cdot A/2=5$.
+
+To prove slope stability, it suffices to consider saturated rank-one subsheaves of $V$, since saturation can only increase the slope. Such a subsheaf is a line bundle $\cO_X(T)$: its quotient is torsion-free, so the depth lemma shows that the subsheaf is reflexive, and a rank-one reflexive sheaf on a smooth surface is invertible. The quotient is torsion-free of rank one with first Chern class $H_0-T$, so it has the form $I_Z(H_0-T)$ for a zero-dimensional subscheme $Z\subset X$, and
+\[
+  0\longrightarrow\cO_X(T)\longrightarrow V\longrightarrow I_Z(H_0-T)\longrightarrow0 .
+\]
+Taking Chern classes yields
+\begin{equation}\label{eq:c2-split}
+  4=c_2(V)=T\cdot(H_0-T)+\ell(Z),
+\end{equation}
+and in particular $T\cdot(H_0-T)\le4$. Write $T=aR+bQ$ with $a,b\in\Z$. There are three cases.
+\begin{enumerate}[(i)]
+\item \emph{$a,b\ge0$ and $T\ne0$.} Then $T$ is a nonzero effective divisor, and $(-T)\cdot H_0=-2(a+b)<0$, so $H^0(X,\cO_X(-T))=0$ because $H_0$ is ample. On $C$, the degree of $P(-T)$ is $-T\cdot C=-2(a+b)<0$, so $P(-T)$ has no nonzero section. Twisting \eqref{eq:LM-sequence} by $\cO_X(-T)$ gives $0\to\cO_X(-T)^{\oplus2}\to V(-T)\to i_*P(-T)\to0$ with no global sections in either outer term. Thus $H^0(X,V(-T))=0$, contradicting the nonzero map $\cO_X(T)\to V$.
+\item \emph{$a,b\le0$, including $T=0$.} Then $\mu_A(\cO_X(T))=8a+2b\le0<5=\mu_A(V)$, so this subsheaf does not destabilize $V$.
+\item \emph{$a,b$ have opposite nonzero signs.} The intersection matrix gives $T\cdot(H_0-T)=2(a+b)+2a^2-8ab+2b^2$. Writing the positive coefficient as $m\ge1$ and the negative one as $-n$ with $n\ge1$, this becomes
+\[
+  2m(m+1)+2n(n-1)+8mn\ge4+0+8=12,
+\]
+contradicting \eqref{eq:c2-split}.
+\end{enumerate}
+These cases prove that $V$ is slope stable. Hence $E:=V(R)$ is slope stable, and by \eqref{eq:twist}
+\[
+  v(E)=\bigl(2,H_0+2R,H_0\cdot R+R^2\bigr)=(2,D,0),
+\]
+so $E$ defines a point of $M_A(v)$.
+
+\emph{Step 6: sections spanning the image.} The sequence $0\to\cO_X\xrightarrow{s_R}\cO_X(R)\to\cO_R(R)\to0$ and $\deg\cO_R(R)=R^2=-2$ on $R\simeq\PP^1$ give $H^0(X,\cO_X(R))=\C s_R$. Twisting \eqref{eq:LM-sequence} by $R$ gives $0\to\cO_X(R)^{\oplus2}\to E\to i_*P(R)\to0$. Our choice $H^0(C,P(R))=0$ now implies $H^0(X,E)\simeq H^0(X,\cO_X(R))^{\oplus2}$, and hence $h^0(E)=2$. If $\sigma_1,\sigma_2$ are the sections defining $\cO_X^{\oplus2}\to V$, the two sections of $E$ are $s_R\sigma_1$ and $s_R\sigma_2$.
+
+The determinant $\sigma_1\wedge\sigma_2$ is a section of $\det V=\cO_X(H_0)$. The map $\cO_X^{\oplus2}\to V$ is an isomorphism away from $C$, since its cokernel is $i_*P$. At the generic point of $C$, the local ring of $X$ is a discrete valuation ring and this cokernel has length one; the order of vanishing of the determinant is this length, so its zero divisor is exactly $C$, with multiplicity one. Consequently, after rescaling,
+\[
+  \sigma_1\wedge\sigma_2=s_C,\qquad \vartheta_E=(s_R\sigma_1)\wedge(s_R\sigma_2)=s_R^2s_C .
+\]
+This construction works for every smooth $C\in|H_0|$. By Bertini's theorem, the smooth members form a nonempty open subset of $|H_0|$, and their defining sections span $H^0(X,\cO_X(H_0))$: otherwise their projective classes would lie in a proper linear subspace, which cannot contain a dense open subset of $|H_0|$. Since each $s_R^2s_C$ lies in the image of $\SD$, we obtain the reverse inclusion and hence $\im\SD=s_R^2H^0(X,\cO_X(H_0))$. Multiplication by $s_R^2$ is injective and $h^0(X,\cO_X(H_0))=4$ for the hyperplane class of a quartic surface, so $\SD$ has rank four.
+
+There is also an explicit acyclic pair. Choose $x\notin R\cup C$. The two sections above give an isomorphism $H^0(X,E)\to E_x$. Since $\chi(E)=2$, $h^0(E)=2$ and $H^2(X,E)=0$, we have $H^1(X,E)=0$, and the cohomology sequence of $0\to E\otimes I_x\to E\to E_x\to0$ gives $H^i(X,E\otimes I_x)=0$ for all $i$. In particular, the determinant tensor is nonzero.
+
+\emph{Step 7: the cohomology of the target and the cokernel.} For any divisor $B$ on $X$, restriction to $R$ gives $0\to\cO_X(B-R)\xrightarrow{s_R}\cO_X(B)\to\cO_R(B)\to0$, where the last line bundle has degree $B\cdot R$ on $R\simeq\PP^1$. Since $(H_0+R)\cdot R=0$ and $D\cdot R=-2$, the cases $B=H_0+R$ and $B=D$ give
+\begin{gather*}
+  0\longrightarrow\cO_X(H_0)\xrightarrow{s_R}\cO_X(H_0+R)\longrightarrow\cO_R\longrightarrow0,\\
+  0\longrightarrow\cO_X(H_0+R)\xrightarrow{s_R}\cO_X(D)\longrightarrow\cO_R(-2)\longrightarrow0 .
+\end{gather*}
+Kodaira vanishing for the ample class $H_0$ gives $H^i(X,\cO_X(H_0))=0$ for $i>0$ \cite[Chapter~2, Theorem~1.8]{Huy16}. The first sequence therefore gives
+\[
+  0\longrightarrow H^0(\cO_X(H_0))\xrightarrow{s_R}H^0(\cO_X(H_0+R))\longrightarrow H^0(\cO_R)\longrightarrow0,
+\]
+so $h^0(\cO_X(H_0+R))=4+1=5$ and $H^i(\cO_X(H_0+R))=0$ for $i>0$. Since $H^0(R,\cO_R(-2))=0$ and $H^1(R,\cO_R(-2))\simeq\C$, the second sequence yields
+\begin{gather*}
+  H^0(\cO_X(H_0+R))\xrightarrow[\ \sim\ ]{s_R}H^0(\cO_X(D)),\qquad h^0(\cO_X(D))=5,\\
+  H^1(\cO_X(D))\simeq H^1(R,\cO_R(-2))\simeq\C .
+\end{gather*}
+This proves the stated target dimension and shows that the rank-four map $\SD$ is not an isomorphism.
+
+The cokernel has a concrete description. Every $s\in H^0(X,\cO_X(D))$ can be written uniquely as $s=s_Rt$ with $t\in H^0(X,\cO_X(H_0+R))$. Define
+\[
+  \Psi\colon H^0\bigl(X,\cO_X(D)\bigr)\longrightarrow H^0\bigl(R,\cO_R(H_0+R)\bigr),\qquad s=s_Rt\longmapsto t|_R .
+\]
+The first cohomology sequence above shows that $\Psi$ is surjective, and that $\Psi(s)=0$ precisely when $t=s_Ru$ for some $u\in H^0(X,\cO_X(H_0))$. Hence $\ker\Psi=s_R^2H^0(X,\cO_X(H_0))=\im\SD$, and
+\begin{equation}\label{eq:quartic-coker}
+  \coker\SD\simeq\frac{H^0(X,\cO_X(D))}{s_R^2H^0(X,\cO_X(H_0))}\simeq H^0\bigl(R,\cO_R(H_0+R)\bigr)\simeq\C .
+\end{equation}
+The map $\Psi$ removes one factor of $s_R$ and then restricts to $R$. Thus every target section vanishes along $R$, whereas the sections in the image vanish at least twice; a nonzero class in the cokernel is represented by a section whose vanishing order along $R$ is exactly one.
+\end{proof}
+
+\begin{remark}\label{rem:quartic}
+Let $N=h^0(M_A(v),\Theta_w)$. The theorem shows that $\SD$ is a map $(\C^N)^\vee\to\C^5$ of rank four; in particular $N\ge4$. We do not compute $N$. The target theta line bundle $\cO_X(D)$ is not nef, since $D\cdot R=-2$.
+\end{remark}
+
+\section{Picard rank one: the source is larger than the target}\label{sec:picard-one}
+
+Throughout this section $(X,H)$ is a polarized K3 surface with $\Pic(X)=\Z H$ and $H^2=2d$, and we write $M(x)=M_H(x)$ for the moduli space of $H$-Gieseker semistable sheaves with Mukai vector $x$. We use the conventions of Section~\ref{sec:prelim}: for $x=(r,c,a)$ we have $\chi(x)=r+a$ and $x^2=c^2-2ra$, and for two vectors $\chi(x\otimes y)$ is given by \eqref{eq:pairing}.
+
+\begin{theorem}\label{thm:picard-one}
+Let $d\ge4$, and let $(X,H)$ be a polarized K3 surface with $\Pic(X)=\Z H$ and $H^2=2d$. Put
+\[
+  v=(2,H,-2),\qquad w=(d-1,H,-1),\qquad t=\lfloor d/2\rfloor .
+\]
+Then $v$ and $w$ are primitive Mukai vectors of positive rank and positive square, $\chi(v\otimes w)=0$ and $c_1(v\otimes w)\cdot H>0$; the moduli spaces $M(v)$ and $M(w)$ consist of stable sheaves. The strange duality morphism
+\[
+  \SD\colon H^0\bigl(M(v),\Theta_w\bigr)^\vee\longrightarrow H^0\bigl(M(w),\Theta_v\bigr)
+\]
+is nonzero, and
+\begin{align}
+  h^0\bigl(M(w),\Theta_v\bigr)&=\binom{3d+5}{2d},\label{eq:target-dim}\\
+  h^0\bigl(M(v),\Theta_w\bigr)&\ge\binom{2d+6+t(d-t)}{d+5}>\binom{3d+5}{2d}.\label{eq:source-bound}
+\end{align}
+Consequently $\SD$ is nonzero and not an isomorphism, so the pair $(v,w)$ is a counterexample to Conjecture~\ref{conj:MO}.
+\end{theorem}
+
+For $H^2=8$ the source has dimension at least $48\,620$ and the target has dimension exactly $24\,310$; further values are listed in Section~\ref{subsec:numerics}.
+
+\subsection{Strategy of the proof}\label{subsec:strategy}
+
+The two theta line bundles have the same Euler characteristic, namely $\binom{3d+5}{2d}$ by \eqref{eq:RR}, so the theorem asserts that higher cohomology appears on the source side and not on the target side. The difficulty is that the pair $(v,w)$ violates the hypothesis $\chi(w)\le0$ of Proposition~\ref{prop:MO-nef}: indeed $\chi(w)=d-2>0$. Hence neither $\Theta_w$ on $M(v)$ nor $\Theta_v$ on $M(w)$ can be studied directly with that proposition. The proof gets around this by writing $w$ in terms of auxiliary vectors that \emph{do} satisfy the hypotheses of Proposition~\ref{prop:MO-nef}, using the class of the structure sheaf
+\[
+  o:=v(\cO_X)=(1,0,1),\qquad o^2=-2 .
+\]
+Two features of $o$ make this possible: $\chi(v\otimes o)=\chi(v)=0$, so $o$ defines a theta line bundle $\Theta_o$ on $M(v)$ with a canonical section; and $\langle v,o\rangle=0$, so the reflection $R_o(x)=x+\langle x,o\rangle\,o$ fixes $v$. The source and the target are then treated by two different decompositions of $w$:
+\begin{equation}\label{eq:two-decompositions}
+\begin{aligned}
+  w&=u+k\,o, &&\text{where } u=(t,H,t-d),\ \ k=d-1-t, &&\text{for the source};\\
+  w&=g+m\,o=R_o(g), &&\text{where } g=(1,H,1-d),\ \ m=d-2, &&\text{for the target}.
+\end{aligned}
+\end{equation}
+The relevant invariants are collected in Table~\ref{tab:vectors}; the proof consists of four steps.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+vector & rank & $\chi$ & square & $n=\tfrac12(\text{square})+1$ & role\\
+\midrule
+$v=(2,H,-2)$ & $2$ & $0$ & $2d+8$ & $d+5$ & source moduli space $M(v)$\\
+$w=(d-1,H,-1)$ & $d-1$ & $d-2$ & $4d-2$ & $2d$ & target moduli space $M(w)$\\
+$o=(1,0,1)$ & $1$ & $2$ & $-2$ & --- & class of $\cO_X$\\
+$u=(t,H,t-d)$ & $t$ & $2t-d\le0$ & $2d+2t(d-t)$ & $d+1+t(d-t)$ & computes the source\\
+$g=(1,H,1-d)$ & $1$ & $2-d\le0$ & $4d-2$ & $2d$ & computes the target\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The vectors used in the proof. All of $o,u,g,w$ satisfy $\chi(v\otimes\,\cdot\,)=0$.}
+\label{tab:vectors}
+\end{table}
+
+\begin{enumerate}[label=\textbf{Step \arabic*.}, leftmargin=*, align=left]
+\item \emph{An acyclic sheaf} (Section~\ref{subsec:ulrich}). A stable rank-two Ulrich bundle $U$ for the very ample class $H$ gives a sheaf $E_0=U(-H)\in M(v)$ such that both $E_0$ and $E_0(-H)$ have no cohomology at all. This single sheaf is used three times below.
+
+\item \emph{A lower bound for the source} (Section~\ref{subsec:source}). The canonical section $\theta_o$ of $\Theta_o$ does not vanish at $E_0$. Since theta line bundles are additive in the vector, $\Theta_w\simeq\Theta_u\otimes\Theta_o^{\otimes k}$ on $M(v)$, and multiplication by $\theta_o^k$ is an injection
+\[
+  H^0\bigl(M(v),\Theta_u\bigr)\xhookrightarrow{\ \cdot\,\theta_o^k\ }H^0\bigl(M(v),\Theta_w\bigr).
+\]
+The pair $(v,u)$ satisfies the hypotheses of Proposition~\ref{prop:MO-nef}, so the left-hand side has dimension $\binom{2d+6+t(d-t)}{d+5}$ by Riemann--Roch.
+
+\item \emph{The exact dimension of the target} (Section~\ref{subsec:target}). The reflection $R_o$ is realized geometrically: universal extension by $\cO_X$ and the cokernel of the evaluation map are inverse isomorphisms between open subsets $U_g\subset M(g)=\Hilb$ and $U_w\subset M(w)$ whose complements have codimension at least three. Because $\chi(v)=0$, the theta line bundle $\Theta_v$ on $M(w)$ corresponds to the theta line bundle $L$ determined by $v$ on $\Hilb$. Hence
+\[
+  H^0\bigl(M(w),\Theta_v\bigr)\simeq H^0\bigl(\Hilb,L\bigr),
+\]
+and the pair $(v,g)$ satisfies the hypotheses of Proposition~\ref{prop:MO-nef}, which gives the dimension $\binom{3d+5}{2d}$.
+
+\item \emph{Nonvanishing} (Section~\ref{subsec:nonvanishing}). A complete intersection of two hyperplane sections and the vanishing of Step~1 produce a point of $U_g$ whose universal extension $F$ satisfies $H^*(X,E_0\otimes F)=0$. Thus $(E_0,F)$ is an acyclic pair, and the canonical section $\vartheta_{v,w}$, hence $\SD$, is nonzero.
+\end{enumerate}
+
+Schematically, Steps 2 and 3 give
+\begin{align*}
+  \text{source:}&\qquad h^0\bigl(M(v),\Theta_w\bigr)\ \ge\ h^0\bigl(M(v),\Theta_u\bigr)=\binom{2d+6+t(d-t)}{d+5}&&\text{(Step 2)},\\
+  \text{target:}&\qquad h^0\bigl(M(w),\Theta_v\bigr)\ =\ h^0\bigl(\Hilb,L\bigr)=\binom{3d+5}{2d}&&\text{(Step 3)}.
+\end{align*}
+The comparison of the two binomial coefficients is elementary (Section~\ref{subsec:proof}). In words: \emph{on the source, the effective divisor of $\theta_o$ forces more sections than the Euler characteristic predicts; on the target, the reflection moves the problem to the Hilbert scheme, where no higher cohomology occurs.}
+
+\subsection{Numerical invariants and the moduli spaces}\label{subsec:numerics-moduli}
+
+\begin{lemma}\label{lem:numerics}
+The vectors of Table~\ref{tab:vectors} have the stated invariants. Moreover,
+\begin{equation}\label{eq:pairings}
+\begin{gathered}
+  \chi(v\otimes w)=\chi(v\otimes o)=\chi(v\otimes u)=\chi(v\otimes g)=0,\\
+  c_1(v\otimes w)\cdot H=2d(d+1),
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:reflection}
+  \langle v,o\rangle=0,\qquad \langle g,o\rangle=m,\qquad w=u+k\,o=g+m\,o=R_o(g),\qquad R_o(v)=v,
+\end{equation}
+and $k=d-1-t\ge1$, $m=d-2\ge2$.
+\end{lemma}
+
+\begin{proof}
+All assertions are direct computations with \eqref{eq:pairing}. For instance, with $v=(2,H,-2)$ and $w=(d-1,H,-1)$,
+\begin{gather*}
+  \chi(v\otimes w)=2\cdot(-1)+(d-1)\cdot(-2)+H^2=-2-2d+2+2d=0,\\
+  v^2=2d+8,\qquad w^2=2d+2(d-1)=4d-2 .
+\end{gather*}
+For $u=(t,H,t-d)$ one finds $\chi(v\otimes u)=2(t-d)-2t+2d=0$ and $u^2=2d-2t(t-d)=2d+2t(d-t)$; for $g=(1,H,1-d)$ one finds $\chi(v\otimes g)=-2+2(1-d)+2d=0$ and $g^2=2d+2(d-1)=4d-2$. The pairings with $o=(1,0,1)$ are $\langle v,o\rangle=-2+2=0$ and $\langle g,o\rangle=-1-(1-d)=d-2$. The identities $u+ko=(d-1,H,-1)=g+mo$ are immediate, and $R_o(g)=g+\langle g,o\rangle o=g+mo$. Finally $c_1(v\otimes w)=(d-1)H+2H$, and $t\le d/2$ with $d\ge4$ gives $k\ge d/2-1\ge1$.
+\end{proof}
+
+\begin{lemma}\label{lem:moduli}
+\begin{enumerate}[(a)]
+\item Every $H$-Gieseker semistable sheaf with first Chern class $H$ and positive rank is $\mu_H$-stable. In particular $M(v)$, $M(w)$ and $M(g)$ consist of stable sheaves, and $v,w,g$ are primitive.
+\item $M(v)$ and $M(w)$ are nonempty, smooth, projective, irreducible holomorphic symplectic varieties of dimensions $2(d+5)$ and $4d$.
+\item $M(g)=\Hilb$, via $Z\mapsto I_Z(H)$.
+\item $M(w)$ carries a universal family.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $F'\subset F$ be a subsheaf with $0<\rk F'=a<r=\rk F$ and $c_1(F')=bH$. Equality of slopes would mean $b/a=1/r$, that is $rb=a$, which is impossible for $0<a<r$. Hence semistability implies $\mu_H$-stability. The vectors are primitive because $H$ generates $\Pic(X)$.
+
+(b) By Lemma~\ref{lem:numerics}, $v^2=2d+8$ and $w^2=4d-2$ are positive; by (a) the polarization is generic. Yoshioka's theorem \cite[Theorem~0.1]{Yos99} gives the assertions, with $\dim M(x)=x^2+2$.
+
+(c) A torsion-free sheaf of rank one with $c_1=H$ is of the form $I_Z(H)$, and the last component of its Mukai vector is $1+d-\ell(Z)$; this equals $1-d$ exactly when $\ell(Z)=2d$.
+
+(d) For $F\in M(w)$ we have $\rk F=d-1$, $c_1(F)\cdot H=2d$ and $\chi(F)=d-2$, and $\gcd(d-1,2d,d-2)=1$ because $d-1$ and $d-2$ are coprime. Hence $M(w)$ is a fine moduli space \cite[Corollary~4.6.7]{HL10}.
+\end{proof}
+
+The sheaves in $M(v)$, $M(w)$ and $M(g)$ are $\mu_H$-stable of positive slopes $d$, $2d/(d-1)$ and $2d$, so Lemma~\ref{lem:h2-vanishing} gives $H^2(X,F)=0$ for every sheaf $F$ in one of these three moduli spaces. This vanishing is used repeatedly below.
+
+\begin{lemma}\label{lem:theta}
+\begin{enumerate}[(a)]
+\item The theta line bundles $\Theta_w$, $\Theta_o$ and $\Theta_u$ on $M(v)$ are defined, and
+\begin{equation}\label{eq:theta-additive}
+  \Theta_w\simeq\Theta_u\otimes\Theta_o^{\otimes k}.
+\end{equation}
+\item The line bundle $\Theta_o$ carries a canonical section $\theta_o$ whose zero locus is $\{E\in M(v):H^0(X,E)\ne0\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:pairings}, $\chi(v\otimes x)=0$ for $x\in\{w,o,u\}$, so these theta line bundles are defined (Section~\ref{subsec:theta}). Since $M(v)$ is irreducible holomorphic symplectic (Lemma~\ref{lem:moduli}), $H^1(M(v),\cO)=0$, and Lemma~\ref{lem:theta-properties} applied to $w=u+ko$ gives \eqref{eq:theta-additive}.
+
+(b) For $E\in M(v)$ we have $H^2(X,E)=0$, and $E\otimes\cO_X=E$ has no higher Tor, so $R\Gamma(X,E\otimes\cO_X)$ has amplitude $[0,1]$ and Euler characteristic $\chi(v)=0$. The construction \eqref{eq:theta-F} with $F=\cO_X$ gives the section $\theta_o=\theta_{\cO_X}$, which is nonzero at $E$ exactly when $R\Gamma(X,E)=0$. Since $\chi(E)=0$, this is equivalent to $H^0(X,E)=0$.
+\end{proof}
+
+\subsection{Step 1: an acyclic sheaf from an Ulrich bundle}\label{subsec:ulrich}
+
+\begin{proposition}\label{prop:E0}
+There is a sheaf $E_0\in M(v)$, locally free, such that
+\begin{equation}\label{eq:E0}
+  H^*(X,E_0)=0\qquad\text{and}\qquad H^*(X,E_0(-H))=0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $\Pic(X)=\Z H$ and $H^2\ge8$, the class $H$ is very ample \cite[Chapter~2, Section~3]{Huy16}. By \cite[Theorem~0.4 and the paragraph following it]{AFO17}, $X$ carries a stable rank-two Ulrich bundle $U$ with respect to $H$, with
+\[
+  \det U=\cO_X(3H),\qquad c_2(U)=5d+4,\qquad v(U)=(2,3H,4d-2).
+\]
+The Ulrich condition for a surface embedded by $H$ is $H^*(X,U(-H))=H^*(X,U(-2H))=0$. Put $E_0=U(-H)$. Twisting by $\cO_X(-H)$ transforms Mukai vectors by $(r,c,a)\mapsto\bigl(r,c-rH,a-c\cdot H+\tfrac r2H^2\bigr)$, so
+\[
+  v(E_0)=\bigl(2,\,3H-2H,\,4d-2-6d+2d\bigr)=(2,H,-2)=v .
+\]
+Twisting by a line bundle preserves Gieseker stability, so $E_0\in M(v)$, and \eqref{eq:E0} is the Ulrich condition.
+\end{proof}
+
+\begin{remark}\label{rem:E0-uses}
+The sheaf $E_0$ is used three times: in Step~2 it shows that $\theta_o\ne0$; in Step~3 it gives a canonical identification of two theta line bundles; and in Step~4 it is one half of an acyclic pair.
+\end{remark}
+
+\subsection{Step 2: a lower bound for the source}\label{subsec:source}
+
+\begin{proposition}\label{prop:source}
+Multiplication by $\theta_o^k$ defines an injection
+\begin{equation}\label{eq:source-injection}
+  H^0\bigl(M(v),\Theta_u\bigr)\xhookrightarrow{\ \ }H^0\bigl(M(v),\Theta_w\bigr),
+\end{equation}
+and
+\[
+  h^0\bigl(M(v),\Theta_u\bigr)=\binom{2d+6+t(d-t)}{d+5}.
+\]
+In particular $h^0(M(v),\Theta_w)\ge\binom{2d+6+t(d-t)}{d+5}$.
+\end{proposition}
+
+\begin{proof}
+\emph{The section $\theta_o$ is nonzero.} By Lemma~\ref{lem:theta}(b), $\theta_o(E)\ne0$ if and only if $H^0(X,E)=0$, and $H^0(X,E_0)=0$ by Proposition~\ref{prop:E0}. So $\theta_o(E_0)\ne0$.
+
+\emph{The injection.} By \eqref{eq:theta-additive}, $s\mapsto s\cdot\theta_o^k$ maps $H^0(M(v),\Theta_u)$ to $H^0(M(v),\Theta_w)$. The variety $M(v)$ is integral (Lemma~\ref{lem:moduli}) and $\theta_o\ne0$, so $\theta_o^k$ is nonzero on a dense open subset $W\subset M(v)$. If $s\,\theta_o^k=0$, then $s$ vanishes on $W$, hence everywhere, because $M(v)$ is reduced and irreducible. This proves \eqref{eq:source-injection}.
+
+\emph{The dimension of the left-hand side.} The pair $(v,u)$ consists of vectors of positive rank with
+\[
+  c_1(v)=c_1(u)=H,\qquad \chi(v)=0\le0,\qquad \chi(u)=2t-d\le0,\qquad \chi(v\otimes u)=0,
+\]
+so it satisfies \eqref{eq:MO-c1} and \eqref{eq:MO-chi}. By Proposition~\ref{prop:MO-nef}, $\Theta_u$ is big and nef on $M(v)$ and has no higher cohomology. Hence $h^0(M(v),\Theta_u)=\chi(M(v),\Theta_u)$, and the Riemann--Roch formula \eqref{eq:RR}, with
+\[
+  n_v=\tfrac12v^2+1=d+5,\qquad n_u=\tfrac12u^2+1=d+1+t(d-t),
+\]
+gives $h^0(M(v),\Theta_u)=\binom{n_v+n_u}{n_v}=\binom{2d+6+t(d-t)}{d+5}$.
+\end{proof}
+
+\begin{remark}\label{rem:why-t}
+Any $u'=(t',H,t'-d)$ with $\chi(u')=2t'-d\le0$ and $k'=d-1-t'\ge1$ gives a decomposition $w=u'+k'o$ and a lower bound $\binom{2d+6+t'(d-t')}{d+5}$. The choice $t=\lfloor d/2\rfloor$ maximizes $t'(d-t')$ under the constraint $2t'\le d$, and therefore gives the best bound obtainable in this way. For $d=4$ one has $u=v$, and the bound $\binom{18}{9}=48\,620$ is the dimension computed in Example~\ref{ex:iso}.
+\end{remark}
+
+\subsection{Step 3: the exact dimension of the target}\label{subsec:target}
+
+Recall $g=(1,H,1-d)$, $m=d-2$ and $w=g+mo$. Let $L$ denote the theta line bundle on $M(g)=\Hilb$ determined by $v$; it is well defined because $\chi(v\otimes g)=0$. We realize the reflection $R_o$ by two explicit constructions on open subsets
+\[
+  U_g=\bigl\{G\in M(g):H^0(X,G)=0\bigr\}\subset M(g),\qquad U_w=\bigl\{F\in M(w):h^0(X,F)=m\bigr\}\subset M(w).
+\]
+
+\begin{lemma}[From $g$ to $w$: universal extension]\label{lem:univ-ext}
+The set $U_g$ is open and nonempty, and $H^1(X,G)$ has dimension $m$ for every $G\in U_g$. For $G\in U_g$ put $V_G=H^1(X,G)$. Serre duality gives a canonical isomorphism $\Ext^1(G,V_G\otimes\cO_X)\simeq\End(V_G)$, and the extension corresponding to $\mathrm{id}_{V_G}$,
+\begin{equation}\label{eq:univ-ext}
+  0\longrightarrow V_G\otimes\cO_X\longrightarrow F_G\longrightarrow G\longrightarrow0,
+\end{equation}
+has the following properties: $v(F_G)=w$; $F_G$ is $H$-stable; and
+\[
+  H^0(X,F_G)=V_G,\qquad H^1(X,F_G)=H^2(X,F_G)=0,
+\]
+the first map in \eqref{eq:univ-ext} being the evaluation map of $F_G$. In particular $F_G\in U_w$.
+\end{lemma}
+
+\begin{proof}
+For $G=I_Z(H)\in M(g)$ we have $H^2(X,G)=0$ by Lemma~\ref{lem:h2-vanishing} and $\chi(G)=\chi(g)=2-d=-m$. Openness of $U_g$ is upper semicontinuity of $h^0$. It is nonempty: since $h^0(\cO_X(H))=d+2<2d$, a general set of $2d$ points imposes independent conditions on $H^0(\cO_X(H))$, so $H^0(I_Z(H))=0$ for general $Z$. On $U_g$ we then have $h^1(G)=-\chi(G)=m$.
+
+Serre duality gives $\Ext^1(G,\cO_X)\simeq H^1(X,G)^\vee$, hence $\Ext^1(G,V_G\otimes\cO_X)\simeq V_G\otimes V_G^\vee\simeq\End(V_G)$. The Mukai vector of $F_G$ is $m\,o+g=w$. The extension is stable by \cite[Corollary~2.2]{Yos97}, applied with $E_1=\cO_X$ and $E_2=G$; the numerical hypothesis of that corollary holds because the ranks and the coefficients of $H$ in the first Chern classes of $E_1$ and $E_2$ are $(1,0)$ and $(1,1)$, so that the relevant determinant equals $1\cdot1-1\cdot0=1$.
+
+Taking cohomology of \eqref{eq:univ-ext} and using $H^0(G)=0=H^1(\cO_X)$, $H^2(G)=0$, we obtain $H^0(F_G)=V_G\otimes H^0(\cO_X)=V_G$ and an exact sequence
+\[
+  0\longrightarrow H^1(F_G)\longrightarrow H^1(G)\xrightarrow{\ \partial\ }V_G\otimes H^2(\cO_X)\longrightarrow H^2(F_G)\longrightarrow0 .
+\]
+Under the identification of the extension class with an element of $\End(V_G)$, the connecting map $\partial$ is that element, namely the identity. Hence $H^1(F_G)=H^2(F_G)=0$. Since $H^0(F_G)=V_G\otimes H^0(\cO_X)$, the first map of \eqref{eq:univ-ext} is the evaluation map.
+\end{proof}
+
+\begin{lemma}[From $w$ to $g$: cokernel of evaluation]\label{lem:coker-ev}
+The set $U_w$ is open, and $H^1(X,F)=H^2(X,F)=0$ for $F\in U_w$. For $F\in U_w$ put $W_F=H^0(X,F)$. Then the evaluation map $W_F\otimes\cO_X\to F$ is injective with torsion-free cokernel $G_F$, and
+\begin{equation}\label{eq:coker-ev}
+  0\longrightarrow W_F\otimes\cO_X\xrightarrow{\ \mathrm{ev}\ }F\longrightarrow G_F\longrightarrow0
+\end{equation}
+satisfies $G_F\in U_g$. Moreover, after identifying $W_F$ with $H^1(X,G_F)$ through the connecting isomorphism, \eqref{eq:coker-ev} is the universal extension \eqref{eq:univ-ext} of $G_F$.
+\end{lemma}
+
+\begin{proof}
+For $F\in M(w)$, Lemma~\ref{lem:h2-vanishing} gives $H^2(F)=0$, so $h^0(F)\ge\chi(F)=m$, and $U_w$ is open by semicontinuity; on $U_w$ also $h^1(F)=h^0(F)-\chi(F)=0$.
+
+\emph{The image of evaluation is a trivial subbundle.} Let $A\subset F$ be the saturation of the image of $\mathrm{ev}$, of rank $a$ and $c_1(A)=bH$. Since the image is generated by $m$ sections, $1\le a\le m<d-1=\rk F$. By $\mu_H$-stability of $F$,
+\[
+  \frac{2d\,b}{a}<\frac{2d}{d-1},\qquad\text{so}\qquad b<\frac{a}{d-1}<1,
+\]
+that is, $b\le0$. On the other hand, $a$ global sections of $F$ that are linearly independent at the generic point lie in $A$ and their exterior product is a nonzero section of $\det A$, so $b\ge0$. Hence $\det A\simeq\cO_X$. The reflexive hull $A^{\vee\vee}$ is locally free, since $X$ is a smooth surface, and the $a$ sections above define a map $\cO_X^{\oplus a}\to A^{\vee\vee}$ whose determinant is a nonzero section of $\det A^{\vee\vee}\simeq\cO_X$, hence a nonzero constant. So $\cO_X^{\oplus a}\to A^{\vee\vee}$ is an isomorphism. It factors through $A\subset A^{\vee\vee}$, so $A=A^{\vee\vee}\simeq\cO_X^{\oplus a}$. All $m$ sections of $F$ lie in $A$, and $W_F\to H^0(A)$ is injective, so $m\le h^0(A)=a$. Therefore $a=m$, and $\mathrm{ev}\colon W_F\otimes\cO_X\to A\simeq\cO_X^{\oplus m}$ is a map of trivial bundles of the same rank which is injective on global sections, hence an isomorphism.
+
+\emph{The cokernel.} Thus $\mathrm{ev}$ is injective with image the saturated subsheaf $A$, so $G_F=F/A$ is torsion-free of rank one, with Mukai vector $w-mo=g$. Hence $G_F\in M(g)$ by Lemma~\ref{lem:moduli}(c). The cohomology sequence of \eqref{eq:coker-ev}, together with $H^0(F)=W_F$, $H^1(F)=H^2(F)=0$ and $H^1(\cO_X)=0$, gives $H^0(G_F)=0$, so $G_F\in U_g$, and a connecting isomorphism $\partial\colon H^1(G_F)\xrightarrow{\sim}W_F\otimes H^2(\cO_X)\simeq W_F$. Under $\Ext^1(G_F,W_F\otimes\cO_X)\simeq\Hom(H^1(G_F),W_F)$ the class of \eqref{eq:coker-ev} is $\partial$. After identifying $W_F$ with $H^1(G_F)$ via $\partial$, the class becomes the identity, which is the defining property of the universal extension.
+\end{proof}
+
+\begin{proposition}\label{prop:phi}
+The constructions of Lemmas~\ref{lem:univ-ext} and~\ref{lem:coker-ev} define mutually inverse isomorphisms
+\[
+  \varphi\colon U_g\xrightarrow{\ \sim\ }U_w,\qquad G\mapsto F_G,\qquad\qquad \psi\colon U_w\xrightarrow{\ \sim\ }U_g,\qquad F\mapsto G_F .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{The morphism $\varphi$.} Let $\cG$ be the universal family on $\Hilb\times X$, restricted to $U_g\times X$, and let $p$ be the projection to $U_g$. By Lemma~\ref{lem:univ-ext}, $h^1(G)=m$ and $h^0(G)=h^2(G)=0$ on $U_g$, so by cohomology and base change $\cV=R^1p_*\cG$ is locally free of rank $m$ and commutes with base change. Relative Serre duality gives $\mathcal Ext^1_p(\cG,p^*\cV)\simeq\End(\cV)$, and the identity of $\cV$ defines a relative extension
+\[
+  0\longrightarrow p^*\cV\longrightarrow\cF\longrightarrow\cG\longrightarrow0
+\]
+whose restriction to each fibre is \eqref{eq:univ-ext}. It is flat over $U_g$, being an extension of flat families, and its fibres are stable with vector $w$. The induced classifying morphism is $\varphi$.
+
+\emph{The morphism $\psi$.} By Lemma~\ref{lem:moduli}(d), $M(w)$ carries a universal family; let $\cF'$ be its restriction to $U_w\times X$. By Lemma~\ref{lem:coker-ev} and cohomology and base change, $\cW=p_*\cF'$ is locally free of rank $m$ and commutes with base change. The relative evaluation map $p^*\cW\to\cF'$ is injective on every fibre, so it is injective and its cokernel $\cG'$ is flat over $U_w$, with fibres $G_F$; this is a standard consequence of the local criterion of flatness, see e.g.\ \cite[Lemma~2.1.4]{HL10}. Since $\Hilb$ is a fine moduli space, $\cG'$ defines the morphism $\psi$.
+
+\emph{The two morphisms are inverse.} Applying the second construction to the family $\cF$ recovers $\cG$, up to tensoring by a line bundle from $U_g$, by Lemma~\ref{lem:coker-ev} in families; hence $\psi\circ\varphi=\mathrm{id}$. Applying the first construction to $\cG'$ recovers $\cF'$ up to a line bundle from the base, by the last assertion of Lemma~\ref{lem:coker-ev}; hence $\varphi\circ\psi=\mathrm{id}$. Equivalently, the two projections of Yoshioka's correspondence $N(mo,w,g)$ restrict to \'etale-locally trivial Grassmann bundles with fibre $\mathrm{Gr}(m,m)=\mathrm{pt}$ over $U_g$ and $U_w$ \cite[Section~3.2 and Remark~3.1]{Yos97}.
+\end{proof}
+
+\begin{lemma}\label{lem:pullback}
+Under $\varphi$, the theta line bundle $\Theta_v$ on $M(w)$ restricts to $L$ on $\Hilb$:
+\[
+  \varphi^*\bigl(\Theta_v|_{U_w}\bigr)\simeq L|_{U_g}.
+\]
+\end{lemma}
+
+\begin{proof}
+Both line bundles may be computed with the locally free sheaf $E_0$ of class $v$, and with any family of the relevant sheaves, since $\chi(v\otimes w)=\chi(v\otimes g)=0$ makes them independent of twisting the family by a line bundle from the base. Use the family $\cF$ on $U_g\times X$ from the proof of Proposition~\ref{prop:phi}. Tensoring its defining sequence with $q^*E_0$ preserves exactness because $E_0$ is locally free:
+\[
+  0\longrightarrow p^*\cV\otimes q^*E_0\longrightarrow\cF\otimes q^*E_0\longrightarrow\cG\otimes q^*E_0\longrightarrow0 .
+\]
+By the projection formula, $Rp_*(p^*\cV\otimes q^*E_0)\simeq\cV\otimes R\Gamma(X,E_0)=0$, since $E_0$ is acyclic. Hence $Rp_*(\cF\otimes q^*E_0)\simeq Rp_*(\cG\otimes q^*E_0)$, and taking inverse determinants gives the claim. (For an arbitrary sheaf $E$ of class $v$ the extra term contributes $(\det\cV)^{\chi(E)}\otimes(\det R\Gamma(X,E))^{\otimes m}$, which is a constant line because $\chi(E)=\chi(v)=0$.)
+\end{proof}
+
+\begin{lemma}\label{lem:codim}
+The complements $M(g)\setminus U_g$ and $M(w)\setminus U_w$ have codimension at least $m+1=d-1\ge3$.
+\end{lemma}
+
+\begin{proof}
+The complements are the unions of the Brill--Noether strata $\{G:h^0(G)=j\}$ in $M(g)$ and $\{F:h^0(F)=m+j\}$ in $M(w)$ for $j\ge1$. By \cite[Lemma~3.1]{Yos97}, applied to the reflection in $o$ (the pairings with $o$ are $\langle g,o\rangle=m$ and $\langle w,o\rangle=-m$), the nonempty strata have codimension
+\[
+  \codim_{M(g)}\{G:h^0(G)=j\}=j(m+j),\qquad \codim_{M(w)}\{F:h^0(F)=m+j\}=j(m+j).
+\]
+These numbers are the expected codimensions of the corresponding degeneracy loci: on $M(g)$ we have $\chi=-m$, so $h^0=j$ forces $h^1=m+j$, and on $M(w)$ we have $\chi=m$, so $h^0=m+j$ forces $h^1=j$. For $j\ge1$ the codimension is at least $m+1$.
+\end{proof}
+
+\begin{proposition}\label{prop:target}
+There is an isomorphism $H^0(M(w),\Theta_v)\simeq H^0(\Hilb,L)$, and
+\[
+  h^0\bigl(M(w),\Theta_v\bigr)=\binom{3d+5}{2d}.
+\]
+\end{proposition}
+
+\begin{proof}
+Both $M(w)$ and $\Hilb$ are smooth (Lemma~\ref{lem:moduli}), hence normal, and by Lemma~\ref{lem:codim} the complements of $U_w$ and $U_g$ have codimension at least two. By Hartogs' extension theorem for sections of line bundles on normal varieties, restriction is an isomorphism on global sections. Together with Proposition~\ref{prop:phi} and Lemma~\ref{lem:pullback} this gives
+\[
+  H^0\bigl(M(w),\Theta_v\bigr)\xrightarrow{\ \sim\ }H^0\bigl(U_w,\Theta_v\bigr)\xrightarrow[\ \varphi^*\ ]{\ \sim\ }H^0\bigl(U_g,L\bigr)\xleftarrow{\ \sim\ }H^0\bigl(\Hilb,L\bigr).
+\]
+The pair $(g,v)$ consists of vectors of positive rank with $c_1(g)=c_1(v)=H$, $\chi(g)=2-d\le0$, $\chi(v)=0\le0$ and $\chi(g\otimes v)=0$. By Proposition~\ref{prop:MO-nef}, $L$ is big and nef on $\Hilb$ and $H^i(\Hilb,L)=0$ for $i>0$. Riemann--Roch \eqref{eq:RR}, with $n_g=\tfrac12g^2+1=2d$ and $n_v=d+5$, gives $h^0(\Hilb,L)=\binom{3d+5}{2d}$.
+\end{proof}
+
+\subsection{Step 4: an acyclic pair}\label{subsec:nonvanishing}
+
+\begin{proposition}\label{prop:acyclic}
+There is $F\in M(w)$ with $H^*(X,E_0\otimes F)=0$. Consequently the canonical section $\vartheta_{v,w}$ is defined on all of $M(v)\times M(w)$ and is nonzero, and $\SD\ne0$.
+\end{proposition}
+
+\begin{proof}
+\emph{A complete intersection.} Let $Z_0$ be the transverse intersection of two general members of $|H|$; it has length $H^2=2d$, and its Koszul resolution is
+\[
+  0\longrightarrow\cO_X(-2H)\longrightarrow\cO_X(-H)^{\oplus2}\longrightarrow I_{Z_0}\longrightarrow0 .
+\]
+Tensoring with the locally free sheaf $E_0(H)$ gives
+\[
+  0\longrightarrow E_0(-H)\longrightarrow E_0^{\oplus2}\longrightarrow E_0\otimes I_{Z_0}(H)\longrightarrow0 .
+\]
+The first two terms are acyclic by \eqref{eq:E0}, so $H^*(X,E_0\otimes I_{Z_0}(H))=0$.
+
+\emph{Moving into $U_g$.} The point $I_{Z_0}(H)$ does not lie in $U_g$, since $Z_0$ lies on the two chosen members of $|H|$. However, $E_0\otimes I_Z(H)$ is a flat family over $\Hilb$, because $E_0$ is locally free, so by upper semicontinuity the locus
+\[
+  \bigl\{Z\in\Hilb:\ H^*(X,E_0\otimes I_Z(H))=0\bigr\}
+\]
+is open, and it is nonempty because it contains $Z_0$. The Hilbert scheme is irreducible, so this open set meets the nonempty open set $U_g$. Choose $Z$ in the intersection and put $G=I_Z(H)\in U_g$ and $F=F_G=\varphi(G)\in M(w)$.
+
+\emph{Acyclicity.} Tensoring \eqref{eq:univ-ext} with $E_0$ gives an exact sequence $0\to V_G\otimes E_0\to E_0\otimes F\to E_0\otimes G\to0$, whose outer terms are acyclic. Hence $H^*(X,E_0\otimes F)=0$.
+
+\emph{The determinant section.} For $E\in M(v)$ and $F'\in M(w)$, the higher Tor sheaves of $E$ and $F'$ vanish because both are torsion-free (Section~\ref{subsec:theta}), and $H^2(E\otimes F')\simeq\Hom(E,F'^\vee)^\vee=0$ by \eqref{eq:serre-H2}, because $E$ and $F'^\vee$ are $\mu_H$-stable with
+\[
+  \mu_H(E)=d>0>-\frac{2d}{d-1}=\mu_H(F'^\vee).
+\]
+So the complex $R\Gamma(X,E\otimes F')$ has amplitude $[0,1]$ on all of $M(v)\times M(w)$, and the construction of Section~\ref{subsec:theta} gives $\vartheta_{v,w}$ everywhere. Its value at the acyclic pair $(E_0,F)$ is nonzero; hence $\vartheta_{v,w}\ne0$ and $\SD\ne0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:picard-one}}\label{subsec:proof}
+
+The numerical assertions and the stability of the sheaves in the two moduli spaces are Lemmas~\ref{lem:numerics} and~\ref{lem:moduli}. Nonvanishing of $\SD$ is Proposition~\ref{prop:acyclic}. The equality \eqref{eq:target-dim} is Proposition~\ref{prop:target}, and the first inequality in \eqref{eq:source-bound} is Proposition~\ref{prop:source}.
+
+It remains to compare the two binomial coefficients. A direct expansion gives
+\[
+  \bigl(2d+6+t(d-t)\bigr)-(3d+5)=t(d-t)-d+1=(t-1)(d-t-1).
+\]
+Since $d\ge4$ and $t=\lfloor d/2\rfloor$, we have $t\ge2$ and $d-t-1\ge d/2-1\ge1$, so this difference is positive. For a fixed lower entry the binomial coefficient $\binom{N}{d+5}$ is strictly increasing in $N\ge d+5$. Therefore
+\[
+  \binom{2d+6+t(d-t)}{d+5}>\binom{3d+5}{d+5}=\binom{3d+5}{2d},
+\]
+which is the second inequality in \eqref{eq:source-bound}. Since the source has strictly larger dimension than the target, $\SD$ is not injective, hence not an isomorphism. \qed
+
+\subsection{Numerical examples, the failed hypotheses, and higher cohomology}\label{subsec:numerics}
+
+The first cases of Theorem~\ref{thm:picard-one} are as follows; the target dimensions are exact and the source dimensions are lower bounds. All these maps are nonzero by Proposition~\ref{prop:acyclic}; their ranks are not determined here.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ccccrr@{}}
+\toprule
+$H^2$ & $v$ & $w$ & $t$ & source $\ge$ & target\\
+\midrule
+$8$ & $(2,H,-2)$ & $(3,H,-1)$ & $2$ & $48\,620$ & $24\,310$\\
+$10$ & $(2,H,-2)$ & $(4,H,-1)$ & $2$ & $646\,646$ & $184\,756$\\
+$12$ & $(2,H,-2)$ & $(5,H,-1)$ & $3$ & $13\,037\,895$ & $1\,352\,078$\\
+$14$ & $(2,H,-2)$ & $(6,H,-1)$ & $3$ & $225\,792\,840$ & $9\,657\,700$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The failed hypotheses.} The vectors have ranks $r=2$ and $s=d-1\ge3$, common first Chern class $H$, and $\chi(v)=0$, and the lower bound on $v^2$ in Theorem~\ref{thm:MO-generic} holds. However,
+\[
+  \chi(w)=d-2>0\qquad\text{and}\qquad w^2=4d-2<2(d-2)\bigl((d-1)^2+1\bigr),
+\]
+the difference in the second inequality being $2(d-3)(d^2-d+1)>0$. Since the construction works on every K3 surface with $\Pic(X)=\Z H$ and $H^2=2d$, it applies in particular to a generic primitively polarized K3 surface of that degree. Thus the conclusion of Theorem~\ref{thm:MO-generic} fails when both of these hypotheses are omitted. This does not determine whether either hypothesis can be omitted separately (see Section~\ref{subsec:failed}).
+
+\emph{The source line bundle is not movable.} The section $\theta_o$ is nonzero, and $\Theta_o$ is nontrivial because its Beauville--Bogomolov square is $q(\Theta_o)=o^2=-2$; so the zero divisor of $\theta_o$ is a nonzero effective divisor. The Beauville--Bogomolov pairing satisfies
+\[
+  (\Theta_w,\Theta_o)=\langle w^\vee,o\rangle=-(d-2)<0 .
+\]
+Movable classes pair nonnegatively with effective divisors \cite[Section~12, paragraph after Theorem~12.4]{BM14b}. Hence $\Theta_w$ is not movable, and in particular not nef. This is consistent with the strategy: the extra sections of $\Theta_w$ come from the effective divisor of $\theta_o^k$.
+
+\emph{Higher cohomology on the source.} By \eqref{eq:RR}, $\chi(M(v),\Theta_w)=\binom{n_v+n_w}{n_v}=\binom{3d+5}{d+5}=\binom{3d+5}{2d}$, which equals the dimension of the target. By \eqref{eq:source-bound}, $h^0(M(v),\Theta_w)>\chi(M(v),\Theta_w)$, so $H^i(M(v),\Theta_w)\ne0$ for some $i>0$. By contrast, Proposition~\ref{prop:target} shows that $\Theta_v$ on $M(w)$ has $h^0=\chi$. The failure of $\SD$ to be an isomorphism is thus caused entirely by higher cohomology on the source side, as anticipated in Section~\ref{subsec:strategy}.
+%==================================================================
+\section{An elliptic surface: source and target have the same dimension, but duality map has rank one less}\label{sec:elliptic}
+%==================================================================
+
+In this section both spaces of theta sections are six-dimensional, but the strange duality map has rank five. Both moduli spaces turn out to be copies of the underlying K3 surface, and the canonical tensor can be written down explicitly; the failure is then visible in the tensor itself rather than in a comparison of dimensions.
+
+Let $X$ be an elliptic K3 surface with fibre class $f$ and sections $R$, $T$ such that
+\begin{equation}\label{eq:NS-elliptic}
+  \NS(X)=\Z f\oplus\Z R\oplus\Z T,\qquad f^2=0,\quad R^2=T^2=-2,\quad f\cdot R=f\cdot T=1,\quad R\cdot T=2 .
+\end{equation}
+Such a surface exists, and $A=R+5f$ is ample on it (Lemma~\ref{lem:elliptic-surface}). Put
+\begin{equation}\label{eq:CBD}
+  C=T-2f,\qquad B=R+f,\qquad D=B-C=R-T+3f,
+\end{equation}
+and consider the Mukai vectors
+\begin{equation}\label{eq:vw-elliptic}
+  v=(4,\,4R-2T+8f,\,-5),\qquad w=(4,\,2T-4f,\,-3).
+\end{equation}
+Throughout, $s_R$ denotes a section of $\cO_X(R)$ with zero divisor $R$.
+
+\begin{theorem}\label{thm:elliptic}
+The vectors \eqref{eq:vw-elliptic} are primitive and isotropic, with $\chi(v\otimes w)=0$ and $c_1(v\otimes w)\cdot A=64$. Both moduli spaces consist of stable sheaves and are isomorphic to $X$. Under these isomorphisms both theta line bundles are identified with
+\[
+  L=\cO_X(4B)=\cO_X(4R+4f),\qquad \bigl(h^0(L),h^1(L),h^2(L)\bigr)=(6,4,0).
+\]
+If $a_0,a_1$ is a basis of $H^0(X,\cO_X(f))$, then, up to a nonzero scalar,
+\begin{equation}\label{eq:theta-elliptic}
+  \vartheta_{v,w}=(s_R^4\boxtimes s_R^4)\,(a_0\boxtimes a_1-a_1\boxtimes a_0)^4 .
+\end{equation}
+Consequently $\SD\colon(\C^6)^\vee\to\C^6$ has rank $5$, and its kernel and cokernel are one-dimensional. The determinant section is defined on the whole product of the two moduli spaces.
+\end{theorem}
+
+\emph{Outline of the proof.} The argument has three parts.
+\begin{enumerate}[(1)]
+  \item \emph{The moduli spaces} (Sections~\ref{subsec:spherical} and~\ref{subsec:rank-four}). We construct a stable spherical bundle $S$ of rank two with $\det S=\cO_X(C)$ and $S|_R\simeq\cO_R^{\oplus2}$. Its elementary modifications at points, $K_x=\ker(S_x^\vee\otimes S\to k(x))$, and their twists $K_x(D)$ give the two moduli spaces. The only delicate point in the stability argument concerns rank-two subsheaves of the same slope: their double dual is $S$, but they cannot equal $S$, and this costs them in the Euler characteristic.
+  \item \emph{The theta line bundles} (Sections~\ref{subsec:cohomology-SS} and~\ref{subsec:theta-elliptic}). The bundle $S\otimes S(D)$ has cohomology only in degree zero, and all of its sections come from the alternating part $\wedge^2S\otimes\cO_X(D)=\cO_X(B)$. A determinant computation identifies both theta line bundles with $L$, and $h^0(L)=6$ because the fixed part of $|L|$ is $2R$ and the moving part is the nef and big divisor $2R+4f$.
+  \item \emph{The canonical tensor} (Section~\ref{subsec:rank}). Fixing one of the two points reduces the relevant sections to a single member of the pencil $|B|=R+|f|$, and the determinant of the resulting evaluation map is a fourth power. Together with the symmetry of the pairing this determines $\vartheta_{v,w}$, whose coefficients span only the five-dimensional subspace $s_R^4H^0(X,\cO_X(4f))$ of $H^0(X,L)$.
+\end{enumerate}
+
+\subsection{The surface and a spherical bundle}\label{subsec:spherical}
+
+\begin{lemma}\label{lem:elliptic-surface}
+There is a K3 surface satisfying \eqref{eq:NS-elliptic}. On it, $|f|$ is an elliptic fibration $\pi\colon X\to\PP^1$ without reducible or multiple fibres, $R$ and $T$ are smooth rational curves which are sections of $\pi$, and $A=R+5f$ is ample.
+\end{lemma}
+
+\begin{proof}
+\emph{The lattice.} Consider first the abstract lattice spanned by $f,R,T$ with the pairing \eqref{eq:NS-elliptic}, and put
+\[
+  g=R+f,\qquad z=T-R-4f .
+\]
+Then $f^2=g^2=0$, $f\cdot g=1$, $z\cdot f=z\cdot g=0$ and $z^2=-8$. Since $R=g-f$ and $T=z+g+3f$, the classes $f,g,z$ form a basis of the lattice over $\Z$, so the lattice is isometric to $U\oplus\langle-8\rangle$. This is an even lattice of signature $(1,2)$, and by \cite[Corollary~14.3.1]{Huy16} it is the N\'eron--Severi lattice of a projective K3 surface $X$.
+
+\emph{Making $f$ nef.} Fix an isometry of the lattice with $\NS(X)$ and an ample class $H$. Composing with $-1$ if necessary, we may assume $H\cdot f>0$; since $f^2=0$, Riemann--Roch then shows that $f$ is effective. If $f$ is not nef, there is an irreducible curve $\Gamma$ with $f\cdot\Gamma<0$. Such a curve is a component of every effective divisor in the class $f$ and has negative square, so it is a smooth rational curve. The reflection $s_\Gamma(x)=x+(x\cdot\Gamma)\Gamma$ is an isometry of $\NS(X)$ preserving the positive cone, and
+\[
+  H\cdot s_\Gamma(f)=H\cdot f+(f\cdot\Gamma)(H\cdot\Gamma)<H\cdot f .
+\]
+Composing the isometry with $s_\Gamma$ therefore replaces $f$ by an isotropic class in the closure of the positive cone with a smaller positive degree. Since $H\cdot f$ is a positive integer, after finitely many such steps $f$ is nef. All pairings among $f,R,T$ are preserved, since we only compose with isometries.
+
+\emph{The elliptic fibration.} The class $f$ is primitive, because $f\cdot R=1$. A primitive nef class of square zero on a K3 surface is the class of an elliptic pencil \cite[Chapter~2]{Huy16}, so $|f|$ defines a morphism with connected fibres
+\[
+  \pi\colon X\longrightarrow\PP^1,\qquad \cO_X(f)=\pi^*\cO_{\PP^1}(1),\qquad h^0(X,\cO_X(f))=2 .
+\]
+A class orthogonal to $f$ has the form $af+bz$, with square $-8b^2\ne-2$. Since every component of a reducible fibre would be a $(-2)$-class orthogonal to $f$, all fibres are irreducible.
+
+\emph{The sections.} By Riemann--Roch, $R$ or $-R$ is effective, and since $f$ is nef with $f\cdot R=1$, it is $R$. An effective divisor of fibre degree one consists of a section $R_0$ and some fibres, so its class is $R_0+kf$ with $k\ge0$; as $R_0$ is a smooth rational curve, $R^2=-2+2k$, and $R^2=-2$ forces $k=0$. Thus $R$ is a smooth rational section, and the same argument applies to $T$. The existence of a section also shows that $\pi$ has no multiple fibres.
+
+\emph{Ampleness of $A$.} We have $A^2=8$, $A\cdot R=3$ and $A\cdot f=1$. Every irreducible curve contained in a fibre is a whole fibre, of $A$-degree one, and for an irreducible horizontal curve $\Gamma\ne R$ we have $A\cdot\Gamma=R\cdot\Gamma+5f\cdot\Gamma\ge5$. By the Nakai--Moishezon criterion, $A$ is ample.
+\end{proof}
+
+We record the intersection numbers used below:
+\begin{equation}\label{eq:intersections-elliptic}
+\begin{gathered}
+  C^2=-6,\quad B^2=0,\quad D^2=-8,\quad C\cdot B=1,\quad C\cdot D=7,\\
+  B\cdot R=-1,\quad C\cdot R=0,\quad C\cdot A=5,\quad B\cdot A=4,\quad D\cdot A=-1 .
+\end{gathered}
+\end{equation}
+Note that $B^2=0$ although $B$ is not a fibre class: $B$ is not nef, since $B\cdot R=-1$.
+
+In this notation $w=(4,2C,-3)$ and $v=e^Dw=(4,4B-2C,-5)$, and both vectors have square zero. By \eqref{eq:pairing},
+\[
+  \chi(v\otimes w)=4\cdot(-3)+4\cdot(-5)+(4B-2C)\cdot2C=-32+8+24=0,
+\]
+and $c_1(v\otimes w)=16B$, of $A$-degree $64$. Moreover $\chi(w)=1$ and $\chi(v)=-1$. Both vectors are primitive, because their last components are odd.
+
+The class $C$ is chosen so that there is a nonsplit extension
+\begin{equation}\label{eq:S}
+  0\longrightarrow\cO_X\longrightarrow S\longrightarrow\cO_X(C)\longrightarrow0
+\end{equation}
+whose middle term is spherical and trivial on $R$.
+
+\begin{lemma}\label{lem:S}
+A nonsplit extension \eqref{eq:S} exists and is unique up to isomorphism. Its middle term $S$ is a locally free, $\mu_A$-stable, spherical bundle with
+\[
+  v(S)=(2,C,-1),\qquad \chi(S)=1,\qquad S|_R\simeq\cO_R^{\oplus2},\qquad H^*(X,\cEnd_0S)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Existence and uniqueness.} Neither $C$ nor $-C$ is effective. Since $C\cdot T=-4$, an effective divisor in the class $C$ would contain $T$, and the residual class $-2f$ is not effective; and $-C$ has negative degree on the nef class $f$. Hence $H^0(\cO_X(-C))=H^2(\cO_X(-C))=0$, and since $\chi(\cO_X(-C))=2+C^2/2=-1$, we get
+\[
+  \Ext^1\bigl(\cO_X(C),\cO_X\bigr)=H^1\bigl(X,\cO_X(-C)\bigr)\simeq\C .
+\]
+All nonzero extension classes give isomorphic middle terms. An extension of line bundles is locally free, and $v(S)=(1,0,1)+(1,C,-2)=(2,C,-1)$.
+
+\emph{Stability on the fibres.} Let $F$ be a smooth fibre and $p=T\cap F$. Neither $f-T$ nor $T-f$ is effective: the first has negative degree on $f$, and an effective divisor in the second class would contain $T$ with residual class $-f$. As $\chi(\cO_X(f-T))=0$, the line bundle $\cO_X(f-T)$ is acyclic, and the sequence
+\[
+  0\longrightarrow\cO_X(f-T)\longrightarrow\cO_X(2f-T)\longrightarrow\cO_F(-p)\longrightarrow0
+\]
+identifies $H^1(X,\cO_X(-C))=H^1(X,\cO_X(2f-T))$ with $H^1(F,\cO_F(-p))$. Hence the restriction
+\[
+  0\longrightarrow\cO_F\longrightarrow S|_F\longrightarrow\cO_F(p)\longrightarrow0
+\]
+does not split. A destabilizing line subbundle $J\subset S|_F$ would have degree at least one; it admits no nonzero map to $\cO_F$, so it maps nontrivially, hence isomorphically, to $\cO_F(p)$, and would split the sequence. So $S|_F$ is stable.
+
+\emph{Stability on $X$.} Let $\cO_X(Q)\subset S$ be a saturated subsheaf of rank one. Restricting to a general fibre gives $Q\cdot f\le0$. If the composite $\cO_X(Q)\to\cO_X(C)$ vanishes, then $\cO_X(Q)\subset\cO_X$ and $Q\cdot A\le0$. Otherwise $C-Q$ is effective with $(C-Q)\cdot f=1-Q\cdot f\ge1$, so it contains a horizontal component, which has $A$-degree at least three by the proof of Lemma~\ref{lem:elliptic-surface}. In either case $Q\cdot A\le C\cdot A-3=2<\tfrac52=\mu_A(S)$.
+
+\emph{Sphericity and the restriction to $R$.} Stability and Serre duality give $\Hom(S,S)=\Ext^2(S,S)=\C$. Since $v(S)^2=-2$, Riemann--Roch gives $\chi(S,S)=2$, hence $\Ext^1(S,S)=0$. The scalar summand of $\cEnd S=\cO_X\oplus\cEnd_0S$ accounts for all of this cohomology, so $H^*(X,\cEnd_0S)=0$. Finally, $C\cdot R=0$, so the restriction of \eqref{eq:S} to $R\simeq\PP^1$ is an extension of $\cO_R$ by $\cO_R$, which splits because $H^1(R,\cO_R)=0$.
+\end{proof}
+
+\subsection{The rank-four sheaves and their moduli spaces}\label{subsec:rank-four}
+
+For $x\in X$ we write $S_x$ for the fibre of $S$ at $x$, and define $K_x$ as the kernel of the evaluation map:
+\begin{equation}\label{eq:Kx}
+  0\longrightarrow K_x\longrightarrow S_x^\vee\otimes S\xrightarrow{\ \mathrm{ev}_x\ }k(x)\longrightarrow0 .
+\end{equation}
+Then $v(K_x)=2v(S)-(0,0,1)=w$ and $v(K_x(D))=v$. Near $x$ the sheaf $K_x$ is isomorphic to $\mathfrak m_x\oplus\cO_{X,x}^{\oplus3}$, and away from $x$ it is locally free; so $x$ is the unique point at which $K_x$ fails to be locally free.
+
+\begin{proposition}\label{prop:Kx-stable}
+Every $K_x$ and every $K_x(D)$ is $A$-Gieseker stable, and for both $v$ and $w$ every semistable sheaf is stable.
+\end{proposition}
+
+\begin{proof}
+For a torsion-free sheaf $E$ on $X$ the reduced Hilbert polynomial is
+\[
+  p_E(m)=\frac{\chi(E(mA))}{\rk E}=\frac{A^2}2m^2+\mu_A(E)\,m+\frac{\chi(E)}{\rk E}.
+\]
+A subsheaf of smaller slope therefore has smaller reduced Hilbert polynomial, and for subsheaves of the same slope one compares $\chi/\rk$.
+
+Since $K_x\subset S_x^\vee\otimes S\simeq S^{\oplus2}$ with quotient of finite length, $K_x$ is $\mu_A$-semistable of slope $5/2$, and we only need to consider proper subsheaves of slope $5/2$. Their $A$-degrees are integers, so their ranks are even, and it suffices to consider a saturated subsheaf $G\subset K_x$ of rank two with $\mu_A(G)=5/2$. Such a $G$ is $\mu_A$-semistable, since its subsheaves are subsheaves of $K_x$.
+
+\emph{The double dual of $G$ is $S$.} Some projection $G\to S$ is nonzero; let $I$ be its image. If $I$ had rank one, the kernel $N$ would have rank one with $\mu_A(N)\le5/2$, hence $\mu_A(I)\ge5/2$, which is impossible for a rank-one subsheaf of the stable bundle $S$ of slope $5/2$. So $G\to S$ is injective. Its determinant is a nonzero section of $\det S\otimes(\det G)^{-1}$, a line bundle of $A$-degree $2\mu_A(S)-2\mu_A(G)=0$; an effective divisor of degree zero against an ample class is zero, so this section has no zeros. Hence the induced map $G^{\vee\vee}\to S$ between rank-two vector bundles is an isomorphism, and $G\subset S$ with a quotient $S/G$ of finite length $\ell\ge0$.
+
+\emph{The colength is positive.} Applying $\Hom(S,-)$ to \eqref{eq:Kx} and using $\Hom(S,S)=\C$, we obtain the map
+\[
+  S_x^\vee=S_x^\vee\otimes\Hom(S,S)\longrightarrow\Hom(S,k(x))=S_x^\vee,
+\]
+which is the identity. Hence $\Hom(S,K_x)=0$. If $\ell=0$, then $G=S$ and the inclusion $G\subset K_x$ would be a nonzero map $S\to K_x$; so $\ell\ge1$. Now $\chi(G)=\chi(S)-\ell=1-\ell$ and $\chi(K_x)=2\chi(S)-1=1$, so
+\[
+  \frac{\chi(G)}{2}-\frac{\chi(K_x)}{4}=\frac{1-\ell}2-\frac14=\frac{1-2\ell}{4}<0,
+\]
+and $G$ does not destabilize $K_x$.
+
+\emph{The twisted sheaves.} The same argument applies to $K_x(D)\subset S(D)^{\oplus2}$. Twisting preserves slope stability, all slopes drop by $D\cdot A=1$, and $\Hom(S(D),K_x(D))=\Hom(S,K_x)=0$. By \eqref{eq:twist}, $\chi(S(D))=\chi(S)+C\cdot D+D^2=1+7-8=0$, so $\chi(K_x(D))=-1$, and for a rank-two subsheaf of colength $\ell\ge1$ in $S(D)$ we get
+\[
+  \frac{-\ell}{2}-\frac{-1}{4}=\frac{1-2\ell}{4}<0 .
+\]
+
+\emph{No strictly semistable sheaves.} A strictly semistable sheaf of vector $w$, respectively $v$, would have a proper saturated subsheaf of rank one, two or three with the same reduced Hilbert polynomial, hence with $\chi/\rk$ equal to $1/4$, respectively $-1/4$. This is impossible, since $\chi$ is an integer.
+\end{proof}
+
+\begin{remark}\label{rem:no-walls}
+The polarization $A$ does not lie on a slope wall for $w$ or $v$. Let $E$ be $\mu_A$-semistable of vector $w$. As in the proof above, its proper subsheaves of the same slope have rank two, and they are $\mu_A$-stable, because a rank-one subsheaf of slope $5/2$ would have nonintegral degree. So the factors of a Jordan--H\"older filtration have Mukai vectors $(2,C+\eta,a)$ and $(2,C-\eta,a')$ with $A\cdot\eta=0$ and $a+a'=-3$. The squares of these vectors are at least $-2$ each, and they add up to $(C+\eta)^2-4a+(C-\eta)^2-4a'=2\eta^2$; hence $\eta^2\ge-2$. On the other hand,
+\[
+  A^\perp\cap\NS(X)=\Z(R-3f)\oplus\Z z,\qquad \bigl(b(R-3f)+cz\bigr)^2=-8(b^2+c^2),
+\]
+so $\eta=0$. Thus all factors have the same normalized first Chern class. Twisting by $D$ gives the same statement for $v$.
+\end{remark}
+
+\begin{proposition}\label{prop:moduli-elliptic}
+The maps $x\mapsto K_x$ and $x\mapsto K_x(D)$ define isomorphisms
+\[
+  X\xrightarrow{\ \sim\ }M_A(w),\qquad X\xrightarrow{\ \sim\ }M_A(v).
+\]
+\end{proposition}
+
+\begin{proof}
+On $X\times X$, with projections $p$ and $q$, let $\cK$ be defined by
+\begin{equation}\label{eq:universal-K}
+  0\longrightarrow\cK\longrightarrow p^*S^\vee\otimes q^*S\longrightarrow\cO_\Delta\longrightarrow0 .
+\end{equation}
+The middle term and $\cO_\Delta$ are flat over the first factor, hence so is $\cK$, and its fibre over $x$ is $K_x$. By Proposition~\ref{prop:Kx-stable}, $\cK$ and $\cK\otimes q^*\cO_X(D)$ define morphisms $X\to M_A(w)$ and $X\to M_A(v)$.
+
+The vectors are primitive and isotropic, and the polarization is generic by Proposition~\ref{prop:Kx-stable} and Remark~\ref{rem:no-walls}, so both moduli spaces are smooth projective K3 surfaces \cite[Theorem~0.1]{Yos99}. Both morphisms are injective on closed points, since $x$ is the unique point where $K_x$ is not locally free. Hence they are quasi-finite and proper, therefore finite, with two-dimensional image; as the targets are irreducible, they are surjective. A finite morphism of varieties over $\C$ that is bijective on closed points is birational, and a finite birational morphism onto a normal variety is an isomorphism.
+\end{proof}
+
+\subsection{Cohomology of $S\otimes S(D)$}\label{subsec:cohomology-SS}
+
+The computation of the canonical tensor rests on the following fact: not only does $S\otimes S(D)$ have exactly two sections, but both of them come from the alternating part. This is where the choices $C+D=B$ and $S|_R\simeq\cO_R^{\oplus2}$ are used.
+
+\begin{proposition}\label{prop:SS}
+The inclusion of the alternating summand $\wedge^2S\otimes\cO_X(D)=\cO_X(B)$ into $S\otimes S(D)$ induces an isomorphism
+\[
+  H^0\bigl(X,\cO_X(B)\bigr)\xrightarrow{\ \sim\ }H^0\bigl(X,S\otimes S(D)\bigr)\simeq\C^2,
+\]
+and $H^i(X,S\otimes S(D))=0$ for $i>0$.
+\end{proposition}
+
+\begin{proof}
+For a bundle of rank two, $S\simeq S^\vee\otimes\det S$. Since $C+D=B$, this gives
+\[
+  S\otimes S(D)\simeq\cEnd(S)(B)=\cO_X(B)\oplus\cEnd_0(S)(B),
+\]
+in which the scalar endomorphisms correspond to the alternating summand $\wedge^2S\otimes\cO_X(D)$. We show that $\mathcal Q=\cEnd_0S$ satisfies $H^*(\mathcal Q(B))=0$.
+
+By Lemma~\ref{lem:S}, $H^*(\mathcal Q)=0$. On a smooth fibre $F$, stability of $S|_F$ gives $H^0(F,\mathcal Q|_F)=0$, and since the trace pairing makes $\mathcal Q|_F$ self-dual and $K_F$ is trivial, Serre duality gives $H^1(F,\mathcal Q|_F)=0$. The sequence $0\to\mathcal Q\to\mathcal Q(f)\to\mathcal Q|_F\to0$ then shows $H^*(\mathcal Q(f))=0$. Next, $S|_R\simeq\cO_R^{\oplus2}$ gives $\mathcal Q|_R\simeq\cO_R^{\oplus3}$, and $B\cdot R=-1$, so the sequence
+\[
+  0\longrightarrow\mathcal Q(f)\longrightarrow\mathcal Q(B)\longrightarrow\cO_R(-1)^{\oplus3}\longrightarrow0
+\]
+shows $H^*(\mathcal Q(B))=0$. Finally, the sequence $0\to\cO_X(f)\xrightarrow{s_R}\cO_X(B)\to\cO_R(-1)\to0$ identifies the cohomology of $\cO_X(B)$ with that of $\cO_X(f)$, which is $\C^2$ in degree zero and vanishes in higher degrees.
+\end{proof}
+
+\begin{lemma}\label{lem:amplitude-elliptic}
+For all $x,y\in X$, the derived tensor product $K_x(D)\otimes^LK_y$ is the ordinary tensor product, and $H^2(X,K_x(D)\otimes K_y)=0$. Consequently the canonical determinant section is defined on all of $M_A(v)\times M_A(w)$, and it is nonzero at a pair exactly when the pair is acyclic.
+\end{lemma}
+
+\begin{proof}
+Both sheaves are torsion-free, so their higher Tor sheaves vanish (Section~\ref{subsec:theta}); this includes the case $x=y$. The sheaf $K_x(D)$ is $\mu_A$-semistable of slope $3/2$, and $K_y^\vee\simeq S_y\otimes S^\vee$ is $\mu_A$-polystable of slope $-5/2$. By \eqref{eq:serre-H2},
+\[
+  H^2\bigl(X,K_x(D)\otimes K_y\bigr)\simeq\Hom\bigl(K_x(D),K_y^\vee\bigr)^\vee=0 .
+\]
+Since $\chi(v\otimes w)=0$, the construction of Section~\ref{subsec:theta} applies on the whole product.
+\end{proof}
+
+\subsection{The theta line bundles}\label{subsec:theta-elliptic}
+
+From now on we identify both moduli spaces with $X$ by Proposition~\ref{prop:moduli-elliptic}: a point $x$ of the first copy of $X$ corresponds to $K_x\in M_A(w)$, and a point $y$ of the second copy to $K_y(D)\in M_A(v)$. The pairing is then
+\[
+  (x,y)\longmapsto R\Gamma\bigl(X,K_x\otimes^LK_y(D)\bigr).
+\]
+Since $K_x\otimes K_y(D)\simeq K_y\otimes K_x(D)$, this pairing is symmetric under exchanging $x$ and $y$; more precisely, the complex on $X\times X$ that computes it is invariant under the involution $\sigma(x,y)=(y,x)$, because on $X\times X\times X$ it is $Rp_{12*}\bigl(p_{13}^*\cK\otimes^Lp_{23}^*\cK\otimes p_3^*\cO_X(D)\bigr)$.
+
+Fix $y$ and put $F_y=K_y(D)$. By Lemma~\ref{lem:theta-properties}, the theta line bundle $\Theta_v$ on $M_A(w)\simeq X$ can be computed with the sheaf $F_y$ of class $v$:
+\[
+  \Theta_v\simeq\bigl(\det Rp_*(\cK\otimes^Lq^*F_y)\bigr)^{-1}.
+\]
+Tensoring \eqref{eq:universal-K} with $q^*F_y$ and applying $Rp_*$ gives an exact triangle on the first copy of $X$:
+\begin{equation}\label{eq:triangle-elliptic}
+  Rp_*(\cK\otimes^Lq^*F_y)\longrightarrow S^\vee\otimes R\Gamma(X,S\otimes F_y)\longrightarrow F_y\longrightarrow.
+\end{equation}
+Here $R\Gamma(X,S\otimes F_y)$ is a fixed complex of vector spaces, and the last term is $F_y$ because $\cO_\Delta\otimes^Lq^*F_y=\Delta_*F_y$. Taking determinants,
+\[
+  \Theta_v\simeq\det\bigl(S^\vee\otimes R\Gamma(S\otimes F_y)\bigr)^{-1}\otimes\det F_y .
+\]
+For a vector bundle $E$ and a complex of vector spaces $V^\bullet$ one has $\det(E\otimes V^\bullet)\simeq(\det E)^{\chi(V^\bullet)}$ up to a constant line. Tensoring \eqref{eq:Kx} (for the point $y$) with $S(D)$ and using Proposition~\ref{prop:SS}, we find
+\[
+  \chi\bigl(S\otimes F_y\bigr)=2\chi\bigl(S\otimes S(D)\bigr)-\rk S=4-2=2 .
+\]
+Hence the middle term contributes $(\det S^\vee)^{-2}=\cO_X(2C)$. Since $K_y$ agrees with $S_y^\vee\otimes S\simeq S^{\oplus2}$ away from a point, $\det K_y=\cO_X(2C)$ and $\det F_y=\cO_X(2C+4D)$. Therefore
+\[
+  \Theta_v\simeq\cO_X(2C)\otimes\cO_X(2C+4D)=\cO_X(4B).
+\]
+Since the triangle \eqref{eq:triangle-elliptic} involves derived restrictions, this computation is valid also at the point $x=y$, where $K_y$ is not locally free. By the symmetry just described, the same computation applies to $\Theta_w$ on $M_A(v)\simeq X$. Thus
+\begin{equation}\label{eq:theta-4B}
+  \Theta_w\simeq\cO_X(4B),\qquad \Theta_v\simeq\cO_X(4B),
+\end{equation}
+and $\vartheta_{v,w}$ is a section of $L\boxtimes L$ on $X\times X$, where $L=\cO_X(4B)$.
+
+\begin{proposition}\label{prop:4B}
+For $L=\cO_X(4B)$ we have $(h^0,h^1,h^2)(L)=(6,4,0)$. The fixed part of $|L|$ is exactly $2R$, and $L$ is not nef.
+\end{proposition}
+
+\begin{proof}
+Since $(4R+4f)\cdot R=-4$ and $(3R+4f)\cdot R=-2$, the restriction sequences
+\begin{gather*}
+  0\longrightarrow\cO_X(3R+4f)\xrightarrow{s_R}L\longrightarrow\cO_R(-4)\longrightarrow0,\\
+  0\longrightarrow\cO_X(2R+4f)\xrightarrow{s_R}\cO_X(3R+4f)\longrightarrow\cO_R(-2)\longrightarrow0
+\end{gather*}
+show that multiplication by $s_R^2$ is an isomorphism
+\[
+  H^0\bigl(X,\cO_X(N)\bigr)\xrightarrow{\ \sim\ }H^0(X,L),\qquad N=2R+4f .
+\]
+In particular $2R$ is contained in the fixed part of $|L|$.
+
+The divisor $N$ satisfies $N^2=8$ and $N\cdot R=0$, and $N\cdot\Gamma=2R\cdot\Gamma+4f\cdot\Gamma\ge0$ for every irreducible curve $\Gamma\ne R$; so $N$ is nef and big. Hence $H^i(X,\cO_X(N))=0$ for $i>0$ \cite[Proposition~2.3.1]{Huy16}, and $h^0(L)=h^0(N)=2+N^2/2=6$. On the other hand $c_1(L)^2=16B^2=0$, so $\chi(L)=2$; and $h^2(L)=h^0(\cO_X(-4B))=0$, because $-4B$ has negative degree on the nef class $f$. Therefore $h^1(L)=4$.
+
+The divisor $P=N-R=R+4f$ is again nef and big, with $P^2=6$, so $h^0(\cO_X(P))=5$ and $H^1(\cO_X(P))=0$. As $N\cdot R=0$, the sequence
+\[
+  0\longrightarrow H^0\bigl(\cO_X(P)\bigr)\xrightarrow{s_R}H^0\bigl(\cO_X(N)\bigr)\longrightarrow H^0(R,\cO_R)\longrightarrow0
+\]
+is exact, so some section of $\cO_X(N)$ does not vanish identically on $R$, and in fact vanishes nowhere on $R$. Away from $R$, the subsystem $s_R^2\,|4f|$ of $|N|$ is base-point free, because $\cO_X(4f)=\pi^*\cO_{\PP^1}(4)$. Hence $|N|$ is base-point free, and the fixed part of $|L|=2R+|N|$ is exactly $2R$. Finally $L\cdot R=-4<0$, so $L$ is not nef.
+\end{proof}
+
+\subsection{The canonical tensor and its rank}\label{subsec:rank}
+
+Choose a basis $a_0,a_1$ of $H^0(X,\cO_X(f))$, so that $b_i=s_Ra_i$ form a basis of $H^0(X,\cO_X(B))$. The proof of the following proposition evaluates sections twice: evaluation at $y$ selects a single member of the pencil $|B|$, and evaluation at $x$ produces the determinant whose zeros form the theta divisor.
+
+\begin{proposition}\label{prop:tensor}
+Under the identifications \eqref{eq:theta-4B}, the canonical section $\vartheta_{v,w}$ is a nonzero multiple of \eqref{eq:theta-elliptic}.
+\end{proposition}
+
+\begin{proof}
+\emph{The sections of $S\otimes F_y$.} Fix $y\notin R$ and write $V=H^0(X,\cO_X(B))$. Tensoring \eqref{eq:Kx} (for the point $y$) with $S(D)$ and using Proposition~\ref{prop:SS}, we obtain an exact sequence
+\[
+  0\longrightarrow H^0(S\otimes F_y)\longrightarrow S_y^\vee\otimes V\xrightarrow{\ \epsilon_y\ }S_y\otimes\cO_X(D)_y\longrightarrow H^1(S\otimes F_y)\longrightarrow0,
+\]
+and $H^2(S\otimes F_y)=0$. By Proposition~\ref{prop:SS}, every section of $S\otimes S(D)$ has the form $b\cdot\omega$, where $b\in V$ and $\omega$ is the tautological section of $S\otimes S\otimes(\wedge^2S)^{-1}$ corresponding to the identity of $\wedge^2S$. Therefore $\epsilon_y$ is the composite
+\[
+  S_y^\vee\otimes V\longrightarrow S_y^\vee\otimes\cO_X(B)_y\xrightarrow{\ \sim\ }S_y\otimes\cO_X(D)_y,
+\]
+of evaluation at $y$ with contraction against $\omega_y$; the second map is an isomorphism because a nonzero alternating form on the two-dimensional space $S_y$ is nondegenerate. Since $y\notin R$ and $|f|$ is base-point free, evaluation $V\to\cO_X(B)_y$ is surjective with one-dimensional kernel
+\[
+  \ell_y=\ker\bigl(V\to\cO_X(B)_y\bigr)=\C\,t_y,\qquad \mathrm{div}(t_y)=R+F_y,\quad F_y=\pi^{-1}(\pi(y)).
+\]
+Consequently $\epsilon_y$ is surjective, and
+\[
+  H^0(S\otimes F_y)=S_y^\vee\otimes\ell_y,\qquad H^i(S\otimes F_y)=0\quad(i>0).
+\]
+
+\emph{The slice through $y$.} For $x\ne y$ the sheaf $F_y$ is locally free at $x$, with fibre $S_y^\vee\otimes S_x\otimes\cO_X(D)_x$. By the previous step, near such $x$ the triangle \eqref{eq:triangle-elliptic} is represented by a map of vector bundles of rank four,
+\[
+  \gamma_x\colon S_x^\vee\otimes S_y^\vee\otimes\ell_y\longrightarrow S_y^\vee\otimes S_x\otimes\cO_X(D)_x,
+\]
+whose kernel and cokernel compute $H^0$ and $H^1$ of $K_x\otimes F_y$, and whose determinant is the restriction of $\vartheta_{v,w}$ to the slice $X\times\{y\}$. Explicitly, $\gamma_x$ is the identity of $S_y^\vee$ tensored with $t_y(x)$ times the contraction $S_x^\vee\to S_x\otimes\cO_X(D)_x$ against $\omega_x$. In local frames,
+\[
+  \gamma_x=I_2\otimes\begin{pmatrix}0&\tau(x)\\-\tau(x)&0\end{pmatrix},\qquad \det\gamma_x=\tau(x)^4,
+\]
+where $\tau$ is a local expression of $t_y$. The determinant vanishes to order four along $\mathrm{div}(t_y)$, and the point $x=y$ cannot carry a divisor. Hence, for general $y$, the restriction of $\vartheta_{v,w}$ to $X\times\{y\}$ has divisor
+\[
+  4R+4F_y .
+\]
+Moreover, if $x,y\notin R$ lie on different fibres, then $t_y(x)\ne0$, so $\gamma_x$ is an isomorphism and the pair is acyclic. In particular $\vartheta_{v,w}\ne0$.
+
+\emph{The divisor on $X\times X$.} Put $q=a_0\boxtimes a_1-a_1\boxtimes a_0$. This is the pullback under $\pi\times\pi$ of an equation of the diagonal of $\PP^1\times\PP^1$, so its divisor is the fibre product $Z=X\times_{\PP^1}X$, which is irreducible because all fibres of $\pi$ are. The section
+\[
+  \tilde\vartheta=(s_R^4\boxtimes s_R^4)\,q^4=(b_0\boxtimes b_1-b_1\boxtimes b_0)^4\in H^0(X\times X,L\boxtimes L)
+\]
+has divisor $4(R\times X)+4(X\times R)+4Z$. We show that $\vartheta_{v,w}$ has the same divisor.
+
+A prime divisor of $X\times X$ either dominates the second factor or is of the form $X\times C'$ for an irreducible curve $C'$, since its image in the second factor cannot be a point. The components of $\mathrm{div}(\vartheta_{v,w})$ dominating the second factor, with their multiplicities, are determined by the restriction to a general slice $X\times\{y\}$, which is $4R+4F_y$; since $R\times X$ restricts to $R$ and $Z$ restricts to $F_y$, these components are $4(R\times X)+4Z$. The remaining components have the form $X\times C'$. The divisor of $\vartheta_{v,w}$ is invariant under $\sigma$, because the complex defining $\vartheta_{v,w}$ is. Applying $\sigma$, a component $X\times C'$ becomes $C'\times X$, which dominates the second factor and therefore equals $R\times X$; and $R\times X$ becomes $X\times R$. Hence
+\[
+  \mathrm{div}(\vartheta_{v,w})=4(R\times X)+4(X\times R)+4Z=\mathrm{div}(\tilde\vartheta).
+\]
+The ratio $\vartheta_{v,w}/\tilde\vartheta$ is therefore a nowhere vanishing regular function on the normal projective variety $X\times X$, hence a nonzero constant.
+\end{proof}
+
+The formula \eqref{eq:theta-elliptic} and Lemma~\ref{lem:amplitude-elliptic} describe the pairs that fail to be acyclic:
+\[
+  H^*\bigl(X,K_x(D)\otimes K_y\bigr)\ne0\iff x\in R,\ \ y\in R,\ \text{ or }\ \pi(x)=\pi(y).
+\]
+In words, two sheaves pair badly exactly when the corresponding points lie on $R$ or on a common fibre.
+
+\emph{The rank.} Put
+\[
+  V_L=H^0(X,L),\qquad W=s_R^4\,H^0\bigl(X,\cO_X(4f)\bigr)\subset V_L .
+\]
+Since $\cO_X(4f)=\pi^*\cO_{\PP^1}(4)$ and $\pi$ has connected fibres, $W$ is five-dimensional, with basis $u_i=s_R^4a_0^{4-i}a_1^i$ for $0\le i\le4$. If $c$ is the nonzero scalar of Proposition~\ref{prop:tensor}, the binomial theorem gives
+\[
+  \vartheta_{v,w}=c\sum_{i=0}^4(-1)^i\binom4i\,u_i\boxtimes u_{4-i}.
+\]
+So $\vartheta_{v,w}$ lies in $W\otimes W$, and the associated map factors as
+\[
+  V_L^\vee\longrightarrow W^\vee\xrightarrow{\ T\ }W\hookrightarrow V_L,
+\]
+where the first map is restriction. In the bases $(u_i)$ and their dual, the middle map is anti-diagonal with entries $c,-4c,6c,-4c,c$, so it is an isomorphism. Thus $\im\SD=W$ and $\rk\SD=5$. Extending $u_0,\dots,u_4$ to a basis $u_0,\dots,u_5$ of $V_L$, the matrix of $\SD$ in this basis and its dual is
+\begin{equation}\label{eq:SD-matrix}
+  c\begin{pmatrix}
+  0&0&0&0&1&0\\
+  0&0&0&-4&0&0\\
+  0&0&6&0&0&0\\
+  0&-4&0&0&0&0\\
+  1&0&0&0&0&0\\
+  0&0&0&0&0&0
+  \end{pmatrix}.
+\end{equation}
+The kernel is the annihilator of $W$ in $V_L^\vee$, and the cokernel is $V_L/W$; both are one-dimensional. Together with \eqref{eq:intersections-elliptic}, Propositions~\ref{prop:moduli-elliptic} and~\ref{prop:4B}, and Lemma~\ref{lem:amplitude-elliptic}, this proves Theorem~\ref{thm:elliptic}. \qed
+
+\begin{remark}\label{rem:excess}
+The missing direction can be described concretely. Write every $s\in V_L$ as $s=s_R^2u$ with $u\in H^0(X,\cO_X(N))$, $N=2R+4f$, and define
+\[
+  \Psi\colon V_L\longrightarrow H^0(R,\cO_R)\simeq\C,\qquad s_R^2u\longmapsto u|_R .
+\]
+By the exact sequence in the proof of Proposition~\ref{prop:4B}, $\Psi$ is surjective with kernel $s_R^3H^0(X,\cO_X(R+4f))$. Multiplication by $s_R$ maps the five-dimensional space $H^0(X,\cO_X(4f))$ injectively, hence isomorphically, onto $H^0(X,\cO_X(R+4f))$, so $\ker\Psi=W$ and
+\[
+  0\longrightarrow W\longrightarrow V_L\xrightarrow{\ \Psi\ }\C\longrightarrow0 .
+\]
+A section spanning $V_L/W$ thus vanishes to order exactly two along $R$, whereas every coefficient of $\vartheta_{v,w}$ vanishes to order at least four along $R$, on both factors. Equivalently, the canonical tensor only involves the image $W$ of $\Sym^4H^0(X,\cO_X(B))$ in $H^0(X,\cO_X(4B))$, on which it is nondegenerate. The rank drops because the theta divisors vanish along $R$ to higher order than the fixed part of $|L|$ requires, not because the two spaces of sections have different dimensions.
+\end{remark}
+
+%==================================================================
+\section{Discussion}\label{sec:discussion}
+%==================================================================
+
+In this section we first record which hypotheses of the known isomorphism theorems fail in our examples. We then describe the mechanism that the three examples have in common, and use it to propose an additional hypothesis under which one may still expect the strange duality map to be an isomorphism.
+
+\subsection{Which hypotheses fail}\label{subsec:failed}
+
+All three constructions satisfy the hypotheses of Conjecture~\ref{conj:MO}, but each lies outside the known isomorphism theorems.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Picard rank one (Theorem~\ref{thm:picard-one}).} As shown in Section~\ref{subsec:numerics}, the hypotheses $\chi(w)\le0$ and $w^2\ge2(s-1)(s^2+1)$ of Theorem~\ref{thm:MO-generic} fail simultaneously; all others hold, even on a generic surface $(X,H)$.
+  \item \emph{Quartic surface (Theorem~\ref{thm:quartic}).} The Picard rank is two, $c_1(v)=3R+Q$ is not a multiple of the polarization, and the theta line bundle $\cO_X(3R+Q)$ is not nef.
+  \item \emph{Elliptic surface (Theorem~\ref{thm:elliptic}).} The vectors are isotropic, their first Chern classes are not the polarization, $\chi(w)=1$, and the Picard rank is three. Compared with Theorem~\ref{thm:MO-elliptic}, both fibre degrees equal two, the inequality $v^2+w^2\ge2(r+s)^2$ fails, and the lattice is different.
+\end{itemize}
+
+To decide whether an individual hypothesis of Theorem~\ref{thm:MO-generic} is necessary, one must relax it while keeping the others fixed; some of them are already implied by the others (Section~\ref{subsec:numerics-rank-one}). Table~\ref{tab:hypotheses} records what our constructions decide. If one keeps the numerical hypotheses of Theorem~\ref{thm:MO-generic} but allows a special surface of Picard rank one, Proposition~\ref{prop:MO-nef} still gives equal dimensions, so any failure would have to come from the rank of $\vartheta_{v,w}$.
+
+Isomorphisms also occur in low rank. For $H^2=2$ and $v=w=(1,H,-1)$, both moduli spaces are $X^{[3]}$, and $\SD$ is the perfect pairing on exterior powers of the six-dimensional space $H^0(X,\cO_X(2H))$; both spaces of sections have dimension $\binom63=20$ \cite[\S3]{MO08}. Two further pairs isolate numerical questions that we leave open:
+\begin{itemize}[leftmargin=1.5em]
+  \item $H^2=26$, $v=(2,H,0)$, $w=(3,H,-13)$: here $\chi(v\otimes w)=0$, $\chi(v)=2$, $\chi(w)=-10$, $v^2=26\ge10$ and $w^2=104\ge40$, so only the hypothesis $\chi(v)\le0$ fails;
+  \item $H^2=12$, $v=(2,H,-2)$, $w=(3,H,-3)$: here $\chi(v),\chi(w)\le0$ and $v^2=20\ge10$, but $w^2=30<40$, so on a generic surface of Picard rank one only the bound $w^2\ge40$ fails.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Hypothesis relaxed & Status\\
+\midrule
+Both $\chi(w)\le0$ and the bound on $w^2$ & Counterexamples by Theorem~\ref{thm:picard-one}, with $v^2,w^2>0$, also on the generic surfaces of Theorem~\ref{thm:MO-generic}.\\
+Only one of $\chi(v)\le0$, $\chi(w)\le0$ & Open; Theorem~\ref{thm:picard-one} also violates the bound on $w^2$.\\
+Only one inequality in \eqref{eq:MO-square} & Open; both theta line bundles are big and nef with equal $h^0$ by Proposition~\ref{prop:MO-nef}.\\
+Only $c_1(v)=c_1(w)=H$ & No isolated counterexample is given here.\\
+Only the rank assumptions & Theorem~\ref{thm:MO-rank2} and the rank-one example above give isomorphisms; no isolated counterexample is given.\\
+Only genericity of $(X,H)$, with $\rho(X)=1$ & No nonzero, non-isomorphic map is constructed here.\\
+Primitivity, keeping $c_1=H$ & Automatic, since $H$ is primitive.\\
+Genericity of $H$ for the vectors, with $\rho(X)=1$, $c_1=H$ & Automatic for positive-rank sheaves (Section~\ref{subsec:numerics-rank-one}).\\
+$H^2\ge8$ in Theorem~\ref{thm:MO-rank2} & Implied by $\chi(v\otimes w)=0$ and \eqref{eq:MO-chi} (Section~\ref{subsec:numerics-rank-one}).\\
+\bottomrule
+\end{tabularx}
+\medskip
+\caption{Relaxing the hypotheses of the known theorems.}
+\label{tab:hypotheses}
+\end{table}
+
+\subsection{A common mechanism}\label{subsec:mechanism}
+
+In each of the three examples, one of the moduli spaces $M$ carries an effective divisor $\Delta$ whose class has square $-2$, and a theta line bundle $\Theta$ on $M$ has negative degree on it:
+\[
+  (\Theta,\Delta)=-k<0 .
+\]
+Here the pairing is the intersection form when $M$ is a K3 surface and the Beauville--Bogomolov form in general. In the quartic and elliptic examples, $\Delta$ is a smooth rational curve $R$ on $M\simeq X$. In the example of Picard rank one, $\Delta$ is the Brill--Noether divisor $\{E:H^0(X,E)\ne0\}$ of the spherical object $\cO_X$, the zero divisor of the section $\theta_o$ of $\Theta_o$, whose class has square $o^2=-2$ (Section~\ref{subsec:numerics}). In all three cases the divisor comes from a rigid object on $X$: a smooth rational curve, or the structure sheaf.
+
+Since $\Delta$ has square $-2$, the reflection
+\[
+  s_\Delta(\Theta)=\Theta+(\Theta,\Delta)\,\Delta=\Theta-k\Delta
+\]
+is an isometry, and it preserves Euler characteristics: on a K3 surface $\chi$ depends only on the square of the class, and on a manifold of $\mathrm{K3}^{[n]}$-type it depends only on the Beauville--Bogomolov square. The common feature of the three examples is that \emph{the theta sections produced by the strange duality map vanish to order at least $k$ along $\Delta$}, that is, they lie in
+\[
+  s_\Delta^k\cdot H^0\bigl(M,s_\Delta(\Theta)\bigr)\subset H^0(M,\Theta),
+\]
+where $s_\Delta$ also denotes a section with divisor $\Delta$. Table~\ref{tab:mechanism} lists the data.
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}lcccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+theorem & $M$ & $\Delta$ & $\Theta$ & $k$ & theta sections in the image\\
+\midrule
+\ref{thm:quartic} & $M_A(w)\simeq X$ & $R$ & $\cO_X(3R+Q)$ & $2$ & $\im\SD=s_R^2\,H^0(\cO_X(R+Q))$\\
+\ref{thm:picard-one} & $M_H(v)$ & $\mathrm{div}(\theta_o)$ & $\Theta_w$ & $d-2$ & $\im\SD^\vee\subset\theta_o^{\,d-2}\,H^0(\Theta_g)$\\
+\ref{thm:elliptic} & $M_A(v)\simeq M_A(w)\simeq X$ & $R$ & $\cO_X(4R+4f)$ & $4$ & $\im\SD=s_R^4\,H^0(\cO_X(4f))$, on both sides\\
+\bottomrule
+\end{tabularx}
+\medskip
+\caption{The rigid divisor $\Delta$ and the excess vanishing in the three examples. In each row the reflected class $s_\Delta(\Theta)=\Theta-k\Delta$ is the line bundle appearing in the last column.}
+\label{tab:mechanism}
+\end{table}
+
+For the quartic surface this is Theorem~\ref{thm:quartic}, since $D-2R=R+Q=s_R(D)$, and for the elliptic surface it is Theorem~\ref{thm:elliptic}, since $4B-4R=4f=s_R(4B)$. For the example of Picard rank one, $(\Theta_w,\Theta_o)=-(d-2)$ and $w-(d-2)o=g$, so $s_\Delta(\Theta_w)=\Theta_g$, and the statement in the table is part of the following proposition.
+
+\begin{proposition}\label{prop:B-factorization}
+In the situation of Theorem~\ref{thm:picard-one}, put $m=d-2$ and $g=(1,H,1-d)$, so that $M_H(g)=X^{[2d]}$ and $\Theta_w\simeq\Theta_g\otimes\Theta_o^{\otimes m}$ on $M_H(v)$. The canonical section $\vartheta_{v,g}$ of the pair $(v,g)$ is defined on all of $M_H(v)\times X^{[2d]}$, and under the isomorphism $H^0(M_H(w),\Theta_v)\simeq H^0(X^{[2d]},L)$ of Proposition~\ref{prop:target}
+\[
+  \vartheta_{v,w}=(\theta_o^{\,m}\otimes1)\cdot\vartheta_{v,g}
+\]
+up to a nonzero scalar. Consequently, if $\mu\colon H^0(M_H(v),\Theta_g)\to H^0(M_H(v),\Theta_w)$ denotes multiplication by $\theta_o^m$, then
+\[
+  \SD=\mathrm{SD}_{v,g}\circ\mu^\vee,\qquad \im\SD^\vee\subset\theta_o^{\,m}\cdot H^0\bigl(M_H(v),\Theta_g\bigr),\qquad \rk\SD=\rk\mathrm{SD}_{v,g}\le\binom{3d+5}{2d}.
+\]
+In particular, $\SD$ is surjective if and only if $\mathrm{SD}_{v,g}$ is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+For $E\in M_H(v)$ and $G=I_Z(H)$, the higher Tor sheaves of $E$ and $G$ vanish because both are torsion-free, and $H^2(X,E\otimes G)\simeq\Hom(E,\cO_X(-H))^\vee=0$ because $\mu_H(E)=d>-2d$. Since $\chi(v\otimes g)=0$, the construction of Section~\ref{subsec:theta} gives $\vartheta_{v,g}$ on the whole product, and Lemma~\ref{lem:theta-properties} gives $\Theta_w\simeq\Theta_g\otimes\Theta_o^{\otimes m}$, since $w=g+mo$.
+
+Over $U_g\times X$, let $\cG$ be the universal family, $\cV=R^1p_*\cG$, and
+\[
+  0\longrightarrow p^*\cV\longrightarrow\cF\longrightarrow\cG\longrightarrow0
+\]
+the relative universal extension from the proof of Proposition~\ref{prop:phi}, which defines $\varphi\colon U_g\xrightarrow{\sim}U_w$. Let $\cE$ be a universal family on $M_H(v)\times X$, or work on a Quot-scheme cover and descend as in Section~\ref{subsec:theta}. Tensoring with $\cE$ over $M_H(v)\times U_g\times X$ gives an exact sequence
+\[
+  0\longrightarrow\cV\otimes\cE\longrightarrow\cE\otimes\cF\longrightarrow\cE\otimes\cG\longrightarrow0,
+\]
+exact because the Tor sheaves of torsion-free sheaves vanish fibrewise. The direct images of the three terms to $M_H(v)\times U_g$ are perfect complexes of amplitude $[0,1]$ and Euler characteristic zero, and the canonical sections of their inverse determinants are multiplicative in exact triangles \cite{KM76}. The canonical section attached to the first term is $\theta_o^m$: its direct image is $\cV\otimes Rp_*\cE$, its determinant line is $\Theta_o^{\otimes m}$ because $\chi(v)=0$ makes the factor $(\det\cV)^{\chi(v)}$ trivial, and the determinant of $\mathrm{id}_\cV\otimes\delta$ is $(\det\delta)^m$. Hence, on $M_H(v)\times U_g$,
+\[
+  (\mathrm{id}\times\varphi)^*\vartheta_{v,w}=(\theta_o^{\,m}\boxtimes1)\cdot\vartheta_{v,g}
+\]
+up to a nonzero scalar, compatibly with the isomorphisms of line bundles above and with Lemma~\ref{lem:pullback}. Both sides define sections of $\Theta_w\boxtimes\Theta_v$ over $M_H(v)\times M_H(w)$: the left side by definition, the right side after transporting $\vartheta_{v,g}$ through the isomorphism of Proposition~\ref{prop:target}. Since they agree over the dense open subset $M_H(v)\times U_w$ of an integral variety, they agree everywhere.
+
+The formula for $\SD$ follows by viewing both tensors as linear maps. As $M_H(v)$ is integral and $\theta_o\ne0$, the map $\mu$ is injective, so $\mu^\vee$ is surjective and $\rk\SD=\rk\mathrm{SD}_{v,g}$. Finally, the pair $(v,g)$ satisfies \eqref{eq:MO-c1} and \eqref{eq:MO-chi}, so by Proposition~\ref{prop:MO-nef} and \eqref{eq:RR} both $H^0(M_H(v),\Theta_g)$ and $H^0(X^{[2d]},L)$ have dimension $\binom{3d+5}{2d}$.
+\end{proof}
+
+\begin{remark}\label{rem:twist}
+The isomorphism $\varphi\colon U_g\to U_w$ of Section~\ref{subsec:target} is induced by the spherical twist by $\cO_X$. Indeed, for $G\in U_g$ we have $R\Gamma(X,G)=H^1(X,G)[-1]$, and Serre duality shows that the inverse twist $T_{\cO_X}^{-1}(G)$ is the extension of $G$ by $H^1(X,G)\otimes\cO_X$ with extension class the identity, that is, the universal extension $F_G$. Thus, in the example of Picard rank one, the reflection $s_\Delta$ on $H^2(M_H(v))$ and the reflection $R_o$ on the Mukai lattice both come from the same rigid object $\cO_X$.
+\end{remark}
+
+The excess vanishing explains the failure of each example. The complete linear system $|\Theta|$ need not contain $k\Delta$ in its base locus: for the quartic surface the fixed part of $|3R+Q|$ is $R$, while the theta sections vanish along $2R$; for the elliptic surface the fixed part of $|4R+4f|$ is $2R$, while the theta sections vanish along $4R$. So the image of the strange duality map misses the sections that vanish along $\Delta$ to order less than $k$, and the theta line bundle acquires higher cohomology. When the reflected class $s_\Delta(\Theta)$ is big and nef, as in the quartic example and in the example of Picard rank one, we have
+\[
+  h^0\bigl(M,s_\Delta(\Theta)\bigr)=\chi\bigl(M,s_\Delta(\Theta)\bigr)=\chi(M,\Theta)<h^0(M,\Theta),
+\]
+and the difference $h^0(\Theta)-\chi(\Theta)$ is accounted for by higher cohomology: $h^1(\cO_X(3R+Q))=1$ for the quartic, and $H^i(M_H(v),\Theta_w)\ne0$ for some $i>0$ in the example of Picard rank one. In the elliptic example $s_\Delta(\Theta)=\cO_X(4f)$ is nef but not big, and the canonical tensor restricts to a nondegenerate pairing on $s_R^4H^0(\cO_X(4f))$; here the two full spaces of sections have equal dimension, and the rank drops by the codimension of $s_R^4H^0(\cO_X(4f))$ in $H^0(\cO_X(4R+4f))$, which is one.
+
+\subsection{A positivity hypothesis}\label{subsec:hypothesis}
+
+The mechanism of Section~\ref{subsec:mechanism} cannot occur when the theta line bundles are nef, since a nef class has nonnegative degree on every effective divisor. This suggests adding a positivity assumption to Conjecture~\ref{conj:MO}.
+
+\begin{conjecture}\label{conj:nef}
+Let $X$, $H$, $v$, $w$ satisfy the hypotheses of Conjecture~\ref{conj:MO}, and assume in addition that $\Theta_w$ is big and nef on $M_H(v)$ and $\Theta_v$ is big and nef on $M_H(w)$. Then $\SD$ is either zero or an isomorphism.
+\end{conjecture}
+
+Under these assumptions both moduli spaces are holomorphic symplectic of $\mathrm{K3}^{[n]}$-type, so their canonical bundles are trivial, and Kawamata--Viehweg vanishing gives $H^i(M_H(v),\Theta_w)=H^i(M_H(w),\Theta_v)=0$ for $i>0$. By \eqref{eq:RR} the two spaces of sections then have the same dimension $\binom{n_v+n_w}{n_v}$, so Conjecture~\ref{conj:nef} is a statement about the rank of $\vartheta_{v,w}$ alone. When $v^2>0$ and $w^2>0$, a nef theta line bundle has positive square and is therefore automatically big.
+
+\begin{remark}\label{rem:ample}
+As pointed out to us by Arend Bayer and Yao Yuan, it is reasonable to assume that the theta line bundles $\Theta_w$ on $M_H(v)$ and $\Theta_v$ on $M_H(w)$ are both ample. An ample line bundle is big and nef, so Conjecture~\ref{conj:nef} applies under this assumption, and none of the three counterexamples of this paper satisfies it: in each of them, at least one of the two theta line bundles fails to be ample.
+\end{remark}
+
+The additional hypothesis excludes our examples: $\Theta_v=\cO_X(3R+Q)$ is not nef in the quartic example, $\Theta_w$ is not even movable in the example of Picard rank one (Section~\ref{subsec:numerics}), and both theta line bundles are not nef in the elliptic example. It is satisfied in the known cases. In the setting of Theorems~\ref{thm:MO-generic} and~\ref{thm:MO-rank2}, both theta line bundles are big and nef by Proposition~\ref{prop:MO-nef}, and Marian and Oprea prove that $\SD$ is an isomorphism; Proposition~\ref{prop:MO-nef} holds on every surface of Picard rank one, so Conjecture~\ref{conj:nef} predicts the same conclusion on special surfaces of Picard rank one under the numerical hypotheses of Theorem~\ref{thm:MO-generic}. Positivity hypotheses of this kind also appear in the work of Bayer and Macr\`i on Bridgeland moduli spaces, whose determinant line bundles are studied in \cite{BM14a}: for the strange duality map defined by $\Hom(E,F)$, they prove that the map is zero or an isomorphism when the vectors are primitive with $\langle v,w\rangle=0$, $v^2\ge2$ and $w^2=0$, the theta line bundle on the first moduli space is movable and the one on the second is nef \cite[Proposition~15.1]{BM14b}. Their Example~15.3, with rank-zero vectors $(0,3C_1+C_2,1)$ and $(0,0,1)$ on a surface with the lattice of our quartic example, has spaces of sections of dimensions four and five; it lies outside Conjecture~\ref{conj:MO}, since these vectors are not positive. This suggests that Conjecture~\ref{conj:nef} might hold with ``big and nef'' weakened to ``movable'' on one side.
+
+Finally, the examples suggest how to compute the strange duality map when the positivity hypothesis fails. In each case, replacing $\Theta$ by its reflection in the rigid divisor turns $\SD$ into a map between spaces of sections of better behaved line bundles.
+
+\begin{question}\label{q:reflection}
+Suppose that a theta line bundle $\Theta$ fails to be nef because of an effective divisor $\Delta$ of square $-2$ with $(\Theta,\Delta)=-k<0$. Do all theta sections produced by the strange duality map then lie in $s_\Delta^k\cdot H^0(M,s_\Delta(\Theta))$? More generally, is the rank of $\SD$ equal to the dimension of the space of sections of the class obtained from $\Theta$ by successive reflections in such divisors?
+\end{question}
+
+The answer is positive in our examples: the rank is $h^0(\cO_X(R+Q))=4$ for the quartic surface and $h^0(\cO_X(4f))=5$ for the elliptic surface, and in the example of Picard rank one it equals $h^0(M_H(v),\Theta_g)=\binom{3d+5}{2d}$ if and only if $\mathrm{SD}_{v,g}$ is an isomorphism (Proposition~\ref{prop:B-factorization}). The pair $(v,g)$ consists of a vector of rank two and the vector of the Hilbert scheme $X^{[2d]}$, and both of its theta line bundles are big and nef; so Conjecture~\ref{conj:nef} predicts that $\mathrm{SD}_{v,g}$ is an isomorphism, and hence that $\SD$ is surjective in Theorem~\ref{thm:picard-one}.
+
+%==================================================================
+% References
+%==================================================================
+\begin{thebibliography}{AFO17}
+
+\bibitem[AFO17]{AFO17}
+M.~Aprodu, G.~Farkas, and A.~Ortega, \emph{Minimal resolutions, Chow forms and Ulrich bundles on K3 surfaces}, J. Reine Angew. Math. \textbf{730} (2017), 225--249. \texttt{arXiv:1212.6248v4}.
+
+\bibitem[Bea95]{Bea95}
+A.~Beauville, \emph{Vector bundles on curves and generalized theta functions: recent results and open problems}, in: Current Topics in Complex Algebraic Geometry (Berkeley, 1992/93), Math. Sci. Res. Inst. Publ. \textbf{28}, Cambridge University Press, Cambridge, 1995, 17--33.
+
+\bibitem[Bel08]{Bel08}
+P.~Belkale, \emph{The strange duality conjecture for generic curves}, J. Amer. Math. Soc. \textbf{21} (2008), 235--258.
+
+\bibitem[BM14a]{BM14a}
+A.~Bayer and E.~Macr\`i, \emph{Projectivity and birational geometry of Bridgeland moduli spaces}, J. Amer. Math. Soc. \textbf{27} (2014), 707--752. \texttt{arXiv:1203.4613}.
+
+\bibitem[BM14b]{BM14b}
+A.~Bayer and E.~Macr\`i, \emph{MMP for moduli of sheaves on K3s via wall-crossing: nef and movable cones, Lagrangian fibrations}, Invent. Math. \textbf{198} (2014), 505--590. \texttt{arXiv:1301.6968v4}.
+
+\bibitem[HL10]{HL10}
+D.~Huybrechts and M.~Lehn, \emph{The Geometry of Moduli Spaces of Sheaves}, 2nd ed., Cambridge Math. Library, Cambridge University Press, Cambridge, 2010.
+
+\bibitem[Huy16]{Huy16}
+D.~Huybrechts, \emph{Lectures on K3 Surfaces}, Cambridge Stud. Adv. Math. \textbf{158}, Cambridge University Press, Cambridge, 2016.
+
+\bibitem[KM76]{KM76}
+F.~F.~Knudsen and D.~Mumford, \emph{The projectivity of the moduli space of stable curves~I: Preliminaries on ``det'' and ``Div''}, Math. Scand. \textbf{39} (1976), 19--55.
+
+\bibitem[Laz86]{Laz86}
+R.~Lazarsfeld, \emph{Brill--Noether--Petri without degenerations}, J. Differential Geom. \textbf{23} (1986), 299--307.
+
+\bibitem[MO07]{MO07}
+A.~Marian and D.~Oprea, \emph{The level-rank duality for non-abelian theta functions}, Invent. Math. \textbf{168} (2007), 225--247.
+
+\bibitem[MO08]{MO08}
+A.~Marian and D.~Oprea, \emph{A tour of theta dualities on moduli spaces of sheaves}, in: Curves and Abelian Varieties, Contemp. Math. \textbf{465}, Amer. Math. Soc., Providence, RI, 2008, 175--202. The formulation used here is that of \texttt{arXiv:0710.2908v2} (February 26, 2008).
+
+\bibitem[MO13]{MO13}
+A.~Marian and D.~Oprea, with an appendix by K.~Yoshioka, \emph{Generic strange duality for K3 surfaces}, Duke Math. J. \textbf{162} (2013), 1463--1501. \texttt{arXiv:1005.0102}. Statement numbering follows the authors' manuscript.
+
+\bibitem[vL06]{vL06}
+R.~van Luijk, \emph{Quartic K3 surfaces without nontrivial automorphisms}, Math. Res. Lett. \textbf{13} (2006), 423--439. \texttt{arXiv:math/0511542}.
+
+\bibitem[Yos97]{Yos97}
+K.~Yoshioka, \emph{An application of exceptional bundles to the moduli of stable sheaves on a K3 surface}, preprint, \texttt{arXiv:alg-geom/9705027v2}, 1997.
+
+\bibitem[Yos99]{Yos99}
+K.~Yoshioka, \emph{Irreducibility of moduli spaces of vector bundles on K3 surfaces}, preprint, \texttt{arXiv:math/9907001v2}, 2000.
+
+\end{thebibliography}
+
+\end{document}

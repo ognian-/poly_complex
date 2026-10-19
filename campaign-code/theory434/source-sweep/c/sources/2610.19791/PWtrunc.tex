@@ -1,0 +1,214 @@
+In the remainder of this paper, we define $G := \SU(2)$ for notational convenience, unless specified otherwise. \\
+\\
+In this section we consider the \textbf{Peter-Weyl truncation} of $C(G)$, which is based purely on representation-theoretic aspects of $G$. For this we define a projection $Q_J$ at a cutoff level $J$.
+\begin{definition}
+	For $J \in \frac{1}{2}\N$, the \textbf{Peter-Weyl projection} at level $J$, $Q_J \colon L^2(G) \to L^2(G)$, is the orthogonal projection onto the subspace
+	\begin{equation*}
+		\bigoplus_{\substack{j=0 \\ j \in \frac{1}{2}\N}}^J V_j \tensor V_j^* \subset  \overline{\bigoplus_{\substack{j=0 \\ j \in \frac{1}{2}\N}}^\infty V_j \tensor V_j^*} \cong L^2(G). 
+	\end{equation*} 
+\end{definition}
+Consider $C(G) \subseteq B(L^2(G))$ where a function is identified with its multiplicative action. Truncating this gives an operator system $R_J := Q_J C(G) Q_J$ represented on the Hilbert space $Q_JL^2(G)$.
+To facilitate the study of these spaces, we define the following set.
+\begin{definition}
+	Let $J \in \frac{1}{2}\N$. Then we define $\J$ to be the set of half-integer triples $jmm'$ with $0 \leq j \leq J$, $\jrel{m}{j}$ and $\jrel{m'}{j}$.
+\end{definition}
+With this notation, it follows that $\{f^{j}_{m,m'}\}_{jmm' \in \II(J)}$ is an orthonormal basis of $Q_J$, and
+\begin{equation}\label{eq:dimQJ}
+	\dim Q_J L^2(G) = \dim \bigoplus_{\substack{j=0 \\ j \in \frac{1}{2}\N}}^J V_j \tensor V_j^* = \sum_{\substack{j=0 \\ j \in \frac{1}{2}\N}}^J (2j+1)^2 = \frac{1}{6}(2J+1)(2J + 2)(4J + 3)
+\end{equation}
+where the sum can be evaluated using a standard induction argument. As such, with $N = \dim Q_J L^2(G)$ one can view elements of $R_J$ as $N \times N$ matrices, where the rows and columns are indexed by $jmm' \in \II(J)$. To make this more explicit, we denote the truncation of $f \in C(G)$ by $\trunc[J]{f} := Q_Jf Q_J \in R_J$. In the rest of this section we assume $J$ is fixed, and simply write $\trunc{f}$. For components of this matrix, we use the notation $[f]^{j_1,m_1,m_1'}_{j_2,m_2,m_2'}$ for the entry on column $j_1m_1m_1' \in \II(J)$ and row $j_2 m_2 m_2' \in \II(J)$. That is,
+\begin{equation*}
+	[f]^{j_1,m_1,m_1'}_{j_2,m_2,m_2'} = \langle f f^{j_1}_{m_1, m_1'}, f^{j_2}_{m_2, m_2'} \rangle
+\end{equation*}
+where the inner product is taken in $Q_J L^2(G)$, or equivalently in $L^2(G)$.
+For a normalized matrix coefficient $f^j_{m,m'}$ we will also use the notation $\trunc{jmm'} := \trunc{f^{j}_{m,m'}}$ for readability.
+Writing out Equation \eqref{eq:matcoeffprod} in this notation gives
+\begin{equation}\label{eq:matrixentriesRJ}
+	[jmm']^{j_1,m_1,m_1'}_{j_2,m_2,m_2'} = \frac{\sqrt{2j + 1}\sqrt{2j_1 + 1}}{\sqrt{2j_2 + 1}} C^{j, j_1, j_2}_{m, m_1, m_2} C^{j, j_1, j_2}_{m', m_1', m_2'}
+\end{equation}
+for the coefficients of the matrix $\trunc{jmm'}$, which we will often use in computations. Multiplication of two matrices $A, B \in R_J$ takes the form
+\begin{equation*}
+	(AB)^{j_1 m_1 m_1'}_{j_2 m_2 m_2'} = \sum_{jmm' \in \J} A^{jmm'}_{j_2 m_2 m_2'} B^{j_1 m_1 m_1'}_{jmm'}
+\end{equation*}
+with this notation.
+
+\setcounter{subsection}{0}
+\subsection{Dimension of $R_J$}
+\setcounter{subsection}{2}
+Equipped with this notation, we will determine some operator system invariants of $R_J$, starting with the dimension.
+\begin{theorem}\label{thm:RJdim}
+	The matrices $\{\trunc{jmm'}\}_{\twoJ}$ form a basis of $R_J$.
+	Thus,
+    \begin{equation*}
+        \dim R_J = \sum_{\substack{j=0\\j \in \frac{1}{2}\N}}^{2J} (2j+1)^2 = \frac{1}{6}(4J + 1)(4J+2)(8J + 3).
+    \end{equation*}
+\end{theorem}
+Notice that for $j > 2J$ it holds that $[jmm'] = 0$.
+Indeed, for such a $j$ the CGCs $C^{j, j_1, j_2}_{m, m_1, m_2}$ vanish for all $j_1 m_1 m_1', j_2 m_2 m_2' \in \J$ since the triangle inequality in Proposition \ref{prop:CGcond} is not satisfied: As $j-j_1 > J$ and $j_2 \leq J$ it holds that $j_2 \notin \{j-j_1, j - j_1 + 1\ldots, j + j_1 \}$. Thus, the truncation $\trunc{jmm'}$ certainly vanishes, which means $R_J$ is contained in the span of $\{[jmm']\}_{jmm' \in \II(2J)}$.\\
+\\
+The remaining difficulty in this proof consists then of showing that all $\trunc{jmm'}$ are nonzero and linearly independent. Although all $f^j_{mm'}$ are orthonormal in $L^2(G)$, and thus certainly linearly independent, it is a priori possible that the projection $Q_J$ creates dependencies when $f^{j}_{m,m'}$ is considered as an operator on $L^2(G)$. In order to prove that this does not happen, we first introduce a lemma about certain CGCs not vanishing.
+\begin{lemma}\label{lem:CGNV}
+	Let $C^{j_1, j_2, J}_{m_1, m_2, J}$ denote the CGC with $j_i \in \frac{1}{2}\N$ and $\jrel{m_i}{j_i}$ for $i=1,2$, and $J \in \frac{1}{2}\N$. Assume that the conditions in Proposition \ref{prop:CGcond} are satisfied. Then $C^{j_1, j_2, J}_{m_1, m_2, J} \neq 0$.
+\end{lemma}
+\begin{proof}
+    Follow by Equation 35 in Section 8.5.2 of \cite{Varshalovich1988}.
+\end{proof}
+
+A stronger result follows as a consequence of classical symmetry relations between CGCs, such as described in \cite{Koornwinder1981,Varshalovich1988, Bohm2001}.
+
+\begin{lemma}\label{lem:CGnonvanish}
+	Let $C^{j_1,j_2,j_3}_{m_1,m_2,m_3}$ denote the CGC with $j_i \in \frac{1}{2}\N$ and $\jrel{m_i}{j_i}$ for $i=1,2,3$. Assume that the conditions in Proposition \ref{prop:CGcond} are satisfied, and additionally $|m_i| = j_i$ for at least one $i \in \{1,2,3\}$. Then $C^{j_1, j_2, j_3}_{m_1, m_2, m_3} \neq 0$.
+\end{lemma}
+
+We will explicitly use one such symmetry later, so we record it in a lemma.
+\begin{proposition}[\cite{Varshalovich1988}, Equation 8.4.3]
+	Let $j_i \in \frac{1}{2}\N$ and $\jrel{m_i}{j_i}$ for $i = 1,2,3$. Then
+	\begin{equation}\label{eq:CGsym}
+		C^{j_1, j_2, j_3}_{m_1, m_2, m_3} = (-1)^{j_2 + m_2} \sqrt{\frac{2j_3+1}{2j_1 + 1}} C^{j_2, j_3, j_1}_{-m_2, m_3, m_1}.
+	\end{equation}
+\end{proposition}
+With this lemma we can prove Theorem \ref{thm:RJdim}.
+\begin{proof}[Proof of Thm \ref{thm:RJdim}]
+	We have already argued that $\trunc{jmm'} = 0$ for $j > 2J$ earlier, so it remains to show linear independence of $\trunc{jmm'}$ for $jmm' \in \II(2J)$.
+    Suppose that there are $\lambda_{jmm'} \in \C$ for $jmm' \in \twoJ$ such that $\sum_{jmm' \in \twoJ} \lambda_{jmm'} \trunc{jmm'} = 0$. We prove that then necessarily $\lambda_{jmm'} = 0$ for all $jmm' \in \twoJ$. For two coordinates $j_1 m_1 m_1', j_2 m_2 m_2' \in \J$, the $(j_1 m_1 m_1', j_2 m_2 m_2')$'th coefficient gives
+    \begin{equation*}
+        \sum_{jmm' \in \II(2J)} \lambda_{jmm'} \trunc{jmm'}^{j_1 m_1 m_1'}_{j_2 m_2 m_2'}= \sqrt{\frac{2j_1 + 1}{2j_2 + 1}}\sum_{jmm' \in \twoJ} \sqrt{2j+1} \lambda_{jmm'} C^{j,j_1,j_2}_{m,m_1,m_2} C^{j,j_1,j_2}_{m',m_1',m_2'} = 0
+    \end{equation*}
+    using Equation \ref{eq:matrixentriesRJ}. Writing $\mu_{jmm'} := \sqrt{2j + 1} \lambda_{jmm'}$, which vanishes if and only if $\lambda_{jmm'}$ vanishes, gives
+    \begin{equation}\label{eq:linindeppfcoords}
+        \sum_{jmm' \in \twoJ} \mu_{jmm'} C^{j,j_1,j_2}_{m,m_1,m_2} C^{j,j_1,j_2}_{m',m_1', m_2'} = 0
+    \end{equation}
+    which holds for all $j_1 m_1 m_1', j_2 m_2 m_2' \in \II(J)$. We will make appropriate choices for these coordinates to deduce that all $\mu_{jmm'}$ vanish.\\
+    \\
+    First, consider $j_1 m_1 m_1' = 000$, and $j_2 m_2 m_2' \in \J$ arbitrary. Then Equation \ref{eq:linindeppfcoords} reads
+    \begin{equation*}
+        \sum_{jmm' \in \twoJ} \mu_{jmm'} C^{j,0,j_2}_{m,0,m_2}C^{j,0,j_2}_{m',0,m_2'} = 0.
+    \end{equation*}
+    By the triangle and weight condition the summands vanish if $j \neq j_2$, $m \neq m_2$ or if $m' \neq m_2'$. Thus, the equation reduces to $\mu_{j_2 m_2 m_2'} C^{j_2, 0, j_2}_{m_2, 0, m_2} C^{j_2,0,j_2}_{m_2,0,m_2} = 0$. By Lemma \ref{lem:CGnonvanish} these CGCs are nonzero (in fact, they are both equal to 1), hence we must necessarily have $\mu_{j_2 m_2 m_2'} = 0$. As we can do this for any $j_2 m_2 m_2' \in \J$ this yields that $\mu_{jmm'} = 0$ for all $jmm' \in \J$. \\
+    \\
+    For the remaining $\mu_{jmm'}$ with $j > J$, we proceed essentially by induction up to $2J$ in steps of one half. Suppose that $\mu_{jmm'} = 0$ for all $jmm' \in \II(L)$, with $L$ a half-integer satisfying $J \leq L < 2J$. Consider the triple $(L+\frac{1}{2}),l,l'$ for some $l,l'$ satisfying $\jrel{l,l'}{L+\frac{1}{2}}$. Then we show that $\mu_{(L+\frac{1}{2}) ll'} = 0$. \\
+	\\
+	Define $s = L + \frac{1}{2} -J$, $r = -\sign(l) s$, $r' = -\sign(l') s$ and take the two coordinates $j_1 m_1 m_1' = s r r'$ and $j_2 m_2 m_2' = J (l+r) (l'+r')$.
+	These are indeed valid coordinates for $Q_JL^2(G)$: For the triple $srr'$, we know that $0 < s \leq J$ by the requirements on $L$, so that $srr' \in \J$. Furthermore, since $l+r = \sign(l)(|l| - L -\frac{1}{2} + J)$, we can see that $l+r$ and $J$ have the same parity (as $|l| - L - \frac{1}{2} \in \Z$), and furthermore $|l+r| \leq J$ since $|l| - L - \frac{1}{2} \leq 0$. An identical argument works for $l' + r'$, so indeed $J (l+r) (l' + r') \in \J$.\\
+	\\
+	Now consider Equation \eqref{eq:linindeppfcoords} with these $j_1 m_1 m_1', j_2 m_2 m_2'$. For the CGCs $C^{j, s, J}_{m, r, l+r}$ and $C^{j, s, J}_{m', r', l'+r'}$ to be nonvanishing for some $jmm' \in \twoJ$, it is necessary that $J \in \{|j-L-\frac{1}{2} +J|, |j-L - \frac{1}{2} + J| + 1, \ldots, j+L+\frac{1}{2} -J\}$ and $m = l$, $m' = l'$, by the triangle condition and magnetic moments. This implies that $j \leq L + \frac{1}{2}$ is necessary for this not to vanish, as otherwise $|j-L-\frac{1}{2}+J| > J$. Thus, Equation \eqref{eq:linindeppfcoords} reduces at least
+	to
+	\begin{equation*}
+		\sum_{j = \sigma}^{L+\frac{1}{2}} \mu_{jll'} C^{j, s, J}_{l,r,(l+r)} C^{j,s,J}_{l',r',(l'+r')} = 0  
+	\end{equation*}
+	where the summation starts at $\sigma = L + \frac{1}{2} \text{ (mod }1)$, $\sigma \in \{0, \frac{1}{2}\}$, and takes integer steps. However, since we have assumed that $\mu_{jmm'}$ vanishes for all $j \leq L$, the sum reduces further to $\mu_{(L+\frac{1}{2})ll'} C^{L+\frac{1}{2}, s, J}_{l,r,(l+r)} C^{L+\frac{1}{2},s,J}_{l',r',(l'+r')} = 0$. Since $r,r' \in \{-s,s\}$, the CGCs in this equation do not vanish by Lemma \ref{lem:CGnonvanish}, from which we find that $\mu_{(L+\frac{1}{2})ll'} = 0$ and hence $\lambda_{(L+\frac{1}{2})ll'} = 0$. By induction we conclude that $\lambda_{jmm'} = 0$ for all $jmm' \in \twoJ$, which shows that all $[jmm']$ are linearly independent in $R_J$ and hence constitute a basis. The total dimension of $R_J$ can be calculated in the same way as $\dim Q_J L^2(G)$.
+\end{proof} 
+\setcounter{subsection}{1}
+\subsection{$C^*$-envelope and propagation number}
+\setcounter{subsection}{6}
+In this section, we determine the invariants $C^*_{env}(R_J)$ and $\prop(R_J)$. In the case that $S \subseteq M_n(\C)$ is an operator system represented on a finite-dimensional Hilbert space, as is the case with $R_J$, the definition of $C^*$-envelope reduces to the following (\cite{Koot2021}, Prop. 1.37).
+\begin{definition}
+	Let $S \subseteq M_n(\C)$ be an operator system. Then the \textbf{$C^*$-envelope} of $S$, denoted $C^*_{env}(S)$, is the smallest $C^*$-subalgebra of $M_n(\C)$ such that $S \subseteq C^*_{env}(S)$.
+\end{definition}
+It should be noted that all finite-dimensional $C^*$-algebras are of the form $\bigoplus_{i = 1}^N M_{n_i}(\C)$, up to isomorphism. Thus, the $C^*$-envelope may not necessarily be $M_n(\C)$ itself, but it will always be isomorphic to some combination of $M_{n_i}(\C)$ blocks with $\sum_{i=1}^N n_i \leq n$. Furthermore, since $M_n(\C)$ is finite-dimensional, the propagation number will always be finite with an upper bound depending on $n$. \\
+\\
+The proof given in this section works for the Peter-Weyl truncation of more general Lie groups, namely compact connected Lie groups. An ingredient in this proof is \textbf{real-analyticity} of matrix coefficients. We briefly recall what it means for (functions on) a manifold to be real-analytic, using Sections 1.9 and 2.1 of the book by Lewis \cite{Lewis2023}.
+\begin{definition}
+    Let $U \subseteq \R^n$ be open. A function $f : U \to \R^m$ is called real-analytic if $f$ equals its convergent power series near every point. That is, for all $x_0 \in U$ there is a neighbourhood $V$ of $x_0$ such that
+\begin{equation*}
+    f(x) = \sum_{I \in \N^n} \frac{D^I f(x_0)}{I!}(x-x_0)^I
+\end{equation*}
+    on $V$ where $I = (\alpha_1, \ldots, \alpha_n)$ is some multi-index and $I! = \prod_{i=1}^n \alpha_i!$.
+\end{definition}
+
+\begin{definition}
+    A real-analytic manifold $M$ is a smooth manifold such that all transition functions are real-analytic. A function $f : M \to N$ is real-analytic if it is real-analytic on charts.
+\end{definition}
+Real-analytic maps admit an \textbf{identity theorem}, which is perhaps more familiar from complex geometry. We will not state this in full generality, but only in the context as needed for our proof.
+\begin{proposition}[\cite{Lewis2023}, Sec. 2.1.2]
+    Let $M$ be a connected real-analytic manifold, and $f : M \to \R$ be a real-analytic function. If there is an open nonempty subset $U \subseteq M$ such that $f|_{U} = 0$, then $f = 0$ on all of $M$.
+\end{proposition}
+
+For Lie groups we have the following.
+\begin{proposition}[\cite{Duistermaat2000}, Sec. 1.6 + Cor 1.10.9]
+    Every Lie group has a unique real-analytic structure such that the product and inverse maps are real-analytic. Furthermore, every Lie group homomorphism $\phi : G \to G'$ is real-analytic with respect to these structures.
+\end{proposition}
+We will use the consequence that matrix coefficients are analytic. For $G = \SU(2)$ this is clear as matrix coefficients can be written as (Jacobi) polynomials \cite{Koornwinder1981}.\\
+\\
+To describe the Peter-Weyl truncation of general Lie groups, we briefly introduce some notation.
+Let $G$ be a connected compact Lie group. We can decompose $L^2(G)$ with the Haar measure using the Peter-Weyl decomposition
+\begin{equation*}
+    L^2(G) \cong \bigoplus_{\pi \in \widehat G} V_\pi \tensor V_{\pi}^*
+\end{equation*}
+where $\widehat G$ denotes the set of unitary irreducible representations of $G$. Consider a finite-rank orthogonal projection $P_\Lambda$ with
+\begin{equation*}
+    P_\Lambda \bigoplus_{\pi \in \widehat G} V_\pi \tensor V_{\pi}^* = \bigoplus_{\pi \in \Lambda} V_\pi \tensor V_{\pi}^*
+\end{equation*}
+with $\Lambda\subset \widehat G$ a \textbf{finite} set of irreps. Define $R_\Lambda = P_\Lambda C(G)P_{\Lambda}$, and write $[f] := P_{\Lambda} f P_{\Lambda} \in R_\Lambda$ for the truncation of $f \in C(G)$.
+
+\begin{theorem}\label{thm:RJpropnr}
+    Let $G$ be a compact connected Lie group and $R_{\Lambda}$ defined as above. It holds that $C^*_{env}(R_{\Lambda}) = M_{N}(\C)$ where $N = \dim P_{\Lambda} L^2(G)$. Furthermore, $\mathrm{prop}(R_{\Lambda}) \leq 2$. 
+\end{theorem}
+
+In the proof, we use some ideas similar to those in the paper \cite{Leimbach24}. In particular, we make use of an integral kernel $K_{\Lambda}$ encoding the spectral truncation, which was used in that paper to prove convergence of state spaces.
+
+\begin{proof}
+    We aim to prove that $R_{\Lambda}^{\circ 2} = M_N(\C)$. For this we use the Hilbert-Schmidt inner product on $M_N(\C)$ given by $\langle A, B \rangle_{HS} = \Tr(AB^*)$ to show that the orthogonal complement $(R_{\Lambda}^{\circ 2})^{\perp} \subseteq M_N(\C)$ equals zero. Then $R_{\Lambda}^{\circ 2} = (R_{\Lambda}^{\circ 2})^{\perp \perp} = M_N(\C)$ proving the claim. \\
+    \\
+    To assist in this, we introduce some notation.
+    Define the normalized matrix coefficients $$f^\pi_{v,w}(g) = \sqrt{\dim V_{\pi}}\langle \pi(g) v, w \rangle$$
+    for $\pi \in \widehat G$, $v,w \in V_\pi$. Consider an orthonormal basis $\{e^{\pi}_{k}\}_{k \in I_\pi}$ of $V_{\pi}$, and define the finite index set
+    \begin{equation*}
+        I = \{ (\pi, e^\pi_k, e^\pi_l) \mid \pi \in \Lambda; k,l \in I_{\pi} \}.
+    \end{equation*}
+    For $i \in I$ define the matrix coefficient $f_i := f^{\pi}_{v,w}$. In the following it will only be relevant that $\{f_i\}_{i \in I}$ is an orthonormal basis of $P_\Lambda L^2(G)$, so we suppress the representation-theoretic origin in our notation.
+    Then by definition
+    \begin{equation}
+        (P_{\Lambda} g)(x) = \sum_{i \in I} \langle f_i, g \rangle_{L^2(G)} f_i(x) = \sum_{i \in I} \int_G f_i(x) f_i^*(y) g(y) \; dy
+    \end{equation}
+    for $g \in L^2(G)$, so by defining the integral kernel $K_{\Lambda}(x,y) = \sum_{i \in I} f_i(x) f_i^*(y)$ we may write $(P_{\Lambda} g)(x) = \int_G K_{\Lambda}(x,y)g(y) \; dy$. \\
+    \\
+    Consider now $g,h \in C(G)$ and $B \in M_N(\C)$ arbitrary, and assume that $\langle [g][h], B \rangle_{HS} = 0$. We aim to show that in fact $B = 0$. Since $\{f_i\}_{i \in I}$ forms a basis of $P_{\Lambda} L^2(G)$, we may write $B v = \sum_{i,j \in I} b_{ij} \langle v, f_i \rangle f_j $ so that $B^*v = \sum_{i,j \in I} b_{ji}^*\langle v, f_i \rangle f_j $ for $v \in P_JL^2(G)$. Extending $B^*$ with zeroes to act on all of $L^2(G)$ we may write
+    \begin{equation}
+        (B^* g)(x) = \sum_{i, j \in I} b^*_{ji} \int_G f_j(x) f_i^*(y) g(y) \; dy = \int_G K_B(x,y) g(y) \; dy
+    \end{equation}
+    for $g \in L^2(G)$, where $K_B(x,y) = \sum_{i,j \in I} b_{ji}^* f_j(x) f_i^*(y) $ similarly as for $P_{\Lambda}$. \\
+    \\
+    With this writing, we can simplify the trace as
+    \begin{align*}
+        \Tr([g][h]B^*) &= \Tr(P_{\Lambda} g P_{\Lambda} P_{\Lambda} h P_{\Lambda} B^*) \\
+        & = \Tr(g P_{\Lambda}^2 h P_{\Lambda} B^* P_{\Lambda}) \\
+        & = \Tr(g P_{\Lambda} h B^*)
+    \end{align*}
+    where we have used the cyclic property of the trace together with $P_{\Lambda} B^* P_{\Lambda} = B^*$ and $P_{\Lambda}^2 = P_{\Lambda}$. Here the functions $g$ and $h$ are identified with their multiplication operators. Evaluating this trace with the basis $\{f_i\}_{i \in I}$ gives
+    \begin{align*}
+        \Tr(g P_{\Lambda} h B^*) &= \sum_{i \in I} \int_G f_i^*(x) (gP_{\Lambda} h B^* f_i)(x) \; dx \\
+        &= \sum_{i \in I} \int_G f^*_i(x) g(x) \left (\int_G K_\Lambda(x,y) (hB^* f_i)(y) dy \right ) dx \\
+        &= \sum_{i \in I} \int_G f^*_i(x) g(x) \left (\int_G K_\Lambda(x,y) h(y) \sum_{j \in I} b_{ji}^* f_j(y) dy \right ) dx \\
+        &= \int_{G \times G} g(x)h(y) K_{\Lambda}(x,y) \left (\sum_{i,j \in I} b_{ji}^*f_j(y)f^*_i(x) \right ) dx dy \\
+        &= \int_{G \times G} g(x)h(y) K_{\Lambda}(x,y)K_B(x,y) \; dx dy
+    \end{align*}
+    where we have used the integral kernel formulation of $P_{\Lambda}$ and $B^*$, together with $B^* f_i = \sum_{j \in I} b_{ji}^* f_j$ and Fubini's theorem. By assumption, this trace vanishes so that
+    \begin{equation}
+        \int_{G \times G} g(x)h(y) K(x,y) \; dx dy = 0
+    \end{equation}
+    for all functions $g,h \in C(G)$, where $K(x,y) := K_\Lambda (x,y) K_B(x,y)$. By the Stone-Weierstrass theorem, the set of product functions $\{g(x)h(y) \mid g,h \in C(G)\}$ is dense in $C(G \times G)$, and hence in $L^2(G \times G)$. Since $K$ is continuous and in the orthogonal complement of a dense set, we find that $K(x,y) = 0$ everywhere.\\
+    \\
+    In fact, since the matrix coefficients $f_i$ are analytic, the functions $K_\Lambda$, $K_B$ and $K$ are all analytic.
+    Since $K(x,y) = 0$, the function $K_B(x,y)$ vanishes on the open set $\{K_{\Lambda} \neq 0 \}$, which is nonempty as $K(e,e) = \sum_{i \in I} |f_i(e)|^2 = \sum_{\pi \in \Lambda} (\dim V_\pi) \neq 0$. A real-analytic function vanishing on a nonempty open set vanishes everywhere on the connected component. Hence $K_B(x,y) = 0$ for all $x,y \in G$, which implies that $B^*g = 0$ for all $g \in L^2(G)$, so that $B = 0$ as desired.
+\end{proof}
+Since $\SU(2)$ is connected, we can apply the theorem to operator systems $R_J$ and find the following.
+
+\begin{corollary}
+    Let $R_J$ be the Peter-Weyl truncations of $G = \SU(2)$. Then $C^*_{env}(R_J) = M_N(\C)$ where $N = \dim P_J L^2(G)$. For $J \geq \frac{1}{2}$ it holds that $\prop(R_J) = 2$, while for $J = 0$ we have $R_0 = \C = M_1(\C)$ so that $\prop(R_0) = 1$.
+\end{corollary}
+It is clear that $\prop(R_J) \neq 1$ for $J \geq \frac{1}{2}$ by comparing dimensions of $R_J$ in Theorem \ref{thm:RJdim} and of $Q_J L^2(G)$ as determined in Equation \eqref{eq:dimQJ}, establishing $\prop(R_J) = 2$.
+
+\begin{remark}
+    Although this theorem is phrased for connected compact Lie groups, the essential ingredients for the proof are not necessarily representation-theoretic. Instead, for a connected compact real-analytic manifold $M$, all that is required is an orthonormal basis $\{f_i\}_{i \in I}$ of $L^2(M)$ consisting of \textbf{real-analytic} functions. The theorem then holds for finite projections onto this basis. Here $K_\Lambda(x,x) = \sum_{i \in I} |f_i(x)|^2$ cannot be zero for all $x \in M$, which means $\{K_{\Lambda} \neq 0\}$ is nonempty and allows for the analyticity argument to go through. 
+\end{remark}
+
+Analyticity connects with another type of truncation, based on the Laplacian. Under suitable conditions the eigenfunctions of the Laplacian are real-analytic up to the boundary, which is a classical result in the regularity theory of elliptic operators \cite{Morrey1957}. On a real-analytic compact connected Riemannian manifold $(M,g)$, where also $g$ is assumed to be real-analytic, the eigenfunctions of the Laplacian (i.e. the Laplace-Beltrami operator) form an orthonormal basis of $L^2(M)$ consisting of analytic functions, so that one can consider truncations \cite{CHARRON2025110792}. In this context, the theorem can be reinterpreted in the following way.
+\begin{corollary}
+    Consider a compact connected real-analytic Riemannian manifold $(M,g)$ and the projection $P_\Lambda$ on $L^2(M)$ given by a spectral projection of the Laplacian on a finite amount of eigenvalues, $P_{\Lambda} = \chi_{[0,\Lambda]}(\Delta_{M})$. Then $R_{\Lambda} = P_\Lambda C(M) P_{\Lambda}$ has $C^*_{env}(R_{\Lambda}) = M_N(\C)$ and $\prop(R_{\Lambda}) \leq 2$, where $N = \dim P_{\Lambda}L^2(M)$. 
+\end{corollary}
+Examples of this setting include the spheres $S^n$, where the eigenfunctions are given by higher-dimensional spherical harmonics. These are polynomials when written in suitable coordinates, and are thus certainly analytic \cite{Efthimiou2014}. A possible interpretation of this result is that the spectrum of the Laplacian does not carry enough information to make the propagation number of truncated systems a meaningful way of distinguishing different manifolds, provided they are sufficiently nice. 
+
+\begin{remark}
+    In the case of vector-valued functions in $C(M,\C^n)$, the kernels $K_J, K_B$ in the proof of Theorem \ref{thm:RJpropnr} become matrix-valued. The calculation performed then gives that the trace of $K_J \cdot K_B$ is identically zero, but this is not enough to conclude that all of $K_B$ is zero. Thus, the spectral truncation corresponding to the Dirac operator may have a propagation number larger than 2.
+\end{remark}

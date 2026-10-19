@@ -1,0 +1,302 @@
+ITEM 49 2610.20044 Markman--Markushevich principle and Lagrangian fibrations on O'Grady six-manifolds
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20044/source/mark-og.tex
+1: \documentclass{article}
+2: \usepackage[english]{babel}
+3: \usepackage{amsmath, amsthm, fancyhdr, hyperref}
+4: 
+5: % CHANGELOG
+6: % v. 0.01 started the file -- RD, Oct 7, 2026
+7: % 
+8: 
+9: \newcommand{\version}{ }%{version 0.01,\ \ Oct 12, 2026}
+10: 
+11: 
+12: 
+13: \setlength{\headheight}{15pt}
+14: \addtolength{\headwidth}{10mm}
+15: \pagestyle{fancy}  \cfoot{-- \thepage \ -- } \rfoot{\tiny \sc\version}
+16: \renewcommand{\leftmark}{{\scriptsize\normalfont\sc Markushevich and O'Grady}}
+17: \renewcommand{\rightmark}{{\scriptsize\normalfont\sc R.~D\'eev}}
+18: 
+19: \addtolength{\topmargin}{-5mm}
+20: \addtolength{\textheight}{10mm}
+21: \addtolength{\oddsidemargin}{-5mm}
+22: \addtolength{\textwidth}{10mm}
+23: 
+24: \usepackage{amsmath, amsthm, fancyhdr}
+25: \usepackage{amscd}
+26: \usepackage{amsfonts}
+27: \usepackage{amssymb}
+28: \usepackage{mathrsfs}
+29: \usepackage{dutchcal}
+30: \usepackage{url}
+31: %\usepackage[OT2, T1]{fontenc}\
+32: \usepackage{titlesec, eucal}
+33: %\usepackage{lineno}
+34: %\linenumbers
+35: \titleformat{\section}[hang]{\large\normalfont\sc}{\thesection.}{18pt}{}{}
+36: \titleformat{\subsection}[runin]{\normalfont\sc}{\thesubsection.}{3pt}{}
+37: \setcounter{tocdepth}{1}
+38: \usepackage{tocloft}
+39: \renewcommand{\cfttoctitlefont}{\large\sc}
+40: \renewcommand{\cftsecfont}{\normalfont}
+41: \renewcommand{\cftsecpagefont}{\normalfont}
+42: \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+43: 
+44: 
+45: \newcommand{\R}{\mathbb{R}}
+46: \newcommand{\C}{\mathbb{C}}
+47: \DeclareMathOperator{\id}{id}
+48: \renewcommand{\P}{\mathrm{P}}
+49: \DeclareMathOperator{\A}{A}
+50: \newcommand{\M}{\mathcal{M}}
+51: \DeclareMathOperator{\Tot}{Tot}
+52: \DeclareMathOperator{\rU}{U}
+53: \newcommand{\Z}{\mathbb{Z}}
+54: \DeclareMathOperator{\Sym}{Sym}
+55: \DeclareMathOperator{\T}{T}
+56: \renewcommand{\O}{\mathcal{O}}
+57: \newcommand{\F}{\mathrm{F}}
+58: \newcommand{\per}{\mathcal{per}}
+59: \renewcommand{\H}{\mathbb{H}}
+60: \DeclareMathOperator{\Hom}{Hom}
+61: \DeclareMathOperator{\Gr}{Gr}
+62: \DeclareMathOperator{\GL}{GL}
+63: \DeclareMathOperator{\Per}{Per}
+64: \DeclareMathOperator{\Ch}{Ch}
+65: \DeclareMathOperator{\Pic}{Pic}
+66: \DeclareMathOperator{\Tw}{Tw}
+67: \DeclareMathOperator{\Id}{Id}
+68: \DeclareMathOperator{\SO}{SO}
+69: \DeclareMathOperator{\OG}{OG}
+70: \DeclareMathOperator{\Mark}{Mark}
+71: 
+72: 
+73: \newcommand{\1}{\sqrt{-1}}
+74: 
+75: 
+76: \renewcommand{\bar}{\overline}
+77: \renewcommand{\phi}{\varphi}
+78: \renewcommand{\epsilon}{\varepsilon}
+79: \renewcommand{\geq}{\geqslant}
+80: \renewcommand{\leq}{\leqslant}
+81: \newcommand{\dbar}{\bar{\partial}}
+82: \renewcommand{\max}{{\rm max}}
+83: \def\eqref#1{(\ref{#1})}
+84: 
+85: \newcommand{\rk}{{\rm rk}}
+86: \newcommand{\arrow}{{\:\longrightarrow\:}}
+87: \newcommand{\Aut}{\operatorname{Aut}}
+88: \newcommand{\restrict}[1]{{\left|_{{\phantom{|}\!\!}_{#1}}\right.}}
+89: \newcommand{\cntrct}                % contraction with a vector field
+90: {\hspace{2pt}\raisebox{1pt}{\text{$\lrcorner$}}\hspace{2pt}}
+91: 
+92: 
+93: \numberwithin{equation}{section}
+94: 
+95: 
+96: 
+97: \newcommand{\arr}{\xrightarrow}
+98: \newcommand{\pd}{\partial}
+99: \renewcommand{\o}{\otimes}
+100: \renewcommand{\span}{\mathrm{span}}
+101: \renewcommand{\Re}{\mathrm{Re}~}
+102: \renewcommand{\Im}{\mathrm{Im}~}
+103: 
+104: \newtheorem{pr}[subsection]{{\sc Proposition}}
+105: \newtheorem{fact}[subsection]{{\sc Fact}}
+106: \theoremstyle{definition}
+107: %\newtheorem{defn}[subsection]{{\sc Definition}}
+108: 
+109: 
+110: 
+111: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+112: % Lemma, sublemma, corollary, proposition, theorem,             %
+113: % definition,example defined there:                             %
+114: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+115: 
+116: \newtheorem{proposition}[subsection]{\sc Proposition}
+117: \newtheorem{theorem}[subsection]{\sc Theorem}
+118: \newtheorem{lemma}[subsection]{\sc Lemma}
+119: \newtheorem{corollary}[subsection]{\sc Corollary}
+120: \theoremstyle{definition}
+121: \newtheorem{definition}[subsection]{\sc Definition}
+122: \newtheorem{example}[subsection]{\sc Example}
+123: \newtheorem{remark}[subsection]{\sc Remark}
+124: \newtheorem{conjecture}[subsection]{\sc Conjecture}
+125: \newtheorem{claim}[subsection]{\sc Claim}
+126: \newtheorem*{question}{\sc Question}
+127: \newtheorem{problem}{\sc Problem}
+128: \theoremstyle{plain}
+129: \newtheorem{thm}{Theorem}
+130: \renewcommand{\thethm}{\Alph{thm}} 
+131: 
+132: 
+133: 
+134: \def\blacksquare{\hbox{\vrule width 5pt height 5pt depth 0pt}}
+135: \def\endproof{{\small\textsquare}}
+136: \def\proof{{{\sc Proof: }}}
+137: \def\sketch{{{\sc Sketch of a proof: }}}
+138: 
+139: 
+140: \begin{document}
+141: 
+142: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+143: \begin{center}
+144: {\Large\sc
+145: Markman--Markushevich principle and Lagrangian fibrations on O'Grady six-manifolds\\[4mm]}
+146: Rodion D\'eev
+147: 
+148: \end{center}
+149: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+150: 
+151: {\hfill \it to Prof.~F.~A.~Bogomolov}
+152: 
+153: {\hfill \it on the occasion of his 80th birthday}
+154: 
+155: {\hfill \it with admiration}
+156: 
+157: \vspace{7mm}
+158: 
+159: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+160: {\small 
+161: \hspace{0.1\linewidth}
+162: \begin{minipage}[t]{0.7\linewidth}
+163: {\sc Abstract:} To any compact holomorphically symplectic manifold and a nef BBF-isotropic class we associate a quasi-projective variety called the {\it Markman--Markushevich space} which parametrises the Lagrangian fibrations with this isotropic class modulo Tate--Shafarevich twists. We give a systematic interpretation of known results about Tate--Shafarevich twists of Lagrangian fibrations using this space, employ it to obtain a conjectural result for the last deformation type for which such a result is not yet proposed, and make some first steps towards its proof. As a byproduct, we generalise the results of Kumar on existence Shioda--Inose partners for abelian surfaces to a slightly more general class of K3 surfaces, and associate a canonical K3 surface with transcendental lattice isometric to $U^2\oplus\langle-2\rangle^2$ to a smooth cubic surface with a choice of a Schl\"afli double-six. We also review some other approaches towards the construction of complete families of O'Grady six-manifolds with Lagrangian fibrations, and show how they may still be useful even though they do not quite work.
+164: \end{minipage}
+165: }
+166: 
+167: \vspace{3mm}
+168: 
+169: 
+170: 
+171: 
+172: \tableofcontents
+173: 
+174: \vspace{3mm}
+175: 
+176: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+177: 
+178: 
+179: \vspace{1mm}
+180: \hspace{24mm}\rule{75mm}{0.1pt}
+181: \vspace{-3mm}
+182: 
+183: \newpage
+184: 
+185: \section{Introduction}
+186: 
+187: \subsection{} Holomorphically symplectic manifolds are a mysterious object. When Bogomolov (among others) discovered what is now called the Beauville--Bogomolov--Fujiki form on the second cohomology of an holomorphically symplectic manifold, it surprised him so much that he was led to a conclusion that higher-dimensional holomorphically symplectic manifolds do not exist at all, being mere products of K3 surfaces. As~stated, this is not true; but all of the known higher-dimensional examples (not much are known!) retain some familiarity to the lower-dimensional ones. The purpose of this note is to sum up a strain of extant research which concerns a particular kind of such familiarity, and to formulate what we call the ``Markman--Markushevich principle'' for Lagrangian fibrations. Informally speaking, it says that any Lagrangian fibration on a higher-dimensional holomorphically symplectic manifold may be decomposed locally over its base and then reglued in such a way that its total space becomes a moduli space of objects on a simpler thing. These ``things'' are known for the three of the four known deformation types: a K3 surface for $\mathrm{K}3^{[n]}$ type, abelian surface for $\mathrm{Kum}^n$ type, and cubic fourfold\footnote{In this case, the words ``moduli space of objects'' should be understood in a slightly heterodox fashion, although there is a way to make it less so \cite{_Bottini_}.} for $\OG_{10}$ type. We complement this by proposing a conjectural ``thing'' for the $\OG_6$ type, and present some evidence towards why this might be true.
+188: 
+189: \subsection{} The paper is deliberately written virtually without proofs. The reason for this is twofold. Firstly, the recent socio-technological development almost devalued the~proofs as such, and spending good time carving out them carefully seems unreasonable. Secondly, most likely, the author will be driven out of professional mathematics by a combination of economic and political pressures very soon, and at the same time is still convinced that the definitions and the general view explicated in this note are valuable enough to share with these who will be not. Perhaps these silly words would be made flesh by someone with better academic situation and citizenship.
+190: 
+191: \subsection{} The paper is organised as follows. In Section \ref{essential-section}, the reader would find a reminder about the theorems of Markman and Markushevich about Tate--Shafarevich twists of Lagrangian fibrations on $\mathrm{K}3^{[n]}$-type manifolds, and some geometric ideas behind them. The Definition \ref{essential-defn} of the essential Hodge structure and Markman--Markushevich space of a Lagrangian fibration allows to formulate analogous theorems for the other deformation types, even these hitherto unknown. Sections \ref{cubic-section} and \ref{lucky-section} develop these ideas in the case of six-dimensional O'Grady manifolds, culminating in the formulation of the main Conjecture \ref{main-conjecture}. By way of this, a couple of results about certain K3 surfaces of high Picard rank (namely, with transcendental lattice isometric to $U^2\oplus\langle-2\rangle^2$) are obtained. We call these surfaces the {\it lucky} ones (cf.~Proposition \ref{lucky-definition}). A new period map for the moduli space of cubic surfaces with a choice of Schl\"afli double-six, whose target is the period domain for the lucky K3 surfaces, is introduced (Definition \ref{cubic-Shioda-Inose} and Proposition \ref{defined-on-double-sixs}). Section \ref{tensors-section} is devoted to an exposition of another geometric approach to construction of O'Grady six-manifolds with Lagrangian fibrations from simpler material, which is not as satisfactory as the previous one. It concludes with an analogy with geometry of the real six dimensions (Paragraph \ref{cy}) which indicates a possible application of these ideas in another classical setting (Conjecture \ref{last-conjecture}).
+192: 
+193: %\vspace{1mm}
+194: %\rule{75mm}{0.1pt}
+195: %\vspace{-3mm}
+196: \section{\normalsize Essential Hodge structures and Markman--Mar\-ku\-she\-vich spaces}\label{essential-section}
+197: \subsection{} The difficulty with which the holomorphically symplectic manifolds, even en\-dowed with additional structure like a Lagrangian fibration, lend themselves to classi\-fi\-ca\-tion is in sharp contrast with the nature of the fibres of such fibrations, which, thanks to a beautiful lemma of Voisin, are abelian varieties even when the total space of the fibration is non-projective, and thus relatively well-understood. This, perhaps, was the motivation behind the following theorem of Markushevich:
+198: 
+199: \theorem[Markushevich, \cite{_Markushevich_}] A non-isotrivial Lagrangian fibration on a~$\mathrm{K3}^{[2]}$-type manifold whose fibres are principally polarised is a Tate--Shafarevich twist of a Beauville--Mukai fibration of a genus 2 K3 surface. \endproof
+200: 
+201: \subsection{} The proof of Markushevich is especially transparent: any principally polarised abelian surface is either a Jacobian of genus 2 curve (and thus contains its copy, unique up to a translation), or a product of elliptic curves. This embedding may be performed in families, albeit up to an arbitrary vertical shift, so that one gets a universal genus 2 curve over a plane. The restriction of the symplectic form to this threefold defines an holomorphic characteristic foliation, and quotienting it out produces the germs of the desired K3 along some genus 2 curves. To glue these germs into a K3, one and indivisible, one has to get rid of the ambiguity with the vertical shifts, which amounts to saying ``up to Tate--Shafarevich twist’’. Unfortunately, this proof does not quite work for dimensions higher than four. The proof of Markman does.
+202: 
+203: \definition \label{essential-defn} Let $X \to B$ be an holomorphically symplectic manifold with a~La\-gran\-gian fibration. Let $\eta \in H^2(X, \Z)$ be the inverse image of $\O_B(1)$. The weight two $\Z$-Hodge structure $EH^2(X, \eta) = {\eta^\perp}{/\eta}$ is called the {\it essential Hodge structure} of the fibration. The quotient of the period domain of Hodge structures of this type by the subgroup of the monodromy group preserving $\eta$ is called the {\it Markman--Markushevich space} and denoted by $\Mark(X, \eta)$.
+204: 
+205: \subsection{} The essential Hodge structure is an invariant of the fibration modulo Tate--Sha\-fa\-re\-vich twist. Moreover, since its signature is $(2,b_2-4)$, the stabiliser of $\eta$ acts on the~period domain properly discontinuously, hence $\Mark(X, \eta)$ is a quasi-projective variety. Its dimension equals $b_2(X)-4$, and it comes with a natural variation of weight two $\Z$-structures of K3 type---namely, $\eta^\perp/\eta$. SYZ conjecture for holomorphically symplectic manifolds which is now Engel--Mauri theorem \cite{_Engel--Mauri_} implies that the entire Markman--Markushevich space parametrises actual Lagrangian fibrations. Now the theorem of Markman (and Markushevich) may be stated this way.
+206: 
+207: \theorem[\cite{_Markman_}, Theorem 1.5] For a specific BBF-isotropic vector $\eta \in H^2(K3^{[g]}, \Z)$, the Beauville--Mukai construction yields a dominant generically finite map $bm : \mathcal{F}_g \to \Mark(\mathrm{K3}^{[g]}, \eta)$ from the moduli space of polarised genus $g$ K3 surfaces. Moreover, there is a pointwise Hodge isometry $h^\perp \arr{\sim} EH^2(bm(S,h),\eta)$ where $(S, h) \in \mathcal{F}_g$ is a polarised K3 surface, and $h^\perp \subset H^2(S, \Z)$ is the orthogonal to the polarisation. \endproof
+208: 
+209: \subsection{} The Beauville--Mukai construction is specific for $\mathrm{K3}^{[n]}$ type, but its cousins are known for other deformation types. For a linear system on an abelian surface, the~{\it Debarre fibration} is a fibration into Prym varieties whose total space is an ho\-lo\-mor\-phi\-cally symplectic variety of Kummer type. To a cubic fourfold, Laza, Sacc\`a, and Voisin associated a compactification of the relative intermediate Jacobian of its hyperplane section, which is an holomorphically symplectic manifold of O'Grady-10 type. Notice that the dimensions of the respective Markman--Markushevich spaces are $3$ and $20$, respectively, which coincides with the dimension of moduli spaces of abelian surfaces and cubic fourfolds, from which they are produced. This motivates the following two statements, which we label not as ``conjectures'', as they are folklore theorems among the experts (cf.~e.~g.~\cite{_Bottini_} regarding the second part of the statement).
+210: 
+211: \proposition \label{Markman-for-other-two-types} The Debarre construction yields a dominant generically finite map $deb \colon \mathcal{A}_2 \to \Mark(\mathrm{Kum}^n,\eta)$ from the moduli space of abelian surfaces of certain type of polarisation for a certain BBF-isotropic vector $\eta$. The Laza--Sacc\`a--Voisin construction yields the same with moduli space of cubic fourfolds and $\Mark(\OG_{10},\eta)$ for some $\eta \in H^2(\OG_{10},\Z)$. Both of them yield Hodge isometries $H^2(A,\Z) \supset h^\perp \cong EH^2(deb(A,h),\eta)$ and $H^4(V,\Z) \supset (h^2)^\perp \cong EH^2(lsv(V), \eta)$ (in the first case, $h$ stands for the polarisation on an abelian surface $A$, in the second, for the hyperplane section of a cubic fourfold $V$). \endproof
+212: 
+213: \subsection{} Perhaps it's no coincidence that the existence of the LSV compactification as a manifold of $\OG_{10}$-type was originally a conjecture of both Donagi--Markman and Markushevich--Tikhomirov. Thus it seems not entirely unreasonable to call the results of such type the ``Mar\-ku\-she\-vich--Markman principle''. We, instead of writing down its proof for the cases of Proposition \ref{Markman-for-other-two-types}, rather wonder:
+214: 
+215: \question What does Markman--Markushevich principle predict for $\OG_6$?
+216: 
+217: 
+218: \vspace{1mm}
+219: \rule{75mm}{0.1pt}
+220: \vspace{-3mm}
+221: \section{A natural candidate which somehow doesn't fit}\label{cubic-section}
+222: 
+223: \subsection{} Suppose we have a class of low-dimensional geometric objects with a moduli space $\M$ and an associated variation of weight one polarised $\Z$-Hodge structures $F \to \M$ with a ``construction'' which is a surjective, generically finite map $\M \arr{f} \Mark(\OG_6,\eta)$ for some isotropic $\eta \in H^2(\OG_6,\Z)$ that also induces a family of Hodge isometries $f_* \colon F_m \to EH^2(f(m),\eta)$.
+224: 
+225: \subsection{} We know that $b_2(\OG_6) = 8$, so $\dim\M=4$. The rank of the ``primitive middle cohomology'' of our conjectural object should equal $\rk~EH^2(\OG_g,\eta) = b_2-2 = 6$. The dimension of the base of the Lagrangian fibration in all cases is the projective dimension of the linear system on the object from which it stems. In our case, it is 3. To sum up, we look for something embedded (or otherwise mapped) into $\P^3$, with rank of primitive middle cohomology $6$, which has moduli space of dimension $4$... let's be honest. How can it be anything other than a cubic surface?
+226: 
+227: \subsection{} The problem is no less obvious: the Hodge structure of the middle cohomology of a cubic surface is all $H^{1,1}$, and cannot be meaningfully twisted into anything else, as the monodromy group $W(E_6)$ of the cubic surfaces acts irreducibly on $h^\perp \subset H^2$. Thus the cubic surface is only a part of the datum, and ought to be complemented by a kind of ``level structure'' (with zero-dimensional space of choices for a given surface, in order not to ruin the dimension of the moduli).
+228: 
+229: \subsection{} It is worthy to notice that a smooth cubic does have an associated Hodge structure with polarisation of type $(2,4)$. Namely, if the cubic is given by an equation $F(x_0, x_1, x_2, x_3) = 0$, it has an associated Hessian quartic $H = \det\left(\frac{\partial^2F}{\partial x_i\partial x_j}\right) = 0$. Its desingularisation is a K3 surface of Picard rank 16, and thus its transcendental lattice is a Hodge structure of weight two with signature $(2,4)$. To be more precise, the transcendental lattice is isometric to $U\oplus U(2) \oplus A_2(2)$, which has discriminant of order 48 \cite{_Dolgachev--Keum_}. In particular, it cannot be isometric to a $EH^2(\OG_6,\eta)$ for any nef isotropic $\eta \in H^2(\OG_6,\Z)$: the latter lattice is isometric to $U^3\oplus\langle-2\rangle^2$, and has discriminant of order 4. Moreover, \cite{_Mongardi--Rapagnetta_} prove that the divisibility of $\eta$ is one, hence the essential Hodge lattice is isometric to $U^2 \oplus \langle -2\rangle^2$. We shall call this lattice by $W$ for brevity.
+230: 
+231: \subsection{} The Hessian example, though unfit, is instructive. The lattice $W$ is a sublattice in the K3 lattice, and the moduli space of K3 surfaces with transcendental lattice isometric to $W$ yields a four-dimensional moduli space. The embedding of $W$ into the K3 lattice is unique thanks to the Nikulin's criterion.
+232: 
+233: \subsection{} A four-parametric family of K3 surfaces with a very similar transcendental lattice, namely, $U(2)^2 \oplus \langle-2\rangle^2$, was given by Matsumoto, Sasaki, and Yoshida \cite{_MSY_}. It is nothing more than the double cover of $\P^2$ ramified in a union of very general six lines. Its Picard rank is $16$, one class coming from $H^2(\P^2)$ and $15$ from the pairwise intersection of these lines. When the ramification locus is non-generic, the rank jumps (most famously, when the six lines are all tangent to a conic, in which case it yields a Kummer surface), so these are not of interest to us. To obtain a K3 surface with transcendental lattice $W$, one has to take an appropriate double cover of a Matsumoto--Sasaki--Yoshida K3 surface.
+234: 
+235: 
+236: \vspace{1mm}
+237: \rule{75mm}{0.1pt}
+238: \vspace{-3mm}
+239: \section{Shioda--Inose partners for cubic surfaces}\label{lucky-section}
+240: 
+241: \subsection{} Before embarking onto looking for the desired quotient, let us review what happens for generalised Kummer sixfolds through the same lens to ensure that we're not fooling ourselves. For a generalised Kummer manifold, $H^2$ with the BBF form is isometric to $U^3\oplus\langle-8\rangle$. They also admit Lagrangian fibrations with $(1,2,2)$-polarisation on a fibre, but unlike for the O'Grady sixfolds, the isotropic vector has divisibility $2$ \cite{_Floccari_,_Wieneck_}. Thus their essential $H^2$ is isometric to $U^2 \oplus \langle-2\rangle$ (isometric to $h^\perp \subset H^2(A, \Z)$ in line with Proposition \ref{Markman-for-other-two-types}).
+242: 
+243: \subsection{} This is the transcendental lattice of so-called Kumar K3s, which are double covers (or, dually, quotients) of Jacobian Kummer surfaces (they are also called Shioda--Inose, or sometimes Morrison, partners, of the corresponding abelian surfaces). Their other characterisation is having an elliptic fibration with two singular fibres of types $E_7$ and $E_8$ and a section (such a fibration, if exists, is unique up to an automorphism) \cite{_Kumar_}.
+244: 
+245: \subsection{} Let us describe the double covers of Kummer surfaces of Kumar type. First, let us construct another elliptic fibration. Name the rational curves on the Kumar surface so that the $E_7$ fibre becomes $e_1 + 2e_2 + 3e_3 + 4e_4 + 3e_5 + 2e_6 + e_7 + 2e_8$ ($e_4$ and $e_8$ are the classes that meet), and the $E_8$ fibre becomes $f_1 + 2f_2 + 3f_3 + 4f_4 + 5f_5 + 6f_6 + 4f_7 + 2f_8 + 3f_9$ ($f_6$ and $f_9$ meet). Let also $s$ be the section (it only intersects $e_1$ and $f_1$ out of the classes above). Opening the parentheses tells that the~class $e_5 + e_8 + 2(e_4 + e_3 + e_2 + e_1 + s + f_1 + f_2 + f_3 + f_4 + f_5 + f_6) + f_7 + f_9$ has square zero, and it's a fibre of type $I^*_{10}$ in the elliptic fibration it defines. The curves $e_6$ and $f_8$ intersect it once, and hence are a pair of sections, while the class $e_7$ intersects the section $e_6$ but not $f_8$ (which implies that there exists another class $e_8$ such that $e_7 + e_8$ forms an $I_2$-type fibre, where $f_8$ intersects $e_8$). The other singular fibres are the six $I_1$s. The difference of the two sections is a 2-torsion element preserving the fibration, that is, a symplectic involtuion. It transforms the $I^*_{10}$ fibre into $I^*_5$ fibre, the $I_2$ fibre into an $I_1$ fibre, and six $I_1$ fibres into six $I_2$ fibres (the six of eight fixed points are on the $I_1$ fibres and two more are on the $I^*_{10}$ fibre). Its quotient is a Kummer surface. 
+246: 
+247: 
+248: \proposition \label{lucky-definition} The double plane model of a Kummer surface allows it to be deformed into a Matsumoto--Sasaki--Yoshida surface. Some fibration with a fibrewise double cover that yields the Kumar surface survives in this deformation. The covering surface has transcendental lattice isometric to $W = U^2 \oplus \langle -2\rangle^2$ as soon as its Picard rank is $16$. For all Kumar double covers that survive, all the covering surfaces are isomorphic. The double covers of Matsumoto--Sasaki--Yoshida K3 surfaces thus obtained are characterised by having an elliptic fibration with two $E_7$-type singular fibres and a section. We call such K3 surfaces the {\it lucky} ones.\\
+249: \proof The double cover of a K3 is determined by an eight-tuple of disjoint rational curves in which it is ramified. For a double cover from the Kumar K3 to a Kummer K3, these eight curves are six components of the six $I_2$ fibres, and a pair of antennae of a $I^*_5$ fibre $E = h_0 + h_1 + 2(h_2 + h_3 + h_4 + h_5 + h_6 + h_7) + h_8 + h_9$. When a Kummer K3 undergoes a deformation into a generic Matsumoto--Sasaki--Yoshida K3, the classes $h_8, h_9$ of the two antennae cease to be algebraic, although its sum survives. In particular, $E$ may be now rewritten as the sum of algebraic classes $h_0 + h_1 + 2(h_2 + h_3 + h_4 + h_5 + h_6) + h_7 + (h_7 + h_8 + h_9)$. Let us proclaim the curves $h_7$ and $h_7 + h_8 + h_9$ the centres of ramification (the other six curves in which the ramification occurs are unaffected by the deformation). The corresponding double cover is a lucky K3 surface. Once its base degenerates back to a Kummer surface, the ramification divisor goes to $2h_7 + h_8 + h_9$ plus the six classes from $I_2$ fibres, and $2h_7$ may be safely subtracted once we take normalisation. Different choices of the fibration yield isomorphic Hodge structures, and hence isomorphic lucky K3 surfaces associated to six generic lines in a plane. \endproof
+250: 
+251: \subsection{} The elliptic fibration on a lucky K3 surface which admits an involution may be built the same way as that on a Kumar K3: two of the legs of the $E_n$-type singular fibres are joined through a section, which allows to isolate from this diagram a $D_m$-diagram (which serves as a fibre of the new fibration), and to use the rest of the $E_n$-diagrams as a pair of sections of that new fibration plus some component of fibres they meet elsewhere. The difference of the two sections is the desired symplectic involution.
+252: 
+253: \subsection{} A machine calculation indicates that after taking the involution, there is an~ap\-prop\-riate choice of a class $H$ with $H^2=2$ and a blowdown of 15 (-2)-curves $E_{ij}$ so that the fibre of the new fibration becomes twice the class $5H - 3E_{12} - 2(E_{13} + E_{46} + E_{56}) - (E_{24} + E_{25} + E_{36} + E_{45})$. In other words, in the six-lines model the fibration becomes a pencil of rational quintics with a specific configuration of one triple point, three double points, and four ordinary points in the prescribed vertices of a complete hexagon. Then survival of the fibration under an arbitrary displacement of the six lines is evident, although the picture becomes painfully asymmetric in the six indices.
+254: 
+255: \definition \label{cubic-Shioda-Inose} Let $(C,\ell_1,\dots,\ell_6)$ be a cubic surface with a choice of six pairwise skew lines ({\it marked cubic surface} for brevity). Let $\{p_1,\dots,p_6\} \subset \P^2$ be the points that give $(C,\ell_1,\dots,\ell_6)$ as a blowup, and $S$ be the Matsumoto--Sasaki--Yoshida surface obtained as the double cover of the dual $\left(\P^2\right)^*$ in the union of six lines $p_1^*\cup\dots\cup p_6^*$. Its lucky cover is called the {\it Shioda--Inose partner} of the marked cubic surface $(C,\ell_1,\dots,\ell_6)$.
+256: 
+257: In particular, this gives a particular period map for marked cubic surfaces, which seems to be well-suited for the purposes of holomorphically symplectic geometry.
+258: 
+259: \vspace{3mm}
+260: 
+261: Now we are fully prepared to formulate our ultimate
+262: 
+263: \conjecture[Markman--Markushevich principle for $\OG_6$-manfiolds] \label{main-conjecture} There is a~dominant, generically injective map from the moduli space of marked cubic surfaces to the Markman--Markushevich space of O'Grady six-dimensional manifolds which establishes a Hodge isometry of the essential Hodge structure of the latter with the transcendental lattice of the Shioda--Inose partner of the former. When the cubic surface degenerates to a nodal and the six marked lines to six lines through the node, the~corresponding O'Grady six-manifold becomes the O'Grady's original example stemming from a Jacobian of genus 2 curve.
+264: 
+265: \subsection{} The moduli space of marked cubic surfaces carries a natural involution: for each five of six disjoint lines, there is a line which intersects these five but not the sixth, and these six lines form a complementary six-tuple. The six-tuples of points in $\P^2$ with this relation are called {\it Clebsch dual}. In the dual planes, two six-tuples of lines which are in Clebsch duality yield isomorphic double covers and hence isomorphic Shioda--Inose partners of the corresponding marked cubics:
+266: 
+267: \proposition \label{defined-on-double-sixs} Let $\{p_1,\dots,p_6\}, \{q_1,\dots,q_6\} \subset \P^2$ be two Clebsch dual con\-fi\-gu\-ra\-tions of points. Then the desingularisation of the double covers of the dual $\left(\P^2\right)^*$ ramified in $\cup_ip_i^*$ and $\cup_jq_j^*$ are isomorphic. Consequently, the period map for the marked cubic surfaces is invariant with respect to the involution.\\
+268: \proof In fact, one ought not pass to the double covers in order to prove this. Consider a blowup of $\left(\P^2\right)^*$ in fifteen intersection points $e_{ij} = p_i^* \cap p_j^*$ of six lines (the~Matsumoto--Sasaki--Yoshida K3 surface is the double cover of this surface ramified in six disjoint $(-4)$-curves). The same surface admits another blowdown onto $\P^2$: one should replace the exceptional curves $E_{12}, E_{34}, E_{56}$ with the strict transform of the lines $e_{12}e_{34}, e_{34}e_{56}, e_{56}e_{12}$ (here $E_{ij}$ is the exceptional curve blown in lieu of $e_{ij}$). This is the standard Cremona transformation. One has to show that the lines $\{p_i^*\}$ project to a six-tuple of lines whose dual set of points is Clebsch dual to $\{p_i\}$. Choose the co-ordinates in which $E_{12} = (0 : 0 : 1), E_{34} = (0 : 1 : 0), E_{56} = (1 : 0 : 0)$. Then the lines $p_i^*$ have the equations $y/x = a$, $y/x = b$, $x = c$, $x = d$, $y = e$, $y = f$, respectively, and their Cremona transforms are $y/x = a^{-1}$, $y/x = b^{-1}$, $x = c^{-1}$, $x = d^{-1}$, $y = e^{-1}$, $y = f^{-1}$. For the points in the dual $\P^2$ this now amounts to the classical fact (due to Coble) that the Clebsch duality is a particular case of so-called Gale duality, cf. \cite[Example 5.12]{_Eisenbud--Popescu_}. \endproof
+269: 
+270: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+271: 
+272: %\hfill
+273: 
+274: %\hfill
+275: 
+276: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+277: 
+278: 
+279: 
+280: \vspace{1mm}
+281: \rule{75mm}{0.1pt}
+282: \vspace{-3mm}
+283: \section{Other geometric attempts}\label{tensors-section}
+284: 
+285: \subsection{} \label{Markman-as-double-fibration} Let's look again at a Jacobian fibration $X \to B$. For $b \in B$, let $C_b$ be the curve whose Jacobian $X_b$ is. Symplectic form induces the isomorphism $T_bB \to H^{1,0}(J(C_b)) = H^{1,0}(C_b)$, which implies that the canonical image of $C_b$ lies naturally in $\P T^*_b$. This~re\-mo\-ves the necessity of keeping tracks for possible vertical displacements, and sweeps a $g+1$-dimensional subvariety $C \subset PT^*B$ over the noncritical locus. When $B \cong \P^g$, $PT^*B$ obtains a second projection $PT^*B \to B^\vee$. The theorem of Makrman essentially says that for $X$ of $\mathrm{K3}^{[g]}$ type this second fibration this $C$ is a preimage of a genus $g$ K3 surface in $B^\vee$.
+286: 
+287: \subsection{} The polarisation of a fibre of a Lagrangian fibration over an $\OG_6$ type manifold is always $(1,2,2)$. Its dual thus has $(1,1,2)-$polarisation, and, for a generic fibre, is a Prym variety of a double cover of a genus one curve by a genus four curve. Such a double cover is always ramified at six points; to fix it, one has to choose a genus one curve $E$, a degree six effective divisor $D \subset E$, and a line bundle $M \to E$ with $M^{\otimes 2} \cong \O_E(D)$. The Prym variety of such a fibration has tangent space naturally isomorphic to $H^{1,0}(C)/\pi^*H^{1,0}(E) \cong H^0(E, K_E \otimes M) = H^0(E, M)$.
+288: 
+289: \subsection{} For $X \to B$ be such a fibration, and let $X_b^\vee = \mathrm{Prym}(C_b \to E_b)$, the double cover $C_b \to E_b$ coming from the datum $(E_b, D_b, M_b)$ at each point. The symplectic form on $X$ yields an isomorphism of $T_b$ with the {\it tangent space} to Prym, which is $H^0(E_b,M_b)$. On the other hand, $M_b$ is a degree three divisor, and $E_b$ is naturally a plane cubic in $\P H^0(E_b,M_b)^* = \P T^*_b$. Under this embedding, the divisor $D_b \subset E_b$ lands on a conic. Therefore, the Lagrangian fibration into $(1,2,2)$-polarised abelian threefolds yields, away from the degenerate locus, a pair of conformal symmetric tensors of degree 2 and 3 on its base.
+290: 
+291: \subsection{} \label{Matteini-paragraph} The direct analogy with double fibration picture from Paragraph \ref{Markman-as-double-fibration} predicts that the projections of the conic and cubic bundles into the dual $\P^3$ are a quadric $Q$ and a~cubic surface $S$, and the corresponding manifold is the dual of the Prym fibration of the bielliptic linear system on the double cover of $S$ ramified in $S \cap Q$. This Prym fibration is called the Matteini fibration \cite{_Matteini_}, its total space is an holomoprhic symplectic variety with singularities which cannot be symplectically resolved. But~this cannot be the right object anyway: the moduli space of pairs of a quadric and a~cubic in $\P^3$ is $13$, so it cannot be the Markman--Markushevich space for the $\OG_6$-type~manifolds.
+292: 
+293: \subsection{} Suppose the projection $\P T^*B \to B^\vee$ indeed sends the bundle of elliptic curves onto a cubic surface $S \subset \P^3$. Then the ramification datum gives a conic in any plane $\pi \subset \P^3$ (equivalently, $\pi \in B$) which cuts $S$ transversally. This is a section of the vector bundle $S^2TB$ over the non-critical locus. If we suppose it that extends nicely into the discriminant, the isomorphism $H^0(\P(V),S^2T\P(V)) \cong S^2V^*$ proves that the relative double cover of each hyperplane section indeed comes from the global double cover of $S$ ramified in an intersection with a specific quadric.
+294: 
+295: \subsection{} A choice of a marking on a cubic surface results in the natural choice of a quadric, so-called Schur quadric of a double-six \cite{_Dolgachev--Kapranov_}. Theoretically, it is possible that the dual Matteini fibration for a Schur quadric specialises to a model of a Lagrangian fibration on $\OG_6$-manifold. Proposition \ref{defined-on-double-sixs} might be a piece of evidence that this is true. However, the intersection of a smooth cubic with its Schur quadric is smooth, and hence the double cover ramified in it, for a very general cubic, has Picard rank 7. K3 surfaces whose N\'eron--Severi lattice comes as a pullback from $H^2$ of a cubic surface have 13-dimensional moduli space, locally identified with that from the Paragraph \ref{Matteini-paragraph}.
+296: 
+297: \subsection{} \label{cy} It is however possible that the images of the projection from the cubic and conic fibrations in $\P T^*B$ to $B^*$ are not surfaces. This means that the base $B$ carries a~pair of (locally defined) symmetric holomorphic tensors of degree 2 and 3, neither of which comes from a single tensor on a vector space. In real six-dimensional geometry, such a~structure on the base of a Lagrangian fibration is quite famous: these are the quadratic and the cubic form on the base of a semi-flat special Lagrangian fibration (known also as Fisher metric and Amari--Chentsov tensor in information geometry). Therefore, one may propose a slogan ``O'Grady six-dimensional manifolds are qua\-ter\-nionic Calabi--Yau threefolds,'' further qualification of which is well beyond the scope of this note. Not to sound entirely unsubstantiated, let us finish with another
+298: 
+299: \conjecture \label{last-conjecture} Let $X \to B$ be a special Lagrangian fibration on a semi-flat Calabi--Yau threefold $X$, and $b \in B$ a noncritical point. Let $g$ and $C$ be the Weil--Petersson metric and the cubic tensor, respectively. Then the lattice of periods of the real points of the Prym variety of the double cover of the cubic $\P\{v \colon C(v,v,v)=0\}$ ramified in its points of intersection with the imaginary quadric $\P\{w \colon g(w,w)=0\}$ is dual to the~lattice of integrals of basic 1-forms on $X_b$ against its integral first homology.
+300: 

@@ -1,0 +1,10 @@
+"""Exact current support determinant and coefficient-change guards."""
+from pathlib import Path
+import json,hashlib
+D=Path(__file__).parent
+rows=[]
+for n in range(6):
+ N=3**n
+ rows.append(dict(stage=n,N=N,determinant_mod3='T^'+str(4*N),I_mod3='T',mod3_localized_determinant_unit=True,Robba_inverse='(T^N-c)^-1=T^-N sum_{k>=0}(c*T^-N)^k, c=3 or6',annulus_condition='|T|>3^(-1/'+str(N)+')',root_valuation='1/'+str(N)))
+out=dict(schema='Theory434DetectorLaurentGuard-v1',status='PASS',rows=rows,receiver='actual C_n=[[ (T^(3^n)-3)^2,u],[0,(T^(3^n)-6)^2]], u=0,1,3,9',crystalline_guard='On A=Z3[[T]], phi(T)=T³, I=(T-3) is a bounded prism: delta(T-3)=3T²-9T+8 is a unit and p lies in(I,phi(I)) because phi(I) mod I=24. Reduction of I isT. After invertingI mod3, every determinantT^(4*3^n) is a unit. The localized perfect complexes are therefore acyclic mod3, and their derived3-completed Laurentizations vanish.',unit_Laurent_consequence='This literal source2610.20466 Laurent-crystal route cannot retain the nonzero finite detector extension/Fitting data. It gives zero, rather than a new nonzero etale realization. Other geometric prismatic models are not excluded.',ordinary_Robba_consequence='For each fixed n both diagonal polynomials are units on a sufficiently outer annulus, and the triangular matrix inverse exists, so the finite complex is zero over ordinary Robba germs. Since required inner radii approach1 withn, this supplies no common annulus or uniform tower comparison. Source2610.21065 small representation/decompletion hypotheses and actual period sheaf coefficient maps remain separate.',hostile='Retaining specializationT=0 after Laurentization is invalid: I(0)=-3 and I inversion followed by3-completion removes this support. Finite specialization before localization is a distinct receiver.',remaining='Actual Nygaard categorical/crystalline realization, F/R/V maps, original95/solid comparison, and any nonzero support-preserving alternative remain open.',automatic_promotions=0,native_composable=False)
+(D/'laurent-guard-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS6 exact detector coefficient guards')

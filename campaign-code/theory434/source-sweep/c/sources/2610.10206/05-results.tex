@@ -1,0 +1,466 @@
+\section{New bounds}
+\label{sec:results}
+
+We report, per database tier, how much the known values were improved, splitting the contribution into \emph{theoretical} (the bounds of Appendix~\ref{sec:bounds}) and \emph{agentic} (an explicit band path found by the RW or RL$+$RW agent).
+We denote a value to be \emph{exact} when its lower and upper bounds coincide, \emph{bounded} when it is confined to an interval, and \emph{unknown} when nothing is on record.
+A value is agentic only when an agent's witness strictly improved the previously known upper bound.
+
+Each tier below is therefore split into two parts, one per stage.
+First, the \emph{theoretical bounds} part: beginning from the starting knowledge provided by the external databases, we apply a bounds-only pipeline to it.
+This applies all the results reported in Appendix~\ref{sec:bounds} and verifies if better lower and upper bounds exist.
+Second, the \emph{agent bounds} part: this starts where the theoretical pipeline ends and reports what the agent adds on top.
+
+\subsection{Building the reference bounds dataset}
+\label{sec:dataset}
+
+Several public sources report values for slice genera and unknotting numbers, and they do not always agree. 
+For some links, one source's bounds are sharper than another's.
+We therefore assembled a single, up-to-date dataset with the best known bounds on the invariants we target by pulling together every public knot/link database we are aware of and merging them with explicit provenance.
+This dataset plays two roles: it is the reference against which any improvement reported below is measured, and it is what the agents are trained and evaluated on.
+
+\paragraph{Sources.}
+We ingest the databases below, splitting them into three sections: knots up to $13$ crossings, $14$-crossing knots, and at least two-component links up to 11 crossings.
+
+\begin{itemize}
+    \item \cite{knotinfo} and \cite{linkinfo}, our main references: data on the unknotting number for prime knots up to $13$ crossings and at least two-component prime links up to $10$ crossings, and on the slice genus for prime knots up to $13$ crossings and at least two-component prime links up to $11$ crossings;
+    \item \cite{knotatlas}: data on the unknotting number for prime knots up to 11 crossings and the slice genus for prime knots up to 10 crossings;
+    \item \cite{brittenham2017unknottingsearch}: data on the unknotting number for prime knots up to 14 crossings;
+    \item \cite{dunfield2025ribbonconslice}: data on the slice genus for prime knots up to 19 crossings, where they determine whether a knot is slice, not slice ($\gen{} \geq 1$), or undetermined ($\gen{} \geq 0$);
+    \item \cite{jablonowski2026inequalities}: data on the unknotting number and the slice genus for prime knots up to 13 crossings;
+    \item \cite{lee2026computationunknottingnumbersknot}: data on the unknotting number for prime knots up to 13 crossings.
+\end{itemize}
+
+KnotInfo for prime knots up to 13 crossings and LinkInfo for at least two-component prime links up to 11 crossings are taken as the main references. 
+In particular, we use names, PD codes, and orientation conventions from there.
+For $14$-crossing prime knots, the SnapPy census supplies the names and PD codes for all $46{,}972$ knots.
+Crossing signs are part of the data: a \texttt{(PD code, crossing signs)} pair uniquely determines the oriented diagram, and signs are preserved across all computations.
+
+\paragraph{Merging the datasets.}
+After collecting all the data, we merge the various sources together.
+This means that for an invariant whose exact value is not known and for which we have only an upper and a lower bound, we compare the different sources and keep the best bounds, recording for each invariant a \texttt{\_lower\_bound\_source} and \texttt{\_upper\_bound\_source} provenance column naming which database set the tightest bound on each side.
+
+\paragraph{Discrepancies in the datasets.}
+During the merge, two discrepancies emerged among the databases.
+First, the unknotting number of $\mathtt{10_{6}}$ is recorded as having unknotting number 3 in various databases, while from \cite{brittenham2026unknottingnumberconnectedsums4_1_5_1} we know its value is either $2$ or $3$.
+
+Second, the unknotting numbers of three further knots disagree between \cite{knotinfo} and \cite{brittenham2017unknottingsearch}: these are $\mathtt{10_{162}}, \mathtt{10_{164}}$, and $\mathtt{10_{165}}$.
+We think this is due to the presence of the Perko pair in Brittenham's database, and we adopt the KnotInfo data in the merged release.
+
+\paragraph{Narrowing by theoretical bounds.}
+\label{subs:gt-bounds}
+After merging the various references into a single dataset, we ran a bounds-only pipeline that narrows the recorded intervals where possible using the classical theoretical bounds discussed in Appendix~\ref{sec:bounds}.
+Note that since $\gen \leq \unk$ and $\gen \leq \sgen$, all the lower bounds for the slice genus are also used for the strong slice genus and the unknotting number.
+For a positive diagram, Theorem~\ref{thm:positive-links-genus} determines the slice genus exactly, which is a lower bound on the unknotting number. 
+Whenever it matches the recorded unknotting upper bound, we can determine the unknotting number exactly.
+
+\paragraph{Narrowing via agents.}
+The narrowed dataset is the input that the agents start from, so any value the agent later pins down is genuinely beyond what these classical bounds already provide.
+We present in the next sections the results we obtained from the theoretical bounds and from the agents' upper bounds, splitting the improvements by contribution.
+
+
+
+\subsection{At least two-component prime links with up to 11 crossings}
+\label{subs:updated-links}
+
+In the dataset, there are $4{,}188$ oriented prime links with at least two components ($1{,}424$, disregarding orientation).
+Note that we did not have any value for the strong slice genus of any link, nor the unknotting number for all the $11$-crossings links ($2{,}920$ oriented links).
+
+
+\subsubsection{Theoretical bounds}
+
+The bounds-only pipeline acts unevenly across the three invariants.
+For the unknotting number, it works almost entirely on the $2{,}924$ links carrying no recorded value at all. 
+It determines $1{,}132$ of them outright and leaves the other $1{,}792$ with a bounded interval, so that after this stage, no unknotting number is completely unknown.
+For the slice genus, which starts out with only $407$ non-exact cases, it determines $19$ of them.
+For the strong slice genus, which no database tabulates, it supplies the entire starting point. 
+$3{,}456$ of the links have two components with non-zero pairwise linking number, hence $\sgen{} = \infty$ (counted as an exact value).
+The remaining $732$ have vanishing pairwise linking numbers and therefore finite $\sgen{}$. 
+These remain all non-exact after the bounds are computed.
+
+\begin{table}[ht]
+    \centering
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}lrrrrrrr@{}}
+        \toprule
+        & \multicolumn{3}{c}{Start}
+        & \multicolumn{2}{c}{Theoretical contribution}
+        & \multicolumn{2}{c}{After theory} \\
+        \cmidrule(lr){2-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+        Invariant & exact & bounded & unknown & made exact & better bounds & exact & bounded \\
+        \midrule
+        unknotting $\unk$
+            & $1{,}264$ & $0$ & $2{,}924$
+            & $1{,}132$ & $1{,}792$
+            & $2{,}396$ & $1{,}792$ \\
+        \addlinespace[2pt]
+        slice genus $\gen$
+            & $3{,}781$ & $407$ & $0$
+            & $19$ & $0$
+            & $3{,}800$ & $388$ \\
+        \addlinespace[2pt]
+        strong slice genus $\sgen$
+            & $0$ & $0$ & $4{,}188$
+            & $3{,}456$ & $732$
+            & $3{,}456$ & $732$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{At least two-component oriented prime links with up to $11$ crossings: contribution of the theoretical bounds.}
+    \label{tab:links-theory}
+\end{table}
+
+\subsubsection{Agent bounds}
+
+Starting from the narrowed dataset above, the best-performing RW and RL$+$RW agents for each framework try to find explicit movies that realise a lower invariant value than the known upper bound.
+Table~\ref{tab:links-rl} shows the improvements made by the agents. When studying the slice genera, allowing the birth of unlinked unknot components did not improve our upper bounds. Hence, we report only on the slice genus.
+
+\begin{table}[ht]
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}lrrrrrr@{}}
+        \toprule
+        & \multicolumn{2}{c}{After theory}
+        & \multicolumn{2}{c}{Agent contribution}
+        & \multicolumn{2}{c}{Final} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+        Invariant & exact & bounded & made exact & better bounds & exact & bounded \\
+        \midrule
+        unknotting $\unk$
+            & $2{,}396$ & $1{,}792$
+            & $846$ & $934$
+            & $3{,}242$ & $946$ \\
+        \addlinespace[2pt]
+        slice genus $\gen$
+            & $3{,}800$ & $388$
+            & $125$ & $0$
+            & $3{,}925$ & $263$ \\
+        \addlinespace[2pt]
+        strong slice genus $\sgen$
+            & $3{,}456$ & $732$
+            & $676$ & $56$
+            & $4{,}132$ & $56$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{At least two-component oriented prime links with up to $11$ crossings: contribution of the agent, on top of Table~\ref{tab:links-theory}.}
+    \label{tab:links-rl}
+\end{table}
+
+
+\subsubsection{Comments}
+We now briefly comment and provide some statistics on the results found for each invariant.
+
+\paragraph{Unknotting number ($11$-crossing links).}
+No table of unknotting numbers for $11$-crossing at least two-component prime links was previously available ($2{,}920$ oriented links).
+Disregarding orientation, of the $1{,}007$ unique $11$-crossing at least two-component prime links, we determine the exact value for $690$ and confine each of the remaining $317$ to an interval.
+The $2{,}920$ oriented $11$-crossing links split into $1{,}978$ exact values and $942$ intervals, of which $810$ have width one and $132$ width two.
+
+\paragraph{Weak slice genus.}
+The slice genus was undetermined for $407$ links.
+The theoretical bounds settle $19$ of them, and the agent a further $125$, all of which turn out to be slice. 
+Of the latter, $4$ links have $9$ crossings, $23$ have $10$, and $98$ have $11$.
+The $263$ links still undetermined are all confined to $\gen{} \in \{0,1\}$; i.e., the only open question left is whether they are slice.
+
+\paragraph{Strong slice genus.}
+Of the $732$ links left with finite strong slice genus, the agent determines the exact value for $676$ and strictly narrows the interval of the other $56$.
+Out of those $56$, $54$ links are confined to $\sgen \in \{1,2\}$ and $2$ links to $\sgen \in \{0,1\}$.
+Table~\ref{tab:updated-strong-exact} collects the strong slice genus of the $676$ links for which we determined an exact value.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{8pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}crrrrr@{}}
+        \toprule
+        $\sgen{}$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+        \midrule
+        \# links & $4$ & $388$ & $238$ & $44$ & $2$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{The $676$ links of finite strong slice genus whose value was determined exactly.}
+    \label{tab:updated-strong-exact}
+\end{table}
+
+
+\subsection{Prime knots with up to 13 crossings}
+\label{subs:updated-knots13}
+
+There are $12{,}965$ prime knots with up to 13 crossings.
+Neither stage improved on the known data. 
+The theoretical bounds reproduce the tabulated values without sharpening any of them, and no agent beat a known upper bound.
+The agents did reproduce the tabulated upper bound on $12{,}865$ ($99.2 \%$ of the total) of the knots for the unknotting number and on $12{,}964$ ($99.9 \%$ of the total) for the slice genus.
+On the remaining $100$ knots (unknotting number) and on $12a_{631}$ (ribbon genus), the best answer stayed one above the tabulated value.
+
+\subsection{Prime knots with 14 crossings}
+\label{subs:updated-knots14}
+
+There are $46{,}972$ prime knots with 14 crossings.
+Here, the two stages divide the work by invariant. 
+The improvements on the slice genus side come almost entirely from the agent, while on the unknotting number side they come entirely from theory.
+
+\subsubsection{Theoretical bounds}
+
+While no slice genus dataset for $14$-crossing knots was available, Dunfield and Gong \cite{dunfield2025ribbonconslice} do report sliceness for $1{,}194$ of them, and slice obstruction for $408$, which we record as the bound $\gen{} \geq 1$.
+That is the whole of the starting knowledge, and the only exact value it supplies is $\gen{} = 0$.
+The theoretical bounds then determine a further $1{,}671$ values exactly and strictly narrow the interval of $44{,}107$ more, bringing the census to $2{,}865$ exact values.
+
+For the unknotting number, the upper bounds of all $46{,}972$ knots come from \cite{brittenham2017unknottingsearch}, and the new contribution is purely on the \emph{lower} bound side. 
+The obstructions give a non-trivial lower bound for $1{,}288$ knots, of which $1{,}097$ become exactly determined, the new bound meeting Brittenham's upper bound.
+Table~\ref{tab:knots14-theory} shows the contribution of the theoretical pipeline.
+Note that no value remains completely unbounded after the bounds are computed.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}lrrrrrrr@{}}
+        \toprule
+        & \multicolumn{3}{c}{Start}
+        & \multicolumn{2}{c}{Theoretical contribution}
+        & \multicolumn{2}{c}{After theory} \\
+        \cmidrule(lr){2-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+        Invariant & exact & bounded & unknown & made exact & better bounds & exact & bounded \\
+        \midrule
+        slice genus $\gen$
+            & $1{,}194$ & $408$ & $45{,}370$
+            & $1{,}671$ & $44{,}107$
+            & $2{,}865$ & $44{,}107$ \\
+        \addlinespace[2pt]
+        unknotting $\unk$
+            & $19{,}781$ & $27{,}191$ & $0$
+            & $1{,}097$ & $191$
+            & $20{,}878$ & $26{,}094$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Prime knots with $14$ crossings: contribution from the theoretical bounds.}
+    \label{tab:knots14-theory}
+\end{table}
+
+
+\subsubsection{Agent bounds}
+
+The agent contributes only to the slice genus. 
+It makes exact $43{,}167$ of the $44{,}107$ intervals left open above and strictly narrows $914$ more, bringing the census to an \emph{exact} slice genus for $46{,}032$ knots, with each of the remaining $940$ narrowed to an interval of at most two values.
+Again, allowing the birth of unlinked unknot components did not improve our upper bounds.
+For the unknotting number, it finds no unknotting sequence that improves on Brittenham's upper bounds, so that row remains unchanged.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}lrrrrrr@{}}
+        \toprule
+        & \multicolumn{2}{c}{After theory}
+        & \multicolumn{2}{c}{Agent contribution}
+        & \multicolumn{2}{c}{Final} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+        Invariant & exact & bounded & made exact & better bounds & exact & bounded \\
+        \midrule
+        slice genus $\gen$
+            & $2{,}865$ & $44{,}107$
+            & $43{,}167$ & $914$
+            & $46{,}032$ & $940$ \\
+        \addlinespace[2pt]
+        unknotting $\unk$
+            & $20{,}878$ & $26{,}094$
+            & --- & ---
+            & $20{,}878$ & $26{,}094$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Prime knots with $14$ crossings: what the agent contributes on top of Table~\ref{tab:knots14-theory}.}
+    \label{tab:knots14-rl}
+\end{table}
+
+
+\subsubsection{Comments}
+We now briefly comment on and provide some statistics regarding the results found for each invariant.
+
+\paragraph{Unknotting number lower bounds source.}
+The sources of the new theoretical bounds that improve the previously known values are summarised in Table~\ref{tab:updated-14-unknotting}.
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{8pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}lr@{}}
+        \toprule
+        New lower bound source & \# knots \\
+        \midrule
+        $\tau$ and $\nu_s$ & $957$ \\
+        positive and $g_4 =$ upper bound & $327$ \\
+        Murasugi--Tristram & $4$ \\
+        \midrule
+        total & $1{,}288$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{New lower bounds on the unknotting number for $14$-crossing prime knots, with source.}
+    \label{tab:updated-14-unknotting}
+\end{table}
+
+\paragraph{Slice genus distribution.}
+In the following tables, we can observe the distribution of the values found for the slice genus.
+Table~\ref{tab:updated-14-exact} summarises the $46{,}032$ exact values, where the $1{,}194$ knots with $\gen{} = 0$ are exactly the slice knots of Dunfield and Gong~\cite{dunfield2025ribbonconslice}; every value above $0$ is new.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}lrrrrrrr@{}}
+        \toprule
+        $\gen{}$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ \\
+        \midrule
+        \# knots & $1{,}194$ & $29{,}531$ & $10{,}178$ & $3{,}822$ & $1{,}088$ & $202$ & $17$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{The $46{,}032$ knots with $14$ crossings whose slice genus was determined exactly.}
+    \label{tab:updated-14-exact}
+\end{table}
+
+Table~\ref{tab:updated-14-bounded} summarises the intervals of values left undetermined for the $940$ remaining knots by counting how many knots have each interval.
+
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{8pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        interval & $[0,1]$ & $[1,2]$ & $[2,3]$ \\
+        \midrule
+        \# knots & $10$ & $919$ & $11$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{The $940$ knots with $14$ crossings whose slice genus was narrowed to a short interval, but not determined exactly.}
+    \label{tab:updated-14-bounded}
+\end{table}
+
+
+
+\subsection{Non-additivity of the unknotting number}
+\label{subs:unknotting-additivity}
+
+Our original motivation for developing the unknotting framework was to find counterexamples to the additivity of the unknotting number.
+Following the results of Brittenham and Hermiller~\cite{brittenham2026unknottingnumberconnectedsums4_1_5_1}, we ran the unknotting agents on some connected sums of \emph{symbiont knots}.
+In their paper, they call two knots $K$ and $K^{\prime}$ symbionts if $\unk{K \sharp K^{\prime}} < \unk{K} + \unk{K^{\prime}}$.
+They showed that $\mathtt{4_{1}}$ and $\mathtt{9_{10}}$ are symbionts; see \cite[Theorem~1.1]{brittenham2026unknottingnumberconnectedsums4_1_5_1}. 
+Furthermore, $\mathtt{4_1}$ is Gordian adjacent to $\mathtt{8_{4}}$, $\mathtt{9_{8}}$, $\mathtt{9_{17}}$, $\mathtt{9_{40}}$, $\mathtt{10_{41}}$, $\mathtt{10_{89}}$, $\mathtt{10_{115}}$, $\mathtt{10_{121}}$, $\mathtt{10_{140}}$, and $\mathtt{10_{144}}$, as $\mathtt{4_{1}}$ is contained in a minimal unknotting sequence for each of them; see the set $S_2$ in \cite{brittenham2026unknottingnumberconnectedsums4_1_5_1}.
+It now follows from \cite[Lemma~4.1]{brittenham2026unknottingnumberconnectedsums4_1_5_1} that $\mathtt{8_{4}}$, $\mathtt{9_{8}}$, $\mathtt{9_{17}}$, $\mathtt{9_{40}}$, $\mathtt{10_{41}}$, $\mathtt{10_{89}}$, $\mathtt{10_{115}}$, $\mathtt{10_{121}}$, $\mathtt{10_{140}}$, and $\mathtt{10_{144}}$ are symbionts of $\mathtt{9_{10}}$.
+Since $\mathtt{4_1}$ is amphichiral, $\mir{\mathtt{9_{10}}}$ is a symbiont of $\mathtt{4_1}$ as well, and hence of the same knots.
+
+Our unknotting agent found that
+\begin{gather*}
+\mathtt{8_{4}} \sharp \mathtt{9_{10}}, \mathtt{9_{8}} \sharp \mathtt{9_{10}}, \mathtt{9_{17}} \sharp \mathtt{9_{10}}, \mathtt{9_{40}} \sharp \mathtt{9_{10}}, \mathtt{10_{41}} \sharp \mathtt{9_{10}}, \mathtt{10_{89}} \sharp \mathtt{9_{10}}, \\
+\mathtt{10_{115}} \sharp \mathtt{9_{10}}, \mathtt{10_{121}} \sharp \mathtt{9_{10}}, \mathtt{10_{140}} \sharp \mathtt{9_{10}}, \mathtt{10_{144}} \sharp \mathtt{9_{10}}, \mathtt{10_{41}} \sharp \mir{\mathtt{9_{10}}}
+\end{gather*}
+all have unknotting number at most four. As $\mathtt{8_{4}}$, $\mathtt{9_{8}}$, $\mathtt{9_{17}}$, $\mathtt{9_{40}}$, $\mathtt{10_{41}}$, $\mathtt{10_{89}}$, $\mathtt{10_{115}}$, $\mathtt{10_{121}}$, $\mathtt{10_{140}}$, and $\mathtt{10_{144}}$ have unknotting number two, and $\unk{\mathtt{9_{10}}} = \unk{\mir{\mathtt{9_{10}}}} = 3$, we recover the non-additivity of the unknotting number for the above connected sums.
+Some of the prime summands were present in the datasets on which we trained or tested the models, while the exact connected sums were not.
+The exact presence of the knots in the splits is reported in~Table~\ref{tab:symbionts-in-datasets}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}
+Split & Knot \\
+\hline
+training      & $\mathtt{8_{4}} \sharp \mir{\mathtt{9_{25}}}$   \\
+           & $\mathtt{9_{8}} \sharp \mathtt{9_{38}}$       \\
+           & $\mathtt{10_{115}} \sharp \mathtt{10_{124}}$  \\
+\greyrule
+validation        & $\mathtt{10_{41}}$                           \\
+           & $\mathtt{10_{41}} \sharp \mathtt{10_{74}}$     \\
+\greyrule
+coarse validation & --- \\
+\greyrule
+development        & ---  \\
+\greyrule
+testing       & $\mathtt{10_{140}} \sharp \mathtt{10_{152}}$  \\
+           & $\mathtt{9_{10}} \sharp \mathtt{10_{84}}$      \\
+           & $\mathtt{9_{10}} \sharp \mir{\mathtt{10_{14}}}$   \\
+           & $\mathtt{9_{10}} \sharp \mir{\mathtt{10_{152}}}$  \\
+\greyrule
+\end{tabular}
+\caption{Rows of the unknotting splits containing $\mathtt{8_{4}}$, $\mathtt{9_{8}}$, $\mathtt{9_{10}}$, $\mathtt{9_{17}}$, $\mathtt{9_{40}}$, $\mathtt{10_{41}}$, $\mathtt{10_{89}}$, $\mathtt{10_{115}}$, $\mathtt{10_{121}}$, $\mathtt{10_{140}}$, or $\mathtt{10_{144}}$ (either chirality) as the knot itself or as a connected summand.}
+\label{tab:symbionts-in-datasets}
+\end{table}
+
+
+\paragraph{Unknotting sequences.}
+We comment briefly on the unknotting sequences we found.
+Each band but one is of length one; i.e., the agent performs a crossing change by passing the band through an edge contained in the boundary of the same face where it started the band.
+The exception is the last band of the sequence for $\mathtt{10_{41}} \sharp \mir{\mathtt{9_{10}}}$, which first passes under an edge and ends in the adjacent face.
+After each band, the diagram is then simplified before starting a new one.
+In half of the bands, the band corresponds to exactly one diagrammatic crossing change.
+
+Recall the unknotting sequence proposed in the proof of~\cite[Theorem~1.1]{brittenham2026unknottingnumberconnectedsums4_1_5_1}, which is
+\begin{equation}
+\label{eq:unknotting-sequence-briher}
+     \mathtt{4_1} \sharp \mathtt{9_{10}} \to \mir{\mathtt{K15n4866}} \to \mathtt{8_{14}} \to \text{unknot}.
+\end{equation}
+All the unknotting sequences we found reach $\mathtt{8_{14}}$, or its mirror for $\mathtt{10_{41}} \sharp \mir{\mathtt{9_{10}}}$, after three crossing changes and then the unknot.
+The sequences for $\mathtt{8_{4}} \sharp \mathtt{9_{10}}$, $\mathtt{9_{17}} \sharp \mathtt{9_{10}}$, $\mathtt{10_{89}} \sharp \mathtt{9_{10}}$, and $\mathtt{10_{144}} \sharp \mathtt{9_{10}}$ find exactly $\mathtt{4_{1}} \sharp \mathtt{9_{10}}$ with the first crossing change and then follow the same sequence \eqref{eq:unknotting-sequence-briher}.
+The sequence for $\mathtt{10_{41}} \sharp \mir{\mathtt{9_{10}}}$ is the mirror image of the one for $\mathtt{10_{89}} \sharp \mathtt{9_{10}}$: it passes through $\mathtt{4_{1}} \sharp \mir{\mathtt{9_{10}}}$, $\mathtt{K15n4866}$, and $\mir{\mathtt{8_{14}}}$.
+The sequences for $\mathtt{9_{8}} \sharp \mathtt{9_{10}}$ and $\mathtt{10_{115}} \sharp \mathtt{9_{10}}$ also find $\mathtt{4_{1}} \sharp \mathtt{9_{10}}$ with the first crossing change, but then pass through a different knot, $\mathtt{K15n4005}$.
+This gives a second sequence of three crossing changes from $\mathtt{4_{1}} \sharp \mathtt{9_{10}}$ to the unknot and shows that $\unk{\mathtt{K15n4005}} = 2$, since $\abs{\tau(\mathtt{K15n4005})} = 2$.
+The sequences for $\mathtt{9_{40}} \sharp \mathtt{9_{10}}$ and $\mathtt{10_{41}} \sharp \mathtt{9_{10}}$ reach $\mathtt{K15n4005}$ after two crossing changes, passing through a knot that is not in the SnapPy tables of knots up to 15 crossings.
+On $\mathtt{10_{140}} \sharp \mathtt{9_{10}}$, the mixed agent reaches $\mir{\mathtt{K15n4866}}$ after two crossing changes without passing through $\mathtt{4_{1}} \sharp \mathtt{9_{10}}$, while the random walker paths on $\mathtt{10_{140}} \sharp \mathtt{9_{10}}$ and $\mathtt{10_{121}} \sharp \mathtt{9_{10}}$ pass through two knots not in the tables and have only the last step ($\mathtt{8_{14}}$ to the unknot) in common with sequence~\eqref{eq:unknotting-sequence-briher}.
+All the unknotting sequences are collected in Table~\ref{tab:symbionts-unknotting-values}.
+The sequences that differ from~\eqref{eq:unknotting-sequence-briher} are drawn step by step in Appendix~\ref{app:sequences}.
+
+\begin{table}[ht]
+\centering
+\newcommand{\summands}[1]{{\footnotesize\color{black!60}$(#1)$}}
+\begin{tabular}{l@{\qquad}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c}
+\hline
+Agent & \multicolumn{9}{c}{Unknotting sequence} \\
+\hline
+RW    & $\mathtt{8_{4}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{4_{1}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mir{\mathtt{K15n4866}}$ & $\to$ & $\mathtt{8_{14}}$ & $\to$ & unknot \\
+      & $[1,4]$ \summands{2+3} & & $[2,3]$ \summands{1+3} & & $2$ & & $1$ & & $0$ \\
+\greyrule
+RW    & $\mathtt{9_{8}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{4_{1}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{K15n4005}$ & $\to$ & $\mathtt{8_{14}}$ & $\to$ & unknot \\
+      & $[3,4]$ \summands{2+3} & & $[2,3]$ \summands{1+3} & & $2$ & & $1$ & & $0$ \\
+\greyrule
+RW    & $\mathtt{9_{17}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{4_{1}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mir{\mathtt{K15n4866}}$ & $\to$ & $\mathtt{8_{14}}$ & $\to$ & unknot \\
+      & $[3,4]$ \summands{2+3} & & $[2,3]$ \summands{1+3} & & $2$ & & $1$ & & $0$ \\
+\greyrule
+RW    & $\mathtt{9_{40}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{K20}$ & $\to$ & $\mathtt{K15n4005}$ & $\to$ & $\mathtt{8_{14}}$ & $\to$ & unknot \\
+      & $[3,4]$ \summands{2+3} & & $[2,3]$ & & $2$ & & $1$ & & $0$ \\
+\greyrule
+RW    & $\mathtt{10_{41}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{K21}$ & $\to$ & $\mathtt{K15n4005}$ & $\to$ & $\mathtt{8_{14}}$ & $\to$ & unknot \\
+      & $[3,4]$ \summands{2+3} & & $[2,3]$ & & $2$ & & $1$ & & $0$ \\
+\greyrule
+RW    & $\mathtt{10_{89}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{4_{1}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mir{\mathtt{K15n4866}}$ & $\to$ & $\mathtt{8_{14}}$ & $\to$ & unknot \\
+      & $[1,4]$ \summands{2+3} & & $[2,3]$ \summands{1+3} & & $2$ & & $1$ & & $0$ \\
+\greyrule
+RW    & $\mathtt{10_{115}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{4_{1}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{K15n4005}$ & $\to$ & $\mathtt{8_{14}}$ & $\to$ & unknot \\
+      & $[2,4]$ \summands{2+3} & & $[2,3]$ \summands{1+3} & & $2$ & & $1$ & & $0$ \\
+\greyrule
+RW    & $\mathtt{10_{121}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{K21}$ & $\to$ & $\mathtt{K23}$ & $\to$ & $\mathtt{8_{14}}$ & $\to$ & unknot \\
+      & $[3,4]$ \summands{2+3} & & $3$ & & $2$ & & $1$ & & $0$ \\
+\greyrule
+RW    & $\mathtt{10_{140}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{K21}$ & $\to$ & $\mathtt{K23}$ & $\to$ & $\mathtt{8_{14}}$ & $\to$ & unknot \\
+      & $[2,4]$ \summands{2+3} & & $[2,3]$ & & $2$ & & $1$ & & $0$ \\
+\greyrule
+RL$+$RW & $\mathtt{10_{140}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{K21}$ & $\to$ & $\mir{\mathtt{K15n4866}}$ & $\to$ & $\mathtt{8_{14}}$ & $\to$ & unknot \\
+      & $[2,4]$ \summands{2+3} & & $[2,3]$ & & $2$ & & $1$ & & $0$ \\
+\greyrule
+RW    & $\mathtt{10_{144}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mathtt{4_{1}} \sharp \mathtt{9_{10}}$ & $\to$ & $\mir{\mathtt{K15n4866}}$ & $\to$ & $\mathtt{8_{14}}$ & $\to$ & unknot \\
+      & $[3,4]$ \summands{2+3} & & $[2,3]$ \summands{1+3} & & $2$ & & $1$ & & $0$ \\
+\greyrule
+RW    & $\mathtt{10_{41}} \sharp \mir{\mathtt{9_{10}}}$ & $\to$ & $\mathtt{4_{1}} \sharp \mir{\mathtt{9_{10}}}$ & $\to$ & $\mathtt{K15n4866}$ & $\to$ & $\mir{\mathtt{8_{14}}}$ & $\to$ & unknot \\
+      & $[1,4]$ \summands{2+3} & & $[2,3]$ \summands{1+3} & & $2$ & & $1$ & & $0$ \\
+\hline
+\end{tabular}
+\caption{The unknotting sequences found by the tuned random walker (RW) and by the mixed agent (RL$+$RW); each arrow is one crossing change.
+The knot $\mathtt{Kn}$ is not in SnapPy's census up to 15 crossings, found as a diagram with $n$ crossings.
+Knots with the same label $\mathtt{Kn}$ in different rows are different as they are hyperbolic and their volumes differ.
+The knots $\mathtt{K15n4005}$ and $\mathtt{K15n4866}$ have the chirality of the diagrams SnapPy stores under these names. 
+Below each knot is its unknotting number, or the interval known for it, whose the upper end is the number of crossing changes in the sequence, and whose lower end is the best lower bound of Appendix~\ref{sec:bounds}.
+Next to a connected sum, in grey, are the unknotting numbers of its two summands, whose sum is the value that additivity would give.}
+\label{tab:symbionts-unknotting-values}
+\end{table}

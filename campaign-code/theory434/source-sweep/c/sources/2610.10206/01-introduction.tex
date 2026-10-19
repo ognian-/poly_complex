@@ -1,0 +1,78 @@
+\section{Introduction}
+\label{sec:intro}
+
+The unknotting number and the smooth slice genus are topological invariants of links that are not known to be algorithmically computable, as they are defined as minima over infinite sets. 
+The \emph{unknotting number} of a link is the minimal number of crossing changes needed to turn a diagram of the link into a diagram of the unlink. 
+The difficulty is that every link admits infinitely many diagrams.
+For example, out of the 249 prime knots with up to ten crossings, we do not know the unknotting number of ten.
+
+The (weak) \emph{slice genus} of a link $L$ is the minimal genus of a compact, connected, oriented surface in the 4-ball that bounds $L$.
+If the components of $L$ are $K_1, \dots, K_\ell$, the \emph{strong slice genus} of $L$ is the minimum of $\sum_{i=1}^\ell g(F_i)$, where $F_1,\dots,F_\ell$ are pairwise disjoint compact, connected, oriented surfaces in the 4-ball with $\partial F_i = K_i$. 
+Such a collection of surfaces exists if and only if the link is \emph{algebraically split}; i.e., $\lk(K_i,K_j) = 0$ for $i \neq j$. 
+Surfaces bounded by $L$ in the 4-ball can be represented by movies starting with $L$ and ending with the empty link that consist of isotopies, births and deaths of unlinked unknot components, and band attachments. 
+The set of possible movies is infinite.
+If we disallow births of unlinked unknot components, then we obtain what is known as a \emph{ribbon surface}, and minimising the genus over such surfaces gives rise to the notions of the \emph{weak and strong ribbon genera}.
+The ribbon genus is at least the slice genus.
+
+The application of machine learning to knot-theoretic problems has developed rapidly over the last decade. 
+On the supervised side, Hughes~\cite{hughes2020neuralnetwork} trained neural networks to predict knot invariants directly from a diagram, and Jejjala, Kar, and Parrikar~\cite{jejjala2019volume} to recover the hyperbolic volume of a knot from its Jones polynomial. 
+More broadly, Davies et al.~\cite{davies2021advancing} used machine learning feature attribution techniques to uncover previously unknown relationships between invariants, leading to new conjectures in knot theory.
+On the reinforcement learning side, several works have framed the simplification of a knot as a sequential decision problem. Gukov, Halverson, Ruehle, and Su\l{}kowski~\cite{gukov2021unknot} trained an agent to recognise and untie the unknot via Markov moves and braid relations, while Applebaum et al.~\cite{applebaum2025unknottingrl} used a reinforcement learning agent to bound the unknotting number, producing along the way a large dataset of hard unknot diagrams.
+
+Closer to our work, Gukov, Halverson, Manolescu, and Ruehle~\cite{gukov2025ribbon} looked for band moves exhibiting knots as ribbon. 
+They framed the search for a ribbon disc as a game aimed at finding a band path very close to the one we describe in Section~\ref{sec:env}. 
+The present work follows this line, unifying the computation of the unknotting number and the weak and strong slice genera (including the ribbon versions) into a single band path framework.
+To obtain upper bounds on the unknotting number and the various slice genera, we implemented three agents: a random walker tuned via Bayesian optimisation, a neural network trained with reinforcement learning, and a mixed agent that combines the two.
+While in the work of Gukov et al.\ the random walker outperformed the RL agent, the opposite holds in our case.
+The novelty of our work is that we study links instead of just knots and all the aforementioned variants of the slice genus, not only ribbonness (i.e., whether a knot has ribbon genus zero). 
+Furthermore, our unified framework allows us to bound the unknotting number.
+
+While finding an upper bound on the unknotting number or slice genus involves a search over an infinite space of moves, verifying that a proposed sequence achieves a claimed upper bound is fast.
+We phrase the computation of both invariants as a single combinatorial game on a diagram, and we let an agent play it. 
+A won episode returns a certificate: an explicit sequence of moves that provides a verifiable upper bound for the invariant.
+The environment never \emph{predicts} an invariant; it produces a sequence of moves that one can verify by hand. 
+We also compute existing lower bounds obtained via invariants such as various signatures, the invariants $\tau$ and $\nu$ due to Ozsv\'ath and Szab\'o, and the Rasmussen $s$-invariant.
+When the upper bound obtained via an agent matches the resulting lower bound, the invariant is determined exactly.
+The lower bounds we match against are computed independently of the agents, using the results collected in Appendix~\ref{sec:bounds}. 
+
+The numerical results we obtained with the trained reinforcement learning agents and the tuned random walkers can be found in Section~\ref{sec:results}.
+Prior to our work, no unknotting number data were available for the 1{,}007 unoriented 11-crossing, at least two-component prime links.
+We determine the exact value for 690 and obtain lower and upper bounds for the remaining ones.
+
+When studying the slice genus, allowing the birth of unlinked unknot components did not improve our upper bounds, which is consistent with the higher-genus slice--ribbon conjecture stating that the slice and ribbon genera agree.
+As the slice genus is at most the ribbon genus and all the invariants that we compute are lower bounds on the slice genus, our results apply to both the slice and ribbon genera.
+Hence, below, we report only on the slice genus.
+Of all oriented, at least two-component prime links with up to 11 crossings, the weak slice genus was previously undetermined for 407 links, and the strong slice genus for 732 algebraically split links.
+We determine the weak slice genus for 144 of them.
+The remaining 263 turn out to all have weak slice genus zero or one.
+We determine the strong slice genus for 676 algebraically split links and strictly improve the bounds for the remaining 56.
+Some of our results have already been incorporated into the \cite{linkinfo} dataset.
+
+We also studied the slice genus and unknotting number of 14-crossing prime knots, of which there are $46{,}972$.
+Dunfield and Gong \cite{dunfield2025ribbonconslice} showed $1{,}194$ have slice genus zero, and $408$ have slice genus at least one.
+We determine a further $44{,}838$ values exactly and strictly narrow the interval for $940$ more, bringing the census to $46{,}032$ exact values.
+For the unknotting number, the upper bounds of all 14-crossing prime knots come from \cite{brittenham2017unknottingsearch}, and the new contribution is purely on the lower bound. The obstructions give a non-trivial lower bound for $1{,}288$ knots, of which $1{,}097$ become exactly determined, with the new bound meeting Brittenham's upper bound.
+
+When starting this project in 2023, our main motivation for developing the unknotting agents was to find counterexamples to the additivity of the unknotting number.
+The knots $K$ and $K^{\prime}$ are called \emph{symbionts} if $\unk{K \sharp K^{\prime}} < \unk{K} + \unk{K^{\prime}}$.
+The first symbionts were produced by Brittenham and Hermiller~\cite{brittenham2025additivity, brittenham2026unknottingnumberconnectedsums4_1_5_1}.
+We tested the unknotting agents on some of their connected sums; see Section~\ref{subs:unknotting-additivity}.
+The agents were able to independently reproduce that $\unk{K \sharp \mathtt{9_{10}}} \leq 4$ for ten symbionts $K$ of $\mathtt{9_{10}}$, and that $\unk{\mathtt{10_{41}} \sharp \mir{\mathtt{9_{10}}}} \leq 4$; in each case, the two summands have unknotting numbers $2$ and $3$, adding up to $5$.
+None of these connected sums appear in the datasets we used to train, tune, or test the agents.
+Four of the sequences found by the agents reproduce almost exactly the unknotting sequence in the proof of~\cite[Theorem~1.1]{brittenham2026unknottingnumberconnectedsums4_1_5_1}, and a fifth reproduces its mirror image; the others are original.
+Two of them pass through $\mathtt{4_1} \sharp \mathtt{9_{10}}$ and then through $\mathtt{K15n4005}$, which does not appear in the sequence of Brittenham and Hermiller.
+This gives a second unknotting sequence of three crossing changes for $\mathtt{4_1} \sharp \mathtt{9_{10}}$. 
+The new unknotting sequences are depicted in Appendix~\ref{app:sequences}.
+
+\subsubsection*{Data availability}
+The code, the datasets, the trained agents, and the evaluations are available at 
+\[
+\texttt{\small https://github.com/andras-juhasz/slice-genus-unknotting-rl/releases/tag/v1.0-preprint}
+\]
+
+\subsubsection*{AI declaration}
+The first and second authors wrote large parts of the codebase and did not use AI to assist with coding.
+The third author used ChatGPT 5.6 and 6 Pro to proofread the manuscript, audit the code, and fix minor bugs.
+The fourth author used Claude Opus 5 to proofread the manuscript and assist with code development.
+
+\label{subsubs:acknowledgements}

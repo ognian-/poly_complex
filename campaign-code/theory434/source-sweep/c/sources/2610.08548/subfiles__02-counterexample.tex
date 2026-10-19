@@ -1,0 +1,346 @@
+%============================================================
+\section{Counterexamples}\label{sec:counterexample}
+%============================================================
+We fix a small sifted but non-filtered category $\S$; for example, the walking reflexive pair, which is given by
+\begin{equation*}
+    \begin{tikzcd}
+        1\ar[r,shift left=3,"d_0"]\ar[r,shift right=3,"d_1"']
+            &
+            0\ar[l,"s"{description}]
+    \end{tikzcd}
+    \quad\text{with}\quad
+    d_i\circ s = \id_0
+    \quad (i=0,1).
+\end{equation*}
+Note that the following definition depends on $\S$.
+\begin{construction}[The category $\A$]\label{def:construction-of-A}
+    Let $\A$ denote the category defined as follows.
+    \begin{description}[labelindent=1em]
+        \item[Object]
+            $\Obj\A\coloneq \{(X,n)\mid \text{$X\in\S$ and $n\ge 0$}\} = (\Obj\S)\times\bN$.
+        \item[Morphism]
+            \begin{gather*}
+                \A((X,m),(Y,n))\coloneq
+                %\\
+                \begin{cases}
+                    \left\{
+                        (s,F)
+                        \,\middle|\,
+                        \begin{aligned}
+                            &\text{$X\arr(s)Y$ in $\S$, $F\in\Pfin(\bN)\setminus\{\emptyset\}$}
+                            \\
+                            &\text{such that $n\le\max F$}
+                        \end{aligned}
+                    \right\}
+                        &
+                        \text{if $m<n$;}
+                    \\
+                    \left\{
+                        (\id_X,\emptyset)
+                    \right\}
+                        &
+                        \text{if $X=Y$ and $m=n$;}
+                    \\
+                    \emptyset
+                        &
+                        \text{otherwise.}
+                \end{cases}
+            \end{gather*}
+            Here, $\Pfin(\bN)$ denotes the set of finite subsets of $\bN$, and $\max F$ denotes the largest element of $F$.
+            Define $\id_{(X,m)}\coloneq (\id_X,\emptyset)$.
+        \item[Composition]
+            The composite of
+            \begin{equation*}
+                (X_0,n_0)\arr((s_1,F_1))[][2] (X_1,n_1)\arr((s_2,F_2))[][2] (X_2,n_2)
+                \incat{\A}
+            \end{equation*}
+            is defined to be $(s_2\circ s_1, F_1\cup F_2)$.
+            This actually defines a morphism $(X_0,n_0)\arr() (X_2,n_2)$.
+            Indeed, if the second morphism is non-identity, then $n_2\le\max F_2\le\max(F_1\cup F_2)$; otherwise, there is nothing to check.
+            Associativity and the unit laws follow immediately from those in $\S$ and from those of union, with $\emptyset$ as its unit.\qedhere
+    \end{description}
+\end{construction}
+
+\begin{notation}[The subcategories $\A_S$]
+    For a subset $S\subseteq\bN$, let $\A_S$ denote the subcategory of $\A$ with the same objects as $\A$ where a morphism $(X,m)\arr((s,F))[][2](Y,n)$ in $\A$ belongs to $\A_S$ if $F\subseteq S$.
+\end{notation}
+
+\begin{notation}[The presheaves $P_S$]\label{def:P_S}
+    For a subset $S\subseteq\bN$, let $P_S$ denote the presheaf obtained by taking the colimit of the diagram $\A_S\arr \A\arr(\yoneda)[hook] \Psh(\A)$, the composite of the inclusion and the Yoneda embedding.
+    Explicitly, for each object $A\in\A$, an element of $P_S(A)$ is an equivalence class $[f]_S$ of a morphism $A\arr(f)\cdot$ in $\A$ under the smallest equivalence relation $\sim_S$ satisfying the following:
+    \begin{center}
+        If $k\circ f=g$ for some $k$ belonging to $\A_S$, then $f\sim_S g$.
+    \end{center}
+    Note that the presheaf $P_\bN$ becomes a terminal presheaf.
+\end{notation}
+
+\begin{lemma}\label{stat:isFiltered-A_S}
+    For every infinite $S\subseteq\bN$, the category $\A_S$ is sifted.
+\end{lemma}
+\begin{proof}
+    Non-emptiness is trivial.
+    Let $(X_0,n_0)$ and $(X_1,n_1)$ be objects in $\A_S$.
+    We have to show that these extend to a cospan.
+    Since $\S$ is sifted, there exists a cospan $X_0\arr(s_0) Y\rra(s_1) X_1$ in $\S$.
+    Since $S$ is infinite, we can take a sufficiently large $N\in S$ and obtain a cospan $(X_i,n_i)\arr((s_i,\{N\}))[][3] (Y,N)$ in $\A_S$.
+
+    Suppose that we are given two cospans $(X_i,n_i)\arr((s_i,F_i))[][3] (Y,p)$ and $(X_i,n_i)\arr((t_i,G_i))[][3] (Z,q)$ in $\A_S$, where $i=0,1$.
+    Since $\S$ is sifted, there are cospans $X_i\arr(u_{k,i}) V_k$, and a zig-zag $W_{k-1}\rra(a_k) V_k \arr(b_k) W_k$ $(1\le k \le l)$ such that
+    \begin{gather*}
+        W_0 = Y, \quad W_l = Z; \\
+        a_1\circ u_{1,i} = s_i \quad (i=0,1); \\
+        b_l\circ u_{l,i} = t_i \quad (i=0,1); \\
+        b_k\circ u_{k,i} = a_{k+1}\circ u_{k+1,i} \quad (1\le k < l;~i=0,1)
+        \incat{\S}.
+    \end{gather*}
+    Since $S$ is infinite, we can take some $M,N\in S$ such that $p,q<M<N$.
+    Let $L\coloneq F_0\cup F_1 \cup G_0 \cup G_1 \cup \{M,N\}$.
+    Then, the following diagram commutes in $\A_S$ for each $i=0,1$:
+    \begin{equation*}
+        \begin{tikzcd}[scriptsize]
+            (W_0,N)
+                &
+                (V_1,M)\ar[l,"{(a_1,L)}"']\ar[r,"{(b_1,L)}"]
+                    &
+                    (W_1,N)
+                        &
+                        (V_2,M)\ar[l,"{(a_2,L)}"']\ar[r,"{(b_2,L)}"]
+                            &
+                            \cdots
+                                &
+                                (V_l,M)\ar[l,"{(a_l,L)}"']\ar[r,"{(b_l,L)}"]
+                                    &
+                                    (W_l,N)
+            \\
+            (Y,p)\ar[u,"{(\id,L)}"]
+                &
+                    &
+                        &
+                            &
+                                &
+                                    &
+                                    (Z,q)\ar[u,"{(\id,L)}"']
+            \\[2em]
+                &
+                    &
+                        &
+                        (X_i,n_i)
+                        \ar[lllu,"{(s_i,F_i)}"]
+                        \ar[lluu,"{(u_{1,i},L)}"]
+                        \ar[uu,"{(u_{2,i},L)}"]
+                        \ar[rruu,"{(u_{l,i},L)}"']
+                        \ar[rrru,"{(t_i,G_i)}"']
+                            &
+                                &
+                                    &
+        \end{tikzcd}
+    \end{equation*}
+    This shows that the cospans $(s_i,F_i)_{i=0,1}$ and $(t_i,G_i)_{i=0,1}$ are connected to each other; hence $\A_S$ is sifted.
+\end{proof}
+
+\begin{proposition}\label{stat:inSind-notinInd-P_S}
+    For every infinite $S\subseteq\bN$, $P_S\in\Sind(\A)\setminus\Ind(\A)$.
+\end{proposition}
+\begin{proof}
+    By \cref{stat:isFiltered-A_S}, $P_S$ is a sifted colimit of representables, hence $P_S\in\Sind(\A)$.
+    The rest we have to show is $P_S\notin\Ind(\A)$, equivalently, the category of elements $\El P_S$ is not filtered.
+    Since $\S$ is sifted and non-filtered, there exists a pair $(s_0,s_1)\colon X\arr Y$ of parallel morphisms in $\S$ that is never coequalized.
+    Since $S$ is infinite, we can take $1\le N\in S$.
+    Consider objects $A\coloneq (X,0)$, $B\coloneq (Y,1)$, and morphisms $f_i\coloneq (s_i,\{N\}) \colon A\arr B$ in $\A$.
+    Since both $f_0$ and $f_1$ lie in $\A_S$, we have $[f_0]_S = [\id_A]_S = [f_1]_S$, where each $[\cdot]_S$ are equivalence classes as in \cref{def:P_S}.
+    Thus, we obtain a pair of parallel morphisms $(A,[\id_A]_S)\arr(f_i) (B,[\id_B]_S)$ in $\El P_S$.
+    Moreover, this pair still cannot be coequalized in $\El P_S$ because of the projection functor $\El P_S \arr \A \arr \S$.
+    This shows that $\El P_S$ is not filtered.
+\end{proof}
+
+\begin{lemma}\label{stat:max_is_teminal_in_sifted}
+    Let $\C$ be a sifted category, and let $Z\in\C$ be an object such that every morphism from $Z$ is the identity.
+    Then, $Z$ is the terminal object in $\C$.
+\end{lemma}
+\begin{proof}
+    Let $X\in\C$ be an arbitrary object.
+    By the assumption on $Z$, every cospan from $X$ and $Z$ is necessarily of the form $(f,\id)$.
+    Moreover, every morphism between two such cospans is the identity on $Z$.
+    Thus, the category $\Cospan(X,Z)$ of cospans from $X$ and $Z$ is isomorphic to the discrete category of morphisms $X\arr Z$.
+    However, this category must be connected since $\C$ is sifted.
+    Therefore, there exists a unique morphism $X\to Z$.
+\end{proof}
+
+
+The following lemma plays a crucial role in providing a counterexample.
+\begin{lemma}\label{stat:span-implies-represn}
+    Let $S,T \subseteq\bN$ be infinite subsets such that the intersection $S\cap T$ is finite.
+    Suppose that we are given $P\in\Sind(\A)$ and a span $P_S\rra P\arr P_T$ in $\Sind(\A)$.
+    Then, the presheaf $P$ is representable.
+\end{lemma}
+\begin{proof}
+    We first define a presheaf $Q_U\in\Psh(\A)$ for an arbitrary subset $U\subseteq\bN$ as follows.
+    For every object $A\in\A$, let $Q_U (A) \coloneq \Pfin(\bN\setminus U)$, the set of all finite subsets of $\bN\setminus U$.
+    For a morphism $f=(s,F)$ in $\A$, define a map $Q_U(f)\colon\Pfin(\bN\setminus U)\arr \Pfin(\bN\setminus U)$ by $K\arr[mapsto] (F\setminus U)\cup K$.
+
+    We next construct a natural transformation $P_U\arr Q_U$ as follows.
+    For each object $A\in\A_U$, the element $\emptyset\in Q_U(A)$ determines a natural transformation $\yoneda A\arr Q_U$ by the Yoneda lemma.
+    These are compatible with the morphisms in $\A_U$.
+    Indeed, if $f=(s,F)$ is a morphism in $\A_U$, then $F\subseteq U$, and hence $Q_U(f)(\emptyset) = (F\setminus U) \cup \emptyset = \emptyset$.
+    Thus, by the universal property of the colimit, we obtain $P_U\arr Q_U$ in $\Psh(\A)$.
+
+    Composing the given morphisms $P\arr P_S$ and $P\arr P_T$ with the natural transformations constructed above, we obtain a span $Q_S \rra(\alpha) P \arr(\beta) Q_T$ in $\Psh(\A)$.
+    Since the category of elements $\El P$ is sifted, it is non-empty; hence there exists at least one element $x\in P(A)$ with $A\in\A$.
+    Let
+    \begin{equation*}
+        H\coloneq (S\cap T) \cup \alpha_A(x) \cup \beta_A (x) \quad\subseteq\bN.
+    \end{equation*}
+    Let $(A,x)\arr(f) (B,y)$ be an arbitrary morphism from $(A,x)$ in $\El P$.
+    Express $A=(X,m)$, $B=(Y,n)$, and $f=(s,F)$, respectively.
+    By the naturality of $\alpha$ at $f$ as shown below, we have $F\setminus S \subseteq \alpha_A(x)$.
+    Similarly, the naturality of $\beta$ at $f$ implies $F\setminus T \subseteq \beta_A(x)$.
+    \begin{equation*}
+        \begin{tikzcd}
+            P(A)\ar[ddd,"\alpha_A"']
+                &[-4em]
+                    &
+                        &
+                            &[-4em]
+                            P(B)\ar[llll,"P(f)"']\ar[ddd,"\alpha_B"]
+            \\[-1.5em]
+                &
+                x\ar[d,mapsto]
+                    &
+                        &
+                        y\ar[ll,mapsto]\ar[d,mapsto]
+                            &
+            \\
+                &
+                \alpha_A(x)
+                    &
+                    (F\setminus S)\cup\alpha_B(y)\ar[l,phantom,"="]
+                        &
+                        \alpha_B(y)\ar[l,mapsto]
+                            &
+            \\[-1.5em]
+            Q_S(A)
+                &
+                    &
+                        &
+                            &
+                            Q_S(B)\ar[llll,"Q_S(f)"]
+        \end{tikzcd}
+    \end{equation*}
+    Then, we have $F\subseteq H$.
+    The set $H$ is finite, since $S\cap T$, $\alpha_A(x)$, and $\beta_A(x)$ are all finite; moreover it is independent of the choice of $f$.
+    If $f$ is non-identity, then $n\le \max F\le \max H$; hence, there are only finitely many possible values of $n$.
+    Therefore, among all morphisms from $(A,x)$ in $\El P$, we can choose one
+    \[
+        (A,x)\arr() (B_\mathrm{max},y_\mathrm{max}),
+        \qquad B_\mathrm{max}=(Y_\mathrm{max},n_\mathrm{max}),
+    \]
+    such that $n_\mathrm{max}$ is as large as possible.
+    By the choice of $n_\mathrm{max}$, every morphism from $(B_\mathrm{max},y_\mathrm{max})$ in $\El P$ is the identity.
+    Then, \cref{stat:max_is_teminal_in_sifted} implies that $\El P$ has a terminal object, hence $P$ is representable.
+\end{proof}
+
+\begin{proposition}\label{stat:fp_is_represn}
+    Every finitely presentable object in $\Sind(\A)$ is representable.
+\end{proposition}
+\begin{proof}
+    Let $E\subseteq\bN$ be the subset of even numbers and $O\subseteq\bN$ be the subset of odd ones.
+    For each $n\in\bN$, let
+    \begin{gather*}
+        U_n \coloneq E \cup \{2k+1\mid 0\le k< n\} ~\subseteq\bN,\\
+        V_n \coloneq \{2k \mid 0\le k< n\} \cup O ~\subseteq\bN.
+    \end{gather*}
+    Then, we obtain two chains $P_{U_0}\arr P_{U_1}\arr \cdots$ and $P_{V_0}\arr P_{V_1}\arr \cdots$ in $\Psh(\A)$; moreover, these chains lie in $\Sind(\A)$ by \cref{stat:inSind-notinInd-P_S}.
+    It follows that every morphism $f=(s,F)$ in $\A$ eventually belongs to some $\A_{U_m}$ and $\A_{V_n}$, since $\bigcup_{n\in\bN} U_n = \bigcup_{n\in\bN} V_n = \bN$ and $F$ is finite by the construction of $\A$.
+    Thus, we have $\Colim_{n<\omega} P_{U_n} \cong \Colim_{n<\omega} P_{V_n} \cong P_\bN$ in $\Psh(\A)$.
+    These isomorphisms still hold in $\Sind(\A)$ because the full subcategory $\Sind(\A)\subseteq\Psh(\A)$ is, in general, closed under sifted colimits; in particular, chain colimits.
+
+    Let $P\in\Sind(\A)$ be an arbitrary finitely presentable object.
+    Then, since $\Colim_{n<\omega} P_{U_n} \cong \Colim_{n<\omega} P_{V_n} \cong P_\bN$ in $\Sind(\A)$, the unique morphism $P\arr P_\bN$ to the terminal object factors through $P_{U_m}$ and $P_{V_n}$ for some $m,n\in\bN$.
+    Since $U_m\cap V_n$ is finite, $P$ is representable by \cref{stat:span-implies-represn}.
+\end{proof}
+
+\begin{theorem}
+    The category $\Sind(\A)$ is not finitely accessible.
+\end{theorem}
+\begin{proof}
+    For any infinite subset $S\subseteq\bN$, we already have $P_S\in\Sind(\A)\setminus\Ind(\A)$ by \cref{stat:inSind-notinInd-P_S}.
+    Then, any of $P_S$ cannot be written as a filtered colimit of finitely presentable objects in $\Sind(\A)$ by \cref{stat:fp_is_represn}, which concludes that $\Sind(\A)$ is not finitely accessible.
+\end{proof}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>={Straight Barb[scale=0.8]},x=2em,y=1.6em]
+        % ============================================================
+        % Frames
+        % ============================================================
+        % 枠の頂点
+        \coordinate (SindNE) at (12.5,9.8);
+        \coordinate (SindSW) at (0,-2);
+
+        \coordinate (IndNE) at (8.5,7);
+        \coordinate (IndSW) at (0.75,-1);
+
+        \coordinate (ANE) at (6.5,5);
+        \coordinate (ASW) at (1.5,0);
+
+        % 枠
+        \node[
+            frame,
+            fit=(SindSW)(SindNE),
+            header={$\Sind(\A)$}
+        ] {};
+
+        \node[
+            frame,
+            fit=(IndSW)(IndNE),
+            header={$\Ind(\A)$}
+        ] {};
+
+        \node[
+            frame,
+            fit=(ASW)(ANE),
+            header={$\A$}
+        ] {};
+
+        % ============================================================
+        % Horizontal chain
+        % ============================================================
+        \node (PU0) at (1,8) {$P_{U_0}$};
+        \node (PU1) at (3,8) {$P_{U_1}$};
+        \node (Hdots1) at (5,8) {$\cdots$};
+        \node (PUm) at (7,8) {$P_{U_m}$};
+        \node (Hdots2) at (9,8) {$\cdots$};
+        \node (PN) at (10,8) {$P_{\bN}$};
+        \node (Cong) at (10.75,8) {$\cong$};
+        \node (T) at (11.5,8) {$1$};
+
+        \draw[->] (PU0) -- (PU1);
+        \draw[->] (PU1) -- (Hdots1);
+        \draw[->] (Hdots1) -- (PUm);
+        \draw[->] (PUm) -- (Hdots2);
+
+        % ============================================================
+        % Vertical chain
+        % ============================================================
+        \node (Vdots2) at (10,7) {$\vdots$};
+        \node (PVn) at (10,5) {$P_{V_n}$};
+        \node (Vdots1) at (10,3) {$\vdots$};
+        \node (PV1) at (10,1) {$P_{V_1}$};
+        \node (PV0) at (10,-1) {$P_{V_0}$};
+
+        \draw[->] (PVn) -- (Vdots2);
+        \draw[->] (Vdots1) -- (PVn);
+        \draw[->] (PV1) -- (Vdots1);
+        \draw[->] (PV0) -- (PV1);
+
+        % ============================================================
+        % P in A
+        % ============================================================
+        \node (P) at (5,3) {$P$};
+
+        \draw[->] (P) -- (PUm);
+        \draw[->] (P) -- (PVn);
+    \end{tikzpicture}
+    \caption{The two ``orthogonal'' chains in $\Sind(\A)$}
+    \label{fig:two-orthogonal-chains}
+\end{figure}

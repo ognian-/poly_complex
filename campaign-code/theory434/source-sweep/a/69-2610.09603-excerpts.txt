@@ -1,0 +1,203 @@
+ITEM 69 2610.09603 Leapfrog Crank--Nicolson decoupling of wave--heat-type problems
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.09603/source/sections/04_full_discretization.tex SHA256 05675dc862e7324987de8877d9c6962673bb6cd7d8240fe392a737e96744c060 LINES 419-470
+419:             \leq \ipcol{\bigl(\coloph + \colstaboph\bigr) \tauavg{\colvarhn{n+1}}}{\tauavg{\colvarhn{n+1}}}
+420:     \end{equation*}
+421:     Gathering all estimates and multiplication with \(2\tau\) proves the claim.
+422: \end{proof}
+423: 
+424: We proceed to prove stability under the following CFL condition.
+425: 
+426: \begin{assumption}\label{ass:CFL}
+427:     Given \(\eta \in (0,1)\) there exists \(\tauCFL>0\) such that for all \(\tau \leq\tauCFL\) and \(\colvarh = (\wavevarh, \heatvarh) \in \wavespaceVh \times \heatspaceVh\) it holds 
+428:     \begin{equation}\label{eq:CFL}
+429:         \frac{\tau^2}{2}\normwaveOne{\waveophTwo \wavevarhTwo}^2  
+430:         + \frac{\tau^2}{2}\normwaveOne{\coupoph \heatvarh}^2
+431:             +  \tau \stabnormwave{\wavevarh}^2 \leq \eta \normcol{\colvarh}^2.
+432:     \end{equation}
+433: \end{assumption}
+434: 
+435: We note that the assumption directly implies the bound
+436: \begin{equation} \label{eq:CFL_for_stab}
+437:     \tau \|\colstaboph \|  \leq \eta,
+438: \end{equation}
+439: which is used throughout the error analysis.
+440: 
+441: \begin{remark}
+442:     Note that we expect the first two norms in \eqref{eq:CFL} to scale inversely with the minimal mesh size \(h_{\operatorname{min}}\), and the third with \(h_{\operatorname{min}}^{1/2}\).
+443:     Thus, we consider a step-size restriction \(\tau \approx  h_{\operatorname{min}}\).
+444:     Usually, the stabilization depends on a user-given parameter set.
+445:     The second norm in \eqref{eq:CFL} is expected to scale inversely with these parameters.
+446:     Hence, the CFL condition becomes slightly worse with stronger stabilization.
+447: \end{remark}
+448: 
+449: \begin{theorem}\label{thm:StabilityGenericRecursion}
+450:     Let Assumption~\ref{ass:CFL} hold.
+451:     For the recursion \eqref{eq:GenericRecursion} it holds
+452:     \begin{equation*}
+453:         \begin{multlined}
+454:             (1-\eta)\normcol{\colvarhn{n+1}}^2
+455:                 + \tauhalf \sum_{\ell = 0}^n \stabnormwave{{\wavevarhn{\ell+1}} + {\wavevarhn{\ell}}}^2\\
+456:             \leq e^{3/2} \normcol{\colvarhn{0}}^2 
+457:                 + \frac{e^{3/2}T}{(1-\eta)} \tau \sum_{l=0}^{n+1} \normcol{K_h^{\ell +1}}^2.
+458:         \end{multlined}
+459:     \end{equation*}
+460: \end{theorem}
+461: \begin{proof}
+462:     Summation in \eqref{eq:GenericRecursionEstimate} shows
+463:     \begin{equation*}
+464:     \begin{multlined}
+465:         \normcol{\colvarhn{n+1}}^2
+466:         + 2\tau \sum_{\ell = 0}^n \stabnormwave{\tauavg{\wavevarhn{\ell+1}}}^2
+467:         \leq
+468:         \normcol{\colvarhn{0}}^2
+469:         + \tauhalf \stabnormwave{\wavevarhn{n+1}}^2\\
+470:         + \tausqf \normwaveOne{\waveophTwo \wavevarhnTwo{n+1} - \coupoph \heatvarhn{n+1}}^2
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.09603/source/sections/04_full_discretization.tex SHA256 05675dc862e7324987de8877d9c6962673bb6cd7d8240fe392a737e96744c060 LINES 862-890
+862:  =D_{\mathrm{CN}}^{n+1}-\tausqf\coloph
+863:  \begin{pmatrix}
+864:   \dtau\wavevarhOneDotStar{n+1}\\0\\0
+865:  \end{pmatrix},
+866: \end{equation}
+867: where we used the same identity as in the proof of Lemma~\ref{lem:stab_1}. These preparations now allow us to deduce our second main result. We note that the limit $\tau \to 0$ formally recovers the statement of Theorem~\ref{thm:space}.
+868: 
+869: \begin{theorem} \label{thm:full}
+870: Let $\wavevar \in C^1([0,T],\wavespaceV)$
+871: and
+872: $\heatvar \in C^1([0,T],\heatspaceV)$ be the solution of
+873:  \eqref{eq:full_system},
+874:  which  satisfies
+875:  $(\wavevar, \heatvar) \in C^1([0,T],\fullspace)$ and $\colvar \in C^4([0,T],\wavespace \times\heatspace)$, and
+876: $(\wavevarhn{n},\heatvarhn{n})$ the solution of \eqref{eq:LFCN}.
+877: Further, let 
+878: Assumptions~\ref{ass:cont_forms}, \ref{ass:discr_forms_skew_stab},
+879: \ref{ass:consistency},
+880: and
+881: \ref{ass:CFL}
+882: hold true.
+883: Then, for \(N\tau\leq T\), the fully discrete errors satisfy
+884: \begin{equation*}
+885:     \begin{aligned}
+886:     &\max_{0\leq n\leq N}
+887:     \bigl(
+888:     \| \waveerrhn{n} \|_{\wavespaceh}^2
+889:     +
+890:     \| \heaterrhn{n} \|_{\heatspaceh}^2
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.09603/source/sections/03_spatial_discretization.tex SHA256 8ee3942575989de62dc307d84cde5a3be0b5fc090c79b5828622ce8be51daac8 LINES 51-108
+51: 
+52: \begin{remark}
+53:     We could also treat the more general case of a non-conforming method for the heat part, where the second part of \eqref{eq:emb_discr_spaces} is not satisfied, for example using mass lumping or symmetric interior penalty dG for the heat part. However, this only leads to a repetition of the arguments from the wave part, and we thus omit this for the sake of readability.  
+54: \end{remark}
+55: 
+56: In the following, we make two structural assumptions on the discrete form for the wave part. The first one guarantees that up to a stabilization term, the skew-adjointness is preserved.
+57: Furthermore, we assume that the stabilization only acts on discrete functions.
+58: \begin{assumption} \label{ass:discr_forms_skew_stab}
+59: (a) The discrete form $\sbilwaveh$ can be decomposed into a skew-symmetric and positive (stabilization) part as
+60: $
+61: \sbilwaveh 
+62: =
+63: \sbilwavehskew
+64: +
+65: \sbilwavehpos
+66: $
+67: which satisfy
+68: \begin{align*}
+69: \sbilwavehskew(y_h, y_h) = 0 ,
+70: \qquad
+71: \sbilwavehpos(y_h, y_h) 
+72: \geq 0 
+73: \end{align*}
+74: for all $y_h \in \wavespaceVh$.
+75: We additionally require symmetry:
+76: \(\sbilwavehpos(x_h,y_h)=\sbilwavehpos(y_h,x_h)\) for all
+77: \(x_h,y_h\in\wavespaceVh\).
+78: 
+79: (b) For all $y \in \wavespaceV$, the stabilization vanishes, i.e.,
+80: \begin{align*}
+81: \sbilwavehpos(y, y_h) = 0 
+82: \end{align*}
+83: for all $y_h \in \wavespaceVh$.   
+84: \end{assumption}
+85: 
+86: The next assumption is a consistency condition which allows us to incorporate coupling information of the wave part from the domain into the error analysis via integration by parts, see Remark~\ref{rem:Ass_ibp}.
+87: \begin{assumption} \label{ass:consistency}
+88:     For $(\wavevar,\heatvar) \in \fullspace$ and $y_h \in \wavespaceh$ it holds 
+89:       the generalized consistency condition
+90: \begin{align*}
+91:   \sbilwaveh( \wavevar, y_h)
+92:     +
+93:     \coupopfullformh(  \heatvar, y_h)
+94:     =
+95:     \sbilwaveext( \wavevar, y_h)
+96:     + 
+97:     \coupopfullformext(\heatvar, y_h),
+98: \end{align*}
+99: where $\sbilwaveext$ and $\coupopfullformext$ are defined in Assumption~\ref{ass:cont_forms}.
+100: \end{assumption}
+101: 
+102: 
+103: The positive part in our discretization stems from numerical stabilization such as upwinding, commonly used with discontinuous Galerkin methods.
+104: We associate with it a semi-norm
+105: $    \stabnormwave{y_h}^2 = \sbilwavehpos(y_h, y_h) $
+106: and note, due to the skew-adjointness of $\sbilwavehskew$, the relation
+107: \begin{equation} \label{eq:rel_sbilwaveh_pos}
+108:     \sbilwaveh(y_h, y_h)  = | y_h |_{\sbilwavehpos}^2 .
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.09603/source/sections/03_spatial_discretization.tex SHA256 8ee3942575989de62dc307d84cde5a3be0b5fc090c79b5828622ce8be51daac8 LINES 174-202
+174: \begin{equation} \label{eq:def_space_error}
+175: \waveerrh(t) = \projwaveRef \wavevar(t) - \wavevarh(t) ,
+176: \qquad
+177: \heaterrh(t) = \projheatRef \heatvar(t) - \heatvarh(t).
+178: \end{equation}
+179: The full error is then decomposed in the discrete error and some best-approximation error. 
+180: 
+181: \begin{theorem} \label{thm:space}
+182: Let $\wavevar \in C^1([0,T],\wavespaceV)$
+183: and
+184: $\heatvar \in C^1([0,T],\heatspaceV)$ be the solution of
+185:  \eqref{eq:full_system},
+186:  which satisfies
+187:  $(\wavevar, \heatvar) \in C^1([0,T],\fullspace)$,
+188: and
+189: $(\wavevarh,\heatvarh)$ the solution of \eqref{eq:full_system_space}.
+190: Further, let Assumptions~\ref{ass:cont_forms}, \ref{ass:discr_forms_skew_stab},
+191: and \ref{ass:consistency} hold true.
+192: Then, the errors defined in \eqref{eq:def_space_error} satisfy
+193: \begin{equation*} 
+194:     \begin{aligned}
+195:    & \| \waveerrh(t) \|_{\wavespaceh}^2
+196:     +
+197:     \| \heaterrh(t) \|_{\heatspaceh}^2
+198:     +
+199:       \int_0^t 
+200:      |\waveerrh(t) |_{\sbilwavehpos}^2
+201:      \,ds
+202:     \\
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.09603/source/sections/appendix_maxwell.tex SHA256 ee657f9f132414306b0c8f9246749342dc8d10b65ec9de83b0df17b1f1d6d99c LINES 340-368
+340:     Hence \((I+\maxop)(x,\heatvar) = (F,G,\psi)\).
+341:     Injectivity follows from Lemma~\ref{lem:app_mw_accretive}, since \eqref{eq:app_mw_dissipation} implies
+342:     \(\normcol{(I+\maxop)(x,\heatvar)} \geq \normcol{(x,\heatvar)}\).
+343: \end{proof}
+344: 
+345: 
+346: The Lumer--Phillips theorem, see, e.g., \cite[Cor.~II.3.20]{Eng.Nag.2000}, therefore yields the following result.
+347: \begin{theorem}\label{thm:app_mw_wellposedness}
+348:     Let \(\eps,\mu\) be as in \eqref{eq:app_mw_materials}, let \(\heatop\in\R^{\ell\times\ell}\) have a positive semi-definite symmetric part, and let \(c_\ell \in \monosetc{0,1}^\ell\setminus\monosetc{0}\).
+349:     Then \(-\maxop\) generates a \(C_0\)-semigroup of contractions on \(\wavespace\times\heatspace\).
+350:     In particular, for all
+351:     \begin{equation*}
+352:         (x_0,\heatvar_0) \in \fullspace,
+353:         \qquad
+354:         J \in C^1([0,T], L^2(\Omega)^3),
+355:         \qquad
+356:         g \in C^1([0,T],\heatspace),
+357:     \end{equation*}
+358:     problem \eqref{eq:app_mw_evolution} possesses a unique classical solution
+359:     \begin{equation*}
+360:         (x,\heatvar) \in C^1\bigl([0,T],\wavespace\times\heatspace\bigr)
+361:         \cap C\bigl([0,T],\fullspace\bigr),
+362:     \end{equation*}
+363:     which satisfies \eqref{eq:full_system}.
+364: \end{theorem}
+365: 
+366: \begin{proof}
+367:     The first statement follows from Lemma~\ref{lem:app_mw_accretive} and Lemma~\ref{lem:app_mw_maximal}.
+368:     A standard convolution argument then yields a classical solution for the inhomogeneous Cauchy problem, cf. \cite[Thm.~2.4]{Paz.1983.SLOA}.

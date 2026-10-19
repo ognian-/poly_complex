@@ -1,0 +1,404 @@
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 156
+\begin{lemma}[ReLU approximation to multiplication \cite{yarotsky2017error}]\label{lemma_yarotsky_product}
+Let $M_0>0$.  
+For every $0<\delta<M_0^2$, there exists a scalar ReLU network $R_\delta:\mathbb{R}^2\to\mathbb{R}$ with constant width, and depth $ D_{\rm sq}(\delta)
+ \le
+ c_0+c_1\log\left(\frac{M_0^2}{\delta}\right)$
+such that
+\begin{align*}
+    \sup_{s, t\in[-M_0, M_0]}\abs{R_\delta(s, t) - st}\le\delta.
+\end{align*}
+The network may additionally be chosen so that
+$R_\delta(s,0)=R_\delta(0,s)=0$
+for every $s\in\mathbb R$.
+When $s = t$, the network will give us a network which approximates the square.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 172
+\begin{lemma}[ReLU approximation to Sobolev functions \cite{yarotsky2017error}]
+\label{lemma_yarotsky}
+Let
+$F_{n,d}:=\{f\in W^{n,\infty}([0,1]^d):
+\|f\|_{W^{n,\infty}([0,1]^d)}\le1\}$.
+For integers $d,n\ge1$ and every $\varepsilon\in(0,1)$,
+there is a ReLU architecture such that, for every
+$f\in F_{n,d}$, its weights can be chosen to produce
+a network $\Phi_{f,\varepsilon}$ satisfying
+$\|f-\Phi_{f,\varepsilon}\|_{L^\infty([0,1]^d)}
+\le\varepsilon$.
+The architecture can be chosen with depth at most
+$C(d,n)(1+\log(1/\varepsilon))$, width at most
+$C(d,n)\varepsilon^{-d/n}$, and size at most
+$C(d,n)\varepsilon^{-d/n}(1+\log(1/\varepsilon))$.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 688
+\begin{lemma}[Basic stability bounds]\label{lemma_numerical_operator_bounds}
+Assume the Assumption \ref{assumption_quadrature} hols.
+Then we have $ \norm{B}_{M\to W}=1$, $\norm{C_h}_{W\to M}\le \dt$, $ \sqrt{\Tr(W)}=|\Om|^{1/2}.$
+Finally, if the explicit diffusion CFL condition $\dt\lambda_{\max}(M^{-1}S)\le2$ holds, then $ \norm{L_h}_{M\to M}\le1+\dt.$
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 743
+\begin{lemma}\label{lem:recursion}
+Let $u_{h, \delta}^n$, $e^n$ and network $R_\delta$ be defined as in Definition \ref{def_network_predicted_traj}.
+Assume the boundedness Assumption~\ref{assumption_reference_bounded} and let $M_0\ge M_*$.  Then,
+\begin{align*}
+     \norm{e^{n+1}}_M
+ \le
+ \left(\norm{L_h}_{M\to M}+2M_0\norm{C_h}_{W\to M}\norm{B}_{M\to W}\right)\norm{e^n}_M
+ +
+ \norm{C_h}_{W\to M}\sqrt{\Tr(W)}\,\delta.
+\end{align*}
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 823
+\begin{proposition}[Accumulated error]\label{prop_accumulative_error}
+Assume Assumption \ref{assumption_quadrature} (quadrature) and the exact-quadrature consequences \eqref{eq:kpp-exact-quadrature-consequences}, Assumption \ref{assumption_cfl} (CFL), Assumption~\ref{assumption_reference_bounded} (numerical bounded).
+Let the predicted trajectory $u_{h, \delta}^n$, semi-network approximation $v_{h, \delta}^n$, error $e^n$ and network $R_{\delta}$ be defined as in the Definition \ref{def_network_predicted_traj}.
+Then there exists a constant $C_T>0$ depending on $T$, independent of $\delta, \Delta t$, such that
+\begin{align*}
+     \norm{v_h^{N_t}-v_{h,\delta}^{N_t}}_{L^2(\Om)} = \norm{e^{N_t}}_M\le C_T\delta.
+\end{align*}
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 917
+\begin{lemma}
+\label{lemma_jinchao_xu}
+On a locally convex simplicial mesh, each continuous $P_1$
+nodal basis function admits an exact ReLU representation
+with depth at most $C(1+\log_2 k_h)$ and width at most
+$Ck_h$, where $C$ is independent of $h$.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 931
+\begin{theorem}
+\label{thm_semi_approximation}
+Suppose Assumption~\ref{assumption_cfl} (CFL), \ref{assumption_quadrature} (exact quadrature), \ref{assumption_reference_bounded} (numerical bounded) and \ref{assumption_fem_p1} (FEM settings) hold.  
+Assume also that the classical fully discrete $P_1$ finite element solution satisfies $ \norm{v(T;v_0)-v_h^{N_t}(v_0)}_{L^2(\Om)}
+ \le
+ C_{\rm num}\bigl(h^m+\dt\bigr)$
+uniformly for $v_0\in\calA$.  
+% For $P_1$ elements and sufficiently smooth solutions, one typically has $m=2$.
+Let $0<\varepsilon<1/2$ be arbitrary, and $0<\delta<M_0^2$ be estimated later.
+Then there exist: $h>0$, $\dt>0$, $N>0$, and one ReLU finite element coefficient network
+$\NN_{h,\varepsilon}:\R^N\to\R^N$, 
+and basis networks $\{\phi_{h, j}\}_{j = 1}^{N}:\mathbb{R}^d \rightarrow \mathbb{R}$
+and the neural operator
+\begin{equation}\label{eqn_semi_operator_structure}
+ \calG_{h,\varepsilon}(v_0)(x)
+ :=
+ \sum_{j=1}^N [\NN_{h,\varepsilon}(\Enc(v_0))]_j\phi_{h, j}(x)
+\end{equation}
+such that $\textcolor{black}{\norm{v(T;v_0)-\calG_{h,\varepsilon}(v_0)}_{L^2(\Om)}
+ \le
+ C\bigl(h^m+\dt+\delta\bigr)
+ }$, for any admissible initial condition $v_0$.
+Here $C$ is independent of $h$, $\dt$, $\delta$, and $v_0\in\calA$. 
+\medskip 
+
+With additional $\dt\sim h^2$ from the CFL assumptions, and set $ \eta:=\min\{m,2\}.$
+One can choose
+$ h\sim\varepsilon^{1/\eta},
+ \dt\sim h^2,
+ \delta\sim\varepsilon$.
+ Then $N \sim \varepsilon^{-d/\eta}$, and $N_t \sim h^{-2}$. 
+ It follows $\norm{v(T;v_0)-\calG_{h,\varepsilon}(v_0)}_{L^2(\Om)}
+ \lesssim \varepsilon$. 
+Coefficient network $\mathcal{N}_{h, \varepsilon}$ depth and width can be chosen to satisfy
+\begin{equation}\label{eq:depth-width-final}
+ \operatorname{depth}(\mathcal{N}_{h, \varepsilon})
+ \lesssim
+ \varepsilon^{-2/\eta}(1+ \log(1/\varepsilon)),
+ \operatorname{width}(\mathcal{N}_{h, \varepsilon})
+ \lesssim
+ \varepsilon^{-d/\eta}.
+\end{equation}
+\textcolor{black}{Each basis network $\phi_{h, j}$ can be chosen to have constant depth with width independent of $h, \varepsilon$.}
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 1101
+\begin{lemma}
+\label{lemma_fem_properties}
+Under Assumption~\ref{assumption_fem_mesh_nonlocal}, there exist constants
+$c_M,C_M,c_D,C_D,C_{\mathrm{loc}}>0$, independent of $h$, $j$ such that
+\begin{align*}
+    N\sim h^{-d},
+\quad
+c_Mh^d\|a\|_2^2
+\le a^TMa
+\le C_Mh^d\|a\|_2^2,
+\quad\text{for all }a\in\mathbb R^N.
+\end{align*}
+
+For each nodal Lagrange basis function $\phi_j$, there exists a closed axis-aligned box
+\begin{align*}
+    \omega_{j,h}:=\operatorname{int}(\operatorname{supp}\phi_j)
+\subset D_{j,h}
+=
+\prod_{i=1}^d[a_{j,i},b_{j,i}]
+\end{align*}
+such that $c_Dh\le b_{j,i}-a_{j,i}\le C_Dh, i=1, ... ,d,$
+and $\sup_{x\in\mathbb R^d}
+|\{j:x\in D_{j,h}\}|
+\le C_{\mathrm{loc}}.$
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 1139
+\begin{lemma}
+\label{lemma_basis_network_nonlocal}
+For finite element basis function $\phi_j$ satisfying Assumption \ref{assumption_fem_mesh_nonlocal} and every
+$0<\gamma<1$, there exists a ReLU network
+\begin{align*}
+     \Phi_{j,h,\gamma}:\mathbb R^d\to\mathbb R,
+\end{align*}
+such that $ \norm{\phi_j-\Phi_{j,h,\gamma}}_{L^\infty(\Om)}
+ \leq
+ \gamma.$
+Moreover,
+\begin{align*}
+ \operatorname{depth}(\Phi_{j,h,\gamma})
+ &\lesssim
+ C_{\rm FE}\bigl(1+\log(1/\gamma)\bigr),\\
+ \operatorname{width}(\Phi_{j,h,\gamma})
+ &\lesssim \gamma^{-d},\\
+ \operatorname{size}(\Phi_{j,h,\gamma})
+ &\lesssim
+ C_{\rm FE}\gamma^{-d} \bigl(1+\log(1/\gamma)\bigr).
+\end{align*}
+The constant $C_{\rm FE}$ may depend on $d$, $r$, and the
+shape-regularity constant, but is independent of $h$, $j$, and
+$\gamma$.  The values of some affine weights may depend on
+$h$.  No support-preservation property is asserted or required.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 1176
+\begin{lemma}
+\label{lemma_basis_error_cumulation_nonlocal}
+Assume Assumption \ref{assumption_fem_mesh_nonlocal} (FEM setting) holds, and let $\Phi_{j, h, \gamma}$ be the network in Lemma~\ref{lemma_basis_network_nonlocal}.
+Then for every coefficient vector
+$a=(a_1,\ldots,a_N)^T\in\mathbb R^N$, we have
+\begin{align*}
+\norm{
+   \sum_{j=1}^N
+   a_j\bigl(\phi_j-\Phi_{j,h,\gamma}\bigr)
+ }_{L^2(\Om)}
+ \leq
+ C_{\rm bas}h^{-d}\gamma\norm{a}_M,
+\end{align*}
+where $C_{\rm bas}$ is independent of $h$, $a$, and
+$\gamma$.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 1233
+\begin{theorem}
+\label{thm_main_nonlocal}
+Suppose Assumption~\ref{assumption_cfl} (CFL condition), \ref{assumption_quadrature} (exact quadrature), \ref{assumption_reference_bounded} (numerical bounded), and \ref{assumption_fem_mesh_nonlocal} (FEM setting) hold.  
+Besides, assume the numerical error satisfies, 
+$\sup_{v_0\in\mathcal A}
+\|v(T;v_0)-v_h^{N_t}(v_0)\|_{L^2(\Omega)}
+\le C_{\rm num}(h^m+\Delta t).$
+Let $0<\varepsilon<1/2$ and let $0<\delta<M_0^2$, $0<\gamma<1$ to be determined later.
+There exist scalers $N, N_t$, $h$, $\Delta t$ to be estimated later and 
+\begin{enumerate}[label=(\roman*),leftmargin=2.5em]
+\item a ReLU coefficient network $ \NN_{h,\delta}:\mathbb R^N\to\mathbb R^N,$
+obtained by iterating a block $u \rightarrow L_hu + C_hR_{\delta}(Bu)$ $N_t \sim h^{-2}$ times, where $R_{\delta}$ is a square clipping network,
+\item ReLU basis networks $\Phi_{j,h,\gamma}:\mathbb R^d\to\mathbb R,
+ j=1,\ldots,N,$
+\end{enumerate}
+such that the neural operator
+$\mathcal{G}_{h,\varepsilon}(v_0)(x)
+ :=
+ \sum_{j=1}^N
+ \bigl[\NN_{h,\delta}(\Enc(v_0))\bigr]_j
+ \Phi_{j,h,\gamma}(x)$
+satisfies the error estimates
+\begin{align}
+\label{eq:main-error-with-basis-nonlocal}
+    \sup_{v_0\in\calA}
+ \norm{
+ v(T;v_0)-\calG_{h,\varepsilon}(v_0)
+ }_{L^2(\Om)}
+ \leq
+ C\bigl(h^m+\dt+\delta+h^{-d}\gamma\bigr) \leq C\varepsilon.
+\end{align}
+The constant $C$ is independent of $h$, $\dt$, $\delta$,
+$\gamma$, and $v_0$.
+Additionally by the CFL and $\eta:=\min\{m,2\}.$
+One can choose
+\begin{align*}
+     h\sim\varepsilon^{1/\eta},
+ \quad
+ \dt\sim h^2,
+ \quad
+ \delta\sim\varepsilon,
+ \quad
+ \gamma\sim\varepsilon h^d
+ \sim
+ \varepsilon^{1+d/\eta},
+ \quad
+ N \sim \varepsilon^{-d/\eta}
+\end{align*}
+
+Coefficient network $\NN_{h,\delta}(\Enc(v_0))$ has depth $\sim\delta^{-2/\eta}\log(1/\delta)$ and width $\delta^{-d/\eta}$.
+Each $\Phi_{j,h,\gamma}$ has depth $\log(1/\gamma)$ and width $\gamma^{-d}$.
+The dominating depth of $\mathcal{G}_{h, \varepsilon}$ comes from $\NN_{h,\delta}$ and the dominating width comes from parallel concatenating all $N$ basis network $\Phi_{j,h,\gamma}$, and we have
+\begin{equation*}
+ \operatorname{depth}(\calG_{h, \varepsilon})
+ \lesssim
+ \varepsilon^{-2/\eta}\log(1/\varepsilon),
+ \quad
+ \operatorname{width}(\calG_{h, \varepsilon})
+ \lesssim
+ \varepsilon^{-d/\et
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 1444
+\begin{lemma}
+\label{lemma_support_preserving_approximation}
+Let $ D=\prod_{i=1}^d[a_i,b_i]\subset\mathbb R^d$
+be a closed box with nonempty interior, and let $n\geq1$ be an integer.
+Suppose that $f\in W^{n,\infty}(\mathbb R^d)$ and
+$\operatorname{supp}(f)\subseteq D$.  
+Then for any $0<\varepsilon<1$, there exists a scaler $C_f>0$, depending on $D$, $d$, $n$ and an upper bound for $\|f\|_{W^{n,\infty}(\mathbb R^d)}$, 
+ReLU networks $\widetilde f_\varepsilon:\mathbb R^d\to\mathbb R$ such that
+\begin{align*}
+ \norm{f-\widetilde f_\varepsilon}_{L^\infty(\mathbb R^d)}
+ \leq \varepsilon, \text{ and }
+ \operatorname{supp}(\widetilde f_\varepsilon)\subseteq D.
+\end{align*}
+Moreover, the network can be chosen with same size as usual,
+\begin{align*}
+ \operatorname{depth}(\widetilde f_\varepsilon)
+ &\lesssim C_f\bigl(1+\log(1/\varepsilon)\bigr),\\
+ \operatorname{width}(\widetilde f_\varepsilon)
+ &\lesssim \varepsilon^{-d/n},\\
+ \operatorname{size}(\widetilde f_\varepsilon)
+ &\lesssim
+ C_f\varepsilon^{-d/n}\bigl(1+\log(1/\varepsilon)\bigr).
+\end{align*}
+Here size is the number of nonzero affine weights.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 1486
+\begin{lemma}
+\label{lemma_basis_network_local}
+Suppose Assumption~\ref{assumption_fem_mesh_nonlocal} (FEM setting) holds.  
+For any $0<\gamma<1$ and basis function $\phi_j$, there is a
+ReLU network $ \Phi_{j,h,\gamma}:\mathbb{R}^d\to\mathbb{R}$
+satisfying
+\begin{align*}
+ \norm{\phi_j-\Phi_{j,h,\gamma}}_{L^\infty(\Om)}
+ &\leq\gamma,\\
+ \operatorname{supp}(\Phi_{j,h,\gamma})
+ &\subseteq D_{j,h}.
+\end{align*}
+Moreover, one can estimate the network size,
+\begin{align*}
+ \operatorname{depth}(\Phi_{j,h,\gamma})
+ &\lesssim
+ C_{\rm bas}\bigl(1+\log(1/\gamma)\bigr),\\
+ \operatorname{width}(\Phi_{j,h,\gamma})
+ &\lesssim \gamma^{-d},\\
+ \operatorname{size}(\Phi_{j,h,\gamma})
+ &\lesssim
+ C_{\rm bas}\gamma^{-d}
+ \bigl(1+\log(1/\gamma)\bigr),
+\end{align*}
+where $C_{\rm bas}$ is independent of $h$, $j$, and
+$\gamma$.  The numerical values of some affine weights may
+depend on $h$.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 1561
+\begin{lemma}
+\label{lem_basis_error_accumulation_local}
+Suppose Assumption~\ref{assumption_fem_mesh_nonlocal} (FEM setting) holds and let the basis
+networks be as in Lemma~\ref{lemma_basis_network_local}.  Then, for every
+$a=(a_1,\ldots,a_N)^T\in\mathbb R^N$,
+\begin{align*}
+     \norm{
+ \sum_{j=1}^N
+ a_j\bigl(\phi_j-\Phi_{j,h,\gamma}\bigr)
+ }_{L^2(\Om)}
+ \leq
+ C_{\rm acc}\gamma\norm{a}_M,
+\end{align*}
+where $C_{\rm acc}$ is independent of $h$, $a$, and
+$\gamma$.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 1605
+\begin{theorem}
+\label{thm_main_local}
+Suppose Assumptions~\ref{assumption_cfl} (CFL), \ref{assumption_quadrature} (exact quadrature),
+\ref{assumption_reference_bounded} (numerical bounded), and
+\ref{assumption_fem_mesh_nonlocal} (FEM setting) hold.
+Besides, assume the numerical error satisfies, 
+$\sup_{v_0\in\mathcal A}
+\|v(T;v_0)-v_h^{N_t}(v_0)\|_{L^2(\Omega)}
+\le C_{\rm num}(h^m+\Delta t).$
+Let $0<\varepsilon<1/2$ be arbitrary and $0<\delta<M_0^2$, $0<\gamma<1$ to be determined later.
+There exist scalars $N, N_t, h, \Delta t$
+\begin{enumerate}[label=(\roman*),leftmargin=2.5em]
+\item a ReLU coefficient network $ \NN_{h,\delta}:\mathbb R^N\to\mathbb R^N,$
+obtained by iterating a block $u \rightarrow L_hu + C_hR_{\delta}(Bu)$ $N_t \sim h^{-2}$ times, where $R_{\delta}$ is a square clipping network,
+\item localized ReLU basis networks $\Phi_{j,h,\gamma}:\mathbb R^d\to\mathbb R,
+ j=1,\ldots,N,$
+\end{enumerate}
+such that the operator
+$ \calG_{h,\varepsilon}(v_0)(x)
+ :=
+ \sum_{j=1}^N
+ \bigl[\NN_{h,\delta}(\Enc(v_0))\bigr]_j
+ \Phi_{j,h,\gamma}(x)$
+satisfies the error estimate, 
+\begin{equation}\label{eq:main-error-with-basis-local}
+ \sup_{v_0\in\calA}
+ \norm{
+ v(T;v_0)-\calG_{h,\varepsilon}(v_0)
+ }_{L^2(\Om)}
+ \leq
+ C\bigl(h^m+\dt+\delta+\gamma\bigr).
+\end{equation}
+The constant $C$ is independent of $h$, $\dt$, $\delta$,
+$\gamma$, and $v_0\in\calA$.
+
+By the CFL $\dt\sim h^2$, and set $ \eta:=\min\{m,2\}.$
+One may choose
+\begin{align*}
+h\sim\varepsilon^{1/\eta},
+ \quad
+ N \sim \varepsilon^{-d/\eta},
+ \quad
+ \dt\sim h^2,
+ \quad
+ \delta\sim\varepsilon,
+ \quad
+ \gamma\sim\varepsilon,
+\end{align*}
+then
+$ \sup_{v_0\in\calA}
+ \norm{v(T;v_0)-\calG_{h, \varepsilon}(v_0)}_{L^2(\Om)}
+ \leq C\varepsilon.$
+ Coefficient network 
+$\NN_{h,\delta}(\Enc(v_0))$ has depth:
+$\varepsilon^{-2/\eta}\log(1/\varepsilon),$ width $\varepsilon^{-d/\eta}$.
+Each localized basis networks $\Phi_{j,h,\gamma}$ has depth estimate
+$ \log(1/\varepsilon),
+$ and width
+$\varepsilon^{-d}.$
+The dominating depth of $\mathcal{G}_{h, \varepsilon}$ comes from $\NN_{h,\delta}$ and the dominating width comes from all $\Phi_{j,h,\gamma}$. 
+Specifically, we have,
+ \begin{equation*}
+ \operatorname{depth}(\calG_\varepsilon)
+ \lesssim
+ \varepsilon^{-2/\eta}\log(1/\varepsilon),
+ \quad
+ \operatorname{width}(\calG_\vare
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.11120/main18.tex LINE 2122
+\begin{lemma*}[Basic stability bounds]
+Assume the Assumption \ref{assumption_quadrature} hols.
+Then we have $ \norm{B}_{M\to W}=1$, $\norm{C_h}_{W\to M}\le \dt$, $ \sqrt{\Tr(W)}=|\Om|^{1/2}.$
+Finally, if the explicit diffusion CFL condition $\dt\lambda_{\max}(M^{-1}S)\le2$ holds, then $ \norm{L_h}_{M\to M}\le1+\dt.$
+\end{lemma*}

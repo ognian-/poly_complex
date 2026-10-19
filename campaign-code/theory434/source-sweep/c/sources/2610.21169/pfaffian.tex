@@ -1,0 +1,81 @@
+\section{A sharper degree: the Pfaffian route}\label{app:pfaff}
+%======================================================================
+
+One can replace the adjugate entry $R$ of Proposition~\ref{prop:R} by a polynomial $c$ built from Pfaffians, of
+degree $\tfrac{(n-1)(n-2)}2-1$. This lowers the degree of the exceptional hypersurface from $E_n=n(n-1)$ to
+$D_n=\tfrac{n^2+n-4}{2}$ and increases the margins (Remark~\ref{rem:numbers}), but it does not change what is
+proved: both routes give Theorem~\ref{thm:universal} for all odd $n\ge9$ and neither closes at $n=5,7$. This
+variant is not formalized.
+
+\begin{lemma}[Pfaffian vector]\label{lem:pf}
+Let $M$ be an alternating $n\times n$ matrix over a field of characteristic $2$, $n$ odd, and
+$\pi(M)_i=\Pf(M_{\hat i\hat i})$, the Pfaffian of the principal submatrix without row and column $i$. Then
+$M\pi(M)=0$, and $\pi(M)\ne0$ iff $\rank M=n-1$. Each coordinate of $\pi$ is homogeneous of degree $(n-1)/2$
+in the entries of $M$.
+\end{lemma}
+\begin{proof}
+Fix $r$. Border $M$ by a row and a column with index $0$ equal to row $r$ of $M$:
+$\tilde M_{0,j+1}=\tilde M_{j+1,0}=M_{r,j}$, $\tilde M_{i+1,j+1}=M_{ij}$. Then $\tilde M$ is alternating of
+even order $n+1$, and rows $0$ and $r+1$ coincide (both are $(0,M_{r,\cdot})$, since $M_{rr}=0$), so
+$\Pf(\tilde M)^2=\det\tilde M=0$. Expanding $\Pf(\tilde M)$ along row $0$ gives
+$\sum_jM_{rj}\Pf(M_{\hat j\hat j})=(M\pi(M))_r$ (no signs in characteristic $2$).
+Alternating matrices have even rank, so $\rank M\le n-1$. If $\rank M=n-1$, let $r\ne0$ span the radical and
+choose $i$ with $r_i\ne0$; the coordinate hyperplane $\{x_i=0\}$ is a complement of the radical, so the form is
+nondegenerate on it, $\det M_{\hat i\hat i}\ne0$ and $\Pf(M_{\hat i\hat i})\ne0$. If $\rank M\le n-3$, every
+principal $(n-1)$-submatrix is singular, so $\pi(M)=0$.
+\end{proof}
+
+Put $P(Z):=\pi(\bG_{\omega(Z)})\in F[Z]^n$; each coordinate is zero or homogeneous of degree
+$\tfrac{n-1}{2}(n-2)$.
+
+\begin{lemma}[the polynomial $c$]\label{lem:cpf}
+Let $Q$ be a quadratic APN permutation, $n\ge5$ odd. There is a nonzero homogeneous $c\in F[Z]$ of degree
+$\frac{(n-1)(n-2)}2-1$ with $P(Z)=c(Z)\,Z$. For $\zeta\in F^n\setminus0$:
+$c(\zeta)\ne0$ iff $\omega(\zeta)\ne0$ and $\rank\bG_{\omega(\zeta)}=n-1$; in that case
+$\ker\bG_{\omega(\zeta)}=F\zeta$.
+\end{lemma}
+\begin{proof}
+Work over the algebraic closure $\bar F$; Theorem~\ref{thm:lin}(c), \eqref{eq:GGbar} and Lemmas~\ref{lem:s}, \ref{lem:pf} are polynomial
+identities or linear algebra valid over any extension field. Let $O=\{\zeta\in\bar F^n:P(\zeta)\ne0\}$. For
+$\zeta\in O$ we have $\bG_{\omega(\zeta)}\ne0$, so $\omega(\zeta)\ne0$ (and $\zeta\ne0$, since $P(0)=0$). By
+Lemma~\ref{lem:s}, $G(\zeta)\omega(\zeta)=0$, i.e.\ $\bG_{\omega(\zeta)}\zeta=0$ by \eqref{eq:GGbar}. By
+Lemma~\ref{lem:pf}, $\rank\bG_{\omega(\zeta)}=n-1$, and both $\zeta$ and $P(\zeta)\ne0$ lie in its
+one-dimensional kernel. Hence $P_i(\zeta)\zeta_j=P_j(\zeta)\zeta_i$ on $O$.
+
+\emph{$O$ is not empty.} Take $x\in F^\times$ and $\zeta=m(x)$. By \eqref{eq:GGbar} and (MB),
+$\ker G(m(x))=\{\ell:\Gamma(m(x),m(z))\cdot\ell=0\ \forall z\in F\}=\{\ell:L_\ell\text{ vanishes on }
+H_x:=B_Q(x,F)\}$. APN gives $\ker B_Q(x,\cdot)=\{0,x\}$, so $H_x$ is an $\F_2$-hyperplane
+$\{z:\Tr(a_xz)=0\}$ with $a_x\ne0$. The $\F_2$-linear maps vanishing on $H_x$ are $y\mapsto b\,\Tr(a_xy)$,
+$b\in F$, i.e.\ $L_\ell$ with $\ell\in F\,m(a_x)$. So $\rank G(m(x))=n-1$ and, by Lemma~\ref{lem:s},
+$\omega(m(x))=t\,m(a_x)$ with $t\ne0$. For $a\ne0$, $\bG_{m(a)}$ is the Gram matrix of the $F$-bilinear form
+$(\xi,\chi)\mapsto\Gamma(\xi,\chi)\cdot m(a)$, which on Moore vectors equals
+$L_{m(a)}(B_Q(x',z))=\Tr(aB_Q(x',z))=b_a(x',z)$. In the $F$-basis $m(x_1),\dots,m(x_n)$ of (MB) its Gram
+matrix is the $\F_2$-Gram matrix of $b_a$, whose rank is $n-1$ by (AB); rank does not change under congruence
+or field extension. So $\rank\bG_{\omega(m(x))}=n-1$, and $P(m(x))\ne0$ by Lemma~\ref{lem:pf}.
+
+$O$ is a nonempty Zariski-open subset of the irreducible $\bar F^n$, hence dense, so
+$P_iZ_j-P_jZ_i\equiv0$. Then $Z_0\mid P_0Z_1$ gives $Z_0\mid P_0$; with $c:=P_0/Z_0$, $P_iZ_0=P_0Z_i=cZ_0Z_i$
+gives $P_i=cZ_i$. Since $P\ne0$, $c\ne0$, and $c$ is homogeneous of degree $\deg P-1$. For
+$\zeta\in F^n\setminus0$: $c(\zeta)\ne0$ iff $P(\zeta)\ne0$, which by Lemma~\ref{lem:pf} holds iff
+$\rank\bG_{\omega(\zeta)}=n-1$ (this forces $\omega(\zeta)\ne0$). The kernel statement was shown above.
+\end{proof}
+
+
+\begin{lemma}[injectivity, Pfaffian form]\label{lem:injpf}
+The map $[\zeta]\mapsto[\omega(\zeta)]$ is injective on $\{[\zeta]\in\mathbb P^{n-1}(F):c(\zeta)\ne0\}$.
+\end{lemma}
+\begin{proof}
+As Lemma~\ref{lem:inj}, with $\ker\bG_{\omega(\zeta)}=F\zeta$ from Lemma~\ref{lem:cpf}.
+\end{proof}
+
+\begin{proposition}[counting with $D_n$]\label{prop:countD}
+For every quadratic APN permutation $Q$ of $F$, $n$ odd, $n\ge5$,
+$|\mathrm{Fail}(Q)|\le\rho_n(\le n-2)-1+D_nq^{n-1}$, and for odd $n\ge9$,
+$|\GL_n(\F_2)|-|\mathrm{Fail}(Q)|\ge(\Lambda_n-D_n2^{-n})q^n+1$.
+\end{proposition}
+\begin{proof}
+The proof of Theorem~\ref{thm:count} with $R$ replaced by $c$ (Lemma~\ref{lem:cpf}, Lemma~\ref{lem:injpf}) and
+$\deg\Phi c\le(2n-2)+\tfrac{(n-1)(n-2)}2-1=D_n$. Positivity follows from Theorem~\ref{thm:universal}, since
+$D_n\le E_n$.
+\end{proof}
+

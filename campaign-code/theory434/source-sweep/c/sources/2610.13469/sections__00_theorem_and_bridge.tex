@@ -1,0 +1,311 @@
+\section{Introduction}\label{main:setup}
+\input{frontmatter/context}
+
+Throughout, rings are commutative with identity and projective modules are finitely generated. A regular local ring is Noetherian. A \emph{regular parameter} in a regular local ring $(R,\fm)$ is an element of $\fm\setminus\fm^2$; it can be included in a regular system of parameters.
+
+\begin{theorem}[The four-dimensional local Quillen theorem]\label{main:quillen}
+Let $(R,\fm)$ be a regular local ring of mixed characteristic, with $\dim R=4$, and let $r$ be a regular parameter. Put $A=R[1/r]$. Every projective $A$-module is free. Moreover, $\Sp_4(A)$ is transitive on unimodular columns of length four. A rank-two projective $A$-module with any chosen determinant orientation admits a basis inducing that orientation.
+\end{theorem}
+
+Here mixed characteristic means $\operatorname{char}R=0$ and $\operatorname{char}(R/\fm)=p>0$.
+The parameter open $\Spec A$ has dimension at most three, and all its
+residue fields are infinite, even when $R/\fm$ is finite.
+The elementary argument is recorded in Step~1 of the proof of
+Theorem~\ref{global:naive_mw4}.
+These facts supply the dimension and residue-field hypotheses of
+Theorem~\ref{bridge:criterion}.
+
+\subsection{Two vanishing theorems}
+
+The proof rests on two vanishing theorems:
+\begin{equation}\label{main:arithmetic_endpoints}
+ H^3_{\Zar}(\Spec A,\mathcal K^{\mathrm{MW}}_4)=0,
+ \qquad W_{\mathrm{alt}}(A)=0.
+\end{equation}
+Here $\mathcal K^{\mathrm{MW}}_4$ is the sheaf associated with the \emph{naive unit-symbol presentation}, and $W_{\mathrm{alt}}$ is the stable Witt group of perfect alternating forms. The first vanishing is Theorem~\ref{global:naive_mw4}; the second is Theorem~\ref{gw:global_walt}. Part~II establishes the integral degree-two $K$-theory results used in their proofs, and Part~III develops the local motivic and supported hermitian calculations.
+
+Theorem~\ref{bridge:criterion} converts the first vanishing into a symplectic completion theorem. It compares the obstruction at the characteristic-zero generic point and then extends the resulting cohomological vanishing over the affine scheme.
+
+\input{frontmatter/roadmap}
+
+\subsection{Unit symbols and symplectic conventions}
+
+\begin{definition}\label{notation:mw_definition}
+For a ring $B$, $K_*^{\mathrm{MW}}(B)$ denotes the graded unit-symbol presentation with generators $[a]$ of degree one for $a\in B^\times$ and $\eta$ of degree $-1$, and relations
+\[
+ [ab]=[a]+[b]+\eta[a][b],\qquad [a][1-a]=0,
+ \qquad \eta[a]=[a]\eta,\qquad \eta(\eta[-1]+2)=0,
+\]
+where the Steinberg relation is imposed when both $a$ and $1-a$ are units. The associated small-Zariski sheaf in degree $n$ is denoted $\mathcal K_n^{\mathrm{MW}}$. For local rings with infinite residue field, Schlichting's equivalent presentation in degrees at least two is identified with this one by the map fixing the degree-one symbols \cite[Theorem~4.18]{SchlichtingEuler}.
+\end{definition}
+
+An alternating pairing on a finite projective $B$-module $P$ satisfies
+$\langle v,v\rangle=0$ for every $v\in P$. It is perfect if the
+induced map $P\to P^*$ is an isomorphism. In characteristic two,
+skew-symmetry alone does not imply the alternating condition.
+Over a ring $B$, we write $\Hyp$ for the free hyperbolic alternating plane.
+The form on $\Hyp^2$ is the block sum of two matrices
+$\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+We order the standard coordinate vectors by hyperbolic pairs:
+$(e_1,e_2)$ is the first pair and $(e_3,e_4)$ the second.
+Grouping the first vectors before the second ones gives the usual
+matrix $\left(\begin{smallmatrix}0&I_2\\-I_2&0\end{smallmatrix}\right)$;
+see \cite[Chapter~XV, \S8]{LangAlgebra2002}.
+A unimodular column $u$ in this space has a partner $v$ with $\langle u,v\rangle=1$. It determines the oriented rank-two alternating projective
+\[
+ P_u=u^\perp/Bu,\qquad P_u\perp \Hyp\simeq \Hyp^2.
+\]
+A symplectic basis of the complement, together with $u$ and its partner, completes $u$ to a symplectic matrix. Thus symplectic completion of $u$ is equivalent to freeness of the underlying module $P_u$.
+
+\input{frontmatter/notation}
+
+\section{A symplectic completion criterion}\label{bridge:section}
+
+We first separate the passage from cohomology to vector bundles from the
+arithmetic vanishing results. The criterion below applies to a rank-two
+bundle together with a symplectic trivialization after adjoining one
+hyperbolic plane. Its proof compares the image of the completion obstruction
+at the generic point and then uses the dimension of the base to remove the
+remaining sheaf-theoretic errors.
+
+\begin{theorem}[Symplectic completion from the generic image]\label{bridge:criterion}
+Let $B$ be an integral Noetherian ring with $X=\Spec B$ of dimension at most three. Suppose its fraction field has characteristic zero, every residue field of $B$ is infinite, and
+\[
+ H^3_{\Zar}(X,\mathcal K_4^{\mathrm{MW}})=0.
+\]
+Then every unimodular column of length four over $B$ is the first column of a symplectic matrix. More generally, every oriented rank-two projective $P$ with a specified isometry $P\perp \Hyp\simeq \Hyp^2$ is free with its orientation.
+\end{theorem}
+
+We use integral coefficients. The isometry in the theorem fixes a point
+in the homotopy fibre of stabilization. We shall follow this point through
+the comparison maps, so that triviality in the final classifying space
+implies freeness of the given bundle.
+
+\subsection{Top cohomology of a generically zero sheaf}
+
+The comparison at the generic point will leave two sheaves with zero
+generic stalk. The next lemma is the reason that these sheaves do not
+contribute to the cohomological degree used in the proof.
+
+\begin{lemma}[Top cohomology and codimension of support]\label{bridge:support}
+Let $X$ be an integral Noetherian scheme of dimension at most $d$, with generic point $\xi$, and let $\mathcal E$ be an arbitrary abelian sheaf on its small Zariski site. If $\mathcal E_\xi=0$, then $H^d(X,\mathcal E)=0$ for $d>0$. More generally, if all stalks of codimension less than $c$ vanish, then $H^i(X,\mathcal E)=0$ for $i>d-c$.
+\end{lemma}
+\begin{proof}
+Consider a local section $s\in\mathcal E(U)$ on a nonempty open $U$. Its nonzero-germ locus $S$ is closed in $U$. If its generic germ is zero, it vanishes on a nonempty open $V\subset U$. The closure $Z$ of $S$ in $X$ lies in $X\setminus V$, so is proper and has dimension at most $d-1$.
+
+Writing $j:U\hookrightarrow X$, the section defines a morphism $j_!\Z_U\to\mathcal E$. The image of this morphism has zero stalk outside $S$, hence outside $Z$. It is therefore the closed pushforward of a sheaf on $Z$. Finite sums of these image sheaves have support on a finite union of proper closed subsets, still of dimension at most $d-1$. Such finite sums form a filtered system with union $\mathcal E$, since every germ is represented by one of the sections used.
+
+Closed pushforward is exact and preserves cohomology. Grothendieck
+vanishing for arbitrary abelian sheaves on a Noetherian topological
+space bounds that cohomology by the dimension of its support.
+Finally, cohomology commutes with filtered colimits on this site:
+its opens and finite intersections are quasi-compact, and every cover
+has a finite refinement. The vanishing, colimit, and closed-pushforward
+facts are given in \cite[Chapter~III, Theorem~2.7, Proposition~2.9,
+and Lemma~2.10]{Hartshorne1977}; see also
+\cite[Tags~02UU, 0739]{Stacks} for the site-theoretic statements.
+They prove the first assertion.
+
+For the stronger assertion, the generic points of the closure of a section's nonzero-germ locus lie in its original open and in that locus. They have codimension at least $c$. Concatenating chains of specializations bounds the dimension of their closures by $d-c$. The same finite-section argument proves the stated cohomological bound.
+\end{proof}
+
+The proof allows the closed support to vary with the section. This is
+useful for the image sheaves below, which need not be constructible.
+We shall also use right exactness in top degree: on a space of cohomological
+dimension at most three, an epimorphism of abelian sheaves induces an
+epimorphism on $H^3$. This follows from the cohomology sequence of its
+kernel, whose fourth cohomology vanishes.
+
+\subsection{Plus constructions and the bundle-classifying space}
+
+We need stabilization and forgetful maps that are compatible before
+passing to homotopy groups. We therefore fix functorial plus constructions.
+If $G$ is one of the matrix groups in use, let $\widetilde E_G(C)$ be the
+largest perfect subgroup of
+\[
+ \ker\bigl(G(C)\longrightarrow\pi_0G(C[\Delta^\bullet])\bigr).
+\]
+Use the functorial plus construction relative to this subgroup. For $\GL_n$ this is Schlichting's $\widetilde E_n$ model \cite[Section~6, especially Lemmas~6.4--6.5]{SchlichtingEuler}. Compatible symplectic models and the inclusion $\SL_2=\Sp_2\to\GL_2$ give compatible maps. The image of a perfect polynomial-path subgroup lies in the corresponding subgroup of the target; thus these maps are functorial. Write, in the small Zariski homotopy category,
+\[
+ \mathcal B_2=\Bclass\Sp_2^+,
+ \quad \mathcal B_4=\Bclass\Sp_4^+,
+ \quad \mathcal F=\hofib(\mathcal B_2\to\mathcal B_4),
+ \quad \mathcal N=\pi_3\mathcal F.
+\]
+At an ordinary local stalk $T$ with infinite residue field, symplectic elimination gives $\Sp_{2n}(T)=\ESp_{2n}(T)$. These groups are perfect. For $\Sp_2$, choose a unit $a$ with $a^2-1$ a unit and express root elements as commutators with $\diag(a,a^{-1})$. For $\Sp_4$, choose a torus element whose root characters are all different from one in the residue field; an infinite field supplies such an element. The same commutator calculation applies to every root. The commutator expressions involve finitely many entries and unit denominators, so they descend to a neighborhood and identify the stalks of the chosen plus models.
+
+Consequently the stalks are the usual simply connected plus spaces. Schlichting's integral stability theorem gives
+\[
+ H_i(\Sp_4(T),\Sp_2(T);\Z)=0\quad(i<4).
+\]
+Relative Hurewicz identifies their first relative homotopy group with relative $H_4$; equivalently $\mathcal F$ is locally two-connected. Moreover
+\begin{equation}\label{bridge:local_coefficients}
+ \pi_2\mathcal B_2=\mathcal K_2^{\mathrm{MW}},
+ \qquad
+ \mathcal N_T=H_4(\Sp_4(T),\Sp_2(T);\Z).
+\end{equation}
+The first identification is the natural degree-two homology comparison
+of \cite[Theorems~4.18 and~5.27]{SchlichtingEuler}; the relative homology
+vanishing is \cite[Theorem~7.1]{SchlichtingSpStability}. Thus stabilization
+has no obstruction below degree three. It is the image of this first
+obstruction in the bundle-classifying space that we shall compute.
+
+The block product induces the multiplication epimorphism
+\begin{equation}\label{bridge:mu}
+ \mult:\operatorname{Sym}^2_{\Z}\mathcal K_2^{\mathrm{MW}}
+       \longrightarrow\mathcal K_4^{\mathrm{MW}}.
+\end{equation}
+Indeed the composite
+\[
+ H_2(\Sp_2)\otimes H_2(\Sp_2)\longrightarrow H_4(\Sp_4)
+ \longrightarrow H_4(\Sp_4,\Sp_2)
+ \longrightarrow H_4(\SL_4,\SL_3)
+       =K_4^{\mathrm{MW}}
+\]
+is exactly multiplication, and is onto on the ordinary local stalks
+\cite[Theorem~7.2 and its proof]{SchlichtingSpStability}.
+Interchanging the two blocks is an inner symplectic automorphism; the cross-product sign is $(-1)^{2\cdot2}=1$. The map therefore factors through the indicated symmetric square and remains onto.
+
+Set
+\begin{equation}\label{bridge:Y}
+ \mathcal Y=R_{\Zar}\Sing \Bclass\GL_2,
+ \qquad
+ c:\mathcal B_2\longrightarrow \Bclass\GL_2^+
+                    \longrightarrow\mathcal Y.
+\end{equation}
+The second arrow is the comparison in Schlichting's Section~6. For any affine Noetherian $X$, the composite
+\begin{equation}\label{bridge:bundle_detection}
+ [X,\Bclass\GL_2]_{\Zar}\longrightarrow[X,\Bclass\GL_2^+]_{\Zar}
+       \longrightarrow[X,\Sing \Bclass\GL_2]_{\Zar}
+\end{equation}
+is bijective \cite[Corollary~6.16]{SchlichtingEuler}. Thus the last target detects the underlying bundle. Schlichting constructs the comparison using categories of extended polynomial bundles and Quillen patching.
+
+\subsection{The comparison at the generic point}
+
+Let $F=\Frac(B)$. Over the generic field we use the spaces
+\[
+ Y_2=\Bclass\SL_2(F[\Delta^\bullet]),\qquad
+ Y_4=\Bclass\Sp_4(F[\Delta^\bullet]).
+\]
+They are simply connected, since their groups of vertices are generated by elementary matrices, which admit polynomial paths to the identity. Naturality gives a map of pairs from the two plus spaces into $(Y_4,Y_2)$. Write $\rho_2$ for the map $\Bclass\Sp_2(F)^+\to Y_2$ induced by this map of pairs. The restriction of \eqref{bridge:Y} at $F$ is $\rho_2$ followed by $Y_2\to \Bclass\GL_2(F[\Delta^\bullet])$.
+
+Hutchinson--Wendt give the fibre sequence and its first coefficient
+\cite[Propositions~3.1, 3.2 and~3.5]{BridgeHW}:
+\begin{equation}\label{bridge:field_fibre}
+ \Sing(\A^4\setminus0)(F)\longrightarrow Y_2\longrightarrow Y_4,
+ \qquad
+ \pi_3\Sing(\A^4\setminus0)(F)=K_4^{\mathrm{MW}}(F),
+\end{equation}
+where the left-hand space is two-connected. Relative Hurewicz and the relative homotopy sequence therefore give
+\begin{equation}\label{bridge:field_kernel}
+ \pi_4(Y_4,Y_2)=H_4(Y_4,Y_2;\Z)=K_4^{\mathrm{MW}}(F),
+ \qquad
+ \ker(\pi_3Y_2\to\pi_3Y_4)=\im\partial.
+\end{equation}
+Here $\partial:K_4^{\mathrm{MW}}(F)\to\pi_3Y_2$ is the relative boundary
+of \eqref{bridge:field_fibre}. To compare this boundary with the local
+multiplication map, we use the top cell of a product of two spheres.
+The calculation will determine the coefficient of the comparison as well
+as its image.
+
+For $a,b\in\pi_2\Bclass\Sp_2(F)^+$, the block-sum map supplies the diagram of pairs
+\[
+ \begin{array}{ccc}
+ (S^2\times S^2,S^2\vee S^2)&\longrightarrow&(\Bclass\Sp_4(F)^+,\Bclass\Sp_2(F)^+)\\
+ &&\downarrow\\[-2pt]
+ &&(Y_4,Y_2).
+ \end{array}
+\]
+The two axes are the two block inclusions; inner conjugacy identifies both with the chosen stabilization. The relative top cell has boundary $[a,b]$. Its relative Hurewicz class is the image of the absolute block cross product, with coefficient one. The comparison of \cite[Proposition~3.8(2)]{BridgeHW} identifies that cross product with $ab$. Thus
+\begin{equation}\label{bridge:coefficient_one}
+ \pi_3(\rho_2)([a,b])=\partial\mult(a\odot b).
+\end{equation}
+For $a=b$, the attaching map is the Whitehead square $[a,a]=2\gamma(a)$ for the universal quadratic map, with the same relative-cell normalization as in \eqref{bridge:coefficient_one}. Reversing the orientation of the top cell changes the common sign.
+
+We describe the normalization on the generators. Hutchinson--Tao's general-position complex has generator
+\[
+ d(e_1,\ldots,e_n,\textstyle\sum_i a_i e_i),
+\]
+with alternating deletion signs. Its map $\epsilon_n$ is the iterated connecting map for the truncated complex, and its symbol map sends this generator to $[a_1]\cdots[a_n]$ \cite[Sections~3.1, 3.3 and Theorem~3.9]{BridgeHT}. Schlichting uses the identical complex and signs, the same incoming-edge map, and the same symbol formula \cite[Section~5.1, Proposition~5.7 and Proposition~5.21]{SchlichtingEuler}. The map is multiplicative for block frames. His Theorem~4.18 identifies the hatted presentation with the unit-symbol presentation by fixing $[a]$. This is why the local map \eqref{bridge:mu} and the field map in \cite[Section~3.3 and Proposition~3.8(2)]{BridgeHW} have the same normalization.
+
+Since $\mult_F$ is onto, \eqref{bridge:field_kernel} and \eqref{bridge:coefficient_one} imply
+\begin{equation}\label{bridge:generic_generation}
+ \im\bigl(\operatorname{Sym}^2\KMW_2(F)\to\pi_3Y_2\bigr)
+       =\ker(\pi_3Y_2\to\pi_3Y_4).
+\end{equation}
+\subsection{Vanishing of the obstruction image}
+
+The generic calculation can now be expressed in terms of sheaves on $X$.
+We distinguish the image of the relative obstruction, the part generated
+by Whitehead products, and the relations imposed by Milnor--Witt
+multiplication. Using the standard basepoint of $\mathcal Y$, define
+\begin{align*}
+ \mathcal I&=\im\bigl(\mathcal N\longrightarrow\pi_3\mathcal B_2
+                                  \longrightarrow\pi_3\mathcal Y\bigr),\\
+ \mathcal W&=\im\bigl(\operatorname{Sym}^2\mathcal K_2^{\mathrm{MW}}
+                 \xrightarrow{[-,-]}\pi_3\mathcal B_2\longrightarrow\pi_3\mathcal Y\bigr),\\
+ \mathcal R&=\im(\ker\mult\longrightarrow\mathcal W).
+\end{align*}
+The cross-effect brackets stabilize to zero in $\pi_3\mathcal B_4$: their stabilized wedge maps extend over the product. The relative sequence consequently gives
+\begin{equation}\label{bridge:images}
+ \mathcal W\subset\mathcal I,
+ \qquad \mathcal K_4^{\mathrm{MW}}\twoheadrightarrow\mathcal W/\mathcal R.
+\end{equation}
+For the second map, both $\mathcal W$ and $\mathcal K_4^{\mathrm{MW}}$ are
+quotients of the same symmetric square. Quotienting $\mathcal W$ by the
+image $\mathcal R$ of the multiplication kernel makes its quotient map
+factor through $\mathcal K_4^{\mathrm{MW}}$. Since the original map onto
+$\mathcal W$ is surjective, the induced map onto $\mathcal W/\mathcal R$
+is surjective as well.
+
+Equation~\eqref{bridge:coefficient_one} shows $\mathcal R_F=0$.
+Moreover the relative kernel maps, by the map of pairs, into
+$\ker(\pi_3Y_2\to\pi_3Y_4)$. By \eqref{bridge:generic_generation} that kernel is generated by the cross-effects. Composing with $Y_2\to \Bclass\GL_2(F[\Delta^\bullet])$ proves
+\begin{equation}\label{bridge:generic_defects}
+ \mathcal R_F=0,
+ \qquad (\mathcal I/\mathcal W)_F=0.
+\end{equation}
+Kernels and images commute with ordinary stalks. At the generic stalk, filtered localization commutes with the polynomial simplices and their homotopy groups, and Zariski fibrant replacement preserves the stalkwise homotopy type. Thus these are the generic stalks of the sheaves just defined.
+
+Apply Lemma~\ref{bridge:support} to the two sheaves in \eqref{bridge:generic_defects}. It gives $H^3(X,\mathcal R)=H^3(X,\mathcal I/\mathcal W)=0$. The epimorphism in \eqref{bridge:images}, the hypothesis $H^3(X,\mathcal K_4^{\mathrm{MW}})=0$, and right exactness in top degree give $H^3(X,\mathcal W/\mathcal R)=0$. The two short exact image sequences now give
+\begin{equation}\label{bridge:image_zero}
+ H^3(X,\mathcal W)=H^3(X,\mathcal I)=0,
+ \qquad H^3(X,\mathcal N)\longrightarrow H^3(X,\pi_3\mathcal Y)
+                   \text{ is zero}.
+\end{equation}
+The map from the relative homotopy sheaf factors through $\mathcal I$.
+Its map on third cohomology therefore factors through the zero group in
+\eqref{bridge:image_zero}. This is the vanishing that will be used for
+the framed bundle.
+
+\subsection{The class of the framed bundle}
+
+A specified isometry $P\perp \Hyp\simeq \Hyp^2$ makes the $\Sp_2$-torsor of oriented bases of $P$ into a framed object over the standard $\Sp_4$-torsor. After the compatible plus maps it therefore supplies an element of $\pi_0R\Gamma(X,\mathcal F)$, whose image in $\pi_0R\Gamma(X,\mathcal B_2)$ is the bundle class.
+
+A Noetherian Zariski space of dimension at most three has homotopy dimension at most three and is Postnikov complete \cite[Theorem~3.12]{ClausenMathew}. Since $\mathcal F$ is locally two-connected, its third truncation is $K(\mathcal N,3)$ and
+\[
+ \pi_0R\Gamma(X,\mathcal F)=H^3(X,\mathcal N).
+\]
+Consider the composite $f:\mathcal F\to\mathcal B_2\to\mathcal Y$.
+By truncation adjunction, the pointed mapping space from the two-connected
+source to $\tau_{\leq2}\mathcal Y$ is contractible. Consequently the
+composite of $\tau_{\leq3}\mathcal F\to\tau_{\leq3}\mathcal Y$ with the
+second truncation has a coherent pointed nullhomotopy. The map therefore
+factors through the fibre over the fixed standard basepoint:
+\[
+ K(\pi_3\mathcal Y,3)\longrightarrow\tau_{\leq3}\mathcal Y
+                            \longrightarrow\tau_{\leq2}\mathcal Y.
+\]
+The induced map between Eilenberg--Mac Lane objects is precisely
+$K(\pi_3f,3)$. Thus the map on section components factors as
+\[
+ H^3(X,\mathcal N)\longrightarrow H^3(X,\pi_3\mathcal Y)
+              \longrightarrow\pi_0R\Gamma(X,\tau_{\leq3}\mathcal Y),
+\]
+and its first arrow is zero by \eqref{bridge:image_zero}.
+
+The pullback over the fixed global basepoint of $\tau_{\leq2}\mathcal Y$ identifies the coefficient sheaf with $\pi_3\mathcal Y$. This fixes the coefficient system in the preceding factorization.
+
+The fibre of $\mathcal Y\to\tau_{\leq3}\mathcal Y$ is locally three-connected. Homotopy dimension at most three makes all its derived-section fibres connected, so this map induces a bijection on section components. The class of $P$ is therefore the standard component in $[X,\Sing \Bclass\GL_2]_{\Zar}$. Equation~\eqref{bridge:bundle_detection} implies $P\simeq B^2$.
+
+Finally a chosen orientation on a free rank-two module can be attained by rescaling one basis vector by a unit. For a column $u$, choose its partner $v$ and identify $P_u$ with the perpendicular complement of the plane $Bu+Bv$. Choose a basis of $P_u$ and rescale its second vector so that its alternating pairing is one. The resulting four vectors $(u,v,p_1,p_2)$ form a symplectic basis of $B^4$. Its first column is the original $u$. This proves Theorem~\ref{bridge:criterion}.

@@ -1,0 +1,1388 @@
+
+\documentclass[12pt]{amsart}
+%\usepackage[pagewise]{lineno}\linenumbers
+\usepackage{amsaddr}
+\usepackage{amsmath, amsthm, amscd, amsfonts, amssymb, graphicx, xcolor,comment, mathtools}
+\usepackage[numbers,square]{natbib}
+\usepackage[colorlinks,citecolor=black,urlcolor=black]{hyperref}
+\usepackage{setspace}
+\textheight 22.5truecm \textwidth 14.5truecm
+\setlength{\oddsidemargin}{0.35in}\setlength{\evensidemargin}{0.35in}
+\setlength{\topmargin}{-.5cm}
+\onehalfspacing
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\supp}{supp}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conclusion}[theorem]{Conclusion}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{criterion}[theorem]{Criterion}
+\newtheorem{summary}[theorem]{Summary}
+\newtheorem{axiom}[theorem]{Axiom}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\numberwithin{equation}{section}
+
+
+%------------------------------------------------------------------------------
+
+%Title of the paper
+\title[Strong Negative Type]{Strong Negative Type of Star-shaped Manifolds}
+
+%Author names and affiliations
+\author[Hang Liu, Ziyan Xu]{Hang Liu$^1$, Ziyan Xu$^2$}
+\address{$^1$ Department of Statistics and Finance, School of Management,
+University of Science and Technology of China, Hefei, China.\\
+$^2$ School of Mathematical Sciences,
+University of Science and Technology of China, Hefei, China.}
+\email{hliu01@ustc.edu.cn, ustc-xzy@mail.ustc.edu.cn}
+
+\begin{document}
+%\dedicatory{This paper is dedicated to Professor ABCD}
+
+
+%Abstract, keywords, math subject classification
+\begin{abstract}
+%It is known that spheres have negative types,and subsets with at most one pair of antipodal points have strong negative type.By using stereographic projection and a generalized construction of distance function,Lyon's theory can be pushed to star-shaped manifolds without losing its own geometric propery,especially surfaces in $R^3$.  
+
+Metric spaces of negative type (NT) and strong negative type (SNT) are fundamental in wide applications across computer science and statistics. It is well-known that spheres equipped with geodesic distance are of NT, and subsets of a sphere that contain at most one pair of antipodal points (e.g.\ an open hemisphere) are of SNT. In this paper, we extend these results to a class of star-shaped manifolds. By constructing a metric $d$ based on
+layer-wise radial projections,  
+%stereographic projection and a layered distance function, 
+we prove that every star-shaped manifold, equipped with $d$, is of NT. Moreover, we prove that a subset of a star-shaped manifold is of SNT under certain injectivity and directional asymmetry conditions. In particular, for a subset of a single layer, it is of SNT if it contains exactly one point from each preimage of an open hemisphere (a fully directional asymmetry); moreover, it is of SNT if and only if it contains at most one opposite-directional pair.
+
+
+%Moreover, we prove that a subset of a star-shaped manifold is of SNT under certain directional asymmetry conditions. In particular, a subset contained in a single layer is of SNT if it satisfies a half-space direction condition (fully directional asymmetry) or contains at most one opposite-directional pair.
+
+
+%Moreover, we establish conditions on the preimages of antipodal points that guarantee strong negative type of submanifolds.
+
+
+\noindent \textit{Keywords.} Strong negative type, Star-shaped manifold, Radial projection, Distance covariance, Metric space.
+
+\noindent \textit{MSC2020 subject classifications:} 53C23, 53C25.
+\end{abstract}
+\maketitle
+
+% \begin{comment}
+% \subsection{Instructions for author(s)}
+
+% Manuscripts should be typeset in English with double spacing by
+% using AMS-LaTex. The authors are encouraged to use the journal style
+% file that has been developed for LaTeX2e standard.
+
+% While you are preparing your paper, please take care of the
+% following:
+% \begin{enumerate}
+% \item Abstract: 150 words or less with no reference number therein.\\
+% \item MSC2020: Primary 1-2 items; and Secondary is optional. This is not required for articles in computer science.\\
+
+% \item Key words: At least 2 items and at most 5 items.\\
+% \item Authors: Full names, mailing addresses and emails of all authors.\\
+% \item Margins: A long formula should be broken into two or more lines. Empty spaces in the text should be removed.\\
+% \item Tags (Formula Numbers): Use $\backslash label\{A\}$ and $\backslash eqref\{A\}$. Remove unused tags. \\
+% \item Acknowledgement (optional): At the end of paper but preceding to References.\\
+% \item References: Use $\backslash cite\{MM\}$ to refer to the specific book/paper [2] (with $\backslash bibitem~\{MM\}$) in the text. Only cited references must be listed in the bibliography. References should be listed in the alphabetical order according to the surnames of the first author at the end of the paper using the APA style. Each reference must have the DOI.
+% References should be cited in the text as, e.g., [2] or [3, Theorem 4.2], etc.  \\
+% \item Abbreviations: Abbreviations of titles of periodicals/books should be given by using Math. Reviews, see Abbreviations of names of serials or MRLookup.
+
+% \end{enumerate}
+
+% \end{comment}
+
+%------------------------------------------------------------------------------
+
+\section{Introduction}
+
+A metric space $(\mathcal{X}, d)$ is said to be of {\it negative type} (NT) if, for any $\ell\ge 1$, $x_i\in \mathcal{X}$, and $\alpha_i\in \mathbb{R}$, $i = 1,2,\dots,\ell$ such that~$\sum_{i=1}^\ell \alpha_i = 0$,  
+ \[\sum_{1\le i,j\le \ell}\alpha_i\alpha_j d(x_i,x_j) \le 0.\]
+ % or equivalently, for any finite signed Borel measure $\mu$ on $\mathcal{X}$ with $\mu(\mathcal{X})=0$,
+ An alternative definition is that $(\mathcal{X}, d^{1/2})$ can be isometrically embedded into a Hilbert space \cite{schoenberg1937, schoenberg1938}.
+ Let $\mathcal{P}_1(\mathcal{X})$ denote the set of probability measures on $\mathcal{X}$ with finite first-order moment. We say that~$(\mathcal{X}, d)$ is of {\it strong negative type} (SNT) if (a)  $(\mathcal{X}, d)$ is of NT and (b) for any~$\mu_1, \mu_2 \in \mathcal{P}_1(\mathcal{X})$, the \emph{$d$-energy $E_d$} of $\mu_1-\mu_2$ satisfies
+ \begin{equation}\label{eq.SNT}
+E_d(\mu_1-\mu_2) \coloneqq \int_{\mathcal{X}\times \mathcal{X}} d(x,y) {\rm d}(\mu_1-\mu_2)^2(x,y)\leq 0,
+ \end{equation}
+with equality if and only if $\mu_1 = \mu_2$.
+
+
+Metric spaces of NT have wide applications in computer science and statistics, including graph embedding \cite{naor2010l1, campbell2025}, kernel-based machine learning \cite{feragen2015}, and outlier detection \cite{huntsman2025}. However, for some applications (e.g.\ independence test and homogeneity test), NT alone is insufficient and SNT is required \cite{Szekely2007, lyons2013, szekely2013,Discussion2025}. 
+
+
+It is well-known that spheres equipped with geodesic distance are of NT \cite{meckes2013}, and subsets of a sphere that contain at most one pair of antipodal points (e.g.\ an open hemisphere) are of SNT \cite{lyons2020}. In this paper, we extend these results to a class of star-shaped manifolds. We start from constructing a metric based on
+layer-wise radial projections. Then we prove that every star-shaped manifold, equipped with this metric, is of NT.
+% Using stereographic projection and a layered distance function, we prove that such manifolds inherit NT, and 
+%Moreover, we give a condition on the preimages of antipodal points that guarantees SNT on certain subsets. Specifically, we prove that SNT holds for subsets that contain at most one point from each radial ray and avoid more than a pair of antipodal directions.
+Moreover, we prove that a subset of a star-shaped manifold is of SNT under certain injectivity and directional asymmetry conditions. In particular, for a subset of a single layer, it is of SNT if it contains exactly one point from each preimage of an open hemisphere (a fully directional asymmetry); moreover, it is of SNT if and only if it contains at most one opposite-directional pair.
+
+
+We further consider manifolds with incomplete radial coverage,
+which naturally arise for non-convex geometries with substantial holes.
+%A vanishing spherical completion is introduced to recover the radial structure without changing the limiting metric on the original manifold.
+This provides an extension of the negative-type construction beyond the complete radial setting. The theoretical results are illustrated on explicit geometries, including the ellipsoid, rotational toroidal hypersurface and product torus.
+
+
+The rest of this paper is organised as follows. Section~\ref{sec.main} introduces the terminology that is related to star-shaped manifolds, and states the main results for the NT and SNT of star-shaped manifolds and their submanifolds. Three examples---ellipsoid, rotational toridal hypersurface, and product torus---conclude this section. Finally, all proofs are collected in Section~\ref{sec.proof}.
+% For a metric space $(X,d)$,it has NT if for all n$\ge$1 and all lists of n red points $x_i$ and n blue points $x_i^'$ in $\mathcal{X}$,the sum     $2\Sigma_{i,j}\;d(x_i,x_j^{'} )$  of the distances between the $2n^2$ ordered pairs that satisfied its negative property.MECKES.M.W has proved a bunch of special properties of strict negative type in finite meticx spaces.
+
+% A more important form of NT is the SNT. By extending the discrete formulation to a continuous one, the SNT further requires that the integral term be held equal.For the measurement of possibilities $\mu_1$ and $\mu_2$, a SNT has strict negative type:
+
+% \[\int d(x_1,x_2)d(\mu_1-\mu_2)^2(x_1,x_2)\leq0 \tag{1.1}\]
+
+% and $(X,d)$ has SNT requires $(1.1)$ holds equality only when $\mu_1=\mu_2$. If a model satisfies this quality,distance covariance can be easily used and judged with the distance correlation.
+
+% A (Borel) probability measure $\mu$ on $\mathcal{X}$ has finite first moment if for one point if $\int d(o,x)$d$\mu(x)<\infty$ for some (hence all) $o\in X$;write $P_1(X,d)$ for the set of such probability measures. Suppose that $\mu_1,\mu_2\in P_1(X,d)$.
+
+\section{Main results}\label{sec.main}
+
+In this section, we state the main results of this paper. To this end, we first introduce the necessary notation and terminology.
+
+\subsection{Notation and terminology}
+
+Let $\mathcal{X} \subset \mathbb{R}^{n+1}$ be a bounded $C^1$-smooth, $n$-dimensional manifold.
+Assume $p\notin\mathcal X$ and $\sigma_{\mathcal X}(\mathcal X)<\infty$, where $\sigma_{\mathcal X}=\mathcal H^n|_{\mathcal X}$ is induced volume and $\mathcal H^n$ denotes Hausdorff measure normalized to agree with
+Euclidean $n$-volume. In particular, $\mathcal H^2$ is surface area. All subsets and measures below are Borel. Whenever $d$ is a metric, we assume that $\mathcal{X}$ is separable and that its Borel sets agree with the inherited Borel sets; these properties hold for the concrete metrics used in the examples.
+
+
+
+\begin{definition}
+We say $\mathcal{X}$ is \textit{$k_p$-star-shaped} ($k \in \mathbb{N}$) with respect to $p$ 
+if $p\in\mathbb R^{n+1}\setminus\mathcal X$ is fixed and for each ray $r_p$ emanating from $p$, the intersection of $r_p$ with $\mathcal{X}$ is nonempty and consists of at most $k$ points. 
+% \begin{enumerate}
+%     \item[(i)]  $\mathcal{X}$ is of finite diameter in $d_{\rm E}$;
+%     \item[(ii)] for each ray $r_p$ emanating from $p$, the intersection of $r_p$ with $\mathcal{X}$ is nonempty and consists of at most $k$ points.
+% \end{enumerate}
+\end{definition}
+
+\begin{definition}
+We say $\mathcal{X}$ belongs to the class of \emph{p-finite-star-shaped} manifolds, denoted as $\mathfrak{M}_p$, if $ \mathcal{X}$ is \textit{$k_p$-star-shaped} for some finite integer $k \geq 1$.   
+\end{definition}
+
+
+% \begin{definition} Let $\mathcal{X}$ be a smooth,n-dimensional,finite manifold in Euclidean space,we said $\mathcal{X}$ is k-star-shaped manifold,if it satisfied the following conditions:
+
+% \begin{enumerate}
+
+% \item In ordinary metric of Euclidean space,the distance $d$ of $\mathcal{X}$ is finite.
+
+% \item There exists at least one point $M$,for each possible ray which comes from $M$ in $R^{n+1}$,there exists at least one but not more than k points of $\mathcal{X}$ on this ray.
+
+% \item $\mathcal{X}$ satisfies smooth property,which indicates for every local coordinate system $x(u^1,u^2,...,u^n)$,the map $X\rightarrow R^{n+1}$ is $\infty-smooth$.
+
+% All k-star-shaped manifolds can be collectively called finite-star-shaped manifolds. 
+
+% \end{enumerate}
+% \end{definition}
+
+
+For $x \in \mathcal{X}$, let $r_p^x$ denote the ray starting from $p$ and passing through $x$. Define $i_p(x)$ as the \emph{layer index} of $x$, that is, the index of the intersection at $x$ between $r_p^x$ and $\mathcal{X}$, counting from $p$ outward. When $\mathcal{X}$ is $k_p$-star-shaped with respect to $p$, we have $i_p(x) \in \{1,\dots,k\}$. For each $i = 1,\dots,k$, the $i$-th layer is denoted by $L_p(i) \coloneqq \{x \in \mathcal{X} : i_p(x) = i\}$. Finally, define $\phi_p(x,y) \coloneqq 1_{\{i_p(x) = i_p(y)\}}$ as the indicator of whether $x$ and $y$ lie in the same layer.
+
+
+% \begin{definition}
+%     For every $x\in X$,we also define $i_p(x)$,which reveals the layer which $\mathcal{X}$ stays.Make the ray $r_p^x$ which comes from $M$ and goes through $\mathcal{X}$ .For $\mathcal{X}$ is of k-star-shape, we stipulate:
+
+% \[i_p(x)= the\;\;i_p(x)-th\;intersection\;\;of\;\;r_p^x\;and\;X \]
+
+% We also define set $L_p(i)=\{ x\in X|i_p(x)=l \}$ to gather points from the same layer,which will be used in distance functions.To distinguish two points of different layers,we use
+% \[\phi (x,y)=\begin{cases}
+%     0\;,when\;i_p(x)=l_y\\1\;,when\;i_p(x)\ne l_y
+% \end{cases}\]
+% to simplify calculations.
+
+% A tool to make layer-jump is also needed,for $x,y\in X$, we unified the layer by introducing function $x',y'$ . Asumme $L=min|\,i_p(x),l_y\,|$, $x'(x,y)$= the $l$-th intersection of $r_p^x$ and $\mathcal{X}$, same for $y'(x,y)$.
+
+% \end{definition}
+
+%---------------------------------------------------------------------------------------%
+
+
+
+% \begin{definition} Let $\mathcal{S}^n$ be a hypersphere (and the center is at the origin) ,we define $H_t$ as follows:
+
+% \[H_t={\left\{x| t\cdot x>0\right\}}\] 
+
+% then we continue to define $P$ and $P^{-1}_i$ .Let $P:X\rightarrow \mathcal{S}^n$ be the stereoghapic projection from $\mathcal{X}$ to $\mathcal{S}^n$,$P^{-1}_i:\mathcal{S}^n\rightarrow X$ is the $l-th$ intersection. 
+
+    
+% \end{definition}
+
+
+Let $\mathcal{S}^n\subset \mathbb{R}^{n+1}$ be the unit sphere centred at the origin. For a fixed $t\in \mathcal{S}^n$, define the open hemisphere
+\[H_t \coloneqq \{z\in \mathcal{S}^n: t\cdot z > 0\}.\]
+Let $P_p\colon \mathcal{X}\to \mathcal{S}^n$ denote the radial projection with respect to the reference point $p$, namely,
+\[
+P_p(x)=\frac{x-p}{\|x-p\|}.
+\]
+Since $\mathcal{X}$ is $k_p$-star-shaped with respect to $p$, for each $i=1,\dots,k$, the restriction of $P_p$ to the Borel layer $L_p(i)$ is an injective Borel map with Borel inverse onto its image. It is a diffeomorphism on every regular radial branch. We denote 
+\[
+P_{p,i}\colon L_p(i) \rightarrow  P_p(L_p(i))\subseteq\mathcal{S}^n
+\]
+and the inverse mapping by
+\[
+P_{p,i}^{-1}\colon P_p(L_p(i))\subseteq\mathcal{S}^n\rightarrow L_p(i).
+\]
+
+Unless a relaxed radial-coverage condition is explicitly stated, we assume that $\mathcal{X} \in \mathfrak{M}_p$, and we write $k$, $P$ and $P_i$ for $k_p$, $P_p$ and $P_{p, i}$, respectively, when no ambiguity arises. For points $t \in \mathcal{S}^n$ that are not in the image of $P(L_p(i))$, we set $P_i^{-1}(t) = \emptyset$ by convention.
+
+For each layer $L_p(i)$, let $\sigma_i$ denote the induced
+$n$-dimensional Riemannian volume measure on $L_p(i)$.
+Set $E_i=P(L_p(i))$, $m_i=(P_i)_\#\sigma_i$ and
+$m=\sum_i m_i=P_\#\sigma_{\mathcal X}$ and $E=P(\mathcal X)$. Then
+\[
+\int_{L_p(i)} f(x)\,d\sigma_i(x)
+=\int_{E_i}f(P_i^{-1}(t))\,dm_i(t).
+\]
+On a regular radial branch, $dm_i(t)=J_i(t)\,d\sigma_{\mathcal S^n}(t)$, where $J_i$ is the volume Jacobian of $P_i^{-1}$. The pushforward definition also applies at nonregular points and does not evaluate $f$ at an empty preimage.
+
+
+
+The definition of $k_p$-star-shaped manifolds requires both complete pointwise inclusion of the manifold and complete radial coverage from the reference point $p$. We now relax these two requirements in two distinct ways. An \emph{almost $k_p$-star-shaped} manifold may differ from the underlying $k_p$-star-shaped manifold only on a null subset of the manifold. An \emph{essentially $k_p$-star-shaped} manifold remains $C^1$, but its radial projection may omit a null subset of directions on $\mathcal{S}^n$. The two cases represent, respectively, a measure-zero modification of an existing radial structure and an intrinsic failure of complete radial coverage.
+
+\begin{definition}[almost $k_p$-star-shaped]
+Let $\mathcal{X}_0$ be a $k_p$-star-shaped manifold with respect to
+$p$. A subset $\mathcal{X}\subseteq\mathcal{X}_0$ is called an \emph{almost $k_p$-star-shaped} manifold with respect to $p$ if
+\(\mathcal{X}_0\setminus\mathcal{X}\)
+is a set of measure zero with respect to the induced $n$-dimensional Riemannian measure on $\mathcal{X}_0$.
+\end{definition}
+
+
+\begin{definition}[essentially $k_p$-star-shaped]\label{def.essential}
+Let $\mathcal{X}\subset\mathbb{R}^{n+1}$ be a bounded $C^1$,
+$n$-dimensional manifold satisfying the standing finite-volume assumptions. We say that $\mathcal{X}$ is an \emph{essentially $k_p$-star-shaped} manifold with respect to $p$ if the radial projection $P$ has full rank
+$\sigma_{\mathcal X}$-almost everywhere on $\mathcal X$, and
+there exists a null set $N\subseteq\mathcal{S}^n$
+such that $P^{-1}(N)=\emptyset$ and $1\leq |P^{-1}(t)|\leq k$ for some fixed $k \in\mathbb N_+$ and all $t\in\mathcal{S}^n\setminus N$.
+\end{definition}
+
+
+
+\subsection{Main results}\label{subsec.main}
+
+Let $\mathcal{X}$ denote a $k_p$-star-shaped $n$-dimensional manifold. For $x, y \in \mathcal{X}$, define
+\begin{equation}\label{eq.metric}
+\begin{split}
+d(x,y)&\coloneqq J(x,y)+ D(x, y),
+\end{split}
+\end{equation}
+where 
+\begin{align}
+D(x, y) &= \sum_{i=1}^k\int_{L_p(i)}
+|1_{H_{P(z)}}(P(x))-1_{H_{P(z)}}(P(y))|^2\,{\rm d}\sigma_i(z) \nonumber\\
+&=\int_{\mathcal S^n}|1_{H_t}(P(x))-1_{H_t}(P(y))|^2\,{\rm d}m(t) \label{eq.D}
+\end{align}
+is the angular part of $d$, and $J$ is the \emph{penalty function} satisfying that
+\begin{enumerate}
+    \item[(i)] $J$ is symmetric, $J(x, x) = 0$, $J(x,y)\geq 0$ and $J\,(x,z)+J\,(y,z)\geq J\,(x,y)$ for all $x,y,z\in \mathcal{X}$;
+    \item[(ii)] $J(x, y) <\infty$ if $\Vert x-y \Vert <\infty$;
+    \item[(iii)] $J$ satisfies the NT integral inequality, that is, for any finite signed measure $\nu$ with $\nu(\mathcal{X})=0$ and $\iint J\,d|\nu|\,d|\nu|<\infty$, 
+    \begin{equation}\label{eq.J_negType}
+    \int_{\mathcal{X}\times \mathcal{X}} J(x,y)\,{\rm d}\nu(x)\,{\rm d}\nu(y)\le 0.
+    \end{equation}
+    \item[(iv)] when the radial coverage is complete, $J$ separates points within the same fibre, that is,
+\begin{equation}\label{eq.fibre-separation}
+x\ne y,\quad P(x)=P(y)\quad\Longrightarrow\quad J(x,y)>0
+\end{equation}
+($J\equiv 0$ is allowed when $P$ is injective).
+\end{enumerate}
+
+% \par\noindent\begin{minipage}{\textwidth}
+% The \emph{penalty function} $J(x,y)$ satisfies that
+
+% \end{minipage}\par
+Note that without the separation condition \eqref{eq.fibre-separation}, \eqref{eq.metric} defines only a pseudometric. For the almost $k_p$-star-shaped case, we take $J$ to be the restriction of the same penalty function defined on $\mathcal{X}_0$.
+
+Simple choices of $J$ include $J\equiv 0$ when $P$ is injective, or $J(x,y)=c(1-\phi_p(x,y))$ with $c>0$, or $J(x,y)=|f(x)-f(y)|$ for any bounded measurable function $f$. 
+
+
+%Thus $J=0$ is allowed when $P$ is injective; without separation the formula \eqref{eq.metric} gives a pseudometric. In the almost $k_p$-star-shaped case, use the restriction of the same penalty from $\mathcal X_0$.
+
+
+% \begin{definition} For each $\mathcal{X}$,define function $d$ with $n-dimension$ standard Euclidean measurement $\sigma$,
+% \[d(x,y)=J(x,y)+\Sigma_{k=1}^\infty\int_{\mathcal{S}^n} |1_{H_t}(P(x))-1_{H_t}(P(y)) |^2\;{\rm d}\sigma(P^{-1}_{k}(t))\]
+
+% $J(x,y)$ is called the punishment function.This is chosen by actual needs,but we have a demand for such functions.
+% \begin{enumerate}
+%     \item $\forall x,y,z\in X\;,\;J\,(x,y)\geq0.$ and $J\,(x,z)+J\,(y,z)\geq J\,(x,y).$ (But $J$ is not necessary to be a distance function.)
+%     \item $J$ satisfies the integral inequality of NT.
+% \end{enumerate}
+% It's obviously to see that $J=0$ is a choice , and there are more functions depend on different needs:
+% \begin{enumerate}
+%     \item $J(x,y)=c\cdot\phi (x,y)$ .
+%     \item $\phi(x,y)=|f(x)-f(y)|$, $f:X\rightarrow R$ can be any function .Because $(X,d^2)$ is NT , using (XXX) , $(X,d)$ is of SNT and satisfies all demands.
+% \end{enumerate}
+
+
+% \end{definition}
+
+The first result of this paper is as follows.
+
+\begin{theorem}\label{Thm.Xd}
+    $(\mathcal{X},d)$ is a metric space of NT.
+\end{theorem}
+
+For a Borel subset $G$ of $\mathcal{X}$, Theorem~\ref{Thm.Gd1} states that $(G, d)$ is of SNT when $G$ satisfies the following \emph{half-space direction} (HSD) condition.
+
+(HSD). There exists a hemisphere $H \subset \mathcal{S}^n$ and its preimage $P^{-1}(H) \subseteq \mathcal{X}$ such that
+\[G=\{ x\in \mathcal{X}\;|\; \text{for each} \,\, t\in H, \text{choose one} \, \, x\in P^{-1}(t)\}.\]
+
+%contains exactly one point from each preimage of a hemisphere.
+
+
+\begin{theorem}\label{Thm.Gd1}
+% For a hemisphere $H \subset \mathcal{S}^n$ and its preimage $P^{-1}(H) \subseteq \mathcal{X}$, let \[G=\{ x\in \mathcal{X}\;|\; \text{for each} \,\, t\in H, \text{choose one} \, \, x\in P^{-1}(t)\}.\]
+Assume that $G \subset \mathcal{X}$ is Borel and satifies (HSD). Then $(G,d)$ is of SNT.
+\end{theorem}
+
+In addition to (HSD), which represents a fully directional asymmetry, SNT also holds under the following conditions of injectivity (INJ) and relaxed opposite-directional asymmetry (ODA).
+
+(INJ). $|G\cap P^{-1}(t)|\leq1$ for all $t\in \mathcal{S}^n$.
+
+(ODA). There is at most one pair of antipodal points $\{x,x'\}$ of $\mathcal{S}^n$ such that $|G\cap P^{-1}(x)|\cdot|G\cap P^{-1}(x')| \neq 0$.
+
+%Theorem~\ref{Thm.Gd2} states that $(G, d)$ is of SNT when $G$ contains at most one point from each radial ray and avoids more than a pair of antipodal directions.
+
+
+\begin{theorem}\label{Thm.Gd2}
+For a Borel subset $G \subseteq \mathcal{X}$, we have
+\begin{enumerate}
+    \item[(i)] the metric subspace $(G,d)$ is of SNT if both (INJ) and (ODA) hold for $G$;
+    %(a) $|G\cap P^{-1}(t)|\leq1$ for all $t\in \mathcal{S}^n$, and (b) there is at most one pair of antipodal points $\{x,x'\}$ of $\mathcal{S}^n$ such that $|G\cap P^{-1}(x)|\cdot|G\cap P^{-1}(x')| \neq 0$;
+    \item[(ii)] when the penalty term $J \equiv 0$, the sufficient conditions (INJ) and (ODA) in (i) are also necessary.
+\end{enumerate}
+
+%the metric subspace $(G,d)$ is of SNT if (i) $|G\cap P^{-1}(t)|\leq1$ for all $t\in \mathcal{S}^n$, and (ii) there is at most one pair of antipodal points $\{x,x'\}$ of $\mathcal{S}^n$ such that $|G\cap P^{-1}(x)|\cdot|G\cap P^{-1}(x')| \neq 0$.
+\end{theorem}
+
+\begin{remark}\label{rmk.ThmGd2}
+The conditions (INJ) and (ODA) are sufficient but not necessary in general. The necessity
+depends on the penalty $J$, since the angular part $D$ in \eqref{eq.metric} cannot distinguish
+two probability measures that differ only by a redistribution of mass within a single radial fibre. Indeed, assume
+$P^{-1}(x)\cap G=\{a_1,\ldots,a_k\}$ with $k>1$ and fix $c>0$, and
+%Both of the following assignments have the same total mass on this fibre.
+choose \[
+\mu_1(a_i) = \frac{c}{k} \quad \text{for all } i = 1,\dots,k,
+\qquad
+\mu_2(a_i) = \begin{cases}
+0, & 1 \le i \le k-1, \\
+c, & i = k.
+\end{cases}
+\]
+These assignments yield identical angular data, but the $J$-energy $E_J(\mu_1-\mu_2)$ is nonzero under the separation condition \eqref{eq.fibre-separation}. %A concrete obstruction when $J\equiv 0$ is given by two distinct antipodal pairs on a single sphere: the uniform probability measures on the two pairs are different yet have zero difference energy.
+A concrete obstruction when $J\equiv 0$ is given by two distinct opposite-directional pairs: For two probability measures $\mu_1(P^{-1}(x)) = \mu_1(P^{-1}(-x)) = 1/2$ and $\mu_2(P^{-1}(y)) = \mu_2(P^{-1}(-y)) = 1/2$, with $x, y \in \mathcal{S}^n$ and $x \neq y$, we have 
+$$(\mu_1 - \mu_2)(\pm x) = 1/2 \quad \text{and} \quad (\mu_1 - \mu_2)(\pm y) = -1/2,$$
+and
+\begin{align*}
+2 E_d(\mu_1-\mu_2) \,=\, & d(P^{-1}(x), P^{-1}(-x)) + d(P^{-1}(y), P^{-1}(-y)) \\ &- \left[ d(P^{-1}(x), P^{-1}(y)) + d(P^{-1}(x), P^{-1}(-y)\right] \\ &-  \left[d(P^{-1}(-x), P^{-1}(y)) + d(P^{-1}(-x), P^{-1}(-y))\right] \\
+=:\, & E_1 + E_2 - E_3 - E_4.
+\end{align*}
+When $J \equiv 0$, by \eqref{eq.D}, we can easily obtain $E_{\ell} = \int_{\mathcal S^n}{\rm d}m(t)$ for all $\ell = 1, 2, 3, 4$. Hence, $E_d(\mu_1-\mu_2) = 0$, yet $\mu_1 \neq \mu_2$.
+
+% we can easily obtain
+% $$E_d(\mu_1-\mu_2) = d(P^{-1}(x), P^{-1}(-x)) - d(P^{-1}(y), P^{-1}(-y)).$$
+% Since for any $z \in \mathcal{S}^n$, when $J \equiv 0$,
+% $$d(P^{-1}(z), P^{-1}(-z)) = \int_{\mathcal S^n}|1_{H_t}(z)-1_{H_t}(-z)|^2\,{\rm d}m(t) = \int_{\mathcal S^n}{\rm d}m(t)$$
+% is a constant, we get $E_d(\mu_1-\mu_2) = 0$, yet $\mu_1 \neq \mu_2$.
+\end{remark}
+
+% \begin{remark}
+% If $|G\cap P^{-1}(x)|\cdot|G\cap P^{-1}(x')|\geq 2$,we can not guarantee $(G,d)$ a SNT. In fact, assume $|P^{-1}(x)\cap G|=k>1$, and call them $\{a_1,a_2,\cdots,a_k\}$, when $\mu_1(P^{-1}(x))\ne 0$,then from $\mu_{1_R}(P^{-1}(H_t))=\mu_{2_R}(P^{-1}(H_t))$ for $a.e. \;t$, it's trivial to see $\mu_1(P^{-1}(x))=\mu_2(P^{-1}(x))$,equivalent to 
+% \[\sum_{i=1}^k\mu_1(a_i)=\sum  _{i=1}^k\mu_2(a_i)=c>0\]
+
+% use 
+% \[\mu_1(a_i)=\frac{c}{k},\mu_2(a_i)=\begin{cases}
+%     0\;,\;0\leq i\leq k-1\\
+%     c\;,\;i=k
+% \end{cases}\]
+% This construction satisfies all demands , but $\mu_1\ne\mu_2$ .
+% \end{remark}
+
+% For special cases, this result has shown useable properties.
+
+Theorem \ref{thm.typeIandII} extends the results in Theorems~\ref{Thm.Xd} and \ref{Thm.Gd2} to the almost and essentially $k_p$-star-shaped manifolds.
+
+
+
+\begin{theorem}[almost or essentially $k_p$-star-shaped]\label{thm.typeIandII}
+%\label{Thm.TypeI}
+Let $\mathcal{X}_0$ be a $k_p$-star-shaped manifold, and $\mathcal{X}\subseteq\mathcal{X}_0$ be an almost $k_p$-star-shaped manifold with respect to $p$. Then
+\begin{enumerate}
+    \item[(i)]  $(\mathcal{X},d)$ is of NT;
+    \item[(ii)]  for a Borel subset $G\subseteq\mathcal{X}$ satisfying (INJ) and (ODA), the metric subspace $(G,d)$ is of SNT.
+% $(\mathcal{X},d)$ is of NT. Moreover, for a Borel subset
+% $G\subseteq\mathcal{X}$, the metric subspace $(G,d)$ is of strong
+% NT if
+% \begin{enumerate}
+% \item[(i)] $|G\cap P^{-1}(t)|\leq1$ for all $t\in\mathcal S^n$;
+% \item[(ii)] there is at most one pair of antipodal points
+% $\{x,x'\}$ of $\mathcal S^n$ such that
+% \[
+% |G\cap P^{-1}(x)|\cdot|G\cap P^{-1}(x')|\ne0.
+% \]
+\end{enumerate}
+The same conclusion holds for $\mathcal{X}$ that is essentially $k_p$-star-shaped.
+\end{theorem}
+
+% \begin{theorem}[essentially $k_p$-star-shaped]
+% \label{Thm.TypeII}
+% Let $\mathcal{X}$ be an essentially $k_p$-star-shaped space with respect to $p$. Then
+% $(\mathcal{X},d)$ is of NT. Moreover, for a Borel subset
+% $G\subseteq\mathcal{X}$, the metric subspace $(G,d)$ is of strong
+% negative type if
+% \begin{enumerate}
+% \item[(i)] $|G\cap P^{-1}(t)|\leq1$ for all $t\in\mathcal S^n$;
+% \item[(ii)] there is at most one pair of antipodal points
+% $\{x,x'\}$ of $\mathcal S^n$ such that
+% \[
+% |G\cap P^{-1}(x)|\cdot|G\cap P^{-1}(x')|\ne0.
+% \]
+% \end{enumerate}
+% \end{theorem}
+
+Finally, we extend the above results to the manifolds with incomplete radial coverage on $\mathcal{S}^n$, a class that includes the torus in Example~\ref{ex.torus}. To this end, we need the following half-space measure (HSM) condition, which requires that a probability measure on the projected directions is uniquely determined by its values on the half-space directions.
+
+(HSM). For every finite signed measure $\lambda$ concentrated on $P(G)$,
+\begin{equation}\label{eq.restricted-injectivity}
+\lambda(H_t)=0\quad\text{for }m\text{-almost every }t\in P(\mathcal X)
+\quad\Longrightarrow\quad\lambda=0.
+\end{equation}
+
+
+
+\begin{theorem}[Incomplete radial coverage]
+\label{thm:radial_completion}
+Let $\mathcal X\subset\mathbb R^{n+1}$ satisfy $\sigma_{\mathcal X}(\mathcal X)<\infty$, and suppose
+$P(\mathcal X)\ne\mathcal S^n$ and $|P^{-1}(t)|\leq k$ for every
+$t\in\mathcal S^n$. Then $d$ in \eqref{eq.metric} is a negative-type pseudometric. It is a metric if
+\begin{equation}\label{eq.general-separation}
+%J(x,y)+m\{t:1_{H_t}(P(x))\ne1_{H_t}(P(y))\}>0.
+x\ne y \quad\Longrightarrow\quad d(x, y)>0.
+\end{equation}
+\par\noindent\begin{minipage}{\textwidth}
+Moreover, for a Borel subset $G\subseteq\mathcal{X}$ satisfying (INJ), (ODA) and (HSM), 
+% Suppose that, for every finite
+% signed measure $\lambda$ concentrated on $P(G)$,
+% \begin{equation}\label{eq.restricted-injectivity}
+% \lambda(H_t)=0\quad\text{for }m\text{-almost every }t\in P(\mathcal X)
+% \quad\Longrightarrow\quad\lambda=0.
+% \end{equation}
+$(G,d)$ is of SNT whenever $d$ is a metric.
+
+\end{minipage}\par\end{theorem}
+
+
+% Supervisor question on products and higher codimension is addressed in the torus example.
+
+\subsection{Examples}\label{sec.example}
+
+To illustrate the theoretical results in Section~\ref{sec.main}, we presents the examples of the ellipsoid and rotational torus that are manifolds with complete and incomplete radial coverage. Furthermore, we consider the product torus that has larger codimension than the rotational torus.
+
+
+\begin{example}[Ellipsoidal radial manifold]
+
+Consider the ellipsoid
+\[
+\mathcal E=
+\left\{
+x\in\mathbb R^{n+1}:\sum_{j=1}^{n+1}\frac{x_j^2}{a_j^2}=1,\quad a_j>0
+\right\},
+\]
+with $p=0$. It admits the radial representation
+\[
+X(\omega)=r(\omega)\omega,\qquad \omega\in\mathcal S^n,
+\]
+where
+\[
+r(\omega)
+=
+\left(
+\sum_{j=1}^{n+1}\frac{\omega_j^2}{a_j^2}
+\right)^{-1/2}.
+\]
+Since each direction has a unique radial intersection, this is the
+single-layer case where $L_p(1)=\mathcal E$ with $P_1(X(\omega))=\omega$.
+
+For $x=X(\epsilon)$ and $y=X(\eta)$, the distance in \eqref{eq.metric}
+takes the form
+\[
+d(x,y)
+=
+J(x,y)
++
+\int_{\mathcal A(\epsilon,\eta)}
+\rho(\omega)\,d\sigma_{\mathcal S^n}(\omega),
+\]
+where
+\[
+\mathcal A(\epsilon,\eta)
+=
+\{\omega\in\mathcal S^n:
+(\omega\cdot\epsilon)(\omega\cdot\eta)<0\},
+\]
+and
+\[
+\rho(\omega)
+=
+r(\omega)^n
+\sqrt{1+
+|\nabla_{\mathcal S^n}\log r(\omega)|^2}.
+\]
+Here $\mathcal A(\epsilon,\eta)$ represents the set of hemispheres
+separating the projected points, while $\rho$ is the density induced by
+the radial deformation of $\mathcal E$.
+
+More explicitly, differentiating $r$ on $\mathcal S^n$ gives
+\[
+\rho(\omega)=
+\frac{\left(\sum_{j=1}^{n+1}\omega_j^2/a_j^4\right)^{1/2}}
+{\left(\sum_{j=1}^{n+1}\omega_j^2/a_j^2\right)^{(n+2)/2}}.
+\]
+This positive continuous density is bounded above and below on the
+sphere. Thus, with $J=0$, the distance is comparable with angular
+distance and is a metric of NT for each $n \geq 1$.
+Theorem~\ref{Thm.Gd2} gives SNT on Borel subsets
+with at most one antipodal pair of directions, including any open
+half-ellipsoid. The volume formula follows from the radial graph
+metric $r^2I+\nabla r(\nabla r)^\top$.
+
+To recover the explicit calculation in $\mathbb R^3$, set $n=2$,
+$(a_1,a_2,a_3)=(a,b,c)$, and let
+$\epsilon=(1,0,0)$,
+$\eta=(\cos\alpha,\sin\alpha,0)$.
+Then the separating condition reduces to
+$\cos\theta\cos(\theta-\alpha)<0$,
+and hence
+\[
+\begin{aligned}
+d(x,y)=J(x,y) 
++ \int_{\pi/2}^{\pi/2+\alpha}\int_0^\pi \rho(\phi,\theta)\sin\phi\,d\phi d\theta 
++ \int_{3\pi/2}^{3\pi/2+\alpha}\int_0^\pi \rho(\phi,\theta)\sin\phi\,d\phi d\theta.
+\end{aligned}
+\]
+
+In the isotropic case where $a=b=c=R$, the density becomes constant, i.e.,
+$\rho(\omega)=R^2$, and therefore the slicing contribution depends only
+on the angular separation:
+\[
+d(x,y)=J(x,y)+4R^2\alpha
+\]
+with the standard unnormalized sphere measure used here. For arbitrary
+$n$, when all $a_j=R$, the corresponding term is
+$R^n\sigma_{\mathcal S^n}(\mathcal S^n)\alpha/\pi$. Thus the ellipsoidal case can be
+viewed as a weighted spherical separation, where the radial geometry
+modifies the pushforward measure on $\mathcal{S}^n$ but preserves the underlying spherical
+partition.
+\end{example}
+
+
+\begin{example}[Rotational toroidal hypersurface]\label{ex.torus}
+Consider the rotational toroidal hypersurface
+\[
+\mathcal Q^n_{R,r}=\{(x',x_{n+1})\in\mathbb R^n\times\mathbb R: (\|x'\|-R)^2+x_{n+1}^2=r^2\},\qquad n\geq2,\quad R>r>0,
+\]
+and take $p=0$, which lies in the central hole. Unlike the ellipsoid case, the radial projection is neither globally one-to-one nor onto $\mathcal S^n$, so $\mathcal Q^n_{R,r}$ provides an example in which the layer structure and incomplete radial
+coverage occur simultaneously. 
+For $n=2$, this is the standard torus in $\mathbb R^3$. For $n>2$, this hypersurface is diffeomorphic to $\mathcal S^{n-1}\times\mathcal S^1$, not to the product of $n$ circles. The calculation below includes this case without a separate proof.
+
+\emph{Layer structure.} Its parameterisation is
+\begin{equation}\label{eq.torusPara}
+    ((R+r\cos v)u,r\sin v),\qquad (u,v)\in\mathcal S^{n-1}\times\mathcal S^1.
+\end{equation}
+For a unit direction $t=(\sqrt{1-z^2}\,u,z)$ with $u\in\mathcal S^{n-1}$ and $z=t_{n+1}$, set $a=r/R$, $q=\sqrt{1-z^2}$ and $s(z)=\sqrt{r^2-R^2z^2}$. The radial equation is $$\rho^2-2Rq\rho+R^2-r^2=0,$$
+with roots $\rho_\pm=Rq\pm s(z)$. Both roots are positive when $|z|<a$. At $|z|=a$ they coincide; the tangent set is a smooth $(n-1)$-dimensional set and has zero
+$\mathcal H^n$ measure, assigned to the first layer only. Hence, over the open belt 
+$$B_{R,r}^\circ=\{t\in\mathcal S^n: |t_{n+1}|<a\},$$
+$\mathcal Q^n_{R,r}$ admits the two radial branches $L_p(\pm)$. The parametrisation \eqref{eq.torusPara} gives
+$$\dd\mathcal H^n=r(R+r\cos v)^{n-1} \dd\sigma_{\mathcal S^{n-1}}(u)\dd v,$$
+so the total volume is finite and equals
+\begin{equation}\label{eq.Q-volume}
+    r\sigma_{\mathcal S^{n-1}}(\mathcal S^{n-1})\int_0^{2\pi}(R+r\cos v)^{n-1}\dd v.
+\end{equation}
+
+
+\emph{The metric.} The unit normal is $N=(u\cos v,\sin v)$. On a radial branch $L_p(+)$ or $L_p(-)$, $|N\cdot t|=s(z)/r$, and the radial projection has Jacobian $|N\cdot t|/\rho^n$; equivalently, this follows by taking the determinant of the radial graph metric. Hence the two directional densities and their sum are
+\begin{equation}\label{eq.Q-density}
+g_\pm(t)=\frac{r\rho_\pm(t)^n}{s(t_{n+1})},\qquad g(t)=\frac{r[\rho_-(t)^n+\rho_+(t)^n]}{s(t_{n+1})}.
+\end{equation}
+They are positive on the open belt $B_{R,r}^\circ$ and integrable over its closure $B_{R,r}$. Indeed,
+\[
+\dd\sigma_{\mathcal S^n}(t)
+=(1-z^2)^{(n-2)/2}\dd\sigma_{\mathcal S^{n-1}}(u)\dd z,
+\]
+and the only endpoint singularity in \eqref{eq.Q-density} is of order $(a-|z|)^{-1/2}$. Its integral is precisely the volume in \eqref{eq.Q-volume}.
+
+For $c>0$, let $J(x,y)=c1_{\{i_p(x)\ne i_p(y)\}}$ that satisfies the separation condition~\eqref{eq.fibre-separation}.
+Then the $n$-dimensional metric is
+\begin{equation}\label{eq.Q-metric}
+d_Q(x,y)=J(x,y)+\int_{-a}^{a}\int_{\mathcal S^{n-1}}
+1_{\{(t\cdot P(x))(t\cdot P(y))<0\}} w(t)(1-z^2)^{(n-2)/2}\dd\sigma_{\mathcal S^{n-1}}(u)\dd z.
+\end{equation}
+%Null hemisphere boundaries justify using strict separating signs.
+
+% For dimension $n=2$, let $t=(\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi)$. Then
+% \[
+% \rho_\pm(\phi)=R\sin\phi\pm\sqrt{r^2-R^2\cos^2\phi},\qquad
+% |\cos\phi|\leq r/R,
+% \]
+% and the volume formula becomes
+% \[
+% d\sigma_\pm=\rho_\pm(\phi)
+% \sqrt{\rho_\pm(\phi)^2+(\rho'_\pm(\phi))^2}
+% \sin\phi\,d\phi\,d\theta.
+% \]
+% Thus the previous surface measure and belt formulas are precisely the
+% $n=2$ specialization of \eqref{eq.Q-density}--\eqref{eq.Q-metric}.
+% Each radial sheet is weighted by its own induced measure.
+
+\emph{Negative type.} Here the separation condition \eqref{eq.general-separation} can be proved directly. Let $t_1=(h_1,z_1)$ and $t_2=(h_2,z_2)$ be two distinct directions in $B_{R,r}$, with $h_1,h_2\in\mathbb R^n\setminus\{0\}$. If $h_1$ and $h_2$ are not positive multiples, choose a horizontal unit vector $\omega\in\mathcal S^{n-1}$ such that $\omega\cdot h_1>0>\omega\cdot h_2$. Then the normal $(\omega,0)$ strictly separates $t_1$ and $t_2$. Otherwise $h_i=\alpha_i u$, $i = 1, 2$, for some $\alpha_i>0$ and $\|u\|=1$. Since $t_1$ and $t_2$ are two distinct directions, we have $z_1/\alpha_1\ne z_2/\alpha_2$. Choose $\ell$ strictly between these ratios and a unit vector $v\perp u$. For sufficiently small $\varepsilon\ne0$, the normal proportional to $(v-\varepsilon \ell u,\varepsilon)$ has opposite inner products with $t_1$ and $t_2$, and lies in $B_{R,r}^\circ$. In either case, the set of separating normals is open and intersects $B_{R,r}^\circ$, so the second term in \eqref{eq.Q-metric} is positive. The penalty term $J$ separates points in the same fibre but different layers. Thus $d_Q$ is a metric, and $(\mathcal Q^n_{R,r}, d_Q)$ is of NT by Theorem~\ref{thm:radial_completion}.
+
+Moreover, Proposition~\ref{prop:torus-positive-patch} states that a positive-volume patch of the outer or inner layer of $\mathcal Q^n_{R,r}$ is of SNT.
+
+% Write two directions in $B_{R,r}$ as $(h_1,z_1)$ and $(h_2,z_2)$;
+% their horizontal components are nonzero. Unless $h_1,h_2$ are positive
+% multiples, a horizontal normal strictly separates them. Otherwise
+% write them as $(\alpha_1u,z_1)$ and $(\alpha_2u,z_2)$ with
+% $\alpha_j>0$. Distinct unit directions give
+% $z_1/\alpha_1\ne z_2/\alpha_2$. Choose $k$ strictly between these
+% ratios and a horizontal unit vector $v\perp u$, which exists for
+% $n\geq2$. The normal proportional to
+% $(v-\varepsilon k u,\varepsilon)$ has opposite inner-product signs
+% for sufficiently small nonzero $\varepsilon$ and lies in $B_{R,r}^\circ$.
+% Separation persists on an open set of normals where $w>0$.
+% The penalty handles equal directions on different layers. Thus
+% $d_Q$ is a metric. The \textcolor{blue}{cut-energy identity??} and
+% $E_J(\nu)=-c\sum_i\nu(L_p(i))^2$ prove NT.
+% The angular term is continuous on $B_{R,r}\times B_{R,r}$ by dominated
+% convergence and induces the usual topology on the compact belt.
+% Adding the finite layer label gives a separable metric whose Borel
+% sets agree with those inherited from the manifold, including the
+% tangent stratum.
+
+\end{example}
+
+\begin{proposition}[SNT of a positive-volume patch]\label{prop:torus-positive-patch}
+For every $n\geq2$, choose $0<\delta<a$ and $0<\eta<1$, and define
+\[
+U=\{t\in\mathcal S^n:|t_{n+1}|<a-\delta,\ t_1>\eta\},
+\qquad G_+=P_+^{-1}(U), \qquad G_-=P_-^{-1}(U).
+\]
+Then $\mathcal H^n(G_+)>0$ and $\mathcal H^n(G_-)>0$, and the restriction of $d_Q$ to $G_+$ or $G_-$
+is SNT.
+\end{proposition}
+
+\begin{example}[Product torus and higher codimension]
+Consider the product torus $\mathcal{T}^n_a =\prod_{j=1}^n\mathcal S^1(a_j)\subset\mathbb R^{2n}$ with $a_j >0$ and $n\geq 1$.  Different from $\mathcal Q^n_{R,r}$, $\mathcal{T}^n_a$ has codimension $n$, rather than $1$. For $\theta \in \mathcal{T}^n_a$, its parameterisation is 
+$$X(\theta)=(a_1\cos\theta_1,a_1\sin\theta_1,\ldots, a_n\cos\theta_n,a_n\sin\theta_n),$$
+and the induced volume and radial map are
+$$\dd\mathcal H^n=\left(\prod_{j=1}^n a_j\right) \dd\theta_1\cdots\dd\theta_n,\qquad P(X(\theta))=X(\theta)/A,$$
+where $A = \sum_j a_j^2$ is the standardisation constant. For $\theta, \vartheta\in \mathcal{T}^n_a$ and $\varepsilon>0$, let 
+\begin{equation}\label{eq.Jtorus}
+J(\theta, \vartheta) = \varepsilon\|X(\theta)-X(\vartheta)\| = 2\varepsilon\left(\sum_{j=1}^n a_j^2 \sin^2\frac{\theta_j-\vartheta_j}{2}\right)^{1/2},
+\end{equation}
+$$K(\phi,\theta)=X(\phi)\cdot X(\theta) = \sum_{j=1}^n a_j^2\cos(\phi_j-\theta_j)$$
+and
+$$D_T(\theta,\vartheta)= \left(\prod_{j=1}^n a_j\right)\int_{[0,2\pi)^n} \left|1_{\{K(\phi,\theta)>0\}}- 1_{\{K(\phi,\vartheta)>0\}}\right|^2\dd\phi,$$ 
+which is a finite negative-type metric. Then $d$ in \eqref{eq.metric} takes the form
+\begin{equation}\label{eq.product-strong}
+d_{T,\varepsilon}(\theta,\vartheta) =D_T(\theta,\vartheta)+ 2\varepsilon\left(\sum_{j=1}^n a_j^2 \sin^2\frac{\theta_j-\vartheta_j}{2}\right)^{1/2},
+\end{equation}
+ 
+\end{example}
+
+Proposition~\ref{prop:product-torus} establishes a strong-negative-type result for every genuine $n$-torus $\mathcal{T}^n_a$ without identifying it with $\mathcal S^{n-1}\times\mathcal S^1$ or applying the hypersurface coverage theorem in the wrong ambient dimension. This example is not intended to illustrate the condition (ODA), as $\mathcal{T}^n_a$ contains uncountable many opposite directions; rather, it shows a different route to SNT: one may add a penalty term that is itself of SNT.
+
+%It uses the explicit additional Euclidean penalty $J$ and does not assert the same conclusion for $D_T$ alone or for the intrinsic product distance.
+
+\begin{proposition}\label{prop:product-torus}
+For every $\varepsilon>0$, the metric $d_{T,\varepsilon}$ in \eqref{eq.product-strong} is SNT on the whole product torus $\mathcal{T}^n_a$ and induces its ordinary topology.
+\end{proposition}
+
+%Proposition~\ref{prop:product-torus} establishes a strong-negative-type result for every genuine $n$-torus without identifying it with $\mathcal S^{n-1}\times\mathcal S^1$ or applying the hypersurface coverage theorem in the wrong ambient dimension. It uses an explicit additional Euclidean penalty $J$ and does not assert the same conclusion for $D_T$ alone or for the intrinsic product distance. For example, the negative-type metric $\sum_j a_j\arccos(\cos(\theta_j-\vartheta_j))$ fails SNT for $n\geq2$: probability measures equally supported on opposite corners of a two-factor rectangle have identical one-factor marginals and zero difference energy. The strictness step is a consequence of the cited theorem, not a claim of a new Euclidean strong-negative-type theorem.
+
+\section{Proofs}\label{sec.proof}
+
+This section contains proofs of the results in Section~\ref{sec.main}. The following lemma is essential for proving that $d$ is a metric.
+
+\begin{lemma}\label{lem.volume-positive}
+Let $P_i^{-1}:P(L_p(i))\rightarrow L_p(i)$ be the inverse radial
+projection of the $i$-th layer. For every measurable set
+$A\subseteq P(L_p(i))$ with
+$\sigma_{\mathcal S^n}(A)>0$,
+we have
+$\sigma_i(P_i^{-1}(A))>0$.
+\end{lemma}
+\begin{proof}
+Let $A\subseteq P(L_p(i))$ be Borel with positive spherical volume.
+Since $P$ is locally Lipschitz away from $p$, the area formula gives
+\begin{equation}\label{eq.area-formula}
+\sigma_{\mathcal S^n}(A)=\int_{P_i^{-1}(A)}\operatorname{Jac}_nP(x)\,d\sigma_i(x).
+\end{equation}
+Consequently $\sigma_i(P_i^{-1}(A))>0$, including at nonregular layers.
+For completeness, the original radial determinant calculation on a
+regular branch is as follows. In coordinates centred at $p$, write
+$x=r(\theta)\theta$ with $r>0$ smooth.
+
+Taking local coordinates $(u^1,\dots,u^n)$ on $L_p(i)$, we have
+\[x(u^1,\dots,u^n) = r(\theta(u))\,\theta(u),\]
+and the tangent vectors are
+\[\frac{\partial x}{\partial u^{\alpha}} = \frac{\partial r}{\partial u^{\alpha}}\,\theta + \frac{\partial\theta}{\partial u^{\alpha}} r.\]
+Hence the induced metric (the first fundamental form) has components
+\[g_{\alpha\beta}^x = \frac{\partial r}{\partial u^{\alpha}}\frac{\partial r}{\partial u^{\beta}} + r^2 h_{\alpha\beta}^x,\]
+with $h_{\alpha\beta}^x \coloneqq \frac{\partial\theta}{\partial u^{\alpha}}\cdot\frac{\partial\theta}{\partial u^{\beta}}$, where the cross terms vanish due to $\theta\cdot\frac{\partial\theta}{\partial u^{\alpha}}=0$. 
+In matrix form,
+\[
+g^x = r^2 H + (\nabla r)(\nabla r)^\top,
+\]
+where $H$ is the metric tensor of the unit sphere $\mathcal{S}^n$ (in the coordinates $u^{\alpha}$). Since $r(\theta) > 0$ and $H$ is positive definite, $g^x$ is invertible. Applying elementary operations (or applying directly the matrix determinant lemma) to the determinant $\det(g^x)$ yields
+\begin{align*}
+\det(g^x) &=
+\begin{vmatrix}
+r^2H+(\nabla r)(\nabla r)^\top & \vec{0} \\
+\vec{0} &  1
+\end{vmatrix}
+=
+\begin{vmatrix}
+    r^2H+(\nabla r)(\nabla r)^\top & \vec{0} \\
+(\nabla r)^\top &  1
+\end{vmatrix}
+=
+\begin{vmatrix}
+     r^2H & -(\nabla r) \\
+(\nabla r)^\top &  1
+\end{vmatrix}
+\\
+&=\begin{vmatrix}
+       r^2H & \vec{0} \\ 
+(\nabla r)^\top &  1+(\nabla r)^\top(r^2H)^{-1}(\nabla r)
+\end{vmatrix}
+=\det(r^2 H)\bigl(1 + (\nabla r)^\top (r^2 H)^{-1} (\nabla r)\bigr)
+\end{align*}
+Using the standard angular coordinates $x = (\theta^1,\dots,\theta^n)$ on $\mathcal{S}^n$, we obtain
+\[H = \operatorname{diag}\Bigl(1,\; \sin^2(\theta^1),\; \sin^2(\theta^1)\sin^2(\theta^2),\; \dots,\; \prod_{i=1}^{n-1}\sin^2(\theta^i)\Bigr).\]
+Consequently,
+\[{\rm d}\sigma_{}\bigl(P_i^{-1}({t})\bigr)
+= r^n \sqrt{\det(H)}\;\sqrt{1 + \frac{(\nabla r)^\top H^{-1}(\nabla r)}{r^2}}\; {\rm d}t.\]
+Therefore,
+$\sigma_i(P_i^{-1}(A))>0$ whenever $\sigma_{\mathcal S^n}(A)>0$, as asserted.
+
+
+%     As for $P^{-1}_i({\rm d}\sigma_{\mathcal{S}^n})\ne \emptyset$, there is at least one point $A$ in it.Because X is a smooth manifold,for every $L_p(i)$,we can use smooth function $r(\theta)\;(\theta\in P(L_p(i)))$ to measure the distance from the origin in the neighborhood area of $A$.For $\mathcal{X}$ in $L_p(i)$,we can use the chart $x(u^1,u^2,...,u^n)=r(\theta)\theta$,and the tangent vector
+%     \[x_{u^{\alpha}}=\frac{\partial r}{\partial u^{\alpha}} \theta +\frac{\partial\theta}{\partial u^{\alpha}}\]
+%     \[g^x_{ij}=\frac{\partial r}{\partial u^{\alpha}}\frac{\partial r}{\partial u^{\beta}}+r^2h^x_{ij}\]
+
+%     and $h^x_{ij}=\frac{\partial \theta}{\partial u^{\alpha}}\frac{\partial \theta}{\partial u^{\beta}}$,two terms canceled out because $\theta \frac{\partial \theta}{\partial u^{\alpha}}=0$ .Then the distance tensor (first fundamental form)
+%     \[g^x=r^2H+(\nabla r)(\nabla r)^\top\]
+% $H$ is the distance tensor of $\mathcal{S}^n$ and the matrix is invertible.Because $r(\theta)\ne0$, we can simplify the matrix and solve its determinant by elementary operations.(The method is the same as the Sherman-Morrison theory)
+
+% \begin{equation*}
+% det(g^x)=\begin{bmatrix}
+% r^2H+(\nabla r)(\nabla r)^\top & \vec{0} \\
+% \vec{0} &  1
+% \end{bmatrix}=\begin{bmatrix}
+%     r^2H+(\nabla r)(\nabla r)^\top & \vec{0} \\
+% (\nabla r)^\top &  1
+% \end{bmatrix}=\begin{bmatrix}
+%      r^2H & -(\nabla r) \\
+% (\nabla r)^\top &  1
+% \end{bmatrix}
+% \end{equation*}
+
+% \[=\begin{bmatrix}
+%        r^2H & \vec{0} \\ 
+% (\nabla r)^\top &  1+(\nabla r)^\top(r^2H)^{-1}(\nabla r)
+% \end{bmatrix}=|r^2H||1+(\nabla r)^\top(r^2H)^{-1}(\nabla r)|\]
+
+% especially,when use parametric representation
+% \[x=(\cos(\theta^1),\sin(\theta^1)\cos(\theta^2),...,\Pi_{i=1}^{n-1} \sin(\theta^i)\cos(\theta^n),\Pi_{i=1}^{n} \sin(\theta^i))\]
+
+% \[H=\begin{bmatrix}
+%     1 & 0 & 0 & \cdots &0 \\0 & \sin^2(\theta^1) & 0 & \cdots & 0 \\0 &0& \sin^2(\theta^1) \sin^2(\theta^2) & \ddots &\vdots \\ 0&0&0&\cdots & \sin^2(\theta^1) \sin^2(\theta^2)\cdots  \sin^2(\theta^{n-1})
+% \end{bmatrix}\]
+
+% And it's trivial to know that 
+% \[{\rm d}\sigma(P^{-1}_i({\rm d}\sigma_{\mathcal{S}^n}))=r^n\sqrt{|1+\frac{(\nabla r)^\top(H)^{-1}(\nabla r)}{r^2}}{\rm d}\sigma_{ \mathcal{S}^n}\]
+% So ${\rm d}\sigma(P^{-1}_i({\rm d}\sigma_{\mathcal{S}^n}))>0$ when $P^{-1}_i({\rm d}\sigma_{\mathcal{S}^n})\ne \emptyset$.
+\end{proof}
+
+% \begin{theorem}
+%     $(X,d)$ is a metric space of NT.
+% \end{theorem}
+
+\begin{proof}[\normalfont\bfseries Proof of Theorem~\ref{Thm.Xd}] We first verify that $d$ is a metric on $\mathcal{X}$.
+Let $D=d-J$ and $E_d(\nu)=\iint d(x,y)\,{\rm d}\nu(x){\rm d}\nu(y)$,
+and define $E_J$ analogously. Note that $d$ is finite due to $0\leq D\leq m(\mathcal S^n)$, and it is symmetric and
+zero on the diagonal. Now we verify positivity of $d$ for $x\ne y$. If $P(x)\neq P(y)$, the set 
+$$\{t\in \mathcal{S}^n: \textcolor{black}{|1_{H_t}(P(x))-1_{H_t}(P(y))|^2=1}\}$$
+is a nonempty open subset\footnote{Indeed, it is a union of two spherical lunes.} of \(\mathcal S^n\), hence has positive spherical volume. Since $P(L_p(1))=\mathcal S^n$,
+Lemma~\ref{lem.volume-positive} gives $D(x,y)>0$. If $P(x)=P(y)$
+but $x\neq y$, \eqref{eq.fibre-separation} gives $d(x,y)>0$. Next, we verify the triangle inequality. For $a,b,c\in\{0,1\}$,
+\[
+|a-b|^2=|a-b|\leq|a-c|+|c-b|=|a-c|^2+|c-b|^2.
+\]
+Applying this pointwise and integrate, and adding the triangle inequality
+for $J$ gives the triangle inequality for $d$.
+
+%The argument uses binary indicators; squared $L^2$ distances do not in general satisfy the triangle inequality.
+
+Let $\nu$ be a finite signed measure with $\nu(\mathcal X)=0$ and integrable $J$-energy $E_J(\nu)$. Finiteness
+of $m$ justifies Fubini's theorem for the angular term $D$. With
+$h_t(x)= 1_{H_t}(P(x))$, expansion gives
+\begin{align}
+\iint|h_t(x)-h_t(y)|^2\dd\nu(x)\dd\nu(y)
+&=\iint(h_t(x)+h_t(y)-2h_t(x)h_t(y))\dd\nu(x)\dd\nu(y) \nonumber\\
+&=-2\left(\int h_t\dd\nu\right)^2. \label{eq.ht}
+\end{align}
+To spell out the cancellation, put $a_t=\int h_t\,d\nu$. Since
+$h_t^2=h_t$, the first two terms in this expansion are
+\[
+\iint h_t(x)\,d\nu(x)d\nu(y)=a_t\nu(\mathcal X)=0,
+\qquad
+\iint h_t(y)\,d\nu(x)d\nu(y)=\nu(\mathcal X)a_t=0,
+\]
+whereas the mixed term is $-2a_t^2$. Also, the layer partition gives
+\[
+a_t=\nu(P^{-1}(H_t))=\sum_{j=1}^k\nu(P_j^{-1}(H_t)).
+\]
+Thus the layer decomposition is performed before taking the square, so
+cross terms between different layers are retained.
+The two linear terms vanish because $\nu(\mathcal X)=0$. Therefore,
+\begin{align}
+E_d(\nu)&=E_J(\nu)-2\int_{\mathcal S^n}\bigl[\nu(P^{-1}(H_t))\bigr]^2\dd m(t)
+\label{eq.I}\\
+&=E_J(\nu)-2\sum_{i=1}^k\int_{\mathcal S^n}
+\left[\sum_{j=1}^k\nu(P_j^{-1}(H_t))\right]^2\dd m_i(t)\leq0.
+\nonumber
+\end{align}
+This proves NT for finitely supported $\nu$. 
+
+Indeed, for
+$\nu=\mu_1-\mu_2$ with $\mu_\ell\in\mathcal P_1(\mathcal X,d)$, the
+energy is integrable by the triangle inequality and $J\leq d$.
+More precisely, fixing $x_0\in\mathcal X$ and writing
+$\eta=\mu_1+\mu_2$, one has $|\nu|\leq\eta$ and
+\[
+\iint d(x,y)\,{\rm d}|\nu|(x) {\rm d}|\nu|(y)
+\leq 2\eta(\mathcal X)\int d(x,x_0)\,{\rm d}\eta(x)<\infty.
+\]
+This also bounds the absolute $J$-energy, since $0\leq J\leq d$.
+Both terms on the right of \eqref{eq.I} are nonpositive. Their sum
+can therefore vanish only when $E_J(\nu)=0$ and the integral of
+$a_t^2$ vanishes.
+Equality in \eqref{eq.I} implies
+\begin{equation}\label{eq.equality-data}
+\nu(P^{-1}(H_t))=0\qquad\text{for }m\text{-almost every }t.
+\end{equation}
+%The square in \eqref{eq.I} contains the total projected mass, including all layers. It cannot be replaced by the square of the mass in the $i$th layer.
+\end{proof}
+
+Before proving Theorem~\ref{Thm.Gd1}, we need the following result.
+
+\begin{lemma}\label{lem.injective}
+Let $H \subset \mathcal{S}^n$ be an open hemisphere. For a finite signed measure $\mu$ on $P^{-1}(H)$, %let $\mu|_{{P^{-1}(H)}}$ be its restriction to ${P^{-1}(H)}$. 
+ $t \in \mathcal{S}^n$, and $A\subseteq H$, define measures 
+\begin{align*}
+\mu_{(i)}'(A) & \coloneqq \mu(P^{-1}_i(A)),\;b_{\mu_{(i)}'}(t) \coloneqq \mu_{(i)}'\,(H\cap H_t), \quad i = 1, \ldots, k \\
+\mu'(A) & \coloneqq \mu(P^{-1}(A)),\;b_\mu'(t) \coloneqq \mu '\,(H\cap H_t).
+\end{align*}
+Then {\rm (i)} both the maps $\mu_{(i)}' \mapsto b_{\mu_{(i)}'}$ and $\mu' \mapsto b_{\mu'}$ are injective, and {\rm (ii)} if $D$ is a dense subset of $\mathcal{S}^n$, then $\mu_{(i)}' \mapsto b_{\mu_{(i)}'}|_D$ and $\mu' \mapsto b_{\mu'}|_D$ are also injective.
+\end{lemma}
+
+  
+\begin{proof}
+Part (i). Since $\mu_i'$ is a finite signed measure on $H$, for every $A\subseteq H$, 
+\[|\mu'(A)|= \left\vert \sum_{i=1}^k \mu(P^{-1}_i (A))\right\vert \leq \sum_{i=1}^k |\mu(P^{-1}_i (A))|<\infty;\]
+that is, $\mu'$ is also a finite signed measure on $H$. Then, by Theorem 1.3 in \cite{lyons2020}, both the maps $\mu_{(i)}' \mapsto b_{\mu_{(i)}'}$ and $\mu' \mapsto b_{\mu'}$ are injective.
+
+
+% Now suppose $D \subseteq \mathcal{S}^n$ is dense. We show that if $b_{\mu_{(i)}'}(t) = b_{\nu_{(i)}'}(t)$ for all $t \in D$, then $\mu_{(i)}' = \nu_{(i)}'$. The same arguments can also be applied to $\mu'$.
+
+% Since $\mu_{(i)}'$ is a finite signed measure on $H$, it has at most countably many atoms. Hence, for each $t \in \mathcal{S}^n$, we can choose a sequence $\{t_m\} \subset D$ such that $\mu_{(i)}'(H \cap \partial H_{t_m}) = 0$ and the sets $H \cap H_{t_m}$ increase to $H \cap H_t$. Also, note that for each $x \in \mathcal{S}^n$, the indicator function $1_{H_t}(x)$ is continuous at $t$ except for $x$ in the boundary $\partial H$. Hence, $1_{H_{t_m}}$ converges to $1_{H_{t}}$ pointwise $\sigma$-a.e. on $\mathcal{S}^n$. Applying the dominated convergence theorem yields
+% \[b_{\mu_{(i)}'}(t_m) = \int_{H} 1_{H_{t_m}}(x) \,d\mu_{(i)}'(x) \;\rightarrow\; \int_{H} 1_{H_{t}}(x) \,d\mu_{(i)}'(x) = b_{\mu_{(i)}'}(t).\]
+% Similarly, $b_{\nu_{(i)}'}(t_m) \rightarrow b_{\nu_{(i)}'}(t)$. Since $b_{\mu_{(i)}'}(t_m) = b_{\nu_{(i)}'}(t_m)$ for all $m$, the limits satisfy $b_{\mu_{(i)}'}(t) = b_{\nu_{(i)}'}(t)$. Thus $b_{\mu_{(i)}'}(t) = b_{\nu_{(i)}'}(t)$ for every $t \in \mathcal{S}^n$. Then the injectivity of the map $\mu_{(i)}' \mapsto b_{\mu_{(i)}'}$ implies $\mu_{(i)}' = \nu_{(i)}'$. This completes the proof.
+
+Part (ii). Let $\lambda$ be the difference of two finite
+signed measures on $H$ whose hemisphere data agree on $D$.
+Write $H=\{x \in \mathcal{S}^n: a\cdot x>0\}$ for some $a \in \mathcal{S}^n$. 
+
+First, if $t\in \mathcal{S}^n$ satisfies $|\lambda|(H\cap\partial H_t)=0$, choose a sequence $t_{\ell}\in D$ that converges to $t$. By dominated convergence, $\lambda(H\cap H_{t_\ell})\to \lambda(H\cap H_t)$. Since $\lambda(H\cap H_{t_\ell})=0$ for all $\ell$, we obtain $\lambda(H\cap H_t)=0$.
+
+Now, let $t\in \mathcal{S}^n$ be arbitrary. Choose $\varepsilon_j\downarrow0$ so that
+the level sets $$\{x\in H: (t\cdot x)/(a\cdot x)=\varepsilon_j\}$$
+have zero $|\lambda|$-measure; this is possible because only countably many levels can have positive $|\lambda|$-measure. The normals proportional to $t-\varepsilon_j a$
+are continuity normals, and their hemispheres on $H$ increase to
+$H\cap H_t$. Continuity from below gives $\lambda(H\cap H_t)=0$.
+
+Thus $\lambda(H\cap H_t)=0$ for every $t\in \mathcal{S}^n$. Part (i) now implies $\lambda=0$. The argument applies to each layer measure and also to their sum.
+\end{proof}
+
+
+
+%    For $b_{\mu_i'}(t)$, extend $L_p(i)$ to \[E_p(i) \coloneqq L_p(i)\cup (\mathcal{S}^n\setminus L_p(i))\] 
+%    and extend $\mu_i'|_{\mathcal{S}^n\setminus L_p(i)}=0$. Since $b_{\mu_i'}(t)$ is a finite signed measure, use \citealp[Theorem 1.3]{lyons2020}, and got $\mu_i'\rightarrow b_{\mu_i'}|_{E_p(i)}$ is injective ,so do $\mu_i'\rightarrow b_{\mu_i'}|_{L_p(i)}$ .(The prove process is just same as Lyon's) \textcolor{blue}{$b_{\mu_i'}|_{L_p(i)}$ is weird: $t \in \mathcal{S}^n$ but $L_p(i)$ is a subset of $\mathcal{X}$.}
+   
+%    The next thing is to prove $\mu'$ is a finite signed measure.Because $\mu $ is a finite signed measure on $\mathcal{X}$, then for every $A\in H$, 
+%    \[|\mu'(A)|=|\sum_{i=1}^{n_0}\mu(P^{-1}_i (A))|\leq \sum_{i=1}^{n_0}|\mu(P^{-1}_i (A))|<\infty\]
+
+% so $\mu'$ is a finite signed measure , which means (Lyon's,2020,theorem 1.3) is the equivalent form of it .
+% \end{proof}
+
+% \begin{theorem}\label{Thm.Gd1}
+% For hemisphere $H$ and its projection $P^{-1}(H)$, define
+% \[G=\{ x\in X\;|\; for \;every\;t\in H,choose \;one \;x\in P^{-1}(t)\}\]
+% and we claimed $(G,d)$ is a SNT.
+% \end{theorem}
+
+\begin{proof}[\normalfont\bfseries Proof of Theorem~\ref{Thm.Gd1}]
+Let $\nu=\mu_1-\mu_2$ for two probability measures $\mu_1,\mu_2 \in\mathcal P_1(G,d)$, and suppose
+\begin{equation}\label{eq.STNeq}
+E_d(\nu)=\iint_{G\times G}d(x,y)\dd\nu(x)\dd\nu(y)=0.
+\end{equation}
+Extend $\nu$ by zero to $\mathcal X$. Equations \eqref{eq.I} and
+\eqref{eq.equality-data}, together with $\sigma_{\mathcal S^n}\ll m$, imply
+$\nu(P^{-1}(H_t))=0$ for spherical volume-almost every $t$.
+Indeed, every nonempty open subset of $\mathcal S^n$ has positive
+spherical volume and therefore intersects this full-volume set. Moreover,
+the pushforward probabilities $\mu'_\ell=P_\#\mu_\ell$, $\ell=1,2$, satisfy
+\[
+\mu'_1(H\cap H_t)-\mu'_2(H\cap H_t)
+=\nu(P^{-1}(H_t))=0
+\]
+for every $t$ in that dense set, because both are concentrated on $H$.
+The measure $\lambda=P_\#\nu$ is
+concentrated on $H$, and $b_\lambda(t)=0$ there. By
+Lemma~\ref{lem.injective}, $P_\#\nu=0$. The injective Borel map
+$P|_G$ has a Borel inverse onto its image, so $\nu=0$.
+For clarity, the last implication can be checked on Borel sets.
+If $A\subseteq G$ is Borel, the Borel inverse of $P|_G$ ensures that
+$P(A)$ is Borel, and injectivity gives
+\[
+\mu_\ell(A)=\mu'_\ell(P(A)),\qquad \ell=1,2.
+\]
+Hence equality of the pushforward measures yields equality on every
+Borel subset of $G$, which is precisely $\mu_1=\mu_2$. Conversely,
+$\nu=0$ gives \eqref{eq.STNeq}. This proves SNT.
+\end{proof}
+
+Let $R \colon \mathcal{S}^n \to \mathcal{S}^n, x \mapsto -x$ denote the antipodal reflection. For a signed measure $\gamma$ on $\mathcal{S}^n$, define its \emph{antisymmetrised} measure $\overline{\gamma}$ by $\overline{\gamma} \coloneqq \gamma - R_\#\gamma$, where $R_\#\gamma$ is the pushforward of $\gamma$ by $R$, i.e., $(R_\#\gamma)(A) = \gamma(R^{-1}(A))$ for measurable $A \subseteq \mathcal{S}^n$. A \emph{partitioning hemisphere} $K$ is a Borel subset of $\mathcal{S}^n$ such that $K$ and $R(K)$ partition $\mathcal{S}^n$ and the interior of $K$ is a hemisphere.
+
+We need the following result to prove Theorem~\ref{Thm.Gd2}.
+
+
+\begin{lemma}\label{lem:antisymm}
+Let $\mu_1, \mu_2$ be two probability measures on $\mathcal{X}$, and $\mu_\ell' = \mu_\ell \circ P^{-1}$, $\ell = 1, 2$. Then the following hold:
+\begin{enumerate}
+\item[(i)] If $\mu_1'(K) = \mu_2'(K)$ for every partitioning hemisphere $K \subset \mathcal{S}^n$, then the antisymmetrised measures satisfy $\overline{\mu_1'} = \overline{\mu_2'}$.
+\item[(ii)]  If $\mu_1'(H_t)=\mu_2'(H_t)$ for every $t$ in a dense subset $D$ of $\mathcal{S}^n$, then $\overline{\mu_1'}=\overline{\mu_2'}$.
+\end{enumerate}
+\end{lemma}
+ 
+
+\begin{proof}
+Proof of part (i) consists of three steps.
+
+\textit{Step 1. Construct an $(n-1)$-dimensional great sphere $\mathcal{A}^{n-1} \subset \mathcal{S}^n$ such that $\mu_1'(\mathcal{A}^{n-1}) = \mu_2'(\mathcal{A}^{n-1}) = 0$.} 
+
+For each fixed $x\in\mathcal S^n$, the set of normals $u$ with
+$u\cdot x=0$ has spherical measure zero. By Fubini's theorem,
+\[
+\int_{\mathcal S^n}(\mu'_1+\mu'_2)(\partial H_u)\,d\sigma_{\mathcal S^n}(u)=0;
+\]
+hence, $(\mu'_1+\mu'_2)(\partial H_u) = 0$ for $\sigma_{\mathcal S^n}$-almost every $u$. Choose such a normal $u$ and put $\mathcal A^{n-1}=\partial H_u$.
+Since $\mu_\ell'\le\mu_1'+\mu_2'$, we have $\mu_\ell'(\mathcal A^{n-1})=0$ for $\ell=1,2$.
+
+\textit{Step 2. $\overline{\mu_1'}(H\cap K) =\overline{\mu_2'}(H\cap K)$ for any partitioning hemisphere $K$ of $\mathcal{S}^n$.}
+
+Let $H \subset \mathcal{S}^n$ be one of the two open hemispheres determined by $\mathcal{A}^{n-1}$ (so that $\mathcal{S}^n = H \cup \mathcal{A}^{n-1} \cup R(H)$). Choose a Borel set $\tilde{\mathcal{A}}^{n-1} \subset \mathcal{A}^{n-1}$ such that
+\[\tilde{\mathcal{A}}^{n-1} \cup R(\tilde{\mathcal{A}}^{n-1}) = \mathcal{A}^{n-1} \quad \text{and} \quad \tilde{\mathcal{A}}^{n-1} \cap R(\tilde{\mathcal{A}}^{n-1}) = \emptyset;\]
+for instance, choose $\tilde{\mathcal{A}}^{n-1}$ that contains exactly one point from each antipodal pair of ${\mathcal{A}}^{n-1}$. Then $H \cup \tilde{\mathcal{A}}^{n-1}$ is a partitioning hemisphere and $\mu_1'(\tilde{\mathcal{A}}^{n-1})=\mu_2'(\tilde{\mathcal{A}}^{n-1})=0$. Thus we have
+$\mu_1'(H) = \mu_2'(H)$.
+
+Now for any partitioning hemisphere $K$ of $\mathcal{S}^n$, note that
+\begin{align}
+\overline{\mu_\ell'}(H\cap K) &= {\mu_\ell'}(H\cap K) - {\mu_\ell'}(R(H)\cap R(K)) \nonumber\\
+&={\mu_\ell'}(H\cap K) + {\mu_\ell'}(H\cap R(K)) -{\mu_\ell'}(H\cap R(K)) - {\mu_\ell'}(R(H)\cap R(K)) \nonumber\\
+&={\mu_\ell'}(H) - {\mu_\ell'}(R(K)) = {\mu_\ell'}(H) + {\mu_\ell'}(K) - 1. \label{eq.mubar}
+\end{align}
+Then using $\mu_1'(H) = \mu_2'(H)$ and $\mu_1'(K) = \mu_2'(K)$, we have $\overline{\mu_1'}(H\cap K) =\overline{\mu_2'}(H\cap K)$ for every $K$. 
+
+\textit{Step 3. Construct a partitioning hemisphere $K_t$ of $\mathcal{S}^n$ such that $H\cap H_t = H\cap K_t$ for every $t \in \mathcal{S}^n$.}
+
+For any $t \in \mathcal{S}^n$, we can construct a partitioning hemisphere $K_t$ of $\mathcal{S}^n$ such that $H\cap H_t = H\cap K_t$. To see this, let $\Omega \coloneqq \partial H \cap \partial H_t$. Since 
+\[\partial H = \{x \in \mathcal{S}^n \, \vert \, x \cdot u = 0\}\]
+for some $u \in \mathcal{S}^n$, we have
+\[\Omega = \{x \in \mathcal{S}^n \, \vert \, x \cdot u = 0, x \cdot t = 0\}.\]
+Then for any $x \in \Omega$, we have $-x \in \Omega$; hence $\Omega$ consists of antipodal pairs. Choosing a Borel set $F \subset \Omega$ that contains exactly one point from each antipodal pair of $\Omega$, we have
+\begin{equation}\label{eq.FOmega}
+F \cup R(F) = \Omega \quad \text{and} \quad F \cap R(F) = \emptyset.
+\end{equation}
+Now let
+\[K_t = H_t \cup (\partial H_t \cap R(H)) \cup F.\]
+Noting that
+\[R(K_t) = H_{-t} \cup (\partial H_t \cap H) \cup R(F),\]
+and in view of \eqref{eq.FOmega}, it is easy to verify that $K_t$ is a partitioning hemisphere of $\mathcal{S}^n$. Also, $K_t$ satisfies $H\cap K_t = H\cap H_t$.
+
+Therefore, result from step 2 entails $\overline{\mu_1'}(H\cap H_t) =\overline{\mu_2'}(H\cap H_t)$ for every $t \in \mathcal{S}^n$. Then it follows from Lemma~\ref{lem.injective}(i) that $\overline{\mu_1'} = \overline{\mu_2'}$.
+
+% Turning to part (ii). Note that ${\mu_1'} = {\mu_2'}$ implies $\overline{\mu_1'} = \overline{\mu_2}$. Due to Lemma~\ref{lem.injective}(ii), it remains to prove that ${\mu_1'}(H\cap H_t) ={\mu_2'}(H\cap H_t)$ for every $t \in D$. Since $H$ is of the form $H_s$ for some $s \in \mathcal{S}^n$, then the desired result follows from the same arguments of the converging sequences as in the proof of Lemma~\ref{lem.injective}.
+
+Turning to part (ii), Lemma 2.1 of \cite{lyons2020} states that the anti-symmetrization of a probability measure on $\mathcal S^n$ is determined by its hemisphere values on any dense set of normals. Applying this to $\mu_1'$ and $\mu_2'$ yields $\overline{\mu_1'}=\overline{\mu_2'}$.
+% gives the antisymmetrization conclusion from hemisphere values on a dense set.
+% Its conclusion is $\overline{\mu'_1}=\overline{\mu'_2}$, not equality
+% of arbitrary probability measures on the entire sphere. Thus the
+% claimed implication in (ii) follows without the invalid stronger assertion.
+
+\end{proof}
+
+
+\begin{proof}[\normalfont\bfseries Proof of Theorem~\ref{Thm.Gd2}] Part (i).
+Let $\mu_1,\mu_2\in\mathcal{P}_1(G)$ be two probability measures concentrated on $G$, and suppose that $E_d(\nu)=0$ for $\nu=\mu_1-\mu_2$.
+By \eqref{eq.equality-data} and Lemma~\ref{lem.volume-positive}, the hemisphere
+masses of $\mu'_\ell=P_\#\mu_\ell$ agree on a dense set of normals. Then Lemma~\ref{lem:antisymm} gives $\overline{\mu'_1}=\overline{\mu'_2}.$
+
+For a positive measure $\gamma$, its maximal invariant submeasure is
+$\gamma_R=\gamma\wedge R_\#\gamma$, i.e., the greatest lower bound of
+the two measures. It is invariant under $R$. Relative to the
+dominating measure $\gamma+R_\#\gamma$, its density is the minimum
+of the two densities. Thus $\gamma-\gamma_R$ and its reflected
+measure are mutually singular, and the Jordan decomposition gives
+\[
+\gamma-\gamma_R=(\gamma-R_\#\gamma)^+=\overline\gamma^{\,+}.
+\]
+Here is the density calculation underlying this decomposition.
+Let $\rho=\gamma+R_\#\gamma$, and write
+$f=d\gamma/d\rho$ and $g=d(R_\#\gamma)/d\rho$. Then
+\[
+\frac{d\gamma_R}{d\rho}=\min(f,g),\qquad
+\frac{d(\gamma-\gamma_R)}{d\rho}=(f-g)_+.
+\]
+The reflected remainder has density $(g-f)_+$, so the two remainders
+are supported on disjoint sets. Moreover, every invariant measure
+$\tau\leq\gamma$ also satisfies $\tau=R_\#\tau\leq R_\#\gamma$;
+its density is bounded by $\min(f,g)$. This proves the maximality
+of $\gamma_R$, as well as the asserted Jordan decomposition.
+It follows that
+$\mu'_1-\mu'_{1,R}=\mu'_2-\mu'_{2,R}$.
+Both invariant measures are concentrated on
+$P(G)\cap R(P(G))$. If there is no antipodal pair, both vanish.
+If the unique pair is $\{z,-z\}$, each has the form
+$c_\ell(\delta_z+\delta_{-z})$. The equality of the non-invariant
+parts and the total probability masses implies $2c_1=2c_2$.
+In detail, let $q=\mu'_1-\mu'_{1,R}=\mu'_2-\mu'_{2,R}$.
+Taking total masses gives
+\[
+1=q(\mathcal S^n)+\mu'_{1,R}(\mathcal S^n)
+ =q(\mathcal S^n)+\mu'_{2,R}(\mathcal S^n).
+\]
+An invariant measure supported on $\{z,-z\}$ assigns equal mass
+to these two points, so equality of total masses determines that
+measure completely. Consequently $\mu'_{1,R}=\mu'_{2,R}$.
+Hence $\mu'_1=\mu'_2$, and radial injectivity on $G$ gives
+$\mu_1=\mu_2$. The converse is immediate.
+
+Part (ii). Suppose $(G, d)$ is of SNT, and assume that either (INJ) or (ODA) fails. Then Remark~\ref{rmk.ThmGd2} implies that when $J \equiv 0$, $(G, d)$ is not of SNT, which is a contradiction. Hence,  (INJ) and (ODA) are also necessary.
+\end{proof}
+
+\begin{proof}[\normalfont\bfseries Proof of Theorem~\ref{thm.typeIandII}] First, we prove the case that $\mathcal X$ is almost $k_p$-star-shaped. Since $\mathcal X_0\setminus\mathcal X$ has zero induced
+$n$-dimensional measure in $\mathcal X_0$, the pushforward measures satisfy $P_\#(\sigma_{\mathcal X_0}|_\mathcal X)=P_\#\sigma_{\mathcal X_0}$.
+Reindexing remaining points on a ray does not change this aggregate measure. As the same penalty is restricted from $\mathcal X_0$, one has
+$d_\mathcal X(x,y)=d_{\mathcal X_0}(x,y)$ for $x,y\in\mathcal X$. NT follows
+by restriction. The hypotheses on $G$ also hold in $\mathcal X_0$, so
+Theorem~\ref{Thm.Gd2} gives SNT of $(G,d_{\mathcal X_0})$. The same conclusion holds for $(G,d_{\mathcal X})$, since $d_\mathcal X =d_{\mathcal X_0}$ on $G \times G$.
+
+Next, consider the case that $\mathcal X$ is essentially $k_p$-star-shaped.
+Note that the area formula \eqref{eq.area-formula} applies to
+each layer. For the null set $N \subseteq \mathcal{S}^n$ in Definition~\ref{def.essential}, since $\mathcal S^n\setminus N$ has full measure, Lemma~\ref{lem.volume-positive} implies $\sigma_{\mathcal S^n}\ll m$.
+For completeness, write $\sigma_i=\sigma_{\mathcal X}|_{L_p(i)}$
+and $P_i=P|_{L_p(i)}$. Since each $P_i$ is injective, the area formula gives
+\[
+\sigma_{\mathcal S^n}(A)=\int_{P_i^{-1}(A)}\operatorname{Jac}_nP(x)\,{\rm d}\sigma_i(x),
+\qquad A\subseteq P(L_p(i)).
+\]
+In particular, $\sigma_{\mathcal S^n}(A) > 0$ implies
+$\sigma_i(P_i^{-1}(A))>0$. The absolute-continuity step can also be read directly from the
+layers. If $m(B)=0$ for a Borel set $B\subseteq\mathcal S^n$, then
+$\sigma_i(P_i^{-1}(B))=0$ for every $i$. The area formula implies
+$\sigma_{\mathcal S^n}(B\cap P(L_p(i)))=0$ for every layer.
+Their union contains $B\setminus N$, where $N$ is null, so
+$\sigma_{\mathcal S^n}(B)=0$. This is exactly
+$\sigma_{\mathcal S^n}\ll m$, which is needed below to pass from
+zero energy to spherical almost-everywhere hemisphere data.
+The full-rank hypothesis also gives the reverse absolute continuity,
+although only the first direction is needed in the equality argument.
+
+
+Now, we prove that $d$ is a metric of NT. For $x \ne y$ and $P(x)\ne P(y)$, put
+\[
+A_{x,y}=\{t\in\mathcal S^n:
+|1_{H_t}(P(x))-1_{H_t}(P(y))|^2=1\}.
+\]
+This set has positive spherical volume, and removing the exceptional
+null set $N$ does not change that fact. Since
+$A_{x,y}\setminus N\subseteq\bigcup_{i=1}^kP(L_p(i))$, some layer
+has a positive-volume intersection with $A_{x,y}$, and hence
+$m(A_{x,y})>0$. Therefore $d(x,y)\geq m(A_{x,y})>0$. For $x \ne y$ but $P(x) = P(y)$, the separation condition \eqref{eq.fibre-separation} also entails $d(x,y) > 0$. Then the triangle inequality together with \eqref{eq.I} prove that $d$ is a metric
+of NT. 
+
+Finally, we prove that $(G, d)$ is of SNT. If the difference of two probability measures on $G$
+has zero energy, \eqref{eq.equality-data} gives zero total
+hemisphere masses for spherical volume-almost every normal.
+More explicitly, recall that for $\nu=\mu_1-\mu_2$, the energy satisfies
+\[
+E_d(\nu)=E_J(\nu)-2\sum_{i=1}^k\int_{\mathcal S^n}
+\bigl[\nu(P^{-1}(H_t))\bigr]^2\,dm_i(t)\leq0.
+\]
+If equality holds, all nonpositive terms vanish. Absolute continuity
+$\sigma_{\mathcal S^n}\ll m$ then entails
+$\mu'_1(H_t)=\mu'_2(H_t)$ on a full-volume, hence dense, set of normals,
+where $\mu'_\ell=P_\#\mu_\ell$, $\ell = 1, 2$.
+Lemma~\ref{lem:antisymm} yields
+$\overline{\mu'_1}=\overline{\mu'_2}$. The hypothesis of at most one
+antipodal pair removes the remaining invariant part exactly as in
+Theorem~\ref{Thm.Gd2}. Injectivity of $P|_G$ then gives
+$\mu_1=\mu_2$. This proves the SNT of $(G, d)$.
+\end{proof}
+
+\begin{proof}[\normalfont\bfseries Proof of Theorem~\ref{thm:radial_completion}]
+Neither the binary triangle inequality nor the calculation
+\eqref{eq.I} uses full radial coverage. Thus $d$ is a finite
+negative-type pseudometric, and \eqref{eq.general-separation}
+is precisely the remaining point-separation requirement.
+If $\nu=\mu_1-\mu_2$ on $G$ has zero energy $E_d(\nu)$, the two nonpositive
+terms in \eqref{eq.I} vanish separately, giving
+$(P_\#\nu)(H_t)=0$ for $m$-almost every $t\in P(\mathcal X)$.
+By \eqref{eq.restricted-injectivity}, $P_\#\nu=0$. Injectivity of
+$P|_G$ and its Borel inverse then imply $\nu=0$.
+
+We also retain the following spherical limiting argument as an alternative proof of the NT. Set
+\[
+m_\varepsilon=m+\varepsilon^n\sigma_{\mathcal S^n},\qquad
+d_\varepsilon(x,y)=J(x,y)+\int_{\mathcal S^n}
+|1_{H_t}(P(x))-1_{H_t}(P(y))|^2\,dm_\varepsilon(t).
+\]
+If $0<\varepsilon<\operatorname{dist}(p,\mathcal X)$, this is the
+contribution of the disjoint auxiliary sphere
+$S_\varepsilon(p)=\{p+\varepsilon t:t\in\mathcal S^n\}$ to
+$\mathcal X\cup S_\varepsilon(p)$, restricted to $\mathcal X$ with
+the same penalty. Radial indices shift by one, but the aggregate
+original directional measure is unchanged. When no disjoint sphere
+is available, the definition of the measure $m_\varepsilon$ still applies. Since the binary
+integrand is bounded by one, as $\varepsilon \rightarrow 0$,
+\begin{equation}\label{eq.uniform-bound}
+\begin{split}
+\|d_\varepsilon-d\|_\infty
+&:=\sup_{x,y\in\mathcal X}|d_\varepsilon(x,y)-d(x,y)|\\
+&\leq\varepsilon^n\sigma_{\mathcal S^n}(\mathcal S^n)\longrightarrow0.
+\end{split}
+\end{equation}
+Indeed, the additional directional measure contributes exactly
+\[
+d_\varepsilon(x,y)-d(x,y)
+=\varepsilon^n\int_{\mathcal S^n}
+|1_{H_t}(P(x))-1_{H_t}(P(y))|^2\,d\sigma_{\mathcal S^n}(t).
+\]
+The integrand lies between zero and one, independently of $x,y$.
+This explains both the nonnegativity of the difference and the
+uniform, rather than merely pointwise, convergence in
+\eqref{eq.uniform-bound}.
+Every $d_\varepsilon$ has NT by \eqref{eq.I} with
+$m_\varepsilon$ in place of $m$. For a finite signed measure $\nu$
+of total mass zero and integrable energy,
+\[
+|E_{d_\varepsilon}(\nu)-E_d(\nu)|
+\leq\|d_\varepsilon-d\|_\infty\,|\nu|(\mathcal X)^2\longrightarrow0.
+\]
+In expanded form, the estimate follows from
+\begin{align*}
+\left|\iint(d_\varepsilon-d)(x,y)\,{\rm d}\nu(x) {\rm d}\nu(y)\right|
+&\leq\iint|d_\varepsilon-d|(x,y)\,d|\nu|(x)d|\nu|(y)\\
+&\leq\varepsilon^n\sigma_{\mathcal S^n}(\mathcal S^n)
+|\nu|(\mathcal X)^2.
+\end{align*}
+Thus the limit may be passed through the energy integral, giving
+\[
+\iint d(x,y)\,{\rm d}\nu(x){\rm d}\nu(y)
+=\lim_{\varepsilon\downarrow0}\iint d_\varepsilon(x,y)\,{\rm d}\nu(x){\rm d}\nu(y)
+\leq0.
+\]
+Consequently $E_d(\nu)\leq0$. This supplies a second proof of
+NT. The equality case, however, is justified by
+\eqref{eq.I} and the restricted injectivity hypothesis, not by
+preservation of strict inequalities under the limit.
+\end{proof}
+
+
+% \newpage
+
+% For probability measures $\mu_1 ,\mu_2$ concentrated on $G$, if $\int d(x_1,x_2)d(\mu_1-\mu_2)^2(x_1,x_2)=0$, with the proof of theorem 2.7 , we know \[\mu_1(P^{-1}(H_t))=\mu_2(P^{-1}(H_t))\] for a dense set of  t.Then we are able to use theorem 2.9 and verify $\overline{\mu_1'}=\overline{\mu_2'}$ . Because  all $|G\cap P^{-1}(t)|\leq1$, so we got $\overline{\mu_1}=\overline{\mu_2}$. Then $\overline{\mu_1}=\overline{\mu_1-\mu_{1_{R}}}$ and same case for $\mu_2$, $\overline{\mu_1}=\overline{\mu_1-\mu_{1_{R}}}=\overline{\mu_2-\mu_{2_{R}}}=\overline{\mu_2}$ .So we can immediately see ${\mu_1-\mu_{1_{R}}}=\overline{\mu_1-\mu_{1_{R}}}^+=\overline{\mu_2-\mu_{2_{R}}}^+={\mu_2-\mu_{2_{R}}}$ .
+
+% In this case , it is straightforward to see , with a dense set of $t$,
+% \[\mu_{1_R}(P^{-1}(H_t))=\mu_{2_R}(P^{-1}(H_t))\]
+
+% As $G$ satisfies the assumption, there are at most one pair of single points ${G\cap P^{-1}(x),G\cap P^{-1}(x')}$ aligned on a common line. And $\mu_{1_{R}},\mu_{2_{R}}$ are concentrated on $\{P^{-1}(x) , P^{-1}(x')\}$, equivalent to concentrate on $\{G\cap P^{-1}(x),G\cap P^{-1}(x')\}$,it follows that $\mu_{1_R}=\mu_{2_R}$,and with (LEMMA ?) $\mu_1=\mu_2$, as desired. \qed
+% \vspace{3mm}
+
+\begin{proof}[\normalfont\bfseries Proof of Proposition~\ref{prop:torus-positive-patch}]
+We prove the result for $G_+$, and the same arguments apply also to $G_-$. The set $U$ is an open neighbourhood of $(1,0,\ldots,0)$, so $G_+$ is a smooth $n$-dimensional patch with $\mathcal H^n(G_+)>0$. The radial projection is a diffeomorphism on this patch. We prove the restricted injectivity needed by Theorem~\ref{thm:radial_completion}.
+
+Let $\lambda$ be a finite signed measure concentrated on $U$ with
+$\lambda(H_t)=0$ for $g_+\dd\sigma_{\mathcal S^n}$-almost every $t\in B_{R, r}$.
+Since $g_+>0$ on the open belt, this holds for $\sigma_{\mathcal{S}^n}$-almost every such normal. Use the $n$-dimensional gnomonic chart
+\[
+\Gamma(z)=(z_2/z_1,\ldots,z_{n+1}/z_1),\qquad
+\widetilde\lambda=\Gamma_\#\lambda.
+\]
+Its support is contained in the closed ball of radius
+$\sqrt{1-\eta^2}/\eta$ in $\mathbb R^n$. Put
+\[
+t(s,\omega)=\frac{(-s,\omega)}{\sqrt{1+s^2}}, \qquad s \in \mathbb{R}, \, \omega \in \Omega,
+\]
+where $\Omega=\{\omega\in\mathcal S^{n-1}:|\omega_n|<a-\delta\}$.
+This is a nonempty open family for $n\geq2$, and every real offset
+$s$ gives a normal in $B_{R,r}^\circ$. The corresponding hemisphere
+mass equals $F_\omega(s)=\widetilde\lambda\{u:\omega\cdot u>s\}$.
+The coordinate volume element is
+\[
+\dd\sigma_{\mathcal S^n}(t(s,\omega))
+=(1+s^2)^{-(n+1)/2}\dd s\dd\sigma_{\mathcal S^{n-1}}(\omega).
+\]
+It is positive, so Fubini gives $F_\omega=0$ almost everywhere in
+$s$ for almost every $\omega\in\Omega$. In distributions,
+\[
+-\partial_sF_\omega=(u\mapsto\omega\cdot u)_\#\widetilde\lambda=0.
+\]
+Consequently $\widehat{\widetilde\lambda}(\xi\omega)=0$ for every
+$\xi\in\mathbb R$ and almost every $\omega\in\Omega$. Continuity extends
+this to all $\omega\in\Omega$. Compact support makes the Fourier
+transform real analytic on $\mathbb R^n$. Its vanishing on the nonempty
+open cone $\{\xi\omega:\xi>0,\omega\in\Omega\}$ implies that it
+vanishes identically. Fourier uniqueness gives
+$\widetilde\lambda=0$ and then $\lambda=0$. This proves
+\eqref{eq.restricted-injectivity}, and hence $(G_+,d_Q)$ has strong negative type for every $n\geq2$. %For $n=2$, $\mathcal H^2(G_2)>0$ means that the original torus patch has positive surface area; the same proof applies.
+\end{proof}
+
+
+\begin{proof}[\normalfont\bfseries Proof of Proposition~\ref{prop:product-torus}]
+
+Since $\varepsilon>0$, $J$ in \eqref{eq.Jtorus} separates distinct points and satisfies the triangle inequality. For every nonzero difference $\nu$ of two probability measures, additivity of energy gives
+\[
+E_{d_{T,\varepsilon}}(\nu)
+=E_{D_T}(\nu)+\varepsilon E_{\|X(\cdot)-X(\cdot)\|}(\nu)<0,
+\]
+where the first term is nonpositive due to \eqref{eq.ht}, and the second term is strictly negative because Euclidean space is of SNT \cite[Theorem~3.16]{lyons2013} and $X$ is injective. Also, all measures have finite first moments since the torus and metric are bounded. 
+
+Moreover, the metric $d_{T,\varepsilon}$ has the ordinary topology: its lower bound is $\varepsilon$ times chord distance, and continuity of $D_T$ follows by dominated convergence. To see the latter, fix all but one angle
+$\phi_j$ in $K$; since $a_j>0$, its zero set in that angle is finite, and Fubini makes the full zero set volume-null.
+\end{proof}
+
+
+%---------------------------------------------------------------------------------------%
+
+%{\bf Acknowledgement.} Acknowledgements could be placed at the end of the text but precede the references.
+
+
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{campbell2025}
+Rutger Campbell, Kevin Hendrey, Ben Lund, and Casey Tompkins, \emph{Metric
+  graphs of negative type}, 2025.
+
+\bibitem{feragen2015}
+Aasa Feragen, Francois Lauze, and Soren Hauberg, \emph{Geodesic exponential
+  kernels: When curvature and linearity conflict}, Proceedings of the IEEE
+  conference on computer vision and pattern recognition, 2015, pp.~3032--3042.
+
+\bibitem{Discussion2025}
+Marc Hallin, Davide~La Vecchia, Hang Liu, and Xinyi Xu, \emph{Discussion of
+  ``Robust distance covariance'' by S.~Leyder, J.~Raymaekers and P.~J.
+  Rousseeuw}, International Statistical Review \textbf{94} (2026), 40--53.
+
+\bibitem{huntsman2025}
+Steve Huntsman, \emph{Peeling metric spaces of strict negative type}, arXiv
+  preprint arXiv:2509.19565 (2025).
+
+\bibitem{lyons2013}
+Russell Lyons, \emph{Distance covariance in metric spaces}, The Annals of
+  Probability \textbf{41} (2013), 3284--3305.
+
+\bibitem{lyons2020}
+\bysame, \emph{Strong negative type in spheres}, Pacific Journal of Mathematics
+  \textbf{307} (2020), 383--390.
+
+\bibitem{meckes2013}
+Mark~W Meckes, \emph{Positive definite metric spaces}, Positivity \textbf{17}
+  (2013), no.~3, 733--757.
+
+\bibitem{naor2010l1}
+Assaf Naor, \emph{$l_1$ embeddings of the heisenberg group and fast estimation
+  of graph isoperimetry}, Proceedings of the International Congress of
+  Mathematicians 2010 (ICM 2010) (In 4 Volumes) Vol. I: Plenary Lectures and
+  Ceremonies Vols. II--IV: Invited Lectures, World Scientific, 2010,
+  pp.~1549--1575.
+
+\bibitem{schoenberg1937}
+Isaac~J Schoenberg, \emph{On certain metric spaces arising from euclidean
+  spaces by a change of metric and their imbedding in hilbert space}, Annals of
+  mathematics \textbf{38} (1937), no.~4, 787--793.
+
+\bibitem{schoenberg1938}
+\bysame, \emph{Metric spaces and positive definite functions}, Transactions of
+  the American Mathematical Society \textbf{44} (1938), no.~3, 522--536.
+
+\bibitem{szekely2013}
+G{\'a}bor~J Sz{\'e}kely and Maria~L Rizzo, \emph{Energy statistics: A class of
+  statistics based on distances}, Journal of statistical planning and inference
+  \textbf{143} (2013), no.~8, 1249--1272.
+
+\bibitem{Szekely2007}
+G{\'a}bor~J Sz{\'e}kely, Maria~L Rizzo, and Nail~K Bakirov, \emph{Measuring and
+  testing dependence by correlation of distances}, The Annals of Statistics
+  \textbf{35} (2007), 2769--2794.
+
+\end{thebibliography}
+
+
+
+% \begin{thebibliography}{99}
+
+% \bibitem{Bekka1} Bekka, B. (2006). Property (T) for C$^*$-algebras. Bulletin of the London Mathematical Society, 38(5), 857-867.
+% \url{https://doi.org/10.1112/S0024609306018765}
+
+% \bibitem{Bekka2}  Bekka, B., de La Harpe, P., \& Valette, A. (2008). Kazhdan's property (T). Cambridge university press.
+% \url{https://doi.org/10.1017/CBO9780511542749}
+
+% \bibitem{Brown} Brown, N. P. (2006). Kazhdan's property T and C$^*$-algebras. Journal of Functional Analysis, 240(1), 290-296.
+% \url{https://doi.org/10.1016/j.jfa.2006.05.003}
+
+
+% \bibitem{Connes}  Connes, A., \& Jones, V. (1985). Property T for von Neumann algebras. Bulletin of the London Mathematical Society, 17(1), 57-62.
+% \url{https://doi.org/10.1112/blms/17.1.57}
+
+% \bibitem{Green}  Green, P. (1978). The local structure of twisted covariance algebras. Acta Mathematica, 140, 191-250.
+% \url{https://doi.org/10.1007/BF02392308}
+    
+% \bibitem{Kazhdan} Kazhdan, D. A. (1967). Connection of the dual space of a group with the structure of its close subgroups. Funktsional'nyi Analiz i ego Prilozheniya, 1(1), 71-74.
+% \url{https://doi.org/10.1007/BF01075866}
+
+% \bibitem{Leung} Leung, C. W., \& Ng, C. K. (2009). Property (T) and strong property (T) for unital C$^*$-algebras. Journal of Functional Analysis, 256(9), 3055-3070.
+% \url{https://doi.org/10.1016/j.jfa.2009.01.004}
+
+% \end{thebibliography}
+
+\end{document}
+
+%------------------------------------------------------------------------------
+% End of journal.tex
+%------------------------------------------------------------------------------

@@ -1,0 +1,250 @@
+% -----------------------------------------------------------------
+%                  basic mathematical setting
+% -----------------------------------------------------------------
+\usepackage{amsmath}% qedhere
+\usepackage{amsthm,amsfonts}
+\usepackage{amssymb}%\boxtimes
+\usepackage{stmaryrd}%\llbracket
+\usepackage{mathtools}
+\usepackage{mathrsfs} %mathscr
+\usepackage[bbgreekl]{mathbbol} %白抜きの数字
+% \usepackage{upgreek}
+\usepackage{tikz-cd}
+\usetikzlibrary{decorations.markings,decorations.pathmorphing,shapes.multipart,fit}
+\usepackage{thmtools} %定理環境, 定理名
+% Workaround for thmtools issue #75 (LaTeX >= 2026 only)
+\makeatletter
+\@ifundefined{newcounteralias}{}{%
+    \renewcommand\thmt@autorefsetup{%
+        \@xa\def\csname\thmt@envname autorefname\@xa\endcsname\@xa{\thmt@thmname}%
+  }%
+}
+\makeatother
+
+% \usepackage[createShortEnv]{proof-at-the-end}
+% \usepackage{ascmac}%screen環境
+\usepackage{enumitem}%enumerate環境のlabel,ref
+% \usepackage[nolist,smaller]{acronym}% \ac \acl \acp \aclp
+\usepackage{CJKutf8}%ひらがな用
+
+
+\DeclareSymbolFontAlphabet{\mathbb}{AMSb}
+\DeclareSymbolFontAlphabet{\mathbbl}{bbold}
+\DeclareEmphSequence{\bfseries\itshape}%\emph into bold
+
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\phi}{\varphi}
+
+% -----------------------------------------------------------------
+%                        enumerate
+% -----------------------------------------------------------------
+\setlist{nosep}%itemize等の上余白を削除, enumitem
+\setlist*[enumerate,1]{label*=(\roman*)}
+
+\makeatletter
+\newcommand{\labeleditem}[1]{
+\item[\text{#1}]\protected@edef\@currentlabel{\text{#1}}\phantomsection
+}
+\makeatother
+%https://tex.stackexchange.com/a/328393
+
+
+% -----------------------------------------------------------------
+%                        biblatex
+% -----------------------------------------------------------------
+% reference の形式などを管理
+\usepackage[%
+    backend=biber,%
+    style=alphabetic,%
+    sorting=nyt,%
+    giveninits=true,%first nameをinitialで省略
+    backref=true,%
+    isbn=false,%
+    url=true,%
+]{biblatex}
+\addbibresource{references.bib}
+
+
+%protect italic in the reference from modified \emph
+\makeatletter
+\renewrobustcmd*{\mkbibemph}{\mkbibitalic}
+\protected\long\def\blx@imc@mkbibemph#1{\blx@imc@mkbibitalic{#1}}
+\makeatother
+%https://tex.stackexchange.com/questions/296148/biblatex-emphasized-italic-entries-and-redefined-emph
+
+% -----------------------------------------------------------------
+%                     hyperref, cleveref
+% -----------------------------------------------------------------
+
+\definecolor{darkblue}{rgb}{0.2,0,0.6}
+\definecolor{darkgreen}{rgb}{0.2,0.5,0.2}
+\usepackage[%
+    colorlinks=true,%
+    linkcolor=darkblue,%
+    citecolor=green,%
+    urlcolor=darkgreen,%
+    hypertexnames=false,%
+    naturalnames=true,%hyperlinkのtagにsection番号が入る
+    pdfusetitle=true,%for arXiv
+]{hyperref}
+\usepackage[%
+    nameinlink,%
+]{cleveref}
+
+
+\crefname{equation}{}{}
+\crefname{enumi}{}{}
+\crefname{section}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{figure}{Figure}{Figures}
+
+
+\numberwithin{equation}{section}
+
+
+% -----------------------------------------------------------------
+%                     theorem style
+% -----------------------------------------------------------------
+% \declaretheoremstyle[
+%     spaceabove=0pt,%
+%     spacebelow=5pt,%
+%     headfont={\normalfont\bfseries},%bfseries,ttfamily
+%     notefont={\normalfont},%
+%     bodyfont={\normalfont},%
+%     postheadspace=.5em,%
+%     headpunct={.},%
+% ]{claim}
+% \declaretheoremstyle[
+%     spaceabove=-15pt,%
+%     spacebelow=5pt,%
+%     headfont={\normalfont},%
+%     notefont={\normalfont},%
+%     bodyfont={\addtolength{\leftskip}{.8em}\normalfont},%
+%     postheadspace=.5em,%
+%     headpunct={},%
+%     postfoothook={\ignorespacesafterend\noindent},%
+% ]{since}
+
+%\newcommand*{\noqed}{\let\qed\relax}% remove qed from the environment
+% -----------------------------------------------------------------
+%                     declare theorems
+% -----------------------------------------------------------------
+\declaretheorem[%
+    style=definition,%
+    numberwithin=section,%
+    qed=$\lrcorner$,%
+]{definition}
+\declaretheorem[%
+    style=definition,%
+    sibling=definition,%
+    qed=$\lrcorner$,%
+]{remark,example,notation,fact,construction}
+\declaretheorem[%
+    style=definition,%
+    sibling=definition,%
+    % qed=$\lrcorner$,%
+    name={Open Problem}
+]{openproblem}
+\declaretheorem[%
+    style=definition,%
+    sibling=definition,%
+    % qed=$\lozenge$,%
+    % postfoothook={\setcounter{claim}{0}},
+]{theorem,lemma,corollary,proposition}
+\declaretheorem[%
+    style=definition,%
+    numbered=no,%
+    name=Theorem,%
+]{theorem*}
+\declaretheorem[%
+    style=definition,%
+    numbered=no,%
+    % qed=$\lrcorner$,%
+    name={Open Problem},%
+]{openproblem*}
+\declaretheorem[%
+    style=definition,%
+    numbered=no,%
+    % qed=$\lrcorner$,%
+    name={Question},%
+]{question*}
+% \declaretheorem[%
+%     style=claim,%
+% ]{claim}
+% \declaretheorem[%
+%     style=since,%
+%     numbered=no,%
+%     qed=$\lozenge$,%
+%     name=$\because$,%
+% ]{since}
+
+
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{definition}{Definition}{Definitions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{remark}{Remark}{Remarks}
+\crefname{example}{Example}{Examples}
+\crefname{notation}{Notation}{Notations}
+\crefname{construction}{Construction}{Construction}
+\crefname{claim}{Claim}{Claims}
+\crefname{fact}{Fact}{Facts}
+
+% -----------------------------------------------------------------
+%                     table of contents
+% -----------------------------------------------------------------
+%indents and dots for amsart
+\usepackage{xpatch}
+\makeatletter   
+\xpatchcmd{\@tocline}
+{\hfil\hbox to\@pnumwidth{\@tocpagenum{#7}}\par}
+{\ifnum#1<2\hfill\else\dotfill\fi\hbox to\@pnumwidth{\@tocpagenum{#7}}\par}
+{}{}
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}}
+%\def\l@subsubsection{\@tocline{3}{0pt}{8pc}{8pc}{}}
+\makeatother    
+%https://tex.stackexchange.com/questions/633286/how-to-add-dots-to-ams-table-of-contents
+
+
+% -----------------------------------------------------------------
+%                     tikz
+% -----------------------------------------------------------------
+
+% identity
+\tikzcdset{equal/.append style={double distance=1.0pt,-}}
+%\tikzstyle{hequal} = [double distance=1.5pt,-, decoration={markings, mark=at position 0.5 with {\draw[-] (0,-2.0pt) -- (0,2.0pt);}}, postaction ={decorate}]
+
+% changing arrow style
+\tikzcdset{%
+    arrow style=tikz,
+    diagrams={>={Straight Barb[scale=0.8]}}
+}
+
+
+
+
+% Tikz style for the commutative diagrams.
+\tikzstyle{tri} = [row sep={1.6em}, column sep={0.8em}]
+\tikzstyle{tinytri} = [row sep={0.8em}, column sep={0.1em}]
+
+\tikzstyle{huge} = [row sep={3.6em}, column sep={3.6em}]
+\tikzstyle{large} = [row sep={2.7em}, column sep={2.7em}]
+\tikzstyle{normal} = [row sep={1.8em}, column sep={1.8em}]
+\tikzstyle{scriptsize} = [row sep={1.35em}, column sep={1.35em}]
+\tikzstyle{small} = [row sep={0.9em}, column sep={0.9em}]
+\tikzstyle{tiny} = [row sep={0.45em}, column sep={0.45em}]
+
+\tikzstyle{hugecolumn} = [column sep={3.6em}]
+\tikzstyle{largecolumn} = [column sep={2.7em}]
+\tikzstyle{normalcolumn} = [column sep={1.8em}]
+\tikzstyle{scriptsizecolumn} = [column sep={1.35em}]
+\tikzstyle{smallcolumn} = [column sep={0.9em}]
+\tikzstyle{tinycolumn} = [column sep={0.45em}]
+
+\tikzstyle{hugerow} = [row sep={3.6em}]
+\tikzstyle{largerow} = [row sep={2.7em}]
+\tikzstyle{normalrow} = [row sep={1.8em}]
+\tikzstyle{scriptsizerow} = [row sep={1.35em}]
+\tikzstyle{smallrow} = [row sep={0.9em}]
+\tikzstyle{tinyrow} = [row sep={0.45em}]

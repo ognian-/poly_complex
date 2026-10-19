@@ -1,0 +1,480 @@
+In the previous section we have studied Peter-Weyl truncations of $G$, which are based solely on its representation theory. In this section, we instead consider a more geometric point of view by truncating the spectral triple $(C^{\infty}(G), L^2(S), D)$ arising from a spinor bundle and Dirac operator on $G = \SU(2)$. For $\SU(2)$ specifically, an analysis of the Dirac operator and spinor bundle has been performed by Homma \cite{Homma2000} based on the exceptional isomorphisms $\Spin(4) \cong \SU(2) \times \SU(2)$ and $\Spin(3) \cong \SU(2)$. The rank 2 spinor bundle $S \to G$ can be trivialized using bundle map $\Delta^+ \colon S \xrightarrow{\sim} G \times \C^2$ as described in \textit{loc. cit.} which identifies $L^2(S) \cong L^2(G) \tensor \C^2$. The Dirac operator in this trivialization is given by 
+\begin{equation*}
+    D = \frac{3}{2} + \sigma_1 Z_1 + \sigma_2 Z_2 + \sigma_3 Z_3
+\end{equation*}
+where
+\begin{align*}
+    \sigma_1 = \begin{pmatrix}
+    i & 0 \\ 0 & -i
+    \end{pmatrix}, \phantom{==} \sigma_2 = \begin{pmatrix}
+    0 & 1 \\ -1 & 0
+    \end{pmatrix}, \phantom{==}
+    \sigma_3 = \begin{pmatrix}
+    0 & i \\ i & 0
+    \end{pmatrix}, 
+\end{align*}
+are Pauli matrices in $\mathfrak{su}(2)$ satisfying $\sigma_i \sigma_j + \sigma_j \sigma_i = -2\delta_{ij}$. The $Z_i$ are their associated right-invariant vector fields defined by
+\begin{equation*}
+    (Z_i f)(g) = \frac{d}{dt} f((\exp t \sigma_i) g) \mid_{t = 0}
+\end{equation*}
+for $f \in C^{\infty}(G)$. The eigenspinors of the Dirac operator can be found explicitly in this scenario, which is described in the following theorem.
+\begin{theorem}[\cite{Homma2000}]\label{thm:eigenspinors}
+    The eigenvalues of the spin-Dirac operator $D$ on $\SU(2)$ are given by $\pm(\frac{3}{2} + 2j)$ for $j \in \frac{1}{2}\N$. Let $E_{\pm j}$ denote the eigenspace corresponding to the eigenvalue $\pm(\frac{3}{2}+2j)$. Then $\dim E_{\pm j} = (2j+1)(2j+2)$, and orthonormal bases of $E_{+j}$ and $E_{-j}$ are given by
+    $\{\psi^j_{m,m'} \mid  -j \leq m \leq j, \; -j-1 \leq m' \leq j\}$ and $\{\psi^{-j}_{m,m'}  \mid  -j \leq m \leq j+1, \; -j \leq m' \leq j\}$ respectively, with $m$ and $m'$ having the same parity as $j$, where
+    \begin{align*}
+        \psi^{+j}_{m,m'} &= \frac{1}{\sqrt{2j+1}} \begin{pmatrix}
+        -\sqrt{j-m'} f^{j}_{m,m'+1} \\
+        \sqrt{j+1+m'} f^{j}_{m,m'}
+        \end{pmatrix} \phantom{=}&& (-j \leq m \leq j, \; -j-1 \leq m' \leq j) \\
+        \psi^{-j}_{m,m'} &= \frac{1}{\sqrt{2j+2}} \begin{pmatrix}
+        \sqrt{j+1+m'} f^{j+\frac{1}{2}}_{m-\frac{1}{2}, m' + \frac{1}{2}} \\
+        \sqrt{j+1-m'} f^{j+\frac{1}{2}}_{m-\frac{1}{2},m'-\frac{1}{2}}
+        \end{pmatrix} \phantom{=}&& (-j \leq m \leq j+1, \; -j \leq m' \leq j).
+    \end{align*}
+	The $+$ and $-$ in $E_{+j}$ and $E_{-j}$ should be thought of as a label instead of an operation on $j$, considering that $E_{+0} \neq E_{-0}$. 
+    A decomposition of $L^2(S)$ is given by
+    \begin{equation*}
+        L^2(S) = \overline{\bigoplus_{j\in\frac{1}{2}\N} E_{-j} \oplus E_{+j}}
+    \end{equation*}
+    where the completion is taken in the $L^2(S)$-norm.
+\end{theorem}
+The eigenspaces $E_{+j}$ and $E_{-j}$ can be viewed in terms of the representation theory of $\SU(2)$. It holds that $E_{+j} = V_{j+\frac{1}{2}} \tensor V_j \tensor \Hom_G(V_{j + \frac{1}{2}} \tensor V_j, V_{\frac{1}{2}})$, where $\Hom_G(V,W)$ denotes the vector space of intertwiners from $V$ to $W$, which has dimension one in this case. An element $v \tensor w \tensor A$ can be interpreted as a function $G \to \C^2$ by using $V_{\frac{1}{2}} \cong \C^2$ and considering $\psi(g) = A(v \tensor \pi_{j}(g)w)$. Similarly, $E_{-j} = V_{j} \tensor V_{j+\frac{1}{2}} \tensor \Hom_G(V_{j} \tensor V_{j + \frac{1}{2}}, V_{\frac{1}{2}})$ where some $v \tensor w \tensor A$ defines a function via $\psi(g) = A(v \tensor \pi_{j+\frac{1}{2}}(g)w)$. \\
+\\
+For $J \in \frac{1}{2}\N$ the (Dirac) spectral projection is defined by
+$$P_J = \chi_{[-(2J+\frac{3}{2}), 2J+\frac{3}{2}]}(D) \colon L^2(S) \to L^2(S)$$ where $\chi_A \colon \R \to [0,1]$ is the characteristic function of the set $A$. Since the eigenvalues of $D$ are precisely $\pm (2j + \frac{3}{2})$ for $j \in \frac{1}{2}\N$, we have that
+\begin{equation*}
+    P_J L^2(S) = \bigoplus_{\substack{j = 0 \\ j \in \frac{1}{2}\N}}^J E_{-j} \oplus E_j,
+\end{equation*} 
+and hence $$\dim P_J L^2(S) = 2\sum_{\substack{j=0 \\ j \in \frac{1}{2}\N}}^{J} (2j+1)(2j+2) = \frac{2}{3}(2J+1)(2J+2)(2J+3).$$
+Define the \textbf{spectral truncation} of $C^\infty(G)$ acting on $L^2(S)$ to be $S_J := P_J C^\infty(G) P_J$ acting on $P_J L^2(S)$. For an $f \in C^\infty(G)$, we denote the spectral truncation of $f$ at level $J$ by $\spintrunc[J]{f}$ and for a matrix coefficient $f^{j}_{m,m'}$ we write $\spintrunc[J]{jmm'} := \spintrunc[J]{f^{j}_{m,m'}}$. In the rest of this chapter, we fix $J$ as the truncation level and use $\spintrunc{jmm'}$ for the corresponding spectrally truncated matrices.\\
+\\
+We furthermore use the notation $\II_S(J)$ for the set of labels for basis spinors in $P_JL^2(S)$, so that elements of $S_J$ can be seen as matrices with rows and columns indexed by $\II_S(J)$. To make this more precise, we write $\jrelplus{m,m'}{j}$ for a triple $jmm'$ such that $\psi^{+j}_{m,m'}$ is a sensible positive spinor, for a half-integer $j \in \frac{1}{2}\N$. That is, when writing $\jrelplus{m,m'}{j}$ we mean that $m \in \{-j, -j+1, \ldots, j\}$ and $m' \in \{-j-1, -j, \ldots, j\}$. Similarly, when we write $\jrelminus{m,m'}{j}$ we mean that $\psi^{-j}_{m,m'}$ is a sensible negative spinor, which is equivalent to $m \in \{-j,-j+1, \ldots, j+1\}$ and $m' \in \{-j, -j+1, \ldots, j\}$. 
+With this notation, $\II_S(J)$ is the set containing the half-integer triples $(+j)mm'$ with $0 \leq j \leq J$ and $\jrelplus{m,m'}{j}$, and the half-integer triples $(-j)mm'$ with $0 \leq j \leq J$ and $\jrelminus{m,m'}{j}$. Since $\II_S(J)$ contains both positive and negative triples, when we write $jmm \in \II_S(J)$ it is possible that $j$ is positive or negative. When we want to stress that we are considering either positive or negative eigenspinors, we may write $+jmm$ or $-jmm$ respectively. Entries of the matrix $\spintrunc{jmm}$ are   \begin{equation*}
+	\spintrunc{jmm'}^{j_1 m_1 m_1'}_{j_2 m_2 m_2'} = \langle f^{j}_{m,m'} \psi^{j_1}_{m_1, m_1'}, \psi^{j_2}_{m_2, m_2'} \rangle
+\end{equation*}
+where $j_1 m_1 m_1', \; j_2 m_2 m_2' \in \II_S(J)$. \\
+\\
+We furthermore say that the \textbf{degree} of $\psi^{+j}_{m,m'}$ is $j$, while the degree of $\psi^{-j}_{m,m'}$ is $j+\frac{1}{2}$, corresponding to the labels of irreps which appear in their definitions. Alternatively, we may treat the $+$ or $-$ sign as a label, writing $\deg(j) = j$ and $\deg(-j) = j+\frac{1}{2}$ for $j \geq 0$. As the definition of $\psi^{-j}_{m,m'}$ spinors contains several occurrences of $+\frac{1}{2}$ and $-\frac{1}{2}$, we introduce the following notation for convenience.
+\begin{definition}
+    For a half-integer $k \in \frac{1}{2}\N$, we define $k^+ := k + \frac{1}{2}$ and $k^- := k - \frac{1}{2}$.
+\end{definition}
+For the Peter-Weyl truncation, we combined Equation \eqref{eq:matrixentriesRJ} and the conditions Proposition \ref{prop:CGcond} to determine when coefficients in a matrix $\trunc{jmm'}$ can be nonzero. The equivalent for $\spintrunc{jmm'}$ is described in the following lemma.
+\begin{lemma}
+    Assume that an inner product of the form
+    \begin{equation*}
+        \langle f^{j}_{m, m'} \psi^{j_1}_{m_1, m_1'}, \psi^{j_2}_{m_2, m_2'} \rangle
+    \end{equation*}
+    is nonvanishing, with suitable labels $j,m,m',j_i, m_i, m_i'$ for $i = 1,2$, where $j_1$ and $j_2$ can be positive or negative. Then it holds that $$\deg(j_2) \in \{|j - \deg(j_1)|, |j - \deg(j_1)| + 1, \ldots, j + \deg(j_1)\}. $$
+    Furthermore, the magnetic moments add together based on the signs of $j_1$ and $j_2$ according to Table \ref{tab:magneticmomentsadd}.
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    $\sign(j_1)$ & $\sign(j_2)$ & $m$ addition rule            & $m'$ addition rule              \\ \hline
+    +            & +            & $m + m_1 = m_2$   & $m' + m_1' = m_2'$   \\ \hline
+    +            & -            & $m + m_1 = m_2^-$ & $m' + m_1' = m_2'^-$ \\ \hline
+    -            & +            & $m + m_1^- = m_2$ & $m' + m_1'^- = m_2'$ \\ \hline
+    -            & -            & $m + m_1 = m_2$   & $m' + m_1' = m_2'$   \\ \hline
+    \end{tabular}
+    \caption{Magnetic moment conditions for spinors depending on the sign of the spinors.}    \label{tab:magneticmomentsadd}
+    \end{table}
+\end{lemma}
+\begin{proof}
+    This follows from Proposition \ref{prop:CGcond} and the explicit writing of positive and negative eigenspinors.
+\end{proof}
+Since the following spinors and inner products involving them will come up often, we record some facts in a separate lemma.
+\begin{lemma}\label{lem:maxspinorsinprod}
+For $j \in \frac{1}{2}\N$ and $\jrel{m}{j}$ it holds that
+\begin{align}\label{eq:specialspinors}
+    \psi^{+j}_{m,j} = \begin{pmatrix}
+        0 \\ f^{j}_{m,j}
+    \end{pmatrix}
+    &\text{ and } \: \psi^{+j}_{m,-j-1} = -\begin{pmatrix}
+    f^j_{m,-j} \\ 0
+    \end{pmatrix}.
+\end{align}
+Consequently, we have the following formulas.
+\begin{align*}
+    \langle f^{j_1}_{m_1, m_1'} \psi^{+j_2}_{m_2, m_2}, \psi^{+j}_{m, j} \rangle &= \sqrt{\frac{2j_1+1}{2j+1}}\sqrt{j_2+1+m_2'} C^{j_1, j_2, j}_{m_1, m_2, m} C^{j_1, j_2, j}_{m_1', m_2', j} \\
+    \langle f^{j_1}_{m_1, m_1'} \psi^{-j_2}_{m_2, m_2}, \psi^{+j}_{m,j} \rangle &= \sqrt{\frac{2j_1 + 1}{2j+1}} \sqrt{j_2 + 1 - m_2'} C^{j_1, j_2^+, j}_{m_1, m_2^-, m} C^{j_1, j_2^+, j}_{m_1', m_2'^-, j} \\
+    \langle f^{j_1}_{m_1, m_1'} \psi^{+j_2}_{m_2, m_2'}, \psi^{+j}_{m,-j-1} \rangle &= \sqrt{\frac{2j_1+1}{2j+1}}\sqrt{j_2-m_2'} C^{j_1, j_2, j}_{m_1, m_2, m} C^{j_1, j_2, j}_{m_2', m_2'+1, -j} \\
+    \langle f^{j_1}_{m_1, m_1'} \psi^{-j_2}_{m_2, m_2'}, \psi^{+j}_{m,-j-1} \rangle &= -\sqrt{\frac{2j_1+1}{2j+1}} \sqrt{j_2+1+m_2'} C^{j_1, j_2^+, j}_{m_1, m_2^-, m} C^{j_1, j_2^+, j}_{m_1', m_2'^+, -j}
+\end{align*}
+\end{lemma}
+\begin{proof}
+    Equation \eqref{eq:specialspinors} follows from substituting $m' = j$ and $m' = -j-1$ into the definition of the spinors from Theorem \ref{thm:eigenspinors}, while the inner products can be calculated using Equation \eqref{eq:matcoeffprod}.
+\end{proof}
+
+We have the following result for the dimension of $S_J$.
+\begin{theorem}\label{thm:SJdim}
+    The matrices $\{\spintrunc{jmm'}\}_{jmm \in \II(2J+\frac{1}{2})}$ form a basis of $S_J$. As such, the dimension of $S_J$ is given by
+    \begin{equation*}
+        \dim S_J = \sum_{\substack{j=0 \\ j \in \frac{1}{2}\N}}^{2J+\frac{1}{2}} (2j+1)^2 = \frac{1}{6}(4J + 2)(4J + 3)(8J + 5)
+    \end{equation*}
+\end{theorem}
+This theorem should be compared to Theorem \ref{thm:RJdim} for the Peter-Weyl truncation. Parts of the proof of Theorem \ref{thm:SJdim} are similar to that of Theorem \ref{thm:RJdim}. In particular, proving that the matrices $\spintrunc{jmm'}$ are linearly independent for $jmm' \in \II(2J + \frac{1}{2})$ is essentially proven by reducing to the Peter-Weyl case, and the fact that $\spintrunc{jmm'} = 0$ for $j > 2J + 1$ follows the same logic as well. The new part of the proof is that for $j = 2J + 1$ we have $\spintrunc{jmm'} = 0$. This is a priori surprising, since $\psi^{-J}_{m,m'}$ involves matrix coefficients of $\pi_{J+\frac{1}{2}}$, and thus $\langle f^{2J+1}_{m,m'} \psi^{-J}_{m_1,m_1'}, \psi^{-J}_{m_2, m_2'} \rangle$ could potentially yield an expression with nonzero CGCs. However, it turns out that the relevant CGCs always cancel each other out in this scenario, which we will prove first.
+\begin{lemma}[\cite{Varshalovich1988} Eq. 8.5.3.]
+    For $j_1, j_2 \in \frac{1}{2}\N$ and $\jrel{m_1}{j_1}, \; \jrel{m_2}{j_2}$, the CGC corresponding to $j_1 + j_2$ is given explicitly by
+    \begin{equation}\label{eq:CGj1plusj2}
+        C^{j_1, j_2, j_1+j_2}_{m_1, m_2, m_1+m_2} = \sqrt{\frac{(2j_1)!(2j_2)! (j_1+j_2+m_1+m_2)!(j_1+j_2-m_1-m_2)!}{(2j_1+2j_2)!(j_1+m_1)!(j_1-m_1)!(j_1-m_1)!(j_2+m_2)!(j_2-m_2)!}}.
+    \end{equation}
+\end{lemma}
+\begin{lemma}\label{lem:CGDiffzero}
+    The following identity of CGCs holds for all $j \in \frac{1}{2}\N$, $\jrel{m_1}{j}$ and $\jrel{m_2}{j}$
+    \begin{equation*}
+        \sqrt{j-m_1} \sqrt{j+m_2} C^{j,j,2j}_{m_1,m_2, m_1 + m_2} - \sqrt{j+m_1 + 1}\sqrt{j-m_2 + 1} C^{j,j,2j}_{m_1+1,m_2-1, m_1+m_2} = 0.
+    \end{equation*}
+\end{lemma}
+\begin{proof}
+    We use Equation \eqref{eq:CGj1plusj2}, from which the result follows by inspection. We know that
+    \begin{align*}
+    &\sqrt{j-m_1} \sqrt{j+m_2} C^{j,j,2j}_{m_1,m_2, m_1 + m_2}\\
+    &=\sqrt{j-m_1} \sqrt{j+m_2} \sqrt{\frac{(2j)!(2j)!(2j+m_1+m_2)!(2j-m_1-m_2)!}{(4j)!(j+m_1)!(j-m_1)!(j+m_2)!(j-m_2)!}} \\
+    &=\sqrt{\frac{(2j)!(2j)!(2j+m_1+m_2)!(2j-m_1-m_2)!}{(4j)!(j+m_1)!(j-m_1-1)!(j+m_2-1)!(j-m_2)!}}.
+    \end{align*}
+    Similarly,
+    \begin{align*}
+        &\sqrt{j+m_1 + 1}\sqrt{j-m_2 + 1} C^{j,j,2j}_{m_1+1,m_2-1, m_1+m_2} \\
+        &= \sqrt{j+m_1 + 1}\sqrt{j-m_2 + 1}\sqrt{\frac{(2j)!(2j)!(2j+m_1+m_2)!(2j-m_1-m_2)!}{(4j)!(j+m_1+1)!(j-m_1-1)!(j+m_2-1)!(j-m_2+1)!}} \\
+        &= \sqrt{\frac{(2j)!(2j)!(2j+m_1+m_2)!(2j-m_1-m_2)!}{(4j)!(j+m_1)!(j-m_1-1)!(j+m_2-1)!(j-m_2)!}}
+    \end{align*}
+    proving the claim.
+\end{proof}
+This implies the following lemma.
+\begin{lemma}\label{lem:2Jplus1vanish}
+    For $\jrel{m}{2J+1}$, and $\jrel{m'}{2J+1}$, it holds that $\spintrunc{2J+1,m,m'} = 0$ in $S_J$.
+\end{lemma}
+\begin{proof}
+    We verify that $\langle f^{2J+1}_{m,m'} \psi^{j_1}_{m_1,m_1'}, \psi^{j_2}_{m_2, m_2'} \rangle = 0$ for all $j_1 m_1 m_1', \; j_2 m_2 m_2' \in \II_S(J)$. Since the degrees of $\psi^{j_1}_{m_1,m_1'}$ and $\psi^{j_2}_{m_2, m_2'}$ are at most $J + \frac{1}{2}$, achieved for $j_1 = j_2 = -J$, and since these degrees must add up to at least $2J + 1$, we are left with $j_1 = j_2 = -J$ as the only possibility for this inner product to be nonzero. Calculating the inner product gives
+    \begin{align*}
+        &\langle f^{2J+1}_{m,m'} \psi^{-J}_{m_1, m_1'}, \psi^{-J}_{m_2,m_2'} \rangle \\
+        &= \frac{1}{2J+2}\left \langle f^{2J+1}_{m,m'} \begin{pmatrix}
+        \sqrt{J+1+m_1'} f^{J^+}_{m_1^-, m_1'^+} \\
+        \sqrt{J+1-m_1'} f^{J^+}_{m_1^-, m_1'^-}
+        \end{pmatrix}, \begin{pmatrix}
+        \sqrt{J+1+m_2'} f^{J^+}_{m_2^-, m_2'^+} \\
+        \sqrt{J+1-m_2'} f^{J^+}_{m_2^-, m_2'^-}
+        \end{pmatrix}\right \rangle \\
+        &= \frac{\sqrt{4J+3}}{2J+1} C^{2J+1, J^+, J^+}_{m, m_1^-, m_2^-} \bigg (\sqrt{J+1+m_1'} \sqrt{J+1+m_2'} C^{2J+1, J^+, J^+}_{m', m_1'^+, m_2'^+}\\
+        & \phantom{\frac{\sqrt{4J+3}}{2J+1} C^{2J+1, J^+, J^+}_{m, m_1^-, m_2^-} =}
+        + \sqrt{J+1 - m_1'} \sqrt{J+1 - m_2'} C^{2J + 1, J^+, J^+}_{m', m_1'^-, m_2'^-} \bigg )
+    \end{align*}
+    where we factored out the common CGC. To show that this is zero, it suffices to show that the term inside the brackets always vanishes.
+    For this, we use the symmetry of CGCs given in Equation \eqref{eq:CGsym}, from which we find that
+    \begin{align*}
+        &\bigg (\sqrt{J+1+m_1'} \sqrt{J+1+m_2'} C^{2J+1, J^+, J^+}_{m', m_1'^+, m_2'^+}
+        + \sqrt{J+1 - m_1'} \sqrt{J+1 - m_2'} C^{2J + 1, J^+, J^+}_{m', m_1'^-, m_2'^-} \bigg ) \\
+        &= K \bigg ( \sqrt{J+1+m_1'} \sqrt{J+1+m_2'} C^{J^+, J^+, 2J +1}_{-m_1'^+, m_2'^+, m'} - \sqrt{J+1 - m_1'} \sqrt{J+1 - m_2'}  C^{J^+, J^+, 2J + 1}_{-m_1'^-, m_2'^-, m'}\bigg)
+    \end{align*}
+    where $K = (-1)^{J + m_1' + 1} \sqrt{\frac{2J+2}{4J+3}}$. The minus sign in the equation appears since the first term gets a $(-1)^{J+m_1' + 1}$ factor, while the second term gets a $(-1)^{J+m_1'}$ factor instead. The total is certainly always zero in the case $m' \neq m_2' - m_1'$, since then the individual CGCs vanish. In the case that $m' = m_2' - m_1 '$ we can apply Lemma \ref{lem:CGDiffzero} to conclude that the term between brackets is zero as well, proving the claim.
+\end{proof}
+Now we are ready to prove the main theorem.
+\begin{proof}[Proof of Theorem \ref{thm:SJdim}]
+    First, notice that for $j > 2J + \frac{1}{2}$ and $\jrel{m}{j}, \jrel{m'}{j}$, it holds that $\spintrunc{jmm'} = 0$. Indeed, the case $j = 2J + 1$ is given by Lemma \ref{lem:2Jplus1vanish}. For $j > 2J + 1$, we can count degrees. Since the maximal degree of a spinor $\psi^{j_1}_{m_1, m_1'}$ with $j_1 m_1 m_1' \in \II_S(J)$ is $J + \frac{1}{2}$, and since an inner product $\langle f^{j}_{m,m'} \psi^{j_1}_{m_1, m_1'}, \psi^{j_2}_{m_2, m_2'} \rangle$ with $j > \deg(j_1) + \deg(j_2)$ must vanish, we conclude that $\spintrunc{jmm'} = 0$ for $j > 2J + 1$ as well. \\
+    \\  
+    We aim to prove that all matrices $\spintrunc{jmm'}$ are linearly independent for $jmm' \in \II(2J+\frac{1}{2})$. That is, for $\{\lambda_{jmm'}\}_{jmm' \in \II(2J+\frac{1}{2})} \subset \C$ with
+    \begin{equation*}
+        \sum_{jmm \in \II(2J+\frac{1}{2})} \lambda_{jmm'} \spintrunc{jmm'} = 0
+    \end{equation*}
+    we have that $\lambda_{jmm'} = 0$ for all $jmm' \in \II(2J + \frac{1}{2})$. At coordinates $j_1 m_1 m_1', j_2 m_2 m_2' \in \II_S(J)$ this gives
+    \begin{equation*}
+        \sum_{jmm \in \II(2J+\frac{1}{2})} \lambda_{jmm'} \langle f^{j}_{m,m'} \psi^{j_1}_{m_1, m_1'}, \psi^{j_2}_{m_2, m_2'} \rangle = 0        
+    \end{equation*}
+    similarly to the proof of Theorem \ref{thm:RJdim}.\\
+    \\
+    First we show that $\lambda_{jmm'} = 0$ for $jmm' \in \II(J)$. Fix $j_3 m_3 m_3' \in \II(J)$ and consider the coordinates $j_1 m_1 m_1' = +000$ and $j_2 m_2 m_2' = +j_3 m_3 m_3'$. Then by Lemma \ref{lem:maxspinorsinprod} we find
+    \begin{align*}
+        0 &=\sum_{jmm' \in \II(2J+\frac{1}{2})} \lambda_{jmm'} \langle f^{j}_{m,m'} \psi^{+0}_{0, 0}, \psi^{+j_3}_{m_3, m_3'} \rangle \\
+        &= \sum_{jmm' \in \II(2J+\frac{1}{2})} \lambda_{jmm'}\frac{1}{\sqrt{2j_3+1}} \left \langle f^{j}_{m,m'} \begin{pmatrix}
+        0 \\ 1
+        \end{pmatrix}, \begin{pmatrix}
+        -\sqrt{j_3-m_3'} f^{j_3}_{m_3, m_3' + 1} \\ \sqrt{j_3+1+m_3'} f^{j_3}_{m_3, m_3'}
+        \end{pmatrix} \right \rangle \\
+        &= \lambda_{j_3m_3m_3'} \frac{\sqrt{j_3+1+m_3'}}{\sqrt{2j_3+1}} 
+    \end{align*}
+    using orthonormality of matrix coefficients. Since $\jrel{m_3'}{j_3}$ it holds that $\frac{\sqrt{j_3+1+m_3'}}{\sqrt{2j_3+1}} \neq 0$ so that necessarily $\lambda_{j_3 m_3 m_3'} = 0$.\\
+    \\
+    Now we prove that all other $\lambda_{jmm'}$ vanish as well by an induction argument. Let $L \in \frac{1}{2}\N$ with $J \leq L \leq 2J$. Suppose that we have proven that $\lambda_{jmm'} = 0$ for all $jmm' \in \II(L)$. Then we will show that in fact $\lambda_{jmm'} = 0$ for all $jmm' \in \II(L+\frac{1}{2})$, i.e. $\lambda_{L + \frac{1}{2}, m, m'} = 0$ for all $\jrel{m}{L+\frac{1}{2}}$ and $\jrel{m'}{L+\frac{1}{2}}$. To this end, fix some $m_3, m_3'$ with $\jrel{m_3}{L+\frac{1}{2}}$ and $\jrel{m_3'}{L+\frac{1}{2}}$. We will distinguish the cases $m_3' \geq 0$ and $m_3' < 0$.\\
+    \\
+    Suppose $m_3' \geq 0$. Define $r = -\sign(m_3) (L-J)$ and consider the coordinates $j_1  = +(L-J), \; m_1 = r, \; m_1' = -(L-J) - 1$ and $j_2 = -J, \; m_2 = m_3 + r + \frac{1}{2},\;  m_2' = m_3' - (L-J) - \frac{1}{2}$. We first show that these are indeed valid coordinates in $\II_S(J)$. \\
+    \\
+    For $j_1m_1m_1'$, we know that $J \leq L \leq 2J$ so $0 \leq L-J \leq J$ as well, and certainly $\jrelplus{r,-(L-J)-1}{L-J}$, hence $j_1 m_1 m_1' \in \II_S(J)$. For $j_2 m_2 m_2'$, notice that $\jrel{m_3 + r}{J+\frac{1}{2}}$ since $\jrel{m_3}{L+\frac{1}{2}}$, $\jrel{r}{L-J}$, and $m_3$ has the opposite sign of $r$. Then for $m_2 = m_3 + r + \frac{1}{2}$ it holds that $-J \leq m_2 \leq J + 1$. A similar argument works for $m_2'$ using $m_3' \geq 0$, so that we indeed find that $j_2 m_2 m_2'$ is an appropriate coordinate in $\II_S(J)$.\\
+    \\
+    With this, we can compute 
+    \begin{align*}
+        \langle f^{j}_{m,m'} \psi^{j_1}_{m_1, m_1'}, \psi^{j_2}_{m_2, m_2'} \rangle &= K\left \langle f^{j}_{m,m'} \begin{pmatrix}
+            f^{L-J}_{r, -(L-J)} \\ 0
+        \end{pmatrix}, \begin{pmatrix}
+        \sqrt{J+\frac{1}{2} + m_3' - (L-J)} f^{J+\frac{1}{2}}_{m_3 + r, m_3' - (L-J)} \\
+        \sqrt{J+\frac{3}{2} - m_3' + (L-J)} f^{J+\frac{1}{2}}_{m_3 + r, m_3' - (L-J)-1}
+        \end{pmatrix}\right \rangle \\
+        &= K' C^{j,L-J,J+\frac{1}{2}}_{m,r,m_3+r} C^{j,L-J,J+\frac{1}{2}}_{m', -(L-J), m_3' - (L-J)}
+    \end{align*}
+    where $K$ and $K'$ are nonzero constants, explicitly
+    $K' = -\frac{\sqrt{2j+1}}{2J+2} \sqrt{2J + \frac{1}{2} + m_3' - L}$.
+    For the CGCs to be nonvanishing, we certainly need $m = m_3$ and $m' = m_3'$ by the addition of weights condition. Furthermore, we require $J + \frac{1}{2} \in \{|j-(L-J)|, \ldots, j + L - J\}$, which implies that $j \leq L + \frac{1}{2}$ since otherwise $j-L+J > J + \frac{1}{2}$. For $j = L + \frac{1}{2}$ we know that $C^{L+\frac{1}{2},L-J,J+\frac{1}{2}}_{m_3,r,m_3+r} C^{L+\frac{1}{2},L-J,J+\frac{1}{2}}_{m_3', -(L-J), m_3' - (L-J)} \neq 0$ by Lemma \ref{lem:CGnonvanish}, so also $\spintrunc{L+\frac{1}{2}, m_3, m_3'}^{j_1 m_1 m_1'}_{j_2 m_2 m_2'} \neq 0$. Thus, for this choice of $j_1 m_1 m_1', j_2 m_2 m_2'$ it holds that
+    \begin{equation*}
+            \sum_{jmm \in \II(2J+\frac{1}{2})} \lambda_{jmm'} \spintrunc{jmm'}^{j_1 m_1 m_1'}_{j_2 m_2 m_2'} = \sum_{j = \sigma}^{L+\frac{1}{2}} \lambda_{jm_3m_3'} \spintrunc{jm_3m_3'}^{j_1 m_1 m_1'}_{j_2 m_2 m_2'} = 0
+    \end{equation*}
+    where the summation takes integer steps starting at $\sigma = 0$ or $\sigma = \frac{1}{2}$ depending on the parity of $L + \frac{1}{2}$. However, by hypothesis $\lambda_{jm_3 m_3'} = 0$ for all $j \leq L$, so this reduces to $$\lambda_{L+\frac{1}{2}, m_3, m_3'} \spintrunc{L+\frac{1}{2}, m_3,m_3'}^{j_1 m_1 m_1'}_{j_2 m_2 m_2'} = 0.$$ But then necessarily $\lambda_{L+\frac{1}{2}, m_3, m_3'} = 0$ as desired.\\
+    \\
+    Now suppose that $m_3' < 0$. With $r = -\sign(m_3)(L-J)$ we take $j_1 = L - J$, $m_1 = r$ and $m_1' = L-J$ instead, together with $j_2 = -J$, $m_2 = m_3 + r + \frac{1}{2}$ and $m_2' = m_3' + L-J + \frac{1}{2}$. Like before, these are valid coordinates in $\II_S(J)$, using the same kind of reasoning as in the case $m_3 \geq 0$. Then we can compute for arbitrary $jmm'$ that
+    \begin{align*}
+        \langle f^{j}_{m,m'} \psi^{j_1}_{m_1, m_1'}, \psi^{j_2}_{m_2, m_2'} \rangle &= K\left \langle f^{j}_{m,m'} \begin{pmatrix}
+            0 \\ f^{L-J}_{r, L-J}
+        \end{pmatrix}, \begin{pmatrix}
+        \sqrt{ m_3' + L + \frac{3}{2}} f^{J+\frac{1}{2}}_{m_3 +r, m_3' + L-J+1} \\
+        \sqrt{2J - m_3 - L + \frac{1}{2}} f^{J+\frac{1}{2}}_{m_3 +r, m_3' + L-J}
+        \end{pmatrix}\right \rangle  \\
+        &= K' C^{j,L-J,J+\frac{1}{2}}_{m,r,m_3+r} C^{j,L-J,J+\frac{1}{2}}_{m',L-J,m_3' + L - J}
+    \end{align*}
+    where $K$ and $K'$ are nonzero constants. Analogously to the case $m_3' \geq 0$, we need that $m = m_3$, $m' = m_3'$ and $j \leq L + \frac{1}{2}$ for the CGCs to be nonvanishing, and for $j = L + \frac{1}{2}$ it holds that $ C^{j,L-J,J+\frac{1}{2}}_{m_3,r,m_3+r} C^{j,L-J,J+\frac{1}{2}}_{m_3',L-J,m_3' + L - J} \neq 0$ by Lemma \ref{lem:CGnonvanish}, hence $\spintrunc{L+\frac{1}{2}, m_3, m_3'}^{j_1 m_1 m_1'}_{j_2 m_2 m_2'} \neq 0$. Thus, for this choice of $j_1 m_1 m_1', j_2 m_2 m_2'$ it holds that
+    \begin{equation*}
+            \sum_{jmm \in \II(2J+\frac{1}{2})} \lambda_{jmm'} \spintrunc{jmm'}^{j_1 m_1 m_1'}_{j_2 m_2 m_2'} = \sum_{j = \sigma}^{L+\frac{1}{2}} \lambda_{jm_3m_3'} \spintrunc{jm_3m_3'}^{j_1 m_1 m_1'}_{j_2 m_2 m_2'} = 0
+    \end{equation*}
+    as before. Using the hypothesis $\lambda_{jm_3 m_3'} = 0$ for all $j \leq L$, we find $\lambda_{L+\frac{1}{2}, m_3, m_3'} = 0$.
+    \end{proof}
+
+\setcounter{subsection}{0}
+\subsection{$C^*$-envelope and propagation number}
+\setcounter{subsection}{8}
+As with the Peter-Weyl truncation $R_J$, we are interested in the propagation number of $S_J$ as an operator system invariant. It turns out that the propagation number of $S_J$ is actually strictly larger than that of $R_J$ for small values of $J$. This should be contrasted with the case of the $d$-dimensional torus $\mathbb{T}^d$, studied in \cite{Leimbach24}. There, the propagation number of the spectrally truncated operator system is equal to $2$, which is the same for the Peter-Weyl truncation. The underlying reason for this is that the Dirac operator on the torus respects the matrix coefficients of irreducible representations, while the Dirac operator on $\SU(2)$ does not. More precisely, on the torus, the matrix coefficients are $e^{in \cdot x} \in C(\mathbb{T}^d)$ for $n \in \Z^d$, $x \in \mathbb{T}^d$, and the spectral truncation at level $\Lambda$ gives 
+\begin{equation*}
+    P_\Lambda L^2(S_{\mathbb{T}^d}) = \bigoplus_{|n| \leq \Lambda} W_n \tensor \C^{2^{\lfloor \frac{d}{2} \rfloor}} \cong \left (\bigoplus_{|n| \leq \Lambda} W_n \right ) \tensor \C^{2^{\lfloor \frac{d}{2} \rfloor}}
+\end{equation*}
+where $W_n = \spann \{e^{in \cdot x}\}$ for an $n \in \Z^d$. However, the part within brackets on the right-hand side is precisely the Peter-Weyl truncation. In the case of $\SU(2)$ the spectral truncation at level $J$ gives
+\begin{equation*}
+    P_J L^2(S_{\SU(2)}) =\bigoplus_{j \leq J} \left \{ V_{j} \tensor V_{j+\frac{1}{2}} \tensor \Hom_G(V_{j} \tensor V_{j+\frac{1}{2}}, V_{\frac{1}{2}}) \right \} \oplus \left \{ V_{j+\frac{1}{2}} \tensor V_{j} \tensor \Hom_G(V_{j+\frac{1}{2}} \tensor V_{j}, V_{\frac{1}{2}}) \right \}
+\end{equation*}
+which is not rewritable in terms of the Peter-Weyl truncation of $\SU(2)$. As such, the propagation numbers of $S_J$ and $R_J$ are more difficult to relate.\\
+\\
+The proof of Theorem \ref{thm:RJpropnr} in terms of kernels does not easily carry over to the vector-valued situation, as the kernels are then matrix-valued. Instead, the proof presented in this section works by writing all matrix units as a linear combination of products of matrices. For this, we fix the following notation used for the remainder of the section.
+
+\begin{definition}
+    Let $j_1 m_1 m_1', \; j_2 m_2 m_2' \in \II_S(J)$, where we recall that this means the sign of $j_i$ can be either $+$ or $-$ for $i = 1,2$. With $e^{j_1, m_1, m_1'}_{j_2, m_2, m_2'}$ we denote the matrix satisfying $e^{j_1, m_1, m_1'}_{j_2, m_2, m_2'} \psi^{j_1}_{m_1, m_1'} = \psi^{j_2}_{m_2, m_2'}$ while for $jmm \neq j_1 m_1 m_1'$ it satisfies $e^{j_1, m_1, m_1'}_{j_2, m_2, m_2'} \psi^j_{m,m'} = 0$.
+\end{definition}
+The main theorem in this section is the following.
+\begin{theorem}\label{thm:SJpropnr}
+    The $C^*$-envelope of $S_J$ is $M_N(\C)$, where $N = \dim P_J L^2(S)= \frac{2}{3}(2J+1)(2J+2)(2J+3)$. Furthermore, for all $J \in \frac{1}{2}\N$, the propagation number satisfies $2 \leq \prop(S_J) \leq 8$.
+\end{theorem}
+Unlike Theorem \ref{thm:RJpropnr}, the case $J = 0$ is nontrivial, and has a propagation number different from $1$. Since the proof is quite lengthy and contains several lemmas, we first outline the plan of the proof.\\
+\\
+The hard part of the proof is the upper bound of 8. This is also how we determine that $C^*_{env}(S_J) = M_N(\C)$. Once we have established that this is the $C^*$-envelope, the lower bound of 2 follows from a dimension count. Thus, we focus on determining the upper bound. The main difference between matrices in $S_J$ compared to $R_J$, is that matrices in $S_J$ typically have groups of four nonzero entries. To be more precise, if $\spintrunc{jmm'} \in S_J$ has $\spintrunc{jmm'}^{+j_1 m_1 m_1'}_{+j_2 m_2 m_2'} \neq 0$, then the triple $-j_1^{-}, m_1^+, m_1'^+$ instead of $j_1 m_1 m_1'$ can also yield a nonzero entry, since $\psi^{-j_1^-}_{m_1^+, m_1^+}$ contains the same matrix coefficients as $\psi^{+j_1}_{m_1, m_1'}$, namely $f^{j_1}_{m_1, m_1'}$ and $f^{j_1}_{m_1, m_1'+1}$. This also happens for $-j_2^{-}, m_2^+, m_2'^+$ instead of $j_2 m_2 m_2'$, yielding a total of four cases corresponding to the same $jmm', \; j_1m_1m_1', \; j_2m_2 m_2'$.\\
+\\
+Globally, the proof of the theorem consists of the following steps:
+\begin{itemize}
+    \item[Step 1:] To show that $\prop(S_J) \leq 8$, we may equivalently show that for every pair of coordinates $j_1 m_1 m_1', \; j_2 m_2 m_2' \in \II_S(J)$ it holds that $e^{j_1, m_1, m_1'}_{j_2, m_2, m_2'} \in S_J^{\circ 8}$. For this it is enough to show that $e^{j_1, m_1, m_1'}_{-J,-J,-J} \in S_J^{\circ 4}$. 
+    \item[Step 2:] Identify matrices in $S_J^{\circ 3}$ with only one nonzero entry. In Lemma \ref{lem:propnrsinglemat} we prove that $$\spintrunc{\tfrac{1}{2}, -\tfrac{1}{2}, \tfrac{1}{2} }
+    \spintrunc{2J+ \tfrac{1}{2}, 2J + \tfrac{1}{2}, 2J + \tfrac{1}{2}} \in S_J^{\circ 2}$$ equals $e^{+J, -J, -J-1}_{+J, J, J}$ up to a constant. From this we can multiply with certain matrices to find $e^{+J,J,J}_{-J,-J,-J} \in S^{\circ 3}$ and $e^{+J, -J, -J-1}_{-J, -J, -J} \in S^{\circ 3}$.
+    \item[Step 3:] Identify matrices in $S_J$ with nonzero $e^{j_1, m_1, m_1'}_{J, J, J}$ and $e^{j_1, m_1, m_1'}_{J, -J, -J-1}$ contributions. For positive $j_1$, these are $\spintrunc{J+j_1, J-m_1, J-m_1'}$ and $\spintrunc{J+j_1, -J-m_1, -J-m_1' - 1}$ respectively. These matrices also come with $e^{-j_1^{-}, m_1^+, m_1'^+}_{+J,J,J}$ and $e^{-j_1^{-}, m_1^+, m_1'^+}_{+J,-J,-J-1}$ terms each, and more terms corresponding to higher $j$ values.
+    \item[Step 4:] Multiply with $e^{+J,J,J}_{-J,-J,-J}$ and $e^{+J,-J,-J-1}_{-J,-J,-J}$. This way, we eliminate unwanted terms, and furthermore convert $e^{j_1,m_1,m_1'}_{J,-J,-J-1}$ and $e^{j_1,m_1,m_1'}_{J, J, J}$ terms to $e^{j_1,m_1,m_1'}_{-J,-J,-J}$ terms, allowing us to cancel them later in linear combinations. These products are in $S_J^{\circ 4}$.
+    \item[Step 5:] Use linear independence to separate single terms. From step 4 we have two matrices with both $e^{j_1, m_1, m_1'}_{-J,-J,-J}$ and $e^{-j_1^-, m_1^+, m_1'^+}_{-J,-J,-J}$ terms. The matrices that we use turn out to be linearly independent in a way that allows us to find matrices in $S_J^{\circ 4}$ with an $e^{j_1, m_1, m_1'}_{-J,-J,-J}$ term, but no $e^{-j_1^-, m_1^+, m_1'^+}_{-J,-J,-J}$ term, and vice versa. This is shown in Lemma \ref{lem:Mlempropnr}.
+    \item[Step 6:] Get rid of $e^{j, m_1, m_1'}_{-J,-J,-J}$ terms for higher $j$. To accomplish this, we use a recursive structure, eliminating terms from `above' starting at $2J$ or $2J+\frac{1}{2}$ depending on parity. This isolates $e^{j_1, m_1, m_1'}_{-J, -J, -J} \in S_J^{\circ 4}$, proving the claim.
+\end{itemize}
+
+Now we start with the precise statements. First, we find matrices with exactly one nonzero entry.
+\begin{lemma}\label{lem:propnrsinglemat}
+    Let $J \in \frac{1}{2}\N$. Then
+    \begin{equation}\label{eq:lempropnr1}
+        \spintrunc{2J+\tfrac{1}{2}, -2J - \tfrac{1}{2}, -2J - \tfrac{1}{2}}
+        \spintrunc{\tfrac{1}{2}, -\tfrac{1}{2}, \tfrac{1}{2}} \spintrunc{2J + \tfrac{1}{2}, 2J + \tfrac{1}{2}, 2J + \tfrac{1}{2}} = L_1 e^{+J, -J, -J-1}_{-J,-J,-J}
+    \end{equation}
+    and
+    \begin{equation}\label{eq:lempropnr2}
+    \spintrunc{\tfrac{1}{2},-\tfrac{1}{2}, \tfrac{1}{2}} \spintrunc{2J+\tfrac{1}{2}, -2J - \tfrac{1}{2}, -2J - \tfrac{1}{2}} \spintrunc{\tfrac{1}{2}, \tfrac{1}{2}, -\tfrac{1}{2}}= L_2 e^{+J, J, J}_{-J,-J,-J}
+    \end{equation}
+    where $L_1, L_2$ are nonzero constants. In particular, $e^{+J, -J, -J-1}_{-J,-J,-J} \in S_J^{\circ 3}$ and $e^{+J,J,J}_{-J,-J,-J} \in S_J^{\circ 3}$.
+\end{lemma}
+\begin{proof}
+    This follows from several straightforward computations. In the proof we will use the equality $\spintrunc{j,m,m'}^* = (-1)^{m-m'}\spintrunc{j,-m,-m'}$, which can be deduced from $\overline{f^{j}_{m,m'}} = (-1)^{m-m'} f^{j}_{-m,-m'}$ as shown in (\cite{Edmonds1996-xa}, Eq. 4.2.7).\\
+    \\
+    First, we show that
+    \begin{equation*}
+        \spintrunc{2J+ \tfrac{1}{2}, 2J + \tfrac{1}{2}, 2J + \tfrac{1}{2}} = K_1 e^{J,-J,-J-1}_{-J, J+1, J} + K_2 e^{-J, -J, -J}_{J, J, J}
+    \end{equation*}
+    where $K_1, K_2$ are nonzero constants. The coefficient on column $j_1 m_1 m_1'$ and row $j_2 m_2 m_2'$ is given by
+    \begin{equation}\label{eq:2Jplushalfinprod}
+    \spintrunc{2J+\tfrac{1}{2}, 2J + \tfrac{1}{2}, 2J + \tfrac{1}{2}}^{j_1 m_1 m_1'}_{j_2 m_2 m_2'} = \langle f^{2J + \tfrac{1}{2}}_{2J + \tfrac{1}{2}, 2J + \tfrac{1}{2}} \psi^{j_1}_{m_1, m_1'}, \psi^{j_2}_{m_2, m_2'} \rangle.
+    \end{equation}
+    In order for this inner product to be nonzero, we certainly need $$\deg(j_2) \in \{2J + \tfrac{1}{2} - \deg(j_1), 2J + \tfrac{3}{2} - \deg(j_1), \ldots, 2J + \tfrac{1}{2} + \deg(j_1)\}.$$
+    Since $\deg(j_1), \deg(j_2) \leq J + \frac{1}{2}$, we get two distinct possibilities: Either $\deg(j_1) = J + \frac{1}{2}$ and $\deg(j_2) = J$, or $\deg(j_1) = J$ and $\deg(j_2) = J + \frac{1}{2}$. In the case $\deg(j_1) = J + \frac{1}{2}$, we find the options $j_1 = -J, j_2 = -J^-$ and $j_1 = -J, j_2 = J$. However, $j_2 = -J^{-}$ will not give a contribution. Indeed, the inner product in Equation \eqref{eq:2Jplushalfinprod} in this case is given by
+    \begin{equation*}
+    \langle f^{2J + \frac{1}{2}}_{2J + \frac{1}{2}, 2J + \frac{1}{2}} \psi^{-J}_{m_1, m_1'}, \psi^{-J^-}_{m_2, m_2'} \rangle,
+    \end{equation*}
+    and for this to be nonzero we require $2J + \frac{1}{2} = m_2' - m_1'$. However, since $\jrel{m_2'}{J^-}$ in this case, $m_2' \leq J - \frac{1}{2}$, while $m_1' \geq -J$ similarly. But then $m_2' - m_1' \leq 2J - \frac{1}{2} < 2J + \frac{1}{2}$, so the weight condition is never met. Thus, we may continue to the $j_2 = J$ possibility. In this case, the inner product in Equation \eqref{eq:2Jplushalfinprod} becomes
+    \begin{equation*}
+    \langle f^{2J + \frac{1}{2}}_{2J + \frac{1}{2}, 2J + \frac{1}{2}} \psi^{-J}_{m_1, m_1'}, \psi^{J}_{m_2, m_2'} \rangle
+    \end{equation*}
+    instead. The weight conditions in this case are $2J + \frac{1}{2} + m_1 - \frac{1}{2} = m_2$ and $2J + \frac{1}{2} + m_1' - \frac{1}{2} = m_2'$. Considering the constraints on $m_1, m_1', m_2$ and $m_2'$, we find that $m_1 = -J$, $m_1' = -J$, $m_2 = J$ and $m_2' = J$ is the only possibility for the magnetic moments. To calculate the inner product, we use Lemma \ref{lem:maxspinorsinprod} which gives
+    \begin{equation*}
+        \langle f^{2J + \frac{1}{2}}_{2J + \frac{1}{2}, 2J + \frac{1}{2}} \psi^{-J}_{-J, -J}, \psi^{J}_{J,J} \rangle = \sqrt{4J+2} \; C^{2J+\frac{1}{2}, J + \frac{1}{2}, J}_{2J+\frac{1}{2}, -J-\frac{1}{2}, J} C^{2J+\frac{1}{2}, J + \frac{1}{2}, J}_{2J + \frac{1}{2}, -J-\frac{1}{2}, J}
+    \end{equation*}
+    for the inner product. The CGCs in this expression are nonvanishing by Lemma \ref{lem:CGnonvanish}, so that we conclude that $\spintrunc{2J+\frac{1}{2},2J+\frac{1}{2},2J+\frac{1}{2}}^{-J, -J, -J}_{J,J,J}$ is nonvanishing.\\
+    \\
+    The case $\deg(j_1) = J$ and $\deg(j_2) = J + \frac{1}{2}$ is similar. Here we find that $j_2 = -J$, and $j_1$ could either be $-J^-$ or $+J$. However, when $j_1 = -J^{-}$, the magnetic moment condition $2J + \frac{1}{2} + m_1' = m_2'$ cannot be fulfilled for the same reason as in the earlier case. When $j_1 = +J$, the magnetic moments can only be fulfilled with $m_1 = -J, m_1' = -J-1$ and $m_2 = J + 1, m_2' = J$. Then the CGCs arising from the inner product are again nonzero by Lemma \ref{lem:CGnonvanish}. Thus, we find that
+    \begin{equation}\label{eq:2Jplushalfmatrix}
+        \spintrunc{2J+ \tfrac{1}{2}, 2J + \tfrac{1}{2}, 2J + \tfrac{1}{2}} = K_1 e^{J,-J,-J-1}_{-J, J+1, J} + K_2 e^{-J, -J, -J}_{J, J, J}
+    \end{equation}
+    as desired.\\
+    \\
+    Now we take a product, and show that
+    \begin{equation}\label{eq:propnr2prod}
+        \spintrunc{\tfrac{1}{2}, -\tfrac{1}{2}, \tfrac{1}{2} }
+        \spintrunc{2J+ \tfrac{1}{2}, 2J + \tfrac{1}{2}, 2J + \tfrac{1}{2}} = K e^{+J, -J, -J-1}_{+J, J, J}
+    \end{equation}
+    where $K$ is some nonzero constant.
+    Since we have shown that the column indices $jmm'$ for which $\spintrunc{2J + \frac{1}{2}, 2J + \frac{1}{2}, 2J + \frac{1}{2}}^{\cdot, \cdot, \cdot}_{jmm'}$ is nonzero are precisely $-J, J+1, J$ and $J,J,J$, 
+    it suffices to determine how $\spintrunc{\frac{1}{2}, -\frac{1}{2}, \frac{1}{2}}$ acts on those coordinates. First, we consider $-J, J+1, J$, where contributions by $\spintrunc{\tfrac{1}{2},-\tfrac{1}{2},\tfrac{1}{2}}$ consist of
+    \begin{equation}
+        \spintrunc{\tfrac{1}{2},-\tfrac{1}{2},\tfrac{1}{2}}^{-J, J+1, J}_{j, m, m'} = \langle f^{\frac{1}{2}}_{-\frac{1}{2}, \frac{1}{2}} \psi^{-J}_{J+1, J}, \psi^{j}_{m,m'} \rangle
+    \end{equation}
+    for $jmm' \in \II_S(J)$. Taking into account the total degrees in the inner product, we find $\deg(j) \in \{J, J+1\}$, which combined with $\deg(j) \leq J + \frac{1}{2}$ gives $j = +J$ or $j = -J^-$. For $j = +J$, the weights are forced to be $m = m' = J$, in which case we get
+    \begin{equation*}
+        \langle f^{\frac{1}{2}}_{-\frac{1}{2}, \frac{1}{2}} \psi^{-J}_{J+1, J}, \psi^{+J}_{J,J} \rangle = \sqrt{\frac{2}{2J+1}} C^{\frac{1}{2}, J+\frac{1}{2}, J}_{-\frac{1}{2}, J+\frac{1}{2}, J} C^{\frac{1}{2}, J + \frac{1}{2}, J}_{\frac{1}{2}, J - \frac{1}{2}, J}
+    \end{equation*}
+    using Lemma \ref{lem:maxspinorsinprod}, and thus the inner product is nonvanishing by Lemma \ref{lem:CGnonvanish}. For $j = -J^{-}$, we instead get the weight requirement $m' = J + \frac{1}{2}$, which is in contradiction with $\jrel{m'}{J - \frac{1}{2}}$. Thus, there is no term corresponding to $j = -J^{-}$.\\
+    \\
+    For the $J,J,J$ coordinates, it turns out that we find zero. The relevant coefficients of $\spintrunc{\tfrac{1}{2},-\tfrac{1}{2},\tfrac{1}{2}}^{J, J, J}_{j, m, m'}$ are
+    \begin{equation}
+        \spintrunc{\tfrac{1}{2},-\tfrac{1}{2},\tfrac{1}{2}}^{J, J, J}_{j, m, m'} = \langle f^{\frac{1}{2}}_{-\frac{1}{2}, \frac{1}{2}} \psi^{J}_{J, J}, \psi^{j}_{m,m'} \rangle
+    \end{equation}
+    for $jmm' \in \II_S(J)$. Here we have the requirement $\deg(j) \in \{J-\frac{1}{2}, J + \frac{1}{2}\}$, which leads to the three possibilities $j = -J$, $j = -(J-1)$ and $j = J-\frac{1}{2}$. In the first and second of these cases, we find $m' - \frac{1}{2} = \frac{1}{2} + J$, so $m' = J + 1$, but this is impossible with these values of $j$. For the last case $j = J - \frac{1}{2}$, we instead find $m' = \frac{1}{2} + J$, but this also does not satisfy $\jrel{m'}{J-\frac{1}{2}}$. Thus, by multiplying the matrices $\spintrunc{\frac{1}{2}, -\frac{1}{2}, \frac{1}{2} }$ and 
+    $\spintrunc{2J+ \frac{1}{2}, 2J + \frac{1}{2}, 2J + \frac{1}{2}}$ using Equation \eqref{eq:2Jplushalfmatrix} we obtain Equation \eqref{eq:propnr2prod}.\\
+    \\
+    From these computations, it readily follows that Equation \eqref{eq:lempropnr1} holds. Since $$\spintrunc{2J+\tfrac{1}{2}, -2J - \tfrac{1}{2}, -2J - \tfrac{1}{2}} = \spintrunc{2J + \tfrac{1}{2}, 2J + \tfrac{1}{2}, 2J + \tfrac{1}{2}}^* = K_1 e^{-J, J + 1, J}_{J, -J, -J-1} + K_2 e^{J, J, J}_{-J, -J, -J},$$ we can use Equation \eqref{eq:propnr2prod} and contract indices to find Equation \eqref{eq:lempropnr1}.\\
+    \\
+    It remains to show Equation \eqref{eq:lempropnr2}. First,
+    \begin{equation*}
+        \spintrunc{2J+\tfrac{1}{2}, -2J - \tfrac{1}{2}, -2J - \tfrac{1}{2}} \spintrunc{\tfrac{1}{2}, \tfrac{1}{2}, - \tfrac{1}{2}} = \left (-\spintrunc{\tfrac{1}{2}, -\tfrac{1}{2}, \tfrac{1}{2} }
+        \spintrunc{2J+ \tfrac{1}{2}, 2J + \tfrac{1}{2}, 2J + \tfrac{1}{2}} \right )^* = K e^{J, J, J}_{J, -J, -J-1}
+    \end{equation*}
+    using Equation \eqref{eq:propnr2prod}. Thus, when taking the product with $\spintrunc{\frac{1}{2}, - \frac{1}{2}, \frac{1}{2}}$ from the left, it suffices to consider how $\spintrunc{\frac{1}{2}, - \frac{1}{2}, \frac{1}{2}}$ acts on $\psi^{J}_{-J, -J-1}$. For an arbitrary $jmm' \in \II_S(J)$, the inner product
+    \begin{equation*}
+    \langle f^{\frac{1}{2}}_{\frac{1}{2}, -\frac{1}{2}} \psi^{J}_{-J,-J-1}, \psi^{j}_{m,m'} \rangle
+    \end{equation*}
+    corresponds to the $e^{J, -J, -J-1}_{j,m,m'}$ term of $\spintrunc{\frac{1}{2}, -\frac{1}{2}, \frac{1}{2}}$. Using a similar analysis as before, we find that $j = -J, m = -J, m' = -J$ is the only triple making this inner product nonzero, which yields Equation \eqref{eq:lempropnr2} and proves the theorem.
+\end{proof}
+
+In order to separate the $e^{j, m, m'}_{-J,-J,-J}$ and $e^{-j^-, m^+, m'^+}_{-J,-J,-J}$ terms later, we need the following lemma on linear independence of certain vectors.
+\begin{lemma}\label{lem:Mlempropnr}
+    Fix $j, J \in \frac{1}{2}\N$ with $j \leq J$ and let $\jrel{m}{j}, \; \jrel{m'}{j}$ with $m' \neq j$. Consider the square matrix
+    \begin{equation*}
+        M = \begin{pmatrix}
+        \langle f^{J+j}_{-J-m, -J - m' - 1} \psi^{j}_{m, m'}, \psi^{J}_{-J, -J-1} \rangle & \langle f^{J + j}_{-J -m, -J-m' - 1} \psi^{-j^-}_{m^+, m'^+}, \psi^{J}_{-J, -J-1} \rangle \\
+        \langle f^{J+j}_{J-m, J-m'} \psi^{j}_{m, m'}, \psi^{J}_{J,J} \rangle & \langle f^{J+j}_{J-m, J-m'} \psi^{-j^{-}}_{m^+, m'^+}, \psi^J_{J,J} \rangle
+        \end{pmatrix}.
+    \end{equation*}
+    Then $M$ is invertible, i.e. $\det M \neq 0$. In particular, the rows of $M$ are linearly independent.
+\end{lemma}
+\begin{proof}
+    In the proof we show that the determinant is nonzero by showing that the matrix entries are all nonzero, and that the signs of the matrix entries cannot cancel each other out in the determinant computation. \\
+    \\
+    Let $M = \begin{pmatrix}
+    a & b \\ c & d
+    \end{pmatrix}$ be the matrix above. We first consider $a = \langle f^{J+j}_{-J-m, -J - m' - 1} \psi^{j}_{m, m'}, \psi^{J}_{-J, -J-1} \rangle$, determine that $a \neq 0$, and determine the sign of $a$. Since $-j \leq m' \leq j-1$ it holds that $\jrel{-m' - 1}{j}$, and thus $\jrel{-J-m'-1}{J+j}$ as well. Hence, $f^{J+j}_{-J-m, -J-m'-1}$ is a nonzero matrix coefficient. By Lemma \ref{lem:maxspinorsinprod} we know
+    \begin{equation*}
+        a = \sqrt{\frac{2(J+j)+1}{2J+1}}\sqrt{j-m'}C^{J+j, j, J}_{-J-m, m, -J}C^{J+j,j,J}_{-J-m'-1,m'+1,-J}
+    \end{equation*}
+    where it should be noted that $\sqrt{j-m'} \neq 0$ as we assumed $m' \neq j$. Applying the symmetry described in Equation \eqref{eq:CGsym} to the first CGC gives
+    \begin{equation*}
+        C^{J+j,j,J}_{-J-m,m,-J} = (-1)^{j+m} \sqrt{\frac{2J+1}{2(J+j)+1}} C^{j, J, J+j}_{-m,-J,-J-m}
+    \end{equation*}
+    while for the second CGC we find
+    \begin{equation*}
+    C^{J+j,j,J}_{-J-m'-1,m'+1,-J} = (-1)^{j+m'+1}\sqrt{\frac{2J+1}{2(J+j)+1}} C^{j, J, J+j}_{-m'-1, -J, -J-m'-1}
+    \end{equation*}
+    instead. By Equation \eqref{eq:CGj1plusj2} we know that the coefficients $C^{j_1, j_2, j_1+j_2}_{m_1,m_2,m_1+m_2}$ are always strictly positive. Thus, also $a$ is nonzero, with sign equal to $(-1)^{2j+m+m'+1}$. A similar computation for the other coefficients shows that the sign of $b, c$ and $d$ are all equal to $(-1)^{2j+m+m'}$. With this we can determine the sign of the determinant, $\det M = ad - bc$. The sign of $ad$ is $(-1)^{4j+2m+2m' + 1}$, while the sign of $-bc$ is $(-1)^{4j+2m+2m' + 1}$ as well. Thus, $ad$ and $-bc$ have the same sign and cannot cancel each other out, which implies that $\det M \neq 0$.
+\end{proof}
+Finally, we use the previous results to prove the upper bound for the propagation number.
+\begin{proof}[Proof of Theorem \ref{thm:SJpropnr}]
+    We aim to show that $e^{j_1, m_1, m_1'}_{j_2, m_2, m_2'} \in S_J^{\circ 8}$ for all $j_1 m_1 m_1', \; j_2 m_2 m_2' \in \II_S(J)$. In order to do this, we show that $e^{j_1, m_1, m_1'}_{-J, -J, -J} \in S_J^{\circ 4}$. Then also the adjoint is in $S_J^{\circ 4}$, and we get $e^{j_1, m_1, m_1'}_{j_2, m_2, m_2'} = (e^{j_2, m_2, m_2'}_{-J, -J, -J})^* e^{j_1, m_1, m_1'}_{-J,-J,-J} \in S_J^{\circ 8}$.\\
+    \\
+    Fix $j_2m_2m_2' \in \II_S(J)$. In the case that $j_2$ is positive, we additionally assume $m_2' \neq j_2$ and $m_2' \neq -j_2 - 1$ for now. These cases are similar, but we can deal with them in a better way later, so we postpone those cases until the end of the proof. Then we want to show that $e^{j_2, m_2, m_2'}_{-J,-J,-J} \in S_J^{\circ 4}$. To treat negative and positive $j_2$ simultaneously, we define an auxiliary triple $j_1 m_1 m_1'$. In the case that $j_2$ is negative, define $j_1, m_1, m_1' = |j_2|^+, m_2^{-}, m_2'^{-}$, and in the case that $j_2$ is positive, consider $j_1 m_1 m_1' = j_2 m_2 m_2'$. Define $\sigma \in \{ 0, \frac{1}{2} \}$ as $\sigma = J + j_1 \mod 1$, so the fractional part of $J + j_1$. Consider the matrices $$A_i := \spintrunc{J+i, J - m_1, J - m_1'}$$ and 
+    $$B_i := \spintrunc{J+i, -J-m_1, -J-m_1'- 1}$$
+    for $i \in \{j_1, j_1 + 1, \ldots, J+\sigma\}$. The labels in the truncated matrices $A_i$ and $B_i$ are always valid since our assumptions imply $m_1' \neq j_1$ and $m_1' \neq -j_1-1$. We will combine these matrices using $e^{J, J, J}_{-J, -J, -J}\in S_J^{\circ 3}$ and $e^{J, -J, -J-1}_{-J, -J, -J} \in S_J^{\circ 3}$, so we are interested in their $J, J, J$ and $J, -J, -J-1$ components. Firstly, we have that
+    \begin{equation}\label{eq:Aicoeff}
+        (A_i)^{jmm'}_{J, J, J} = \langle f^{J+i}_{J-m_1, J-m_1'} \psi^{j}_{m,m'}, \psi^{J}_{J,J} \rangle
+    \end{equation}
+    for arbitrary $jmm'$, which forces $J \in \{J+i-\deg(j), \ldots, J+i + \deg(j)\}$. Combined with the constraint $\deg(j) \leq J + \frac{1}{2}$, this is equivalent to $\deg(j) \in \{i, i+1, \ldots, J+\sigma\}$. For positive $j$, we find that $m = m_1$ and $m' = m_1'$ are forced, while for negative $j$ we need $m = m_1^+$ and $m' = m_1'^+$ instead. This yields the decomposition
+  
+    \begin{equation*}
+        A_i = \sum_{j=i}^{J+\sigma} (A_i)^{j, m_1, m_1'}_{J, J, J} e^{j, m_1, m_1'}_{J, J, J} +  (A_i)^{-j^{-}, m_1^+, m_1'^+}_{J, J, J} e^{-j^{-}, m_1^+, m_1'^+}_{J, J, J} + O
+    \end{equation*}
+    where $O$ is a matrix with $O^{jmm}_{J, J, J} = 0$ for all $jmm' \in \II_S(J)$. In this equation we use a convention that $e^{+J+\frac{1}{2}, m_1, m_1'}_{a, b, c} = 0$ since $\psi^{J+\frac{1}{2}}_{m_1, m_1'} \in \ker P_J$. Thus, when $\sigma = \frac{1}{2}$ the $i = J+\sigma$ level in the sum only contains one term, corresponding to $-j^-$, whereas the summand otherwise contains two terms. Furthermore, by Lemma \ref{lem:maxspinorsinprod} it holds that $(A_i)^{jmm'}_{J,J,J} \neq 0$ for all the $jmm'$ summed over in the equation, except for the aforementioned $j = +J+\frac{1}{2}$ term. \\
+    \\
+    For $B_i$, we are instead interested in components of the form
+    \begin{equation}\label{eq:Bicoeff}
+        (B_i)^{jmm'}_{J,-J,-J-1} = \langle f^{J+i}_{-J-m_1, -J-m_1' - 1} \psi^j_{m,m'}, \psi^J_{-J, -J-1} \rangle
+    \end{equation}
+    for arbitrary $jmm'$. Similar to $A_i$, we again find $\deg(j) \in \{i, i+1, \ldots, J+\sigma \}$. For positive $j$, $m = m_1, m' = m_1'$ is forced, while for negative $j$ we have $m = m_1^+, m_1' = m_1'^+$ again. Hence, we may decompose
+
+    \begin{equation*}
+    B_i = \sum_{j=i}^{J+\sigma} (B_i)^{j,m_1,m_1'}_{J,-J,-J-1} e^{j,m_1,m_1'}_{J,-J,-J-1} + (B_i)^{-j^-,m_1^+, m_1'^+}_{J,-J,-J-1} e^{-j^-,m_1^+, m_1'^+}_{J, -J, -J-1}+ U
+    \end{equation*}
+    where $U$ has $U^{jmm'}_{J,-J,-J-1}$ for all $jmm' \in \II_S(J)$. Similarly, when $\sigma = \frac{1}{2}$ the $i = J + \sigma$ in the summation only yields one nonzero term, as we use the convention $e^{J + \frac{1}{2}, m_1, m_1'}_{a,b,c} = 0$.\\
+    \\
+    Now we aim to combine $A_i$ and $B_i$. While doing this, we can get rid of the $O$ and $U$ matrices in $A_i$ and $B_i$, by considering
+    \begin{equation*}
+        A_i' := e^{J,J,J}_{-J,-J,-J} A_i = \sum_{j=i}^{J+\sigma} (A_i)^{j, m_1, m_1'}_{J, J, J} e^{j, m_1, m_1'}_{-J, -J, -J} +  (A_i)^{-j^{-}, m_1^+, m_1'^+}_{J, J, J} e^{-j^{-}, m_1^+, m_1'^+}_{-J, -J, -J}
+    \end{equation*}
+    and
+    \begin{equation*}
+        B_i' := e^{J,-J,-J-1}_{-J,-J,-J} B_i = \sum_{j=i}^{J+\sigma} (B_i)^{j,m_1,m_1'}_{J,-J,-J-1} e^{j,m_1,m_1'}_{-J,-J,-J} + (B_i)^{-j^-,m_1^+, m_1'^+}_{J,-J,-J-1} e^{-j^-,m_1^+, m_1'^+}_{-J, -J,-J}
+    \end{equation*}
+    which we can linearly combine to form
+    \begin{align*}
+        \lambda A_i' + \mu B_i' = \sum_{j=i}^{J+\sigma} & \left [ \lambda (A_i)^{j, m_1, m_1'}_{J, J, J} + \mu (B_i)^{j,m_1,m_1'}_{J,-J,-J-1} \right ] e^{j, m_1, m_1'}_{-J, -J, -J} \\
+        +& \left [\lambda (A_i)^{-j^{-}, m_1^+, m_1'^+}_{J, J, J} + \mu (B_i)^{-j^-,m_1^+, m_1'^+}_{J,-J,-J-1} \right ] e^{-j^-, m_1^+, m_1'^+}_{-J, -J, -J}
+    \end{align*}
+    with $\lambda, \mu \in \C$, which lies in $S_J^{\circ 4}$. Using this expression, we can perform an induction argument in $i$ from above in order to separate the desired $e^{j_1, m_1, m_1'}_{-J, -J, -J}$ and $e^{-j_1^-, m_1^+, m_1'^+}_{-J, -J, -J}$ matrices from the rest.\\
+    \\
+    Define the subspaces $$W_i = \spann \{e^{j, m_1, m_1}_{-J, -J, -J}, \; e^{-j^-, m_1^+, m_1^+}_{-J, -J, -J}, \; J +\sigma \geq j \geq i \} \subseteq M_N(\C)$$
+    for $i = {j_1, j_1 + 1, \ldots, J + \sigma}$. We claim that $W_i \subseteq S_J^{\circ 4}$ for all such $i$, which we show by first proving $W_{J+ \sigma} \subseteq S_J^{\circ 4}$ and then that $W_{i+1} \subseteq S_J^{\circ 4}$ implies $W_{i} \subseteq S_{J}^{\circ 4}$. In particular, $e^{j_2, m_2, m_2'}_{-J, -J, -J} \in S_J^{\circ 4}$, since by design either $j_1 m_1 m_1' = j_2 m_2 m_2'$ if $j_2$ is positive, or $-j_1^{-} m_1^+ m_1'^+ = j_2 m_2 m_2$ if $j_2$ is negative.\\
+    \\
+    The base case is $i = J+ \sigma$. For $\sigma = \frac{1}{2}$ we find that $B_{J+\sigma}' = K e^{-J, m_1^+, m_1'^+}_{-J,-J,-J} \in S_J^{\circ 4}$, and $W_{J+\sigma} = \spann \{e^{-J, m_1^+, m_1'^+}_{-J,-J,-J} \}$ at this level, proving the base case. When $\sigma = 0$, the base case is more involved. Here, we find 
+    \begin{align*}
+    \lambda A_{J}' + \mu B_{J}' &= \left [ \lambda (A_{J})^{J, m_1, m_1'}_{J, J, J} + \mu (B_{J})^{{J},m_1,m_1'}_{J,-J,-J-1} \right ] e^{J, m_1, m_1'}_{-J, -J, -J} \\
+    &+ \left [\lambda (A_{J})^{-J^{-}, m_1^+, m_1'^+}_{J, J, J} + \mu (B_{J })^{-J ^-,m_1^+, m_1'^+}_{J,-J,-J-1} \right ] e^{-J ^-, m_1^+, m_1'^+}_{-J, -J, -J}
+    \end{align*}
+    for the linear combination. 
+    By Lemma \ref{lem:Mlempropnr} with $j = J$ and using Equations \eqref{eq:Aicoeff} and \eqref{eq:Bicoeff}, we know that the vectors $(A_{J })^{J , m_1, m_1'}_{J, J, J}e^{J , m_1, m_1'}_{-J, -J, -J} + (A_{J })^{-J ^{-}, m_1^+, m_1'^+}_{J, J, J} e^{-J^-, m_1^+, m_1'^+}_{-J, -J, -J}$ and
+    $(B_{J })^{{J },m_1,m_1'}_{J,-J,-J-1} e^{J , m_1, m_1'}_{-J, -J, -J} + (B_{J })^{-J ^-,m_1^+, m_1'^+}_{J,-J,-J-1} e^{-J^-, m_1^+, m_1'^+}_{-J, -J, -J}$ are linearly independent. Hence, we can find $\lambda_1, \mu_1$ and $\lambda_2, \mu_2$ so that $\lambda_1 A_{J }' + \mu_1 B_{J  }' = e^{J , m_1, m_1'}_{-J, -J, -J}$ and $\lambda_2 A_{J }' + \mu_2 B_{J  }' = e^{-J^-, m_1^+, m_1'^+}_{-J, -J, -J}$, i.e. $W_{J  } \subseteq S_J^{\circ 4}$.
+    Thus, we have shown the base case. \\
+    \\
+    Now we move on to the induction step. Fix $i \in \{j_1, j_1 + 1, \ldots, J -1 + \sigma\}$, and suppose that $W_{i+1} \subseteq S_J^{\circ 4}$. Then to show that $W_i \subseteq S_J^{\circ 4}$ it suffices to show that $e^{i, m_1, m_1'}_{-J, -J, -J}, \; e^{-i^-, m_1^+, m_1'^+}_{-J, -J, -J} \in S_J^{\circ 4}$. Since $\lambda A_{i}' + \mu B_i' \in S_J^{\circ 4}$, it is enough to show that these matrices lie in $\lambda A_{i}' + \mu B_i' + W_{i+1} \subseteq S_J^{\circ 4}$. Writing this out gives
+    \begin{align*}
+    \lambda A_{i}' + \mu B_{i}' + W_{i+1} &= \left [ \lambda (A_{i})^{i, m_1, m_1'}_{J, J, J} + \mu (B_{i})^{i,m_1,m_1'}_{J,-J,-J-1} \right ] e^{i, m_1, m_1'}_{-J, -J, -J} \\
+    &+ \left [\lambda (A_{i})^{-i^{-}, m_1^+, m_1'^+}_{J, J, J} + \mu (B_{i})^{-i^-,m_1^+, m_1'^+}_{J,-J,-J-1} \right ] e^{-i^-, m_1^+, m_1'^+}_{-J, -J, -J} + W_{i+1}
+    \end{align*}
+    for $\lambda, \mu \in \C$. Using Lemma \ref{lem:Mlempropnr} with $j = i$, combined with Equations \eqref{eq:Aicoeff} and \eqref{eq:Bicoeff} then gives that there are $\lambda_1, \mu_1$ and $\lambda_2, \mu_2$ such that $\lambda_1 A_{i}' + \mu_1 B_{i}' + W_{i+1} = e^{i, m_1, m_1'}_{-J, -J, -J} + W_{i+1}$ and $\lambda_2 A_{i}' + \mu_2 B_{i}' + W_{i+1} = e^{i^-, m_1^+, m_1'^+}_{-J, -J, -J} + W_{i+1}$. In particular, this shows that $W_i \subseteq S_J^{\circ 4}$. After a finite number of induction steps, we find that $W_{j_1} \subseteq S_J^{\circ 4}$, so $e^{j_2, m_2, m_2'}_{-J, -J, -J} \in S_J^{\circ 4}$, as desired. \\
+    \\
+    Now we deal with the edge cases. Let $j_2$ be a positive half-integer, and consider $m_2' = j_2$, so that we are dealing with the triple $j_2 m_2 j_2$. In particular, $-j_2^{-}, m_2^+, j_2^+$ is not a valid triple in $\II_S(J)$, which we will use to isolate the desired term. 
+    Consider the matrix $$A_{j_2}' = e^{J, J, J}_{-J,-J, -J} \spintrunc{J+j_2, J-m_2, J-j_2} \in S_J^{\circ 4}$$
+    which decomposes as
+    \begin{equation*}
+        A_{j_2}' = (A_{j_2})^{j_2, m_2, j_2}_{J, J, J} e^{j_2, m_2, j_2}_{-J, -J, -J} + \sum_{j={j_2+1}}^{J+\sigma} (A_{j_2})^{j, m_2, j_2}_{J, J, J} e^{j, m_2, j_2}_{-J, -J, -J} +  (A_{j_2})^{-j^{-}, m_2^+, j_2^+}_{J, J, J} e^{-j^{-}, m_2^+, j_2^+}_{-J, -J, -J}
+    \end{equation*}
+    with the same notation as before.
+    For $j > j_2$, we know that matrices $e^{j,m_2,j_2}_{J,J,J} \in S_J^{\circ 4}$ and $e^{-j^-,m_2^+,j_2^+}_{J,J,J} \in S_J^{\circ 4}$ by the earlier part of the proof. 
+    Hence, all the terms under the summation sign lie in $S_J^{\circ 4}$. Since
+    \begin{equation*}
+        (A_{j_2})^{j_2, m_2, j_2}_{J, J, J} = \langle f^{J+j_2}_{J - m_2, J - j_2} \psi^{j_2}_{m_2, j_2}, \psi^{J}_{J,J} \rangle \neq 0
+    \end{equation*}
+    by Lemma \ref{lem:maxspinorsinprod}, and $A_{j_2}' \in S_J^{\circ 4}$, we conclude that $e^{j_2, m_2, j_2}_{-J, -J, -J} \in S^{\circ 4}$ as well.\\
+    \\
+    In the case that $m_2' = -j_2 - 1$, we instead consider $B_{j_2}' = e^{J, -J, -J-1}_{-J, -J, -J} \spintrunc{J + j_2, -J - m_2, -J+m_2' + 1} \in S_J^{\circ 4}$. Similar to the $m_2' = j_2$ case, we have that $-j_2^{-}, m_2^+, (-j_2 -1)^+$ is not a valid triple in $\II_S(J)$. Thus, we get a similar decomposition
+    \begin{align*}
+        B_{j_2}' &= (B_{j_2})^{j_2, m_2, -j_2 -1}_{J, -J, -J-1} e^{j_2, m_2, -j_2 -1}_{-J, -J, -J} \\
+        &+ \sum_{j=j_2 + 1}^{J+\sigma} (B_{j_2})^{j,m_2,-j_2-1}_{J,-J,-J-1} e^{j,m_2,-j_2 - 1}_{-J,-J,-J} + (B_{j_2})^{-j^-,m_2^+, (-j_2-1)^+}_{J,-J,-J-1} e^{-j^-,m_2^+, (-j_2-1)^+}_{-J, -J,-J}
+    \end{align*}
+    where 
+    \begin{equation*}
+            (B_{j_2})^{j_2, m_2, -j_2-1}_{J, -J, -J-1} = \langle f^{J+j_2}_{-J - m_2, -J + j_2+1} \psi^{j_2}_{m_2, -j_2-1}, \psi^{J}_{-J,-J-1} \rangle \neq 0
+    \end{equation*}
+    by Lemma \ref{lem:maxspinorsinprod}. All the terms in the sum lie in $S_{J}^{\circ 4}$, and $B_{j_2}' \in S_J^{\circ 4}$ as well, hence $e^{j_2, m_2, -j_2 -1}_{-J, -J, -J} \in S_J^{\circ 4}$. With this, we have finally shown that $e^{j_2, m_2, m_2'}_{-J, -J, -J} \in S_{J}^{\circ 4}$ for all $j_2, m_2, m_2' \in \II_S(J)$, proving the proposition.
+\end{proof}
+
+Although Theorem \ref{thm:SJpropnr} only gives bounds on the propagation number, we can calculate the propagation number numerically for small $J$. It turns out that already for the smallest operator system $S_0$ we find $\prop(S_0) = 4$. For other small values of $J$ the propagation number can also be determined by calculation, and we find for $J = 0, \frac{1}{2}, 1$ that $\prop(S_J) = 4$ using Python code\footnote{Available at \url{https://github.com/MathVerhoeven/Spectral-Truncation-SU2/}}. Based on this, we put forward the following conjecture.
+\begin{conjecture}
+    For all $J \in \frac{1}{2}\N$ it holds that $\prop(S_J) = 4$.
+\end{conjecture}

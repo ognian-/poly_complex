@@ -1,0 +1,206 @@
+ITEM 38 2610.13905 Fast and Stable Arbitrary Precision Approximate Matrix Multiplication
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13905/source/APA_PAPER_V2.tex SHA256 7c8e0a543a1d1d5459ec3df5a7c6251a7f9ee5cb36b2b3a68fd2d2b8fd6762a9 LINES 539-616
+539: % We recall the standard fact that the continuous symmetries of the matrix multiplication tensor are given by the group $ \text{GL}(m, \mathbb{C}) \times \text{GL}(n, \mathbb{C}) \times \text{GL}(p, \mathbb{C}) $.
+540: % Moreover, we can take matrices with entries in a field extension of $ \mathbb{C} $ such as $ \mathbb{C}(\varepsilon) $ to produce decompositions with entries in $ \mathbb{C}(\varepsilon) $. Throughout section 2, we will assume $ \mathcal{M}_{\langle m, n, p \rangle} = \sum_{i=1}^{r} u_i \otimes v_i \otimes w_i$ is an exact decomposition of the matrix multiplication tensor. For ease of writing the symmetry (avoiding a transpose), our convention is that $ \mathcal{M}_{\langle m, n, p \rangle} $ is the tensor $ A, B, C \mapsto \text{Tr}(ABC) $ where $ A \in M_{m \times n}(\mathbb{C}), B \in M_{n \times p}(\mathbb{C}), C \in M_{p \times m}(\mathbb{C}) $. Thus, $ u_i, v_i, w_i $ are functionals on matrices, which are identified with matrices by the Frobenius inner product.
+541: 
+542: % For motivation, we will sketch the simplest case, which is enough to achieve the best known upper bounds for some matrix sizes.
+543: 
+544: Suppose that an exact algorithm for matrix multiplication is represented by the tensor decomposition ${\mathcal M}_{\langle m,k,n \rangle} = \sum_{j=1}^r U_j \otimes V_j \otimes W_j$. This algorithm is a good starting point for the approach outlined above if the following hold: (1) the product $U_jV_jW_j$ is nilpotent for at least one $j$ (required) and (2) $r$ is small (desired but not required). The second criterion is one of practical concern; since we obtain APA algorithms by removing terms from an exact one, we stand to obtain the best result by starting from an exact algorithm that has minimal rank. The first criterion, on the other hand, guarantees that a term can be deleted at all. We verify this below. 
+545: 
+546: \begin{thm}\label{thm: remove_one}
+547: Suppose that the product $UVW$ of $ U \in {\mathbb C}^{m \times k}$, $V \in {\mathbb C}^{k \times n}$ and $W \in {\mathbb C}^{n \times m}$ is nilpotent. In this case, there exist $ R \in {\mathbb C}(\varepsilon)^{m \times m}$, $ S \in {\mathbb C}(\varepsilon)^{k \times k}$, and $T \in {\mathbb C}(\varepsilon)^{n \times n}$, each invertible over ${\mathbb C}(\varepsilon)$, such that all entries of $R^{-1}US$,  $S^{-1}VT$, and $T^{-1}WR$ are polynomials in $\varepsilon$ with zero constant term. 
+548: \end{thm}
+549: \begin{proof}
+550:     %We identify the matrices with linear maps $ U : \mathbb{C}^m \to \mathbb{C}^k$,  $V : \mathbb{C}^k \to \mathbb{C}^n$, and $W : \mathbb{C}^n \to \mathbb{C}^m $. 
+551:     Let $F_0=G_0=H_0={0}$ and inductively define $ F_{j+1}$, $G_{j+1}$, and $H_{j+1}$ to be the pre-images of $G_j$, $H_j$, and $F_j$, respectively, under the linear transformations represented by $W$, $V$, and $U$. For example, $ F_1 = \ker(W)$, $G_1 = \ker(V)$, and $H_1 = \ker(U)$. We note two important facts about these subspaces:
+552:     \begin{enumerate}
+553:         \item They are nested -- e.g., $F_j \subseteq F_{j+1}$, $G_j \subseteq G_{j+1}$, and $H_j \subseteq H_{j+1}$. This can be shown inductively by first noting that $F_0 \subseteq F_1$ (since $x \in F_0$ satisfies $Wx = W0 = 0 \in G_0$), $G_0 \subseteq G_1$, and $H_0 \subseteq H_1$. Now, $F_j \subseteq F_{j+1}$ implies $H_{j+1} \subseteq H_{j+2}$,  $G_{j} \subseteq G_{j+1}\Rightarrow F_{j+1} \subseteq F_{j+2}$, and $H_{j} \subseteq H_{j+1}\Rightarrow G_{j+1} \subseteq G_{j+2}$. 
+554:         \item $F_{3i}$, $G_{3i}$, and $H_{3i}$ are the null spaces of $(UVW)^i$, $(WUV)^i$, and  $(VWU)^i$, respectively. 
+555:     \end{enumerate}
+556:     If $UVW$ is nilpotent, then so are $VWU$ and $WUV$,\footnote{This follows from the fact that nilpotence is equivalent to the trace powers of $UVW$ being zero, and trace is invariant under cyclic permutations.} and therefore $\bigcup_j F_j = {\mathbb C}^m$, $ \bigcup_j G_j = {\mathbb C}^n$, and $\bigcup_j H_j = {\mathbb C}^k$. We can now define $R$, $S$, and $T$ as follows:\ in the case of $R$, take a basis $x_1, x_2, \ldots, x_m$ for ${\mathbb C}^{m}$ constructed successively from the filtration 
+557:     $F_1 \subseteq F_2 \subseteq \cdots $ and define $R \in {\mathbb C}(\varepsilon)^{m\times m}$ to be the matrix satisfying $Rx = \varepsilon^ix$ if $x \in F_i \setminus F_{i-1}$. Define $S$ and $T$ analogously using $H_j$ and $G_j$. It remains to show that $R^{-1}US$, $S^{-1}VT$, and $T^{-1}WR$ have entries in $\varepsilon {\mathbb C}[\varepsilon]$. To do this, suppose that $y \in {\mathbb C}^k$ is one of the basis vectors obtained from $H_1 \subseteq H_2 \subseteq \cdots$, where $y \in H_i\setminus H_{i-1}$ for some $i$. By construction, we have $R^{-1}USy = \varepsilon^iR^{-1}Uy $ and moreover $Uy \in F_{i-1}$, so $Uy = \alpha_1x_1 + \cdots + \alpha_lx_l$ for the basis vectors $x_1, \ldots, x_l$ of ${\mathbb C}^m$ coming from $F_{i-1}$. But in this case, 
+558:     \begin{equation}\label{eqn: prove_polynomial_entries}
+559:         R^{-1}USy = \varepsilon^{i} R^{-1} \left( \alpha_1x_1 + \cdots + \alpha_lx_l \right)  = \varepsilon^i \left( \alpha_1 R^{-1}x_1 + \cdots + \alpha_l R^{-1}x_l \right) = \alpha_1 \varepsilon^{i - \beta_1} x_1 + \cdots + \alpha_l \varepsilon^{i - \beta_l}x_l,
+560:     \end{equation}
+561:     where $\beta_1, \ldots, \beta_l$ are the exponents satisfying $Rx_j = \varepsilon^{\beta_j} x_j$. Since each $x_j$ belongs to $F_{i-1}$, we have $\beta_j \leq i-1$ for all $j$. Hence, each exponent $i - \beta_j$ in \eqref{eqn: prove_polynomial_entries} is at least one, which means $R^{-1}USy$ has entries in $\varepsilon {\mathbb C}[\varepsilon]$. Since this applies to any basis vector $y \in {\mathbb C}^k$, and letting $Y \in {\mathbb C}^{k \times k}$ be the matrix containing that basis, we conclude that $R^{-1}USY$ has entries in $\varepsilon {\mathbb C}[\varepsilon]$, which is sufficient to show the same for the entries of $R^{-1}US$, since multiplying on the right by $Y^{-1}$, which has constant entries, won't introduce any constant terms. The same argument can be used to show that $S^{-1}VT$ and $T^{-1}WR$ also have entries in $\varepsilon {\mathbb C}[\varepsilon]$.
+562: \end{proof}
+563: 
+564: %\subsection{Sufficient Conditions for Improved Border Rank Bounds}
+565: 
+566: The key idea behind our search algorithm is now captured by the following result. The terms corresponding to $j \leq l$, which can be transformed to have entries that are polynomials in $\varepsilon$ with no constant term -- a property that carries over to the corresponding tensor product $R^{-1}U_jS \otimes S^{-1}V_j T \otimes T^{-1}W_jR$ -- are precisely those we referred to as $O(\varepsilon)$ above. 
+567: 
+568: \begin{thm}\label{thm: rank_improvement}
+569: Let ${\mathcal M}_{\langle m,k,n \rangle} = \sum_{j=1}^{r} U_j \otimes V_j \otimes W_j$ be a tensor decomposition obtained from an exact $\langle m,k,n \rangle$ matrix multiplication algorithm. If there exist $ R \in {\mathbb C}(\varepsilon)^{m \times m}$, $ S \in {\mathbb C}(\varepsilon)^{k \times k}$, and $T \in {\mathbb C}(\varepsilon)^{n \times n}$, each invertible over ${\mathbb C}(\varepsilon)$, such that $R^{-1}U_jS$, $S^{-1}V_jT$, and $T^{-1}W_jR$ have entries in $\varepsilon {\mathbb C}[\varepsilon]$ for all $1 \leq j \leq l$, then \[\sum_{j=l+1}^r R^{-1}U_jS \otimes S^{-1}V_jT \otimes T^{-1}W_jR \] 
+570: is an approximate, symbolic decomposition of ${\mathcal M}_{\langle m,k,n \rangle}$ that corresponds to an APA algorithm of rank $r-l$. In particular, the border rank of ${\mathcal M}_{\langle m,k,n \rangle}$ is bounded by $r - l$. 
+571: %are polynomials in $\varepsilon$ with zero constant term. 
+572: % If there exists $ R \in \text{GL}(m, \mathbb{C}(\varepsilon)), S \in \text{GL}(n, \mathbb{C}(\varepsilon)), T \in \text{GL}(p, \mathbb{C}(\varepsilon)) $
+573: % such that $ R u_i S^{-1}, S v_i T^{-1}, T w_i R^{-1} $ all have entries in $ \varepsilon \mathbb{C}[\varepsilon] $ for $ i \leq k $, then
+574: % $\sum_{i=k+1}^{r} R u_i S^{-1} \otimes S v_i T^{-1} \otimes T w_i R^{-1}$
+575: % is a decomposition given by an APA algorithm of rank $ r - k $. In particular, the border rank of $ \mathcal{M}_{\langle m, n, p \rangle} $ is bounded by $ r - k $.
+576: \end{thm}
+577: 
+578: \cref{thm: rank_improvement} implies that we can remove more than one nilpotent term from an exact decomposition provided they can be made $O(\varepsilon)$ for the same (symbolic) basis transformations. Despite this, \cref{thm: remove_one} only provides a criterion for removing one term at a time, which is ultimately limited by the fact that, even if we have two terms that correspond to nilpotent products, a set of transformations that makes one $O(\varepsilon)$ may not necessarily make the other $O(\varepsilon)$ as well. Hence, we need other tools for identifying when more than one term is removable %from an exact decomposition. 
+579: The following proposition gives an easy necessary condition. 
+580: 
+581: \begin{prop}
+582:     If $ R^{-1} U_j S$, $S^{-1}V_j T$, and $T^{-1} W_jR $ have entries in $ \varepsilon \mathbb{C}[\varepsilon] $ for all $ 1 \leq j \leq l$ and $R$, $S$, and $T$  as in \cref{thm: rank_improvement}, then  
+583:     \[ \text{\normalfont Trace}(U_{j^u_1}V_{j^v_1}W_{j^w_1} \cdots U_{j^u_p}V_{j^v_p} W_{j^w_p} ) = 0
+584:     % (u_{i_1} v_{j_1} w_{k_1} \dots u_{i_\ell} v_{j_\ell} w_{k_\ell}) = 0  
+585:     \]
+586:     for all sequences of indices $j^u_1,j_1^v,j_1^w,\ldots,j^u_p,j_p^v, j_p^w \leq l$ with $p \geq 1$.
+587:     %$ i_1, \dots, i_\ell, j_1, \dots, j_\ell, k_1, \dots k_\ell \leq k $ and all $ \ell \geq 1 $
+588: \end{prop}
+589: \begin{proof}
+590:     Since trace is basis invariant, all expressions of the form $ \text{Trace}(U_{j^u_1} V_{j^v_1} W_{j^w_1} \dots U_{j^u_p} V_{j^v_p} W_{j^w_p}) $ are invariant under De-Groote transformations. By assumption, we have a De-Groote transformation under which the given expression is a polynomial in $\varepsilon$ with zero constant term. But the original expression does not depend on $\varepsilon$, so it follows that it must be zero.
+591: \end{proof}
+592: 
+593: Importantly, this necessary condition is also a  sufficient one. Moreover, we do not need to check arbitrary products of the $U_jV_jW_j$ (which of course is not possible in practice). This follows from classical results in invariant theory, namely Hilbert's basis theorem and Hilbert-Mumford, though an effective bound for $p$ is given by Le Bruyn and Procesi \cite[Theorem 1]{LeBruynProcesi1990}. In the literature, this theorem is usually stated in the language of quivers, which we reformulate in our context.\footnote{The relevant quiver for a rank $ r $ exact decomposition of ${\mathcal M}_{\langle m,k,n \rangle}$ is a three-vertex directed cycle with $ r $ copies of each arrow. We construct a representation of this quiver by assigning $ \mathbb{C}^m, \mathbb{C}^k, \mathbb{C}^n $ to the vertices and $ U_j, V_j, W_j$ to the arrows.}
+594: 
+595: \begin{thm}\label{thm: remove_more_than_one}
+596:     Suppose that $ \text{\normalfont Trace}(U_{j^u_1} V_{j^v_1} W_{j^w_1} \cdots U_{j^u_p} V_{j^v_p} W_{j^w_p}) = 0 $ for all sequences of indices $ j^u_1, j^v_1,j^w_1, \ldots$
+597:     $ \ldots, j^u_p, j^v_p,j^w_p \leq l $ with $ p \leq (m + k + n)^2 $. Then there exist $ R \in {\mathbb C}(\varepsilon)^{m \times m}$, $S \in {\mathbb C}(\varepsilon)^{k \times k}$, and $T \in {\mathbb C}(\varepsilon)^{n \times n}$, each invertible over ${\mathbb C}(\varepsilon)$, such that $ R^{-1}U_jS$, $S^{-1}V_jT$, and $T^{-1}W_jR$ have entries in $ \varepsilon \mathbb{C}[\varepsilon] $ for all $ 1 \leq j \leq l$.
+598: \end{thm}
+599: 
+600: Unfortunately, unlike \cref{thm: remove_one}, the proof of this result is not constructive, meaning we cannot use it to find $R$, $S$, and $T$ algorithmically. As a result, it is typically easier to remove one term at a time. Possible generalizations capable of eliminating multiple terms simultaneously are discussed in \cref{subsection: generalization}.
+601: 
+602: \subsubsection{$\langle 2,2,3 \rangle$ Example}
+603: To see our high-level approach in action, consider an exact $\langle2,2,3;11 \rangle$ algorithm represented by the tensor decomposition 
+604: \begin{equation}\label{eqn: 223_example}
+605: 	\begin{aligned}
+606: 		{\mathcal M}_{\langle 2,2,3 \rangle} = 
+607: 		& \begin{pmatrix}
+608: 			1&1\\
+609: 			-1&-1
+610: 		\end{pmatrix} \otimes \begin{pmatrix}
+611: 			0&0&0\\
+612: 			0&1&0
+613: 		\end{pmatrix} \otimes 
+614: 		\begin{pmatrix}
+615: 			0&0\\
+616: 			1&0\\
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13905/source/APA_PAPER_V2.tex SHA256 7c8e0a543a1d1d5459ec3df5a7c6251a7f9ee5cb36b2b3a68fd2d2b8fd6762a9 LINES 1524-1558
+1524: \begin{enumerate}
+1525:     \item How does \textbf{Generate-Constraints} work? In \cref{prop:certificate-construction}, we demonstrate that it is sufficient to define constraints in terms of a basis for the kernel of $\phi_{\varepsilon}^{-1}$.
+1526:     \item Is \cref{alg: APA_sparsificiation} well-posed -- i.e., can \textbf{Next-Vector} always find a solution with Laurent-polynomial entries? Moreover, can this be done without sacrificing sparsity? \cref{thm:independence} verifies that the answer to both is yes (under certain conditions).
+1527: \end{enumerate}
+1528: 
+1529: We start with the subroutine \textbf{Generate-Constraints}, which can be implemented by computing a basis for the kernel of $\phi_{\varepsilon}^{-1}$ (in the vector space ${\mathbb C}(\varepsilon)^n$) and subsequently defining the set of constraints as those that guarantee that the next vector $v$ has a nontrivial inner product with at least one of these basis vectors. This follows from a basic linear algebra result (see e.g., \cite[Theorem 3.2]{alternative_bases}), which we state here for ${\mathbb C}(\varepsilon)$.
+1530: 
+1531: \begin{prop}\label{prop:certificate-construction}
+1532: Let $v_1, \ldots, v_m \in {\mathbb C}(\varepsilon)^n$ and let $A \in {\mathbb C}(\varepsilon)^{m \times n}$ be the matrix whose $i$-th row is $v_i^T$. Suppose  that $q_1, \ldots, q_r$ form a basis for the kernel of $A$ and let $v \in {\mathbb C}(\varepsilon)^n$. In this case, $v \notin \text{\normalfont span}\left\{ v_1, \ldots, v_m \right\}$ if and only if $q_i^Tv \neq 0$ for at least one $i$. Hence, kernel basis vectors of $A$ can be used to certify the independence of $v$ from the rows of $A$.
+1533: \end{prop}
+1534: 
+1535: With this, \textbf{Next-Vector} can be implemented (symbolically) via the Z3 satisfiability solver in Python, which takes the constraints implied by \cref{prop:certificate-construction} and searches  for admissible vectors in ${\mathbb C}[\varepsilon, \varepsilon^{-1}]$ such that $\text{weight}(v^TU(\varepsilon))$ is minimal. In practice, this corresponds to solving $v^TU(\varepsilon) = u$ for $u$ a vector with Laurent polynomial entries and a pre-set weight value. The following technical result guarantees that such a system -- subject to the linear-independence constraints obtained from \textbf{Generate-Constraints} --  can be solved over ${\mathbb C}[\varepsilon,\varepsilon^{-1}]^{m_0k_0}$ if it is solvable over ${\mathbb C}(\varepsilon)^{m_0k_0}$, thereby guaranteeing that \cref{alg: APA_sparsificiation} is well-posed. For details on how the Z3 solver chooses candidates $u$ and/or decides to terminate the search for a given value of $\text{weight}(\cdot)$, we refer readers to \cite{demoura2008z}. 
+1536: 
+1537: \begin{thm}\label{thm:independence}
+1538: Let $A\in {\mathbb C}[\varepsilon,\varepsilon^{-1}]^{m \times n}$ have $\text{\normalfont rank}_{{\mathbb C}(\varepsilon)}(A)=\rho\le n$, and assume every nonzero entry of $A$ has exponent support contained in $[\alpha,\beta]$ for $\alpha \leq 0$. Let $d=\beta-\alpha$ and let $b\in\mathbb {\mathbb C}[\varepsilon, \varepsilon^{-1}]^n $ have entries with exponents in $[B_-,B_+]$, again with $B_- \leq 0$. Define $A_0=\varepsilon^{-\alpha}A$, whose entries are polynomials in $\varepsilon$ of degree at most $d$. Finally, let $N_i$ be the full-rank $\rho\times\rho$ minors of $A_0$ with $\Delta_i(\varepsilon) = \det(N_i)$ and let $S \subseteq {\mathbb C}[\varepsilon, \varepsilon^{-1}]^m$ be a collection of vectors. Suppose that the following hold:
+1539: \begin{enumerate}
+1540:     \item There exist polynomials $h_i(\varepsilon)\in\mathbb {\mathbb C}[\varepsilon]$ with $\deg h_i\le H$ for all $i$ such that $\sum_i h_i(\varepsilon)\Delta_i(\varepsilon)=c\varepsilon^k$ for an integer $k \geq 0$ and a nonzero constant $c \in {\mathbb C}$.
+1541:     \item There exists $y\in {\mathbb C}(\varepsilon)^m$ such that $y^TA=b^T$ and $y \notin \text{\normalfont span}_{{\mathbb C}(\varepsilon)}(S)$.
+1542: \end{enumerate}
+1543: Then there exists a Laurent-polynomial solution $y'\in {\mathbb C}[\varepsilon,\varepsilon^{-1}]^m$ such that
+1544: $(y')^TA = b^T$, $y' \notin \text{\normalfont span}_{{\mathbb C}(\varepsilon)}(S)$, and every nonzero entry of $y'$ has exponent support contained in 
+1545: \[
+1546: I = \left[ \min \left\{ 0, \;  B_- -\alpha-k \right\} , \; \; \max \left\{B_+ -\alpha -k + H + (\rho-1)(\beta - \alpha), \; \rho(\beta-\alpha) \right\} \right].
+1547: \]
+1548: \end{thm}
+1549: \begin{proof} We start by noting $\text{rank}_{{\mathbb C}(\varepsilon)}(A_0) = \rho$ and $A = \varepsilon^{\alpha}A_0$. Hence, if $y^TA = b^T$ then $z^TA_0 = b^T$ for $z = \varepsilon^{\alpha} y \in {\mathbb C}(\varepsilon)^m$. With this in mind, let $I_i$ and $J_i$ collect, respectively, the row and column indices  corresponding to the minor $N_i$ of $A_0$. If $\text{adj}(N_i)$ is the adjugate of $N_i$, then we have $\text{adj}(N_i)N_i = \Delta_i(\varepsilon)I_{\rho}$ and 
+1550: therefore
+1551: \begin{equation}
+1552:     b_i^T\text{adj}(N_i)N_i = \Delta_i(\varepsilon)b_i^T,
+1553: \end{equation}
+1554: where $b_i = b\big|_{J_i} \in {\mathbb C}(\varepsilon)^\rho$ is the vector obtained by restricting $b$ to the indices in $J_i$. Define now $u_i^T = b_i^T\text{adj}(N_i)$ and let $\tilde{u}_i\in\mathbb C[\varepsilon,\varepsilon^{-1}]^m$ such that 
+1555: \begin{equation}
+1556:     \tilde{u}_i\big|_{I_i} = u_i \; \; \; \;  \text{and} \; \; \; \;  \tilde{u}_i \big|_{I_i^C} = 0.
+1557: \end{equation}
+1558: In this case
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13905/source/APA_PAPER_V2.tex SHA256 7c8e0a543a1d1d5459ec3df5a7c6251a7f9ee5cb36b2b3a68fd2d2b8fd6762a9 LINES 1599-1627
+1599: $\operatorname{rank}_{\mathbb C(\varepsilon)}(A_0)=\rho$, $v_1,\ldots,v_{m-\rho}$ must form a
+1600: $\mathbb C(\varepsilon)$-basis of the left null space of $A_0$. \\
+1601: \indent Finally, to complete the proof we update \eqref{eqn: initial_interval} -- i.e., since $y'$ (as defined in \eqref{eqn: y_prime}) might need to be replaced by $y' + v_j$, where each entry of $v_j$ is a polynomial of degree at most $\rho(\beta- \alpha)$. Shifting \eqref{eqn: initial_interval} accordingly gives the listed exponent range. 
+1602: \end{proof}
+1603: 
+1604: \cref{thm:independence} not only guarantees that \textbf{Next-Vector} can find Laurent-polynomial-based solutions but also bounds the corresponding range of exponents in the its entries. This can be used to further accelerate the \cref{alg: APA_sparsificiation} -- e.g., by providing Z3 with a narrower range of exponents to search over. Of course, for this to be usable we need to bound $H$ and $k$. This can be done by applying the following identity to the $\Delta_i(\varepsilon)$. 
+1605: 
+1606: \begin{prop}[Hilbert nullstellensatz]\label{lemma:bezout-bound}
+1607: Let $f_1,\dots,f_m\in \mathbb {\mathbb C}[\varepsilon]$, and let $D=\max_i \deg f_i$.
+1608: If
+1609: \begin{equation}\label{eqn: gcd is one}
+1610: \gcd(f_1,\dots,f_m)=1
+1611: \end{equation}
+1612: then there exist polynomials $a_1(\varepsilon),\dots,a_m(\varepsilon)\in {\mathbb C}[\varepsilon]$ such that $
+1613: \sum_{i=1}^m a_i(\varepsilon)f_i(\varepsilon)=1 $ where $\deg a_i\le \max \left\{ 3, D \right\}$ for every $i$.
+1614: \end{prop}
+1615: \begin{proof}
+1616:     This is a classical result in algebraic geometry. For the degree bound, see \cite{Kollar}.
+1617: \end{proof}
+1618: % \begin{proof}
+1619: % If some $f_i$ is a nonzero constant, the result is immediate. Otherwise, relabel the polynomials so that $f_m$ is non-constant. By \eqref{eqn: gcd is one}, the images of $f_1,\dots,f_{m-1}$ generate the unit ideal in the quotient ring $\mathbb F[x]/(f_m)$. Therefore, there exist residue classes
+1620: % \begin{equation}
+1621: % \overline{a}_1,\dots,\overline{a}_{m-1}\in \mathbb F[x]/(f_m)
+1622: % \end{equation}
+1623: % such that
+1624: % \begin{equation}
+1625: % \sum_{i=1}^{m-1}\overline{a}_i\,\overline{f}_i=1
+1626: % \end{equation}
+1627: % in modulo $f_m$. Choose representatives $a_i(x)\in\mathbb F[x]$ with $\deg a_i<\deg f_m$ for $i=1,\dots,m-1$. Then
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13905/source/APA_PAPER_V2.tex SHA256 7c8e0a543a1d1d5459ec3df5a7c6251a7f9ee5cb36b2b3a68fd2d2b8fd6762a9 LINES 1671-1699
+1671: \subsubsection{Optimality}
+1672: With the above results, \cref{alg: APA_sparsificiation} is guaranteed to achieve optimal sparsity, as measured by \eqref{eqn: weight_defn} and \eqref{eqn: weight_matrix}, under the assumption that \textbf{Next-Vector} returns an admissible vector whenever one exists (guaranteed as long as the first condition of \cref{thm:independence} holds for the corresponding encoding matrix). This can be shown by simply replicating the optimality proof from~\cite{alternative_bases}, interpreting the notations of span, rank, and independence as defined over ${\mathbb C}(\varepsilon)$. Note that this still holds under alternative definitions of $\text{weight}(\cdot)$, meaning \cref{alg: APA_sparsificiation} is adaptable to other notions of sparsity. 
+1673: 
+1674: \subsubsection{Sparsifying Algorithms Obtained by Term Deletion}\label{subsec: section_two_special_case}
+1675: 
+1676: We close this subsection by considering the sparsification of the APA algorithms obtained from the search procedure discussed in \cref{section: search}. These algorithms have special structure:\ their parameter dependence comes from a De-Groote transformation applied to an exact decomposition. As a result, verified below, we can always construct alternative bases whose corresponding encoding matrices $U_{\phi}$, $V_{\psi}$, and $W_{\nu}$ are independent of $\varepsilon$. Moreover, this does not come at the expense of sparsity (again, as measured by $\text{weight}(\cdot)$).
+1677: 
+1678: \begin{prop}\label{prop:constant-core-sparsification}
+1679: Let $U(\varepsilon)$, $V(\varepsilon)$, and $W(\varepsilon)$ be obtained from an exact algorithm as in \cref{section: search}. Consider any invertible, symbolic alternative-basis transformations $\phi_{\varepsilon}$, $\psi_{\varepsilon}$, and $\nu_{\varepsilon}$ for which the encoding matrices
+1680: \[
+1681: U_{\phi}(\varepsilon)=\phi_{\varepsilon}^{-1}\cdot U(\varepsilon),\qquad
+1682: V_{\psi}(\varepsilon)=\psi_{\varepsilon}^{-1} \cdot V(\varepsilon),\qquad
+1683: W_{\nu}(\varepsilon) =\nu_{\varepsilon} \cdot W(\varepsilon)
+1684: \]
+1685: have Laurent-polynomial entries. The following hold:
+1686: \begin{enumerate}
+1687: \item There are equivalent alternative-basis transformations $\tilde\phi_{\varepsilon}$, $\tilde\psi_{\varepsilon}$, and $\tilde\nu_{\varepsilon}$ for which $U_{\tilde\phi}(\varepsilon)$, $V_{\tilde\psi}(\varepsilon)$, and $W_{\tilde\nu}(\varepsilon)$ are constant. The maps $\tilde\phi_{\varepsilon}^{-1}$, $\tilde\psi_{\varepsilon}^{-1}$, and $\tilde\nu_{\varepsilon}$ have Laurent-polynomial entries.
+1688: \item If the parameter $p$ in \eqref{eqn: weight_defn} satisfies $p\geq 1$, the weight of each constant encoding matrix is no greater than that of its original counterpart.
+1689: \end{enumerate}
+1690: \end{prop}
+1691: 
+1692: \begin{proof}
+1693: We prove both claims for $U(\varepsilon)$. Let $U$ be the encoding matrix of the parent decomposition after the selected terms have been deleted. With the row-wise vectorization used here, set $D_{\varepsilon}=R^{-1}\otimes S^T$, where $R$ and $S$ are the De-Groote transformations from \cref{section: search}. Then $U(\varepsilon)=D_{\varepsilon}U$, and $D_{\varepsilon}$ and $D_{\varepsilon}^{-1}$ have Laurent-polynomial entries. Set
+1694: \begin{equation}
+1695:     G_{\varepsilon}=\phi_{\varepsilon}^{-1}D_{\varepsilon}.
+1696: \end{equation}
+1697: Because the coefficient field is infinite and $G_{\varepsilon}$ is invertible over ${\mathbb C}(\varepsilon)$, we can choose a nonzero $\varepsilon_0$ at which $G_{\varepsilon_0}$ is defined and invertible. Define
+1698: \begin{equation}
+1699:     \tilde\phi_{\varepsilon}^{-1}=G_{\varepsilon_0}D_{\varepsilon}^{-1}.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13905/source/APA_PAPER_V2.tex SHA256 7c8e0a543a1d1d5459ec3df5a7c6251a7f9ee5cb36b2b3a68fd2d2b8fd6762a9 LINES 1708-1736
+1708: Moreover, $U_{\tilde\phi}(\varepsilon)$ is obtained by evaluating $U_{\phi}(\varepsilon)=G_{\varepsilon}U$ at $\varepsilon_0$. Hence, every constant entry retains its value, and every nonconstant entry becomes a constant. This implies that the weight cannot increase. %A nonconstant entry has weight $1+p\geq 2$, while its specialized value has weight at most $2$. The subtraction in \eqref{eqn: weight_matrix} is unchanged, proving the second claim for $U$.
+1709: For $V(\varepsilon)$ and $W(\varepsilon)$, the proof is the same, using $\psi_{\varepsilon}^{-1}$ and $\nu_{\varepsilon}$, respectively, as the maps that produce their encoding matrices.
+1710: \end{proof}
+1711: 
+1712: The benefit of sparsifying this way (when possible) is straightforward:\ if $U_{\phi}$, $V_{\psi}$, and $W_{\nu}$ have no $\varepsilon$ dependence, then we can perform the approximate-to-exact procedure of Bini \cite{Bini1980} by applying several basis transformations in parallel before evaluating the bilinear algorithm corresponding to $U_{\phi}$, $V_{\psi}$, and $W_{\nu}$ in a batched fashion. 
+1713: 
+1714: 
+1715: \subsection{Results}\label{subsection: AB_results}
+1716: 
+1717:     To evaluate the arithmetic complexity of the resulting algorithms, we compute the leading coefficients using the framework of~\cite{alternative_bases}. For each sparsified algorithm, we first compute the base-case linear-operation counts $q_U$, $q_V$, and $q_W$ of its encoding and decoding matrices. In the APA setting, these counts are evaluated symbolically in $\varepsilon$, and we use $p=2$ for the weight calculation in~\eqref{eqn: weight_defn}. We then apply the recursion-order optimization of~\cite{alternative_bases}, which uses dynamic programming to evaluate recursive compositions of the algorithm and its permutations for square matrix multiplication. Among the resulting recursion orders, we report the minimum leading coefficient returned by this procedure. An example is given in \cref{ap: sparsification_example}. %More sparsification results are listed in \cref{ap: sparsification_results}.
+1718: 
+1719:     The sparsification results recorded in \cref{tab:results_summary2} were obtained on a laptop with an Intel Core Ultra 9. %, and no GPU was used. 
+1720:     Most encoding matrices could be successfully sparsified after running \cref{alg: APA_sparsificiation} for less than an hour. Only three required a run time of more than a day:\ two completed in two days and the last in three. While, in general, larger matrices took longer to sparsify, this is not the only factor determining the run time of \cref{alg: APA_sparsificiation}. In fact, it seems that the complexity of the matrix entries matter more than the size of the matrix. %with some smaller sized matrices taking significantly longer than larger ones with less complex entries. 
+1721: 
+1722: % After each vector is added, the constraints $w_c$ are then updated by calling \textbf{Generate-Constraints}. In practice, we implement the search algorithm with the Z3 Satisfiability solver in Python, encoding the constraints symbolically and allowing the solver to discover valid solutions as an oracle for the \textbf{Next-Vector}$(i,w_c)$ subroutine. 
+1723: 
+1724: 
+1725: % \indent We apply \cref{alg: APA_sparsificiation} to each of the new APA matrix multiplication algorithms found via the search procedure discussed in \cref{section: search}. This results in considerable improvements in the leading coefficient of each algorithm's arithmetic complexity, as shown in \cref{tab:results_summary}. Formulas for these leading coefficients (with and without basis transformations) can be found in \cite{alternative_bases}.
+1726: 
+1727: % % \input{SparseOptimalProof}
+1728: % \subsection{Proof of Optimality for \cref{alg: APA_sparsificiation}}\label{section: proof of optimality}
+1729: % In the remainder of this section, we prove optimality for \cref{alg: APA_sparsificiation} -- i.e., we show that it produces maximally sparse basis transformations (again as measured by the weight function defined in \eqref{eqn: weight_defn}). Throughout this section, let
+1730: % \[
+1731: % K=\mathbb F(x)
+1732: % \qquad\text{and}\qquad
+1733: % R=\mathbb F[x,x^{-1}].
+1734: % \]
+1735: % We work in the vector space $K^s$, and all ranks, spans, kernels, and
+1736: % linear-independence statements are taken over $K$. The algorithm,

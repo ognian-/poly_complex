@@ -1,0 +1,590 @@
+\section{The agents}
+\label{sec:agents}
+
+Three agents play the game of Section~\ref{sec:env}: a trained RL policy, a Bayesian-optimised random walker, and a mixture of the two.
+This section describes each of them and how we selected the best one for each framework.
+
+\paragraph{Accuracy.}
+To compare the performance of different agents, we measure their accuracy.
+This is defined as the percentage of knots and links for which the agent finds a sequence of moves that matches or improves the best known upper bound.
+
+\paragraph{Working datasets.}
+For each framework, we created the following four disjoint datasets that have been used at various stages:
+\begin{itemize}
+    \item The \textbf{training dataset} is used to train the RL policy.
+    \item The \textbf{validation dataset} is used to select the best RL checkpoint and the best parameters for the random walker and the mixed agent. A fixed subset of $500$ of its links, the \emph{coarse validation set}, is used for the cheaper passes.
+    \item The \textbf{development dataset} is used to choose the input features of the RL policy.
+    \item The \textbf{test dataset} is used only to evaluate the final agents after every selection and tuning step has been completed and is never used to select or tune anything.
+\end{itemize}
+The datasets were constructed to provide the models with a diverse collection of samples.
+In them, we can find prime knots and prime multi-component links, connected sums of knots and links, and, in the strong frameworks, Whitehead doubles of links, with varying invariant values and link sizes.
+We split the samples by underlying primes. 
+A prime knot or link, together with all its orientations and mirror images, lies in exactly one dataset, and the connected sums and Whitehead doubles of a dataset are built from the primes of that dataset only.
+Hence, no prime link appears in two datasets in any role.
+The assignment is the same for every framework, so a link is in the test dataset of every framework or of none.
+Roughly $70\%$ of the links go to training and $10\%$ to each of the other three datasets.
+Moreover, we split the samples so that the proportions of types, sizes, and invariant values are similar across the four datasets.
+Given the similarity between the \texttt{ribbon} and \texttt{slice} frameworks, and the \texttt{strong ribbon} and \texttt{strong slice} frameworks, these pairs of frameworks share the same datasets.
+The resulting dataset sizes are reported in Table~\ref{tab:datasets-train-validation-test}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|lccccc|}
+        \hline
+        Framework & Training & Validation & Development & Test & Total \\
+        \hline
+        \texttt{unknotting}                       & 6310 & 838 & 838 & 841 & 8827 \\
+        \texttt{ribbon}, \texttt{slice}          & 5701 & 800 & 801 & 807 & 8109 \\
+        \texttt{strong ribbon}, \texttt{strong slice} & 5153 & 731 & 868 & 690 & 7442 \\
+        \hline
+    \end{tabular}
+    \caption{Dataset sizes. The coarse validation set consists of $500$ of the validation links.}
+    \label{tab:datasets-train-validation-test}
+\end{table}
+
+\paragraph{Allocated agent budget.}
+We quote evaluation budgets as $B/N$ budget units per link, where $B$ is the nominal total allocation and $N$ is the size of the dataset. 
+An attempted episode containing $a$ actions is charged $a+1$ units: one unit per action and one unit accounting for reset per attempted episode, including unsuccessful and zero-action attempts. 
+The evaluator cycles through the links, starting another episode only while its remaining budget is positive.
+Once started, an episode runs until an ordinary stopping condition, including pruning or the episode action limit.
+It is not interrupted by exhaustion of the evaluation budget. 
+Consequently, the final episode can exceed the nominal allocation. 
+The recorded answer for each link is the best found across its attempts, with only strict improvements replacing the stored answer.
+
+For parallel evaluation, the dataset is partitioned into shards $S_j$. Writing $d_j = \sum_{i \in S_j} c_i^{3/2}$, where $c_i$ is the number of crossings of the diagram of link $i$, shard $j$ receives a budget of
+\[
+B_j = \left\lceil B\,\frac{d_j}{\sum_k d_k}\right\rceil.
+\]
+Each shard applies the episode-accounting rule independently. 
+Upward rounding and the final episode in each shard can therefore make the consumed budget exceed $B$. 
+The quoted per-link figures are nominal average allocations, not exact environment-action counts or hard per-link limits.
+
+
+\subsection{The RL policy and the choice of input features}
+\label{subs:RL-policy-features}
+
+For our first agent, we trained an RL policy to interact with the environment described in Section~\ref{sec:env}.
+Indeed, its observation contains every part of the state on which the legal actions, the next state, or the reward depend; these are the values reported in Tables~\ref{tab:observation} and~\ref{tab:observation-specific}.
+The observation is fed into a pair of neural networks: a policy network that outputs a distribution over actions, and a value network that estimates the expected cumulative reward of the current state.
+Both networks are built on top of Stable-Baselines3's MultiInputPolicy~\cite{stable-baselines3}.
+For training, we use the \texttt{SB3-Contrib} implementation of MaskablePPO, an implementation of Proximal Policy Optimization (PPO) with invalid action masking.
+PPO is an on-policy actor-critic policy gradient algorithm introduced by Schulman, Wolski, Dhariwal, Radford and Klimov~\cite{schulman2017ppo}, and is currently among the most widely used RL algorithms in practice.
+
+The fixed-size tensors forming the dictionary observation are flattened and concatenated, and every entry is brought to order one by a fixed map with no trainable parameters: a division by a fixed scale or, for larger entries, a signed logarithm.
+Without this scaling, large entries saturate the first $\tanh$ layer, and the policy stops depending on the state.
+The resulting vector is passed to separate policy and value networks, each consisting of two fully connected layers with 256 units each with $\tanh$ activations.
+We use a discount factor $\gamma=1$ (since the reward of Section~\ref{subs:env-reward} is designed for undiscounted returns), a learning rate $3\times10^{-4}$, a batch size $64$, ten optimisation epochs per update, a GAE parameter $\lambda=0.95$, and a PPO clipping range $0.2$.
+The remaining PPO hyperparameters are left at their library defaults.
+
+At inference time, the policy defines a categorical distribution over the fixed action space. 
+Before each prediction, actions that are illegal in the current state are masked out, and the distribution is renormalised over the remaining actions. 
+We sample from this masked distribution and repeat the procedure until the episode terminates or reaches its step limit.
+
+
+\subsubsection{The feature-selection protocol}
+The first question we needed to address was which features would provide the RL agent with the most informative representation of the current state.
+The base observation for each framework is shown in Tables~\ref{tab:observation} and~\ref{tab:observation-specific}.
+Several additional \emph{candidate features} can be added to this observation, but it is not clear a priori which of them would provide the agent with the most useful information.
+We tested the following features:
+\begin{itemize}
+    \item \texttt{Baseline} (base observation only);
+    \item \texttt{MT}: the Murasugi--Tristram bound;
+    \item \texttt{Seif}: the upper bound on the Seifert genus obtained using Seifert's algorithm;
+    \item \texttt{LM}: the Linking Matrix;
+    \item \texttt{CCLM}: the CCL Linking Matrix, where entry $(i,j)$ is the total linking number of the link components with Connected Component Labels $i$ and $j$; 
+    \item \texttt{CompM}: the Components Matrix, where entry $(i,j)$ records on which link component (labelled by integers) the $j$-th strand of the $i$-th crossing lies;
+    \item \texttt{DetSig}: the link determinant and signature;
+    \item \texttt{Alex}: the Alexander polynomial;
+    \item \texttt{Jones}: the Jones polynomial (only for links up to 16 crossings, since the cost of computing it grows exponentially with the number of crossings);
+    \item \texttt{Theta}: evaluations of the $\Theta$-invariant of Bar-Natan and van der Veen~\cite{barnatanvanderveen2025theta}, at a single evaluation point (the cost grows linearly with the number of points, and \texttt{Theta} is already the slowest feature to train with).
+\end{itemize}
+All these quantities can be recomputed from the current diagram every time it changes. 
+We did not include invariants such as the Rasmussen invariant $s$, whose computation is far more expensive.
+In addition, we trained using pairs of features for each framework, pairing the two features whose models solved the most complementary sets of development links: \texttt{LM}$+$\texttt{MT} (\texttt{unknotting}), \texttt{DetSig}$+$\texttt{LM} (\texttt{ribbon}), \texttt{DetSig}$+$\texttt{Seif} (\texttt{slice}), \texttt{MT}$+$\texttt{Jones} (\texttt{strong ribbon}), and \texttt{CompM}$+$\texttt{DetSig} (\texttt{strong slice}).
+This provided no improvement overall. 
+Each feature pair scored below the best of the two features on the development dataset, between $3.6\%$ and $12.0\%$ depending on the framework.
+The overall score of the feature pair was also below the score of the best model of each framework, so we do not consider them further.
+
+To select the best feature set for each framework, we trained one model per candidate feature and compared them under the following protocol.
+
+\paragraph{Checkpoint selection (validation).}
+For each configuration, we trained for roughly $1{,}000{,}000$ timesteps (between about $160$ and $195$ timesteps per training link), saving the policy parameters every $15{,}000$ timesteps. 
+We call each saved snapshot a \emph{(training) checkpoint}, obtaining $66$ checkpoints in total.
+The budget is deliberately generous, so that training can continue beyond the peak in validation performance.
+This matters because the best-performing checkpoint often occurs early in training.
+
+Let us denote by $C_1,\dots,C_{66}$ the checkpoints obtained during training.
+A naive way to select one would be to validate all of them on the validation set and keep the one with the highest accuracy score.
+However, this could result in favouring whichever checkpoint was most inflated by noise~\cite{smith2006optimizers}. 
+Moreover, the validation curve itself is noisy, and the raw maximum might not be the best stopping point~\cite{prechelt2012early}.
+Therefore, the checkpoint validation consists of two phases.
+\begin{enumerate}
+    \item First, a \textbf{coarse pass}.
+    We score the first checkpoint $C_1$ and every third checkpoint ($C_{3n}$) on the coarse validation set, with a nominal evaluation budget of 200 steps per link.
+    Writing $a(C_{3n})$ for the corresponding accuracy score, we compute a moving average over adjacent scored checkpoints rather than take the noisy arg-max:
+    \[
+        s(C_{3n}) = \tfrac{1}{3}\left( a(C_{3n-3}) + a(C_{3n}) + a(C_{3n+3}) \right),
+    \]
+    where $C_1$ plays the role of $C_0$, and the average is taken over the available neighbours at the two ends of the curve.
+    This whole procedure is computationally cheap, and it allows us to locate the plateau of the validation curve by looking at the five checkpoints with the highest smoothed accuracies.
+    \item Second, the \textbf{refinement}.
+    We then evaluate these checkpoints and their immediate neighbours, $C_{3n-1}$ and $C_{3n+1}$, on the full validation set.
+    The best of these is selected as the \emph{best model} for that configuration.
+\end{enumerate}
+
+\paragraph{Feature choice (development) and budget.}
+The selected checkpoint of each configuration is evaluated exactly once on the development dataset, and the configuration with the highest accuracy there is selected for its framework.
+Any configuration within one standard error of the best counts as a tie, and a tie is resolved in favour of the feature that is cheaper to compute.
+The test dataset plays no role in this choice.
+
+Training multiple seeds of the same feature showed that the accuracy of the selected checkpoint varies with the seeding by a few percentage points.
+Therefore, the above selection process has to be considered a mix of model selection and feature selection.
+
+Every evaluation presented above (coarse, full-validation, and development) gives the RL agent a nominal evaluation budget of about 200 units per link.
+This allocation is a compromise between computational feasibility and model accuracy. 
+On one hand, each link needs several search attempts because the policy is stochastic, and a valid sequence of moves may not be found on the first try. 
+On the other hand, it would take too long to evaluate the models with a substantially larger budget.
+The development evaluation was performed at both 200 and 800 units per link, the latter being the budget given for the test evaluation of Section~\ref{subsec:best-agent-rl-vs-rw}.
+The winning configuration is the same in both.
+
+
+\paragraph{Longer training.}
+The validation curves of several configurations were still rising at the end of training, so we trained ten configurations, chosen among the best of their frameworks, for $2{,}000{,}000$ timesteps: \texttt{DetSig} and \texttt{LM} on \texttt{ribbon}; \texttt{Seif}, \texttt{Jones}, and \texttt{Alex} on \texttt{slice}; \texttt{MT} on \texttt{strong ribbon}; and \texttt{CompM}, \texttt{LM}, \texttt{Seif}, and \texttt{DetSig} on \texttt{strong slice}.
+No \texttt{unknotting} configuration was included, since the best ones reach their peak within the first $75{,}000$ timesteps.
+Only one of these runs improved on the model selected for its framework: the \texttt{MT} configuration of the \texttt{strong ribbon} framework, whose development accuracy went from $12.7\%$ to $18.4\%$, with the best checkpoint at $1{,}755{,}000$ timesteps.
+We therefore trained it for $1{,}000{,}000$ timesteps more, with the new best checkpoint being the one at $2{,}775{,}000$ timesteps, where the new development accuracy is $23.3\%$.
+We use this model for the \texttt{strong ribbon} framework.
+
+    
+\paragraph{Best feature set per framework.}
+The selected feature configuration for each framework is given in Table~\ref{tab:feature-selection}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{|l|l|c|c|}
+        \hline
+        Framework & Selected feature & Accuracy & \texttt{Baseline} \\
+        \hline
+        \texttt{unknotting}     & \texttt{Baseline}                                            & $66.8\%$ & $66.8\%$ \\
+        \texttt{ribbon}         & \texttt{DetSig} (determinant and signature)                  & $63.3\%$ & $56.4\%$ \\
+        \texttt{slice}          & \texttt{Seif} (Seifert genus upper bound)                    & $60.2\%$ & $57.9\%$ \\
+        \texttt{strong ribbon}  & \texttt{MT} (Murasugi--Tristram bound)                       & $23.3\%$ & $7.7\%$ \\
+        \texttt{strong slice}   & \texttt{CompM} (components matrix)                           & $14.1\%$ & $6.2\%$ \\
+        \hline
+    \end{tabular}
+    \caption{Selected input feature per framework, with its accuracy on the development set at $200$ units per link and, for comparison, the accuracy of the bare state observation.
+    Since each selected accuracy is the best of ten, it is biased upwards. 
+    The unbiased figures are those measured on the test set in Section~\ref{subsec:best-agent-rl-vs-rw}.}
+    \label{tab:feature-selection}
+\end{table}
+
+
+\subsection{The random walker and its Bayesian optimisation}
+\label{subs:rw}
+
+Alongside the RL agent, we also built a random walker (RW) agent that is able to interact with the environment.
+The random walker is governed by two relative action weights and three additional parameters.
+The weights \texttt{p\_twist} and \texttt{p\_end} control the relative frequencies of twist and end actions, respectively.
+The parameter \texttt{p\_birth} is the conditional probability of adding an unknot when no band is in progress and is used only in the slice frameworks.
+Finally, \texttt{max\_twists} and \texttt{max\_actions} bound the number of twists per band and the number of actions per episode, respectively.
+
+At each step, the random walker first removes action types for which no legal action exists. 
+The remaining types \texttt{start}, \texttt{over}, \texttt{under}, \texttt{twist}, and \texttt{end} receive relative weights $1$, $1$, $1$, \texttt{p\_twist}, and \texttt{p\_end}, respectively. 
+An action type is sampled proportionally to these weights, after which a concrete legal action of that type is selected uniformly. 
+In particular, the twist direction is chosen uniformly among the legal directions, while an end action is obtained by sampling a legal final strand and then a legal end sign uniformly. 
+In the slice frameworks, when no band is in progress, an \texttt{unknot\_birth} action is first taken with probability \texttt{p\_birth}; otherwise, the ordinary weighted sampling rule is used.
+
+\paragraph{Bayesian optimisation.}
+For each framework, these parameters were tuned via Bayesian optimisation (BO) using the accuracy on the same coarse validation sets as the metric employed for the coarse validation of the RL models.
+Bayesian optimisation is well suited to this problem, as the objective is a black box with no accessible gradient, evaluations are expensive, and the space of weights is low-dimensional. 
+The optimiser builds a probabilistic model of the accuracy over that space and uses it to choose which weights to try next, spending its budget where the model is promising or still uncertain rather than on a blind grid.
+We used the Bayesian optimisation implementation developed by Nogueira~\cite{nogueira2014bayesianBO}, with its default configuration.\footnote{Version $2.0.0$: a Gaussian process surrogate with a Mat\'ern $\nu = 5/2$ covariance, and an upper confidence bound acquisition with $\kappa = 2.576$.}
+
+The BO was performed with a budget of 300 iterations (50 initial exploratory iterations plus 250 tuning iterations), each using a nominal evaluation budget of $500{,}000$ units ($1{,}000$ per link).
+We first searched the space $\texttt{p\_twist} \in [0.1, 5.0]$, $\texttt{p\_end} \in [0.5, 10.0]$, $\texttt{max\_twists} \in [1, 5]$, $\texttt{max\_actions} \in [5, 50]$, and $\texttt{p\_birth} \in [0.0, 1.0]$ for the two slice frameworks.
+On four frameworks, the optimum of \texttt{p\_end} lay at the upper edge of this box, and that of \texttt{p\_twist} close to its lower edge.
+We therefore repeated the search with $\texttt{p\_twist} \in [0.01, 5.0]$ and $\texttt{p\_end} \in [0.5, 100]$, both sampled on a logarithmic scale, running two independent optimisations with different random seeds for each framework.
+Instead of adopting the best configuration found by the optimiser, we re-evaluated the ten best configurations of each run five times on the full validation set, with the nominal budget of $800$ units per link used in the final benchmark, and adopted the one with the highest mean accuracy.
+The tuned defaults are given in Table~\ref{tab:rw-bo}, where \texttt{max\_twists} and \texttt{max\_actions} are converted to integer values.
+Since \texttt{p\_twist} and \texttt{p\_end} are relative weights, the table also reports the probabilities they induce at a step inside a band where every action type is legal:
+\[
+    P(\mathrm{end}) = \frac{\texttt{p\_end}}{2 + \texttt{p\_twist} + \texttt{p\_end}}, \qquad P(\mathrm{twist}) = \frac{\texttt{p\_twist}}{2 + \texttt{p\_twist} + \texttt{p\_end}}.
+\]
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+        \hline
+        \multirow{2}{*}{Framework} & \multirow{2}{*}{\texttt{p\_twist}} & \multirow{2}{*}{\texttt{p\_end}} & \multirow{2}{*}{$P(\mathrm{end})$} & \multirow{2}{*}{$P(\mathrm{twist})$} & \texttt{max\_} & \texttt{max\_} & \multirow{2}{*}{\texttt{p\_birth}} & \multirow{2}{*}{Accuracy} \\
+            & & & & & \texttt{twists} & \texttt{actions} & & \\
+        \hline
+        \texttt{unknotting}     & $0.061$ & $90.44$ & $97.8\%$ & $0.07\%$ & $1$ & $10$ & $-$     & $58.2 \pm 0.3\%$ \\
+        \texttt{ribbon}        & $0.351$ & $98.31$ & $97.7\%$ & $0.35\%$ & $1$ & $20$ & $-$     & $56.9 \pm 0.6\%$ \\
+        \texttt{slice}         & $0.012$ & $86.63$ & $97.7\%$ & $0.01\%$ & $1$ & $21$ & $0.005$ & $56.4 \pm 0.2\%$ \\
+        \texttt{strong ribbon} & $0.023$ & $90.02$ & $97.8\%$ & $0.03\%$ & $1$ & $17$ & $-$     & $10.6 \pm 0.2\%$ \\
+        \texttt{strong slice}  & $0.022$ & $89.80$ & $97.8\%$ & $0.02\%$ & $4$ & $17$ & $0.001$ & $10.7 \pm 0.3\%$ \\
+        \hline
+    \end{tabular}
+    \caption{Tuned random walk parameters per framework, with the probabilities of ending a band and of inserting a twist that they induce. The last column is the validation accuracy, as mean and standard error over five evaluations at $800$ units per link.}
+    \label{tab:rw-bo}
+\end{table}
+
+In all ten optimisation runs, the best configuration ends a band with probability between $95.3\%$ and $97.9\%$, and the adopted walkers almost never twist. 
+So, the walker's best strategy is to close a band as soon as it legally can.
+The optimum of \texttt{p\_end} is again close to the upper edge of the box, but this is saturation rather than truncation: setting $\texttt{p\_end} = 10^4$ so that $P(\mathrm{end}) \approx 99.98\%$ changes the validation accuracy of the tuned walkers by between $-0.1\%$ and $+1.6\%$, never by more than $2.2$ standard errors (five paired evaluations at $800$ units per link).
+The parameter that separates the frameworks is \texttt{max\_actions}: $10$ for \texttt{unknotting}, $17$ for the strong frameworks, $20$ for \texttt{ribbon}, and $21$ for \texttt{slice}.
+On \texttt{unknotting}, a cap of $10$ allows at most five crossing changes, so the walker gives up the links whose best known upper bound is at least six, about $7\%$ of each dataset, in exchange for more attempts on the others. 
+The two optimisations chose $10$ and $11$ out of a range reaching $50$.
+
+We now remark on the last column of Table~\ref{tab:rw-bo}.
+Each evaluation of an objective is a single stochastic run over the coarse validation set, so the accuracy it returns is noisy, and what the optimiser reports is the largest of a few hundred such draws. 
+As with the raw validation maximum over checkpoints in Section~\ref{subs:RL-policy-features}, this is biased upwards by an amount that grows with the budget \cite{smith2006optimizers}.
+This is why we re-evaluated the candidates, and on three frameworks, the optimiser's own best configurations scored up to $3.5\%$ below the adopted ones.
+The figures in the table are still tuning figures, since the coarse validation set is part of the validation set, and are not themselves performance claims.
+Every accuracy we compare across agents is measured on the held-out test sets.
+
+
+\subsection{The mixed RL+RW agent}
+\label{sec:mixed}
+
+
+As a final agent, we built a \emph{mixed agent} that follows the trained RL policy most of the time and hands control to the random walker (RW) for the remaining steps.
+At the start of each episode, we draw the initial probability of selecting the random walker and then decay this probability as the episode proceeds.
+The mixed agent is governed by the following parameters:
+\begin{itemize}
+    \item \texttt{p\_twist}: the relative weight assigned to twist actions when the random walker is in control;
+    \item \texttt{p\_end}: the relative weight assigned to end actions when the random walker is in control;
+    \item \texttt{p\_birth}: the conditional probability of adding an unknot when the random walker is in control and no band is in progress (this parameter is meaningful only for the slice frameworks);
+    \item \texttt{p\_rw\_range}: an interval $[a,b] \subseteq [0,1]$, with $a \leq b$, from which the initial probability of following the random walker is drawn at the start of each episode;
+    \item \texttt{min\_p\_rw}: a floor on that probability, leaving the random walker a residual chance of intervening late in the episode, once the decay has taken effect;
+    \item \texttt{step\_decay} and \texttt{end\_decay}: the multiplicative factors at which the random walker's influence fades within an episode; the former is applied after an ordinary action, and the latter after a band is ended.
+\end{itemize}
+
+Compared with the pure random walker, \texttt{max\_twists} and \texttt{max\_actions} are absent, and those limits are inherited from the RL environment rather than tuned for each agent.
+
+\paragraph{How the mixed agent works.}
+The two strategies are combined as follows.
+At the start of each episode, an initial probability $p^{(0)}_{\mathrm{rw}}$ is sampled uniformly from the interval \texttt{p\_rw\_range}.
+This probability is multiplied by \texttt{end\_decay} after every end action and by \texttt{step\_decay} after every other action. 
+We write $p^{(t)}_{\mathrm{rw}}$ for its value at step $t$. For instance, after $t$ non-end actions, we will get $p^{(t)}_{\mathrm{rw}} = p^{(0)}_{\mathrm{rw}} \cdot \left( \texttt{step\_decay} \right)^{t}$.
+At each step, the action is taken by the random walker with probability $\max(\texttt{min\_p\_rw},\, p^{(t)}_{\mathrm{rw}})$, and by the trained RL policy with the complementary probability.
+
+When the random walker is selected, it performs an unknot birth with probability \texttt{p\_birth}, provided the framework permits it and no band has started.
+Otherwise, it samples an action type among those currently legal, with relative weights $1$ for \texttt{start}, \texttt{over}, and \texttt{under}, \texttt{p\_twist} for a twist, and \texttt{p\_end} for an end action, and then chooses the crossing strand (or the twist direction) uniformly among the legal ones.
+The random walker, therefore, injects stochastic exploration early in the episode and gradually hands control over to the RL policy as the episode develops.
+
+\subsubsection{Bayesian optimisation of the mixed agent}
+\label{subsec:mixed-bo}
+
+We tuned these parameters via Bayesian optimisation, using each framework’s best RL model as the policy component.
+We used the same coarse validation sets employed for the coarse validation of the RL models, with a budget of $200$ objective evaluations per optimisation ($40$ initial points plus $160$ optimisation iterations) and a nominal evaluation budget of 200 units per link for each objective evaluation.
+As for the random walker, we searched \texttt{p\_twist} and \texttt{p\_end} on the wider logarithmic box of Section~\ref{subs:rw}, ran two independent optimisations per framework, and re-evaluated the five best configurations of each run five times on the full validation set at $800$ units per link, adopting the one with the highest mean accuracy.
+We re-evaluated five configurations per run rather than the ten of the random walker because a step of the mixed agent costs several times a step of the walker.
+
+As we show below, the parameter that matters most is the range \texttt{p\_rw\_range} from which the mixing rate is drawn.
+From a practical standpoint, we encoded \texttt{p\_rw\_range} by two endpoints $[\texttt{p\_rw\_range}_{\mathrm{low}}, \texttt{p\_rw\_range}_{\mathrm{high}}]$, sampled independently from $[0,1]$ and then sorted. 
+We parametrised \texttt{min\_p\_rw} as a fraction $\epsilon \in [0,1]$ of the lower endpoint, so that
+\[
+    \texttt{min\_p\_rw} \;=\; \epsilon \cdot \texttt{p\_rw\_range}_{\mathrm{low}}.
+\]
+This parametrisation guarantees that every configuration proposed by the optimiser is admissible, so that no evaluation is wasted on an invalid one. Sampling \texttt{min\_p\_rw} independently could place it above the sampled range and make it override both the range and the decay.
+
+\paragraph{Which parameters actually matter.}
+\label{subsec:mixed-sensitivity}
+
+To identify which parameters carry a detectable signal, we use a simple descriptive signal-to-noise comparison.
+We first estimate a noise floor from independent repeated evaluations of identical parameter configurations. 
+For each pair of repeats, we compute the absolute difference between their accuracies and define the noise floor as the median of these differences.
+This captures the run-to-run variation due to the stochasticity of the agent and the evaluation procedure.
+
+We then estimate the marginal effect of each parameter. 
+We split its sampled values into five equally populated groups, compute the mean accuracy within each group, and define its marginal accuracy range as the difference between the largest and the smallest of these five means.
+For \texttt{p\_rw\_range}, we use the midpoint of the range and all the evaluations.
+For the other parameters, we only use the evaluations in the three lowest groups of \texttt{p\_rw\_range}, whose means differ by less than the noise floor, so that the effect of the mixing rate does not mask theirs.
+
+Table~\ref{tab:mixed-sensitivity} compares these accuracy ranges with the noise floor.
+We call a parameter significant when its accuracy range is substantially larger than the noise floor.
+Across all five frameworks, \texttt{p\_rw\_range} meets this criterion, and at this budget, its effect is negative. 
+The accuracy is flat over the lower mixing rates and drops for the higher ones.
+The ranges of all the other parameters are below the noise floor, with one exception, \texttt{p\_birth} on the \texttt{slice} framework, which we discuss below.
+We therefore conclude that \texttt{p\_rw\_range} is the only parameter that exhibits a consistent and substantial marginal effect on accuracy.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|c||c|c|c|c|c|}
+        \hline
+        \multirow{2}{*}{Framework}
+            & \multirow{2}{*}{\shortstack{Noise floor}}
+            & \multicolumn{5}{c|}{Accuracy range of} \\
+            & & \texttt{p\_rw\_range} & \texttt{p\_twist} & \texttt{p\_end} & \texttt{min\_p\_rw} & \texttt{p\_birth} \\
+        \hline
+        \texttt{unknotting}     & $1.10$ & $18.3$ & $0.32$ & $0.69$ & $0.61$ & $-$ \\
+        \texttt{ribbon}        & $1.10$ & $9.4$  & $0.91$ & $0.80$ & $0.89$ & $-$ \\
+        \texttt{slice}         & $1.00$ & $10.4$ & $0.92$ & $0.80$ & $0.56$ & $2.01$ \\
+        \texttt{strong ribbon} & $1.20$ & $12.6$ & $0.70$ & $0.30$ & $0.83$ & $-$ \\
+        \texttt{strong slice}  & $0.80$ & $6.7$  & $0.34$ & $0.20$ & $0.39$ & $0.37$ \\
+        \hline
+    \end{tabular}
+    \caption{Accuracy ranges associated with each parameter, computed on the evaluations of the Bayesian optimisation, compared with the noise floor (coarse validation set, $200$ units per link). All values are expressed in percentage points.}
+    \label{tab:mixed-sensitivity}
+\end{table}
+ 
+A plausible explanation for this behaviour is the following.
+The parameters \texttt{p\_twist}, \texttt{p\_end}, and \texttt{p\_birth} determine the behaviour of the random walker conditional on that component being selected, and under the tuned schedules of Table~\ref{tab:mixed-bo}, the random walker controls only a handful of the agent's steps per episode.
+The RW-specific parameters, therefore, have few opportunities to affect the final accuracy.
+The exception is \texttt{p\_birth} in the \texttt{slice} framework, where more unknot births steadily lower the accuracy, from $59.7\%$ in the lowest group to $57.7\%$ in the highest.
+This agrees with the tuned random walker, whose \texttt{p\_birth} is pinned near zero.
+In the \texttt{strong slice} framework, \texttt{p\_birth} has no measurable effect.
+We nevertheless keep a small \texttt{p\_birth} in the \texttt{slice} framework ($0.05$ in the adopted configuration) so that the moves of the random walker also include the unknot birth, the move that distinguishes the \texttt{slice} framework from the \texttt{ribbon} one.
+The effect of \texttt{min\_p\_rw} is also below the noise floor, so we kept the value of the adopted configuration, which is at most $0.023$.
+
+\paragraph{Optimal mixing rate and decay.}
+\label{subsec:mixed-dose}
+\label{subsec:mixed-decay}
+
+The mixing rate decides how much of the search goes into random exploration.
+This pays off only when the budget leaves room for many attempts per link, so the best mixing rate depends on the budget, while the other parameters only shape the few moves that the random walker makes.
+Indeed, among the ten configurations re-evaluated above (the five best of each optimisation run), the accuracy at $800$ units per link grows with the mixing rate, with correlations between $+0.42$ and $+0.90$, whereas at the $200$ units per link of the optimisation, high mixing rates lower it.
+
+The parameters \texttt{p\_twist}, \texttt{p\_end}, \texttt{p\_birth}, and \texttt{min\_p\_rw} at $800$ units per link made no difference.
+We therefore chose the mixing rate by a grid search at the budget of the final benchmark, together with \texttt{step\_decay}, which sets how quickly the random walker hands control over to the policy and may interact with it. 
+The optimisation had held both decays fixed, at $\texttt{step\_decay} = 0.9$ and $\texttt{end\_decay} = 0.75$.
+Every episode starts with the same mixing rate 
+\[
+k \in \{0.05, 0.15, 0.30, 0.60, 0.80, 1.00\}, 
+\]
+crossed with 
+\[
+\texttt{step\_decay} \in \{0.15, 0.30, 0.60, 0.90\},
+\]
+except $0.90$ for $k \geq 0.80$, since at $k = 0.60$ it was already the worst decay rate on every framework, and every other parameter is held at the value selected above. Each of the resulting $22$ grid points was evaluated at least $4$ times on the coarse validation set at $800$ units per link.
+
+The two rates interact: a faster decay helps more at a high mixing rate than at a low one.
+On \texttt{unknotting}, \texttt{ribbon}, and on the two strong frameworks, the gain from the fastest decay is between $2.2\%$ and $9.4\%$ larger at $k = 0.60$ than at $k = 0.05$, by at least $3$ standard errors. On \texttt{slice}, it goes in the same direction, by about $1.5\%$, but within $2$ standard errors.
+
+We then re-evaluated the two best grid points (with the range $\texttt{p\_rw\_range} = [k,k]$ of zero width) of each framework, together with the configuration selected by the optimiser, five times on the full validation set with fresh random seeds, and adopted a grid point only if it beat that configuration by more than one standard error.
+This happened on all five frameworks, with gains between $+2.2\%$ and $+6.1\%$.
+
+As a last step to find the best mixed parameters, we tested ranges $[a,b]$ with $a<b$, letting \texttt{step\_decay} vary as well.
+The accuracies of the ranges are close to the mean of the grid accuracies over $[a,b]$ at the same decay rate; there is however a small gain growing with the width of the range.
+We evaluated twelve ranges per framework four times on the coarse validation set at $800$ units per link, and re-evaluated the three best ones, against the grid point selected above with $\texttt{p\_rw\_range} = [k,k]$, five times on the full validation set with fresh random seeds.
+On four frameworks, the best of these configurations was more accurate than that grid point, by between $0.2\%$ and $0.9\%$, and on \texttt{strong ribbon} the two tied ($-0.03\%$), always within two standard errors.
+The two choices are therefore equivalent, and we adopt the ranges.
+In the final configuration, \texttt{step\_decay} is $0.15$, the lowest value of the grid, on \texttt{unknotting} and \texttt{ribbon}, and $0.30$ on \texttt{slice}, \texttt{strong ribbon}, and \texttt{strong slice}.
+Testing \texttt{step\_decay} separately at $0$ and $0.05$ on the first two showed no effect, and we keep $0.15$ as the tuned value.
+The \texttt{end\_decay} parameter was tested separately at $0.15$, $0.45$, $0.75$, and $1.0$, and showed no significant effect on the score of the mixed agent. 
+It therefore stayed at $0.75$ throughout.
+
+
+\paragraph{Tuned defaults.}
+\label{subsec:mixed-defaults}
+
+Table~\ref{tab:mixed-bo} collects the tuned parameters of the mixed agent for each framework.
+
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|l|c|c|c|c|c|}
+        \hline
+        Framework & \texttt{p\_rw\_range} & \texttt{step\_decay} & \texttt{min\_p\_rw} & \texttt{p\_birth} & Accuracy \\
+        \hline
+        \texttt{unknotting}     & $(0.70,\,1.00)$ & $0.15$ & $0.022$  & $-$     & $86.8 \pm 0.3\%$ \\
+        \texttt{ribbon}        & $(0.90,\,1.00)$ & $0.15$ & $0.006$  & $-$     & $81.9 \pm 0.3\%$ \\
+        \texttt{slice}         & $(0.80,\,0.90)$ & $0.30$ & $0.0003$ & $0.050$ & $81.0 \pm 0.4\%$ \\
+        \texttt{strong ribbon} & $(0.75,\,1.00)$ & $0.30$ & $0.0025$ & $-$     & $49.0 \pm 0.6\%$ \\
+        \texttt{strong slice}  & $(0.70,\,1.00)$ & $0.30$ & $0.023$  & $0.007$ & $34.0 \pm 0.7\%$ \\
+        \hline
+    \end{tabular}
+    \caption{Tuned mixed agent parameters per framework.
+    The accuracy is measured on the validation set at $800$ units per link, as mean and standard error over five evaluations with fresh random seeds.}
+    \label{tab:mixed-bo}
+\end{table}
+
+Three remarks on these values are in order. First, \texttt{p\_twist} and \texttt{p\_end} are omitted because they showed no detectable effect under this analysis (Table~\ref{tab:mixed-sensitivity}). Any value in the search range performs equally well, and the optimiser's choice carries no information.
+As remarked above, \texttt{end\_decay} stays at $0.75$ throughout.
+
+Second, under the tuned schedules, the random walker acts almost only at the start of an episode.
+The random walker takes the first action of an episode with probability $k$, the second with probability $k \cdot \texttt{step\_decay}$, and so on, until the floor \texttt{min\_p\_rw} is reached, so the expected number of random actions per episode, $k / (1 - \texttt{step\_decay})$, ranges from $1.0$ for \texttt{unknotting} to $1.25$ for \texttt{strong ribbon}.
+The tuned mixed agent therefore randomises the first one or two actions of an episode and then follows the RL policy.
+Since the first action of an episode can only start a band or, in the slice frameworks, add an unknot, this also explains why \texttt{p\_twist} and \texttt{p\_end} carry no signal.
+
+Lastly, the accuracies in the last column are not comparable across frameworks, since they are measured on different validation sets and refer to different invariants.
+The strong frameworks score much lower than the others here, as they do in the pure RL and pure RW cases.
+
+\paragraph{A possible explanation.}
+\label{subsubsec:mixed-explanation}
+The above discussion suggests using the mixed RL+RW agent on every framework.
+Indeed, this was also confirmed by the analysis we report in Section~\ref{subsec:best-agent-rl-vs-rw}.
+We can offer a possible explanation for this.
+It is instructive to compare our findings with the results reported by Gukov, Halverson, Manolescu, and Ruehle~\cite{gukov2025ribbon}. There, the best-performing agent at finding ribbon discs was a Bayesian-optimised random walker, with the trained RL policy slightly behind it.
+In our setting, the opposite holds when the agents are given the same number of steps. As we discuss in Section~\ref{subsec:best-agent-rl-vs-rw}, our RL agents then outperform the optimised random walkers on every framework.
+Given the same computing time instead, the walker overtakes the pure policy on the \texttt{ribbon} and \texttt{slice} frameworks and draws level with it on the others, and only the mixed agent stays ahead of the random walker on \texttt{unknotting} and on the strong frameworks (Section~\ref{subsec:equal-time}).
+Note that the two benchmarks measure different quantities (theirs is an accuracy computed on knots known to be ribbon), so the comparison should be read qualitatively only.
+We believe the difference is due to the wider action set available to our agents, which lets the RL policy choose the right sequence of moves more reliably.
+
+The benefit of mixing the two agents can be explained in an analogous way by claiming that the random walker helps the RL agent where it struggles the most.
+It is most visible where the policy is weakest.
+On the links with the lowest invariant value of every framework except \texttt{strong ribbon},
+the pure RL policy is less accurate than the tuned random walker (for instance, $44.0\%$ against $56.6\%$ on the \texttt{ribbon} test links of genus zero), and the mixed agent beats both ($64.6\%$).
+These are the links on which many cheap random attempts might pay off.
+On \texttt{strong ribbon}, the pure RL policy is already more accurate than the random walker on the links of genus one ($35.2\%$ against $30.2\%$), and mixing helps more on the links of higher genus.
+After training, the policy tends to retry the same first band on a large share of the episodes of a link, and a single random action at the start is enough to diversify its attempts (Table~\ref{tab:diversity}).
+Under the tuned schedule, indeed, the random walker takes only one or two actions per episode before handing control back to the RL policy.
+Its benefit therefore appears to come from an early stochastic intervention, which can move the episode into a state from which the RL policy is more likely to find a successful trajectory.
+
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|l|>{\centering\arraybackslash}p{5em}>{\centering\arraybackslash}p{5em}|>{\centering\arraybackslash}p{6.5em}>{\centering\arraybackslash}p{6.5em}|}
+        \hline
+        \multirow{2}{*}{Framework}
+            & \multicolumn{2}{c|}{Most common first band}
+            & \multicolumn{2}{c|}{Distinct first bands per episode} \\
+            & \texttt{rl} & \texttt{rl\_rw} & \texttt{rl} & \texttt{rl\_rw} \\
+        \hline
+        \texttt{unknotting}    & $43\%$ & $9\%$  & $0.11$ & $0.35$ \\
+        \texttt{ribbon}        & $63\%$ & $6\%$  & $0.12$ & $0.64$ \\
+        \texttt{slice}         & $62\%$ & $9\%$  & $0.13$ & $0.68$ \\
+        \texttt{strong ribbon} & $79\%$ & $9\%$ & $0.15$ & $0.88$ \\
+        \texttt{strong slice}  & $73\%$ & $9\%$  & $0.18$ & $0.89$ \\
+        \hline
+    \end{tabular}
+    \caption{Diversity of the attempts of the pure RL policy (\texttt{rl}) and of the mixed agent (\texttt{rl\_rw}) on the development set, at $800$ units per link.
+    Most common first band: share of the episodes of a link that open with its most common first band, median over the links.
+    Distinct first bands per episode: number of distinct first bands of a link divided by its number of episodes, averaged over the links.}
+    \label{tab:diversity}
+\end{table}
+
+
+\subsection{Best agent among RW, RL, and RL+RW}
+\label{subsec:best-agent-rl-vs-rw}
+
+To determine the best agent for each framework, we evaluated all agents on the held-out test datasets, using a nominal evaluation budget of $800$ units per link.
+The same analysis was performed at budgets of $200$, $400$, and $1{,}600$ units per link, without changing the ranking of the agents. 
+We therefore report only the results of the analysis at $800$ units per link.
+
+\paragraph{Benchmark setup.}
+Alongside the three agents discussed above (which we call \texttt{bo\_rw}, \texttt{rl}, and \texttt{rl\_rw}), we also tested a fourth agent, \texttt{naive\_rw}: a non-optimised random walker with equal weights.\footnote{Its parameters are $\texttt{p\_twist} = \texttt{p\_end} = 1$, $\texttt{max\_twists} = 5$, $\texttt{max\_actions} = 30$, and, in the slice frameworks, $\texttt{p\_birth} = 0.1$.} 
+This agent is useful as a baseline.
+The metric is the accuracy on the test datasets, which were untouched by model selection and parameter tuning.
+Each agent was run five times with different random seeds, and we report the mean accuracy over those runs, together with its standard deviation.
+
+Because all four agents were evaluated on the same links, we computed their differences link-by-link. This paired comparison controls for variation in the intrinsic difficulty of individual links.
+Links of the same dataset may share a prime summand, however, so their differences are not independent.
+We therefore estimate the standard error of the mean difference allowing for correlation between any two links that share a prime. 
+Writing $e_i$ for the deviation of the difference on link $i$ from its mean over the $N$ links of the dataset, we set
+\[
+    \mathrm{SE}^2 = \frac{1}{N^2} \sum_{i} \sum_{j \sim i} e_i e_j,
+\]
+where $j \sim i$ means that $j = i$ or that the links $i$ and $j$ share a prime.
+This reduces to the usual standard error when no two links share a prime.
+Clustering the links by the connected components of the relation $\sim$ is not possible here, as in the strong frameworks, connected sums join all the test links into a single component.
+Accounting for the randomness of the agents, the finite size of the test sets, and the shared primes, the standard error of the differences discussed below lies between $0.8\%$ and $4.3\%$, and every one of these differences is at least $3.7$ standard errors away from zero.
+
+\paragraph{Benchmark result.}
+Table~\ref{tab:rl-vs-rw-results} summarises the benchmark results.
+The ordering is the same in every framework: $\texttt{naive\_rw} \ll \texttt{bo\_rw} \ll \texttt{rl} < \texttt{rl\_rw}$.
+Table~\ref{tab:rl-vs-rw-steps} reports the three successive accuracy differences.
+
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|l|c|c|c|c|c|}
+        \hline
+        \multirow{2}{*}{Framework}
+            & \multicolumn{4}{c|}{Accuracy (\%) of} & \multirow{2}{*}{Best agent} \\
+        % \cline{2-5}
+        & \texttt{naive\_rw} & \texttt{bo\_rw} & \texttt{rl} & \texttt{rl\_rw} & \\
+        \hline
+        \texttt{unknotting}    & $8.4 \pm 0.8$  & $58.6 \pm 0.9$ & $82.4 \pm 0.8$ & $\mathbf{87.4 \pm 0.7}$ & \texttt{rl\_rw} \\
+        \texttt{ribbon}        & $10.2 \pm 0.9$ & $54.6 \pm 1.1$ & $73.3 \pm 0.4$ & $\mathbf{82.1 \pm 0.5}$ & \texttt{rl\_rw} \\
+        \texttt{slice}         & $9.8 \pm 0.5$  & $55.2 \pm 2.2$ & $68.9 \pm 0.5$ & $\mathbf{80.6 \pm 1.1}$ & \texttt{rl\_rw} \\
+        \texttt{strong ribbon} & $1.2 \pm 0.3$  & $12.7 \pm 1.2$ & $37.9 \pm 1.7$ & $\mathbf{51.9 \pm 0.8}$ & \texttt{rl\_rw} \\
+        \texttt{strong slice}  & $1.4 \pm 0.5$  & $12.1 \pm 0.7$ & $27.6 \pm 1.3$ & $\mathbf{36.7 \pm 1.2}$ & \texttt{rl\_rw} \\
+        \hline
+    \end{tabular}
+    \caption{Accuracy of the four agents on the test set of each framework, expressed as percentages, with mean and standard deviation over five runs at $800$ units per link.
+    The highest mean accuracy is in bold.}
+    \label{tab:rl-vs-rw-results}
+\end{table}
+
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|l|c|c|c|}
+        \hline
+        \multirow{2}{*}{Framework} & Tuning the walker & RW $\rightarrow$ RL & RL $\rightarrow$ RL+RW \\
+            & ($\texttt{bo\_rw} - \texttt{naive\_rw}$) & ($\texttt{rl} - \texttt{bo\_rw}$) & ($\texttt{rl\_rw} - \texttt{rl}$) \\
+        \hline
+        \texttt{unknotting}    & $+50.2$ & $+23.8$ & $+5.1$ \\
+        \texttt{ribbon}        & $+44.4$ & $+18.7$ & $+8.8$ \\
+        \texttt{slice}         & $+45.4$ & $+13.8$ & $+11.7$ \\
+        \texttt{strong ribbon} & $+11.6$ & $+25.2$ & $+14.0$ \\
+        \texttt{strong slice}  & $+10.6$ & $+15.5$ & $+9.2$ \\
+        \hline
+    \end{tabular}
+    \caption{Accuracy differences between the various models, in percentage points.
+    Recall that the margin of error on these differences lies between $0.8$ and $4.3$ points.}
+    \label{tab:rl-vs-rw-steps}
+\end{table}
+
+Tuning the random walker improves accuracy by between $+10.6\%$ and $+50.2\%$ over the naive walker, while replacing the tuned walker with the RL policy adds a further $+13.8\%$ to $+25.2\%$. Both steps are significant in every framework.
+On \texttt{unknotting}, \texttt{ribbon}, and \texttt{slice}, where the tuned random walker already solves more than half of the links, tuning it is the largest improvement.
+In the two strong frameworks, the learned policy contributes more than the tuning.
+
+Mixing the walker into the policy improves accuracy further on every framework, by between $+5.1\%$ on \texttt{unknotting} and $+14.0\%$ on \texttt{strong ribbon}.
+As expected from the discussion in Section~\ref{subsubsec:mixed-explanation}, on every framework except \texttt{strong ribbon} the gain is large on the links with the lowest invariant value, where the pure policy is less accurate than the tuned random walker, and the mixed agent is more accurate than both.
+The mixed agent also gains on the other classes of links and loses significantly on none.
+
+A higher accuracy, however, does not mean that the mixed agent solves every link that the RL policy solves.
+The two agents solve measurably different sets of links: in a single run on \texttt{ribbon}, $100$ test links are solved only by the mixed agent and $29$ only by the pure RL policy.
+
+
+\subsubsection{Equal computing time}
+\label{subsec:equal-time}
+
+The benchmark above gives every agent the same number of steps, not the same computing time.
+A step of the RL policy is more expensive than a step of the random walker, since it requires the computation of the input features and a forward pass of the policy network.
+On the machines used for the benchmark, a policy step costs between $4.0$ and $6.8$ times a random walker step, depending on the framework.
+The mixed agent costs no more than the pure RL policy.
+
+To check whether the ranking survives when the computing time is matched, we repeated the comparison on the test datasets, giving the tuned random walker the number of steps per link that matches, on the same machine, the running time of the RL policy at $800$ steps per link.
+The random walker thus received between about $3{,}500$ and $5{,}700$ steps per link on average, depending on the framework, while the RL policy and the mixed agent kept $800$.
+The results are in Table~\ref{tab:equal-time}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|l|c|c|c|c|c|c|}
+        \hline
+        \multirow{2}{*}{Framework} & \texttt{bo\_rw} steps & \multicolumn{3}{c|}{Accuracy (\%) of} & \multirow{2}{*}{$\texttt{bo\_rw} - \texttt{rl}$} & \multirow{2}{*}{$\texttt{bo\_rw} - \texttt{rl\_rw}$} \\
+            & per link & \texttt{bo\_rw} & \texttt{rl} & \texttt{rl\_rw} & & \\
+        \hline
+        \texttt{unknotting}    & $3452$ & $81.6 \pm 1.0$ & $82.3 \pm 0.8$ & $\mathbf{87.4 \pm 0.7}$ & $-0.7 \pm 1.6$  & $-5.9 \pm 1.4$ \\
+        \texttt{ribbon}        & $5196$ & $\mathbf{84.3 \pm 0.9}$ & $73.3 \pm 0.4$ & $82.1 \pm 0.5$ & $+11.0 \pm 2.1$ & $+2.2 \pm 1.8$ \\
+        \texttt{slice}         & $5725$ & $\mathbf{84.4 \pm 0.5}$ & $68.9 \pm 0.5$ & $80.6 \pm 1.1$ & $+15.5 \pm 1.9$ & $+3.8 \pm 1.5$ \\
+        \texttt{strong ribbon} & $5088$ & $29.4 \pm 1.0$ & $37.9 \pm 1.7$ & $\mathbf{51.9 \pm 0.8}$ & $-8.5 \pm 4.8$  & $-22.5 \pm 4.7$ \\
+        \texttt{strong slice}  & $3999$ & $25.7 \pm 1.5$ & $27.6 \pm 1.3$ & $\mathbf{36.7 \pm 1.2}$ & $-1.9 \pm 4.6$  & $-11.1 \pm 4.1$ \\
+        \hline
+    \end{tabular}
+    \caption{The agents on the test set when the tuned random walker is given the computing time of the RL policy.
+    Accuracies are mean and standard deviation over five runs. 
+    Differences are in percentage points, with the standard error of the paired comparison link-by-link, allowing for links that share a prime.}
+    \label{tab:equal-time}
+\end{table}
+
+On the two strong frameworks, the mixed agent remains the best, $22.5\%$ and $11.1\%$ ahead of the walker, and on \texttt{unknotting}, it leads by $5.9\%$.
+On \texttt{ribbon} and \texttt{slice}, instead, the random walker with matched time is at least as accurate as the mixed agent, by $2.2\%$ and $3.8\%$, and much more accurate than the pure RL policy, by $11.0\%$ and $15.5\%$, respectively.
+On \texttt{ribbon}, the random walker's lead over the mixed agent is only $1.2$ standard errors, so we consider it a tie.
+The pure RL policy is not significantly more accurate than the tuned random walker on any framework.
+With the matched computing time on \texttt{unknotting} and \texttt{strong slice}, the two agents differ by less than one standard error.
+On \texttt{strong ribbon}, the pure policy is ahead of the tuned walker by $8.5\%$, which is only $1.8$ standard errors.
+
+By looking at the link classes, we can explain this difference.
+The random walker wins on links of genus zero and one, and on those of unknotting number at most three.
+The policy wins where the answer requires a long and specific sequence of moves. 
+On the strong frameworks, the walker solves none of the $20$ test links of genus five, even with more than four times as many steps, while the policy solves between $69\%$ and $89\%$ of them, depending on the framework and on the mixing.
+On \texttt{ribbon} and \texttt{slice}, $44\%$ of the test links have genus zero or one.
+
+In general, we run both the random walker and the mixed agent on the same dataset to maximise the chance of finding new upper bounds.

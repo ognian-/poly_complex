@@ -1,0 +1,1273 @@
+\section{Ordinary local motivic comparisons and residue exactness}
+\label{loc:section}
+The goal of this section is the local exactness needed to compare the
+Milnor--Witt field complex with its sheaf. The two principal results are
+Theorems~\ref{loc:mw4_h2} and~\ref{loc:mw4_h1}: they give degree-two
+exactness in local dimension at most three and degree-one exactness on
+local surfaces. Lemma~\ref{loc:dvr_image} supplies the remaining
+codimension-one image calculation.
+
+We obtain these results by relating hermitian groups to weight-two
+motivic cohomology. First we construct the local edge maps and prove
+that the degree-one and degree-zero weight-two groups are unchanged
+by generic restriction. A weight-three symbol surjection then gives
+the required low-degree genuine hermitian comparison. Finally, a
+finite-slice calculation describes the degree-four field cokernel;
+its classes extend from the local ring, which allows us to replace
+hermitian residues by Milnor--Witt residues.
+
+Throughout this section, $T$ is a finite-dimensional Noetherian regular
+local domain with fraction field $F=\Frac(T)$ of characteristic zero,
+unless otherwise specified. We use the motivic complexes of
+\cite{BouisMotivic,BouisWeibel}. The groups needed below are
+$H^1_{\mot}(T,\Z(2))$ and $H^0_{\mot}(T,\Z(2))$.
+The ring inclusion $T\to F$ induces their generic restriction maps.
+
+\subsection{The local filtration and its operations}
+
+We begin with a comparison of filtrations. Only a finite range is
+needed: the lemma produces the weight-two edge in degree three and
+identifies the groups from which the degree-four edge will be obtained.
+Keeping the realized filtration separate from the motivic filtration
+also allows us to compute the action of ordinary duality.
+
+\begin{lemma}[Local realization and the low filtration window]
+\label{loc:lisse_window}
+There is a natural multiplicative filtration $\Fil^\bullet_{\mathrm{lis}}K(T)$ on $K(T)$,
+with a filtered map to $\Fil^\bullet_{\mot}K(T)$, such that $\Fil^i_{\mathrm{lis}}K(T)$ is $i$-connective and, for
+$i\geq2$,
+\[
+ \operatorname{cofib}(\Fil^i_{\mathrm{lis}}K(T)\longrightarrow \Fil^i_{\mot}K(T))
+ \quad\hbox{is $(i-4)$-coconnective.}
+\]
+Consequently there is a natural exact sequence
+\begin{equation}\label{loc:k3_window}
+ H^3_{\mot}(T,\Z(3))\xrightarrow{j_T}K_3(T)
+       \xrightarrow{q_{3,T}}H^1_{\mot}(T,\Z(2))\longrightarrow0.
+\end{equation}
+The first map sends products of unit classes to the same products in
+Quillen $K$-theory. Over a field the sequence is the usual quotient by
+the forward Milnor symbol map, so $H^1_{\mot}(F,\Z(2))=K_3^{\operatorname{ind}}(F)$.
+Moreover
+\[
+ \pi_3\Fil^3_{\mathrm{lis}}K(T)\xrightarrow{\sim}\pi_3\Fil^3_{\mot}K(T),\qquad
+ \pi_4\Fil^2_{\mathrm{lis}}K(T)=K_4(T),\qquad
+ \pi_4\gr^2_{\mathrm{lis}}K(T)=H^0_{\mot}(T,\Z(2)).
+\]
+Here $a$-coconnective means that $\pi_n=0$ for $n>a$.
+\end{lemma}
+\begin{proof}
+\proofstep{1. Realization of the local resolution.}
+Use the augmented simplicial local resolution $P_\bullet\to T$ from
+\cite[proof of Lemma 2.19]{BouisWeibel}. Its terms are local ind-smooth
+$\Z$-algebras, its augmentations are local surjections, and its underlying
+simplicial ring resolves $T$. The simplicial matrix space
+$\operatorname{Mat}_n(P_\bullet)$ realizes to
+$\operatorname{Mat}_n(T)$. Because the maps are local surjections, a
+determinant is a unit precisely when its image in $T$ is a unit.
+Thus $\GL_n(P_\bullet)$ is exactly the inverse image of the components
+indexed by $\GL_n(T)$; the fibre over each such matrix is contractible. It
+follows that $|\GL_n(P_\bullet)|\simeq\GL_n(T)$.
+
+Finite projective modules over a local ring are free. Taking the
+classifying spaces, disjoint union over ranks, and group completion of
+the finite-free groupoids therefore gives, naturally,
+\begin{equation}\label{loc:realization}
+ |K^{\operatorname{conn}}(P_\bullet)|
+       \simeq K^{\operatorname{conn}}(T)=K(T).
+\end{equation}
+The last equality follows from regularity of $T$.
+
+\proofstep{2. The realized filtration.}
+Set $\Fil^i_{\mathrm{lis}}K(T)=|\Fil^i_{\operatorname{cla}}K(P_\bullet)|$.
+For a local essentially smooth $\Z$-algebra $B$, classical motivic
+cohomology in weight $j$ vanishes above degree $j$
+\cite[Corollary 4.4]{Geisser}. The classical filtration is eventually
+connective on such a finite-dimensional $B$
+\cite[Corollary 9.5; alternatively Lemma 4.8 and finite-dimensional
+Nisnevich descent]{BEM}. For any fixed homotopy degree below $i$, start
+in that eventually connective tail and use the filtration triangles
+successively down to index $i$. Every intervening graded layer is
+$j$-connective in index $j$. This proves $i$-connectivity of
+$\Fil^i_{\operatorname{cla}}K(B)$. Filtered colimits and geometric
+realizations preserve this bound, proving the assertion for $\Fil^i_{\mathrm{lis}}K(T)$.
+
+\proofstep{3. Comparison of the graded layers.}
+The classical-to-modern filtered map of
+\cite[Definition 3.22]{BouisMotivic}, followed by the augmentation,
+gives $\Fil^\bullet_{\mathrm{lis}}K(T)\to \Fil^\bullet_{\mot}K(T)$. Its underlying map is \eqref{loc:realization}. To estimate the
+comparison on filtration stages, we first estimate its cofibre on each
+graded layer. In index $j$ the graded map is the lisse comparison
+\begin{equation}\label{loc:graded_comparison}
+ \bigl(\tau^{\leq j}\Z(j)^{\mot}(T)\bigr)[2j]
+       \longrightarrow\Z(j)^{\mot}(T)[2j],
+\end{equation}
+by \cite[Theorem 2.11, Corollary 2.12 and Lemma 2.19]{BouisWeibel}.
+For $j\geq1$, the additional vanishing
+$H^{j+1}_{\mot}(T,\Z(j))=0$ of Corollary 2.10 there says that the
+cofibre in \eqref{loc:graded_comparison} is $(j-2)$-coconnective. At
+$j=0$ the sufficient bound is $-1$.
+
+\proofstep{4. The low finite quotients.}
+Compare the finite quotients
+$K_{\mathrm{lis}}^{<i}(T)=\operatorname{cofib}(\Fil^i_{\mathrm{lis}}K(T)\to K(T))$ and
+$K_{\mot}^{<i}(T)=\operatorname{cofib}(\Fil^i_{\mot}K(T)\to K(T))$. Their graded indices are
+$0,\ldots,i-1$. The two quotients have only finitely many graded layers. Applying the
+preceding bounds successively to their triangles shows that
+$\operatorname{cofib}(K_{\mathrm{lis}}^{<i}(T)\to K_{\mot}^{<i}(T))$ is
+$(i-3)$-coconnective. The underlying middle map is an equivalence, so
+the cofibre of the comparison on filtration stages is the loop of this
+quotient cofibre. It is therefore $(i-4)$-coconnective, as required for
+$\Fil^i_{\mathrm{lis}}K(T)\to \Fil^i_{\mot}K(T)$.
+In particular
+\[
+ \begin{aligned}
+ &\pi_2\Fil^3_{\mot}K(T)=0,\qquad
+   \pi_3\Fil^4_{\mot}K(T)=\pi_2\Fil^4_{\mot}K(T)=0,\\
+ &\pi_3\Fil^3_{\mathrm{lis}}K(T)
+   \xrightarrow{\sim}\pi_3\Fil^3_{\mot}K(T).
+ \end{aligned}
+\]
+The index-three triangle identifies $\pi_3\Fil^3_{\mot}K(T)$ with
+$H^3_{\mot}(T,\Z(3))$. Weights zero and one have no relevant homotopy
+in degrees three and four, so $\pi_3\Fil^2_{\mot}K(T)=K_3(T)$. The index-two triangle
+gives \eqref{loc:k3_window}. Multiplicativity and the weight-one
+identification with units give its stated symbol normalization.
+The same weight-zero and weight-one calculation in degrees four and
+five gives $\pi_4\Fil^2_{\mathrm{lis}}K(T)=K_4(T)$; the index-two comparison
+\eqref{loc:graded_comparison} gives $\pi_4\gr^2_{\mathrm{lis}}K(T)=H^0_{\mot}(T,\Z(2))$.
+Over a field, the classical diagonal group in weight three is
+$\KM_3(F)$, proving the field assertion.
+\end{proof}
+
+Two operations will be used in the constancy arguments. Adams
+operations separate the weights that occur in positive codimension,
+while ordinary duality distinguishes the adjacent weights in the
+integral edge sequence. We record their actions with the support
+normalization used in the coniveau spectral sequence.
+
+\begin{lemma}[Operations and support normalization]
+\label{loc:operations}
+Let $m\geq2$ be an integer invertible in $T$. The operation on
+$K_n(T)[1/m]$ underlying the modern filtered Adams operation agrees
+with the classical Adams operation $\psi^m$. On the weight-$j$ motivic
+graded layer with $\Z[1/m]$ coefficients it acts integrally by $m^j$.
+In particular, its action on $H^1_{\mot}(F,\Z(2))[1/m]$ is multiplication by $m^2$.
+On the rational motivic summand of weight $j$ it likewise acts by $m^j$.
+On a codimension-$c$ field summand of Quillen coniveau, the supported classical operation is
+\begin{equation}\label{loc:support_adams}
+             \psi^m_{\operatorname{supp}}=m^c\psi^m_{\operatorname{field}}.
+\end{equation}
+The ordinary duality $\tau$ on $K(T)$ preserves the realized classical
+filtration $\Fil^\bullet_{\mathrm{lis}}K(T)$ and acts integrally by $(-1)^j$ on its
+$j$th graded layer. In particular,
+\begin{equation}\label{loc:duality_kernel}
+               \tau|_{\ker q_{3,T}}=-1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{1. Operations on the local resolution.}
+Each term of the local resolution in Lemma~\ref{loc:lisse_window}
+is a $\Z[1/m]$-algebra. On its local ind-smooth terms the classical and
+modern operations coincide by
+\cite[Definition 3.22, Corollary 4.7, Lemma 4.8 and Construction 4.9]{BouisMotivic}
+and the classical normalization
+\cite[Proposition 3.12 and Remark 3.13]{BachmannHopkins}; pass from
+smooth terms by continuity. Both operations are natural pointed-space
+maps. Realization and \eqref{loc:realization}, also at the level of the
+underlying grouplike spaces, identify their induced operations on
+$K_n(T)[1/m]$. The integral action on motivic graded layers is
+\cite[Corollary 4.10]{BouisMotivic}; applying it to the weight-two
+edge gives the asserted action on $H^1_{\mot}(F,\Z(2))[1/m]$.
+The rational splitting and its weight action are
+\cite[Theorem 4.1 and Corollary 4.60]{BouisMotivic}.
+
+\proofstep{2. The local support group.}
+Let $x$ have codimension $c$. The coniveau local-support
+term is the filtered colimit of the groups with support in
+$\overline{\{x\}}$ over neighborhoods of $x$. It equals $K$-theory
+supported at the closed point of $\Spec\mathcal O_{T,x}$. Indeed,
+write the prime of $x$ using finitely many generators. Continuity on
+affine localizations applies both to perfect complexes and, using the
+finite principal-open cover, to the complement of the support.
+Taking the fibre defining relative $K$-theory commutes with that
+filtered colimit.
+
+\proofstep{3. The codimension factor.}
+Now $\Spec\kappa(x)\to\Spec\mathcal O_{T,x}$ is a regular immersion
+with trivial normal bundle of rank $c$. Soul\'e's supported
+Riemann--Roch theorem, with this local scheme as the regular base,
+gives \eqref{loc:support_adams}: its cannibalistic factor is
+$\theta^m(\kappa(x)^c)=m^c$
+\cite[\S4.5, Lemma 2(i), p.~515; \S4.6, Theorem 3, p.~517]{Soule}.
+The supported operations act on the entire exact couple
+\cite[Theorem 4(i), pp.~521--522]{Soule}. In particular the formula is
+compatible with all coniveau differentials. The computation takes place on the regular local scheme
+$\Spec\mathcal O_{T,x}$.
+
+\proofstep{4. The action of ordinary duality.}
+For duality we use the classical construction directly. In the
+Snaith description, duality comes from inversion on $\mathbb G_m$,
+and the operation $\psi^{-1}$ is induced by that same inversion
+\cite[\S\S3.3.1--3.3.2]{BachmannHopkins}. The classical filtered
+operation acts by $(-1)^j$ on weight $j$, integrally:
+\cite[Appendix B, Lemma B.2 and Remark B.4]{LOCElmantoMorrow} allow
+all nonzero integer indices and general quasi-compact, quasi-separated bases, so they apply in
+particular to smooth $\Z$-schemes at index $-1$.
+Realize this operation on $P_\bullet$. The finite-free construction
+of \eqref{loc:realization} commutes with the duality functor, hence the
+underlying realized operation is $\tau$ on $K(T)$.
+As $\Fil^4_{\mathrm{lis}}K(T)$ is four-connective,
+$\pi_3\Fil^3_{\mathrm{lis}}K(T)=\pi_3\gr^3_{\mathrm{lis}}K(T)$, on which $\tau=-1$.
+Its image in $K_3(T)$ is $\ker q_{3,T}$ by
+Lemma~\ref{loc:lisse_window}, proving \eqref{loc:duality_kernel}.
+The resulting duality identity is integral.
+\end{proof}
+
+\subsection{The two weight-two groups}
+
+\begin{lemma}[Field divisibility in degree zero]
+\label{loc:field_d_divisible}
+For every characteristic-zero field $F$ and every prime $\ell$,
+$H^0_{\mot}(F,\Z(2))/\ell=0$.
+\end{lemma}
+\begin{proof}
+The coefficient triangle and field finite-coefficient comparison give
+\[
+ 0\longrightarrow H^0_{\mot}(F,\Z(2))/\ell
+ \longrightarrow H^0_{\mathrm{\acute et}}(F,\mu_\ell^{\otimes2})
+ \longrightarrow H^1_{\mot}(F,\Z(2))[\ell]\longrightarrow0.
+\]
+Levine's torsion theorem
+\cite[Corollary 4.6, p.~331]{Levine} identifies the $\ell$-primary
+torsion of $H^1_{\mot}(F,\Z(2))=K_3^{\operatorname{ind}}(F)$ with
+$H^0_{\et}(F,(\Q_\ell/\Z_\ell)(2))$. Its subgroup killed by $\ell$ therefore
+has the same finite order as
+$H^0_{\et}(F,\mu_\ell^{\otimes2})$. Both are of order one or $\ell$.
+The displayed surjection between groups of equal order is an
+isomorphism. This includes $\ell=2$, because $F$ has characteristic
+zero. Thus multiplication by $\ell$ is surjective on $H^0_{\mot}(F,\Z(2))$.
+\end{proof}
+
+The next theorem has both an injectivity and a surjectivity part.
+For injectivity, finite coefficients remove torsion from the kernel
+and the rational weight decomposition removes what remains. For
+surjectivity, the constant-field theorem gives divisibility of the
+cokernel, whereas supported Adams operations give a finite annihilator
+after a coefficient localization.
+
+\begin{theorem}[Generic constancy of weight-two degree one]
+\label{loc:g_constancy}
+For every $T$ in the standing hypotheses, the restriction
+\[
+                       H^1_{\mot}(T,\Z(2))\xrightarrow{\sim}H^1_{\mot}(F,\Z(2))
+\]
+is an isomorphism.
+\end{theorem}
+\begin{proof}
+\proofstep{1. Torsion in the generic kernel.}
+We first prove injectivity. Put $J=\ker(H^1_{\mot}(T,\Z(2))\to H^1_{\mot}(F,\Z(2)))$. If $z\in J$
+is killed by a prime $\ell$, the coefficient sequence gives
+$a\in H^0_{\mot}(T,\Z/\ell(2))$ with Bockstein $z$.
+Its generic restriction has zero Bockstein and hence belongs to
+$H^0_{\mot}(F,\Z(2))/\ell=0$ by Lemma~\ref{loc:field_d_divisible}.
+The regular characteristic-zero domain $T$ is flat over $\Z$ and
+is $\ell$-torsion-free and $F$-smooth in the sense of \cite{BouisMotivic}. Thus
+\cite[Corollary 5.12]{BouisMotivic}, used only in degree zero in
+weight two, identifies this coefficient group with
+\[
+ H^0_{\mathrm{\acute et}}(T[1/\ell],\mu_\ell^{\otimes2}).
+\]
+Its restriction to the generic field is injective: sections of a
+finite \'etale sheaf on the normal integral scheme $T[1/\ell]$ are
+determined generically. Hence $a=0$ and $z=0$. This proves that $J$ has no nonzero element killed by a prime. Every
+nonzero torsion group contains such an element, obtained by multiplying
+an element of finite order by a suitable integer. Hence $J$ is
+torsion-free.
+
+\proofstep{2. The rational generic kernel.}
+We next prove $J\otimes\Q=0$. Choose an integer $m\geq2$ invertible
+in $T$. The rational motivic splitting identifies $H^1_{\mot}(T,\Z(2))_\Q$ with
+the weight-two summand of $K_3(T)_\Q$, compatibly with restriction
+and with the classical $\psi^m$ by Lemma~\ref{loc:operations}.
+The positive coniveau part
+$N=\ker(K_3(T)_\Q\to K_3(F)_\Q)$ has a finite filtration whose
+codimension-$c$ piece is a subquotient of sums of field $K_3$ groups.
+Field $K_3\otimes\Q$ has only weights two and three; this follows
+from the classical field motivic filtration and vanishing above the
+Milnor range. By \eqref{loc:support_adams}, the supported weights
+are $c+2,c+3$. Consequently, if $d=\dim T$, the polynomial
+\[
+ P(t)=\prod_{c=1}^{d}(t-m^{c+2})(t-m^{c+3})
+\]
+annihilates $N$. Repeated factors in this expression are retained.
+The scalar $P(m^2)$ is nonzero. Since $P(\psi^m)$ annihilates $N$,
+its restriction to a weight-two vector is multiplication by this
+nonzero rational scalar. Such a vector must therefore be zero.
+This proves rational injectivity. Consequently every element of $J$
+is torsion; the preceding step proved that $J$ is torsion-free, so
+$J=0$.
+
+\proofstep{3. Divisibility of the cokernel.}
+For surjectivity, use Lemma~\ref{loc:lisse_window} and put
+\[
+ C=H^1_{\mot}(F,\Z(2))/\im(K_3(T)\longrightarrow H^1_{\mot}(F,\Z(2))).
+\]
+We first show that $C$ is divisible. Represent a class over a finitely
+generated subfield $E\subset F$ containing $\Q$, and let $k$ be the
+algebraic closure of $\Q$ in $E$, a number field. Levine's
+finite-level constant-field theorem
+\cite[Theorem 4.13, p.~336]{Levine} makes
+$H^1_{\mot}(k,\Z(2))/\ell\to H^1_{\mot}(E,\Z(2))/\ell$ surjective for every prime $\ell$.
+
+\proofstep{4. Extension of constant classes.}
+Every such constant class comes from $K_3(T)$. If the residue
+characteristic is zero, normality gives the inclusion of $k$ in $T$. If the residue
+characteristic is $p>0$, normality first gives the inclusion of the ring of integers
+$\mathcal O_k$ in $T$. With
+$\mathfrak p=\mathcal O_k\cap\mathfrak m_T$, locality gives the inclusion
+$\mathcal O_{k,\mathfrak p}$ in $T$. The localization sequence and
+$K_2(\kappa(\mathfrak p))=0$ for the finite residue field
+\cite{QuillenFinite} make
+$K_3(\mathcal O_{k,\mathfrak p})\to K_3(k)$ surjective.
+Lift the constant class along $K_3(k)\to H^1_{\mot}(k,\Z(2))$, and then lift it from this
+arithmetic DVR. Therefore $C=\ell C$ for every $\ell$.
+
+\proofstep{5. A finite annihilator for the cokernel.}
+Fix a unit integer $m\geq2$ and work with $\Z[1/m]$ coefficients.
+For $g\in H^1_{\mot}(F,\Z(2))[1/m]$, lift to $x\in K_3(F)[1/m]$. In Quillen
+coniveau its possible length-$s$ outgoing differential has target
+\[
+ E_s^{s,-s-2},
+\]
+a subquotient of codimension-$s$ field $K_2$. Matsumoto's theorem
+and \eqref{loc:support_adams} give the scalar $m^{s+2}$ on this
+target. Apply successively, for $s=1,\ldots,d$, the operators
+$\psi^m-m^{s+2}$. The $s$th operator kills the $s$th obstruction of
+the class already surviving to that page. No differential enters
+the generic column, so each class remains a literal generic
+$K_3$ class. After $d$ steps it is permanent and hence, by the
+finite support filtration, lies in the image of $K_3(T)[1/m]$.
+Its image in $H^1_{\mot}(F,\Z(2))[1/m]$ is
+\[
+ N_mg,\qquad N_m=\prod_{s=1}^{d}(m^2-m^{s+2})\ne0
+ \quad(d>0).
+\]
+Thus $N_m C[1/m]=0$. The group $C[1/m]$ is divisible because $C$ is.
+Given an element of this group, divide it by the nonzero integer
+$N_m$; the displayed annihilation then shows that the original
+element is zero. Hence $C[1/m]=0$.
+
+\proofstep{6. Descent from coefficient localizations.}
+There are two coprime integers $m,n\geq2$ invertible in $T$:
+in residue characteristic $p>0$ one may use
+$m=p+1$, $n=p(p+1)+1$, and in residue characteristic zero use $2,3$.
+Every element of $C$ is killed by a power of each, hence is zero
+by B\'ezout's identity. Therefore $C=0$. For $d=0$ the map was the
+identity throughout. Surjectivity of $q_{3,T}$ finishes the proof.
+\end{proof}
+
+\begin{theorem}[Degree-zero constancy]
+\label{loc:d_constancy}
+The groups $H^0_{\mot}(T,\Z(2))$ and $H^0_{\mot}(F,\Z(2))$ are uniquely divisible, and the restriction $H^0_{\mot}(T,\Z(2))\to H^0_{\mot}(F,\Z(2))$ is an isomorphism.
+\end{theorem}
+\begin{proof}
+We first prove unique divisibility using the finite-coefficient
+comparison. This reduces the generic comparison to a rational
+weight-two calculation in degree four. The supported weights then
+exclude both a generic kernel and outgoing differentials from the
+required weight-two classes.
+
+For every prime $\ell$, Corollary 5.12 of \cite{BouisMotivic}
+in degree $-1$ gives
+$H^{-1}_{\mot}(T,\Z/\ell(2))=0$; the coefficient sequence makes
+$H^0_{\mot}(T,\Z(2))[\ell]=0$. The same sequence embeds $H^0_{\mot}(T,\Z(2))/\ell$ in
+$H^0_{\mot}(T,\Z/\ell(2))$. Restriction on this latter group is
+injective by the degree-zero \'etale description used in
+Theorem~\ref{loc:g_constancy}. The image of $H^0_{\mot}(T,\Z(2))/\ell$ restricts
+into $H^0_{\mot}(F,\Z(2))/\ell=0$. Thus $H^0_{\mot}(T,\Z(2))/\ell=0$. This proves unique
+divisibility, also for $T=F$.
+
+The rational motivic splitting therefore identifies $H^0_{\mot}(T,\Z(2))$ itself
+with $K_4(T)_\Q^{(2)}$ and likewise for $F$. Field $K_4\otimes\Q$
+has weights two, three and four. The finite positive coniveau
+filtration of the generic kernel has in codimension $c\geq1$
+only supported weights $c+2,c+3,c+4$, by
+Lemma~\ref{loc:operations}. The same finite-polynomial argument
+as above excludes weight two from the kernel.
+
+For surjectivity take a weight-two class in $K_4(F)_\Q$. A
+length-$s$ outgoing coniveau differential lands in
+$E_s^{s,-s-3}$, a subquotient of codimension-$s$ field $K_3$ with
+weights $s+2,s+3$. Neither is two, so equivariance makes every
+such differential zero. The generic class is permanent and lifts
+to $K_4(T)_\Q$. Project the lift to its natural weight-two
+summand; this preserves its generic restriction. Hence restriction
+is onto on weight two, proving the assertion for $H^0_{\mot}(-,\Z(2))$.
+\end{proof}
+
+Constancy of the degree-zero group provides local motivic classes,
+but the later hyperbolic construction requires lifts in integral
+Quillen theory. The next proposition supplies them. Its proof uses
+the opposite duality signs on the two sides of the connecting map.
+
+\begin{proposition}[The integral degree-four edge]
+\label{loc:k4_edge}
+The motivic edge
+\[
+                     q_{4,T}:K_4(T)\longrightarrow H^0_{\mot}(T,\Z(2))
+\]
+is surjective.
+\end{proposition}
+\begin{proof}
+The index-two triangle for $\Fil^\bullet_{\mathrm{lis}}K(T)$ and
+Lemma~\ref{loc:lisse_window} give
+\[
+ K_4(T)\longrightarrow H^0_{\mot}(T,\Z(2))
+       \xrightarrow{\partial}\pi_3\Fil^3_{\mathrm{lis}}K(T).
+\]
+Classical duality acts by $+1$ on the middle group and by $-1$
+on the last group, by Lemma~\ref{loc:operations}. Equivariance of the connecting map identifies its negative with
+itself, so $2\partial=0$. By Theorem~\ref{loc:d_constancy}, every
+source element can be divided by two. Applying $\partial$ to such
+a half shows that its value on the original element is zero.
+Therefore $\partial=0$. The comparison
+$\Fil^\bullet_{\mathrm{lis}}K(T)\to \Fil^\bullet_{\mot}K(T)$ identifies this map with the motivic edge, proving its surjectivity.
+\end{proof}
+
+\subsection{The needed ordinary-local unit symbols modulo two}
+
+The genuine comparison below will leave a kernel that is killed by
+two. To make that kernel vanish, we need to divide its classes while
+remaining inside the kernel. For this purpose it is enough to represent
+weight-three motivic classes by unit symbols modulo two. We first prove
+the representation statement on a smooth local algebra.
+
+\begin{lemma}[Smooth-local weight-three image modulo two]
+\label{loc:smooth_modtwo}
+Let $P$ be a local essentially smooth $\Z_{(2)}$-algebra, with
+fraction field $E$. Then
+\begin{equation}\label{loc:smooth_image}
+ \im\bigl(\KM_3(P)/2\to\KM_3(E)/2\bigr)
+ =\ker\left(\KM_3(E)/2\longrightarrow
+       \bigoplus_{\mathfrak q\in(\Spec P)^{(1)}}K_2(\kappa(\mathfrak q))/2
+       \right),
+\end{equation}
+and the ordinary unit-symbol map
+\[
+        \KM_3(P)/2\longrightarrow H^3_{\mot}(P,\Z(3))/2
+\]
+is surjective.
+\end{lemma}
+\begin{proof}
+\proofstep{1. The integral residue complex.}
+Use the integral complex
+\[
+ \KM_3(E)\xrightarrow{d}
+ \bigoplus_{P^{(1)}}K_2(\kappa(\mathfrak q))
+ \xrightarrow{d}\bigoplus_{P^{(2)}}\kappa(z)^\times
+ \xrightarrow{d}\bigoplus_{P^{(3)}}\Z.
+\]
+Here and below a superscript on $P$ abbreviates the corresponding
+stratum of $\Spec P$. Its positive differentials are the Quillen support differentials, expressed using Matsumoto's theorem.
+L\"uders's integral relative Gersten theorem
+\cite[Theorem 1.1 and Corollary 4.3]{LOCLudersRelative}
+provides both positive exactness and image exactness at the generic
+term for improved Milnor theory in this smooth-over-excellent-DVR
+setting. The surjection from ordinary unit-symbol Milnor theory to
+improved theory \cite[Theorem 4.3.2]{KerzThesis} gives the
+same generic image from ordinary $\KM_3(P)$.
+
+\proofstep{2. An integral lift of a mod-two class.}
+We prove \eqref{loc:smooth_image} by lifting a mod-two cocycle and
+correcting its integral boundary. Lift a class in its right side to $x\in\KM_3(E)$ and write
+$dx=2b$. Then $db$ is killed by two. Its component in a
+characteristic-two field is trivial, and its component in a
+characteristic-zero field is $1$ or $-1$. On
+$U=\Spec P[1/2]$ these latter signs define a finite codimension-two
+cycle modulo two.
+
+\proofstep{3. The codimension-two Chow group.}
+The correction of the boundary in the previous step uses
+$\operatorname{CH}^2(P)=0$. We recall its coniveau proof. In Quillen coniveau,
+$E_2^{2,-2}=\operatorname{CH}^2(P)$. Its limiting term is zero
+because $K_0(P)=\Z$, detected by rank. No higher differential leaves
+it, since the corresponding field $K$-degrees are negative; its only
+possible higher incoming differential is $d_2$ from unramified
+$K_1$. Normality identifies that generic kernel with $P^\times$,
+whose classes extend to $K_1(P)$ and are permanent. Thus the
+$E_2$ term is already zero. Chow localization then gives $\operatorname{CH}^2(U)=0$.
+
+\proofstep{4. Correction of the coefficient boundary.}
+Choose a finite divisor cochain
+$a=(a_{\mathfrak q})\in\bigoplus_{U^{(1)}}\kappa(\mathfrak q)^\times$
+whose divisor has the prescribed parity cycle, and form the
+$K_2$ cochain on $\Spec P$
+\[
+ t_{\mathfrak q}=\{-1,a_{\mathfrak q}\}
+       \quad(\mathfrak q\in U^{(1)}),\qquad
+ t_{\mathfrak q}=0\quad(2\in\mathfrak q).
+\]
+It is killed by two and satisfies $dt=db$. To check this with the
+differentials, use the product formula for localization:
+at a characteristic-zero specialization the residue of
+$\{-1,a\}$ is $(-1)^{v(a)}$, followed by the norm; at a
+characteristic-two specialization the global unit $-1$ specializes
+to $1$, so the product formula gives zero. This uses the supported
+boundary and projection formula even when the closure of a point
+is singular.
+
+\proofstep{5. The corrected unramified class.}
+Now $b-t$ is an integral cocycle. Integral positive exactness gives
+$y\in\KM_3(E)$ with $dy=b-t$. Since $2t=0$, the class $x-2y$ has
+zero integral residue. Integral image exactness represents it by
+ordinary $P$-unit symbols, proving \eqref{loc:smooth_image}. The
+reverse inclusion follows from vanishing of residues of unit symbols.
+
+\proofstep{6. The smooth-local motivic comparison.}
+For the motivic assertion use Geisser's finite-coefficient
+\emph{Zariski} Gersten resolution
+\cite[Corollary 4.5, pp.~786--787]{Geisser}, on a smooth scheme
+over the ordinary DVR $\Z_{(2)}$, in degree and weight three with
+modulus two. At the local stalk it identifies the classical
+$H^3(P,\Z/2(3))$ with the generic kernel in
+\eqref{loc:smooth_image}. The residue is the tame symbol, as in
+the proof of Corollary 4.4 there, including the characteristic-two
+field calculation. Geisser's Proposition 3.6 identifies the
+Zariski and Nisnevich complexes through the change-of-topology
+map, also after the coefficient triangle. Thus this stalk group
+is the classical motivic group used in the lisse comparison.
+
+The classical-to-modern comparison is an isomorphism through
+cohomological degree three on this smooth-local ring
+\cite[Corollary 2.12]{BouisWeibel}. Classical degree-four
+vanishing is Geisser's Corollary 4.4, and modern degree-four
+vanishing is \cite[Corollary 2.10]{BouisWeibel}.
+Since both degree-four integral groups vanish, the coefficient triangle
+identifies the degree-three finite-coefficient groups with the integral
+quotients modulo two. The comparison is compatible with these
+identifications and respects unit products. Combining it with \eqref{loc:smooth_image}
+proves the required surjection.
+\end{proof}
+
+\begin{proposition}[Weight-three unit-symbol surjectivity]
+\label{loc:weight_three_units}
+For every $T$ in the standing hypotheses,
+\begin{equation}\label{loc:weight_three_symbol}
+       \KM_3(T)/2\longrightarrow H^3_{\mot}(T,\Z(3))/2
+\end{equation}
+is surjective, where $\KM_3(T)$ is the ordinary unit-symbol group.
+\end{proposition}
+\begin{proof}
+Suppose first that the closed residue characteristic is two.
+Choose the local surjection $P\to T$ from a local
+ind-smooth $\Z$-algebra constructed in
+\cite[proof of Lemma 2.9; also Lemma 2.19]{BouisWeibel},
+for which $(P,\ker(P\to T))$ is a henselian pair.
+Corollary 2.8 of that source makes
+\[
+ H^3_{\mot}(P,\Z/2(3))\longrightarrow
+ H^3_{\mot}(T,\Z/2(3))
+\]
+surjective. The local ring $P$ is a filtered colimit of local
+essentially smooth $\Z_{(2)}$-algebras. Lemma~\ref{loc:smooth_modtwo}
+and continuity therefore represent every source class by $P$-unit
+symbols. Corollary 2.10 of
+\cite{BouisWeibel} identifies the target with
+$H^3_{\mot}(T,\Z(3))/2$. The local surjection $P\to T$ carries these representatives to unit
+symbols of $T$.
+
+If the closed residue characteristic is an odd prime $p$, take the
+excellent base DVR $V=\Z_{(p)}$. If it is zero, take
+$V=\Z_{(3)}$. In either case $T$ is a local $V$-algebra and two
+is prime to the residue characteristic of $V$. By \cite[Corollary 3.8 and its proof]{Luders},
+for an excellent DVR $V$, any local $V$-algebra $B$, and an
+integer $n$ invertible in its base residue field, the map from
+ordinary unit symbols to
+$H^j_{\mathrm{\acute et}}(B,\mu_n^{\otimes j})$ is onto. The theorem
+first uses improved Milnor theory, and its final paragraph passes
+to ordinary symbols by their surjection onto improved theory.
+Apply it with $B=T$, $j=3$, $n=2$.
+The finite-coefficient comparison
+\cite[Corollary 5.6]{BouisMotivic}, valid where two is invertible,
+and the local degree-four vanishing
+\cite[Corollary 2.10]{BouisWeibel} identify its target with that
+of \eqref{loc:weight_three_symbol}, preserving unit symbols.
+This proves the remaining cases.
+\end{proof}
+
+\begin{remark}\label{loc:symbol_scope}
+The weight-three symbol surjection is obtained by two local
+constructions. In residue characteristic two, a henselian-surjective
+ind-smooth presentation reduces the argument to
+Lemma~\ref{loc:smooth_modtwo}. When two is invertible in $T$, the local Galois-symbol surjectivity
+of \cite[Corollary 3.8 and its proof]{Luders}, together with the
+finite-coefficient motivic comparison, gives the surjection.
+\end{remark}
+
+\subsection{Genuine Grothendieck--Witt groups in low degrees}
+
+\begin{lemma}[The local Bott calculations]
+\label{loc:bott}
+For every $T$ in the standing hypotheses one has
+\[
+ \GW_2^{[3]}(T)=0,\qquad \GW_1^{[3]}(T)=T^\times,
+\]
+and a natural short exact sequence
+\begin{equation}\label{loc:bott_k2}
+ 0\longrightarrow K_2(T)\xrightarrow{h^{[4]}}\GW_2^{[4]}(T)
+       \longrightarrow T^\times[2]\longrightarrow0.
+\end{equation}
+There is also a natural right-exact sequence
+\begin{equation}\label{loc:bott_k3}
+ \GW_3^{[3]}(T)\xrightarrow{f}K_3(T)
+       \xrightarrow{h^{[4]}}\GW_3^{[4]}(T)\longrightarrow0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the genuine Bott sequence in the convention
+\[
+ \GW_i^{[j]}\xrightarrow{f}K_i\xrightarrow{h^{[j+1]}}
+ \GW_i^{[j+1]}\longrightarrow\GW_{i-1}^{[j]}.
+\]
+Local symplectic elementary generation gives
+$\GW_1^{[2]}=K_1^{\mathrm{Sp}}=0$. Also $\GW_0^{[2]}=\Z$, by half-rank,
+and its forgetful map to $K_0=\Z$ is multiplication by two.
+It follows that $h^{[3]}:K_1\to\GW_1^{[3]}$ is an isomorphism.
+
+The group $K_2(T)$ is generated by ordinary unit symbols:
+use the natural all-local comparison with improved Milnor
+$K_2$ and its ordinary-unit surjection
+\cite[Propositions 4.2.8(3) and 4.3.3]{KerzThesis}.
+A product of the genuine degree-one unit classes in shift one
+maps under $f:\GW_2^{[2]}\to K_2$ to that same symbol.
+Thus $f$ is surjective; together with $\GW_1^{[2]}=0$, this
+implies $\GW_2^{[3]}=0$ and proves
+\eqref{loc:bott_k3}.
+
+The remaining Bott segment begins with an injection
+$K_2\to\GW_2^{[4]}$ and has cokernel the kernel of
+$f:\GW_1^{[3]}\to K_1$. Under the above hyperbolic
+identification, this forgetful map is $1-\tau$ on $K_1$.
+Duality inverts units, so it is the squaring map on $T^\times$.
+Its kernel is $T^\times[2]$, proving \eqref{loc:bott_k2}.
+\end{proof}
+
+The Bott sequence expresses the genuine group as a quotient of
+Quillen degree three. The motivic edge gives another quotient of that
+group. We shall compare them by first showing that the motivic edge
+annihilates the forgetful image, and then proving that the induced
+kernel is both two-divisible and killed by two.
+
+\begin{theorem}[The genuine weight-two comparison]
+\label{loc:gw3_shift4}
+There is a natural isomorphism
+\[
+ \phi_T:\GW_3^{[4]}(T)\xrightarrow{\sim}H^1_{\mot}(T,\Z(2)),
+ \qquad \phi_T h^{[4]}=q_{3,T}.
+\]
+It identifies generic restriction with the isomorphism of
+Theorem~\ref{loc:g_constancy}. In particular
+$\GW_3^{[4]}(T)\to\GW_3^{[4]}(F)$ is an isomorphism.
+\end{theorem}
+\begin{proof}
+Over $F$, the forgetful image of $\GW_3^{[3]}(F)$ is exactly
+the forward $\KM_3(F)$ image, by the degree-three field
+symbol identification of Theorem~\ref{gw:field_symbols}.
+Consequently $q_{3,T}f$ restricts to zero in $H^1_{\mot}(F,\Z(2))$. Generic
+injectivity in Theorem~\ref{loc:g_constancy} makes $q_{3,T}f=0$.
+Sequence \eqref{loc:bott_k3} therefore induces a unique
+surjection $\phi_T$ with the stated normalization. At $F$ it
+is the usual indecomposable quotient isomorphism. Uniqueness
+makes all these maps natural.
+
+To control the kernel we need the sign with which duality acts under
+the hyperbolic map. For ordinary duality $\tau$,
+\begin{equation}\label{loc:hyperbolic_sign}
+                         h^{[4]}\tau=h^{[4]}.
+\end{equation}
+Indeed a Poincar\'e shift by four induces $(-1)^4\tau=\tau$
+on $K$-theory. The refined hyperbolic map factors through
+homotopy orbits for this shifted duality, giving
+\eqref{loc:hyperbolic_sign}; see
+\cite[Corollary 7.4.18]{GWCDHI} and
+\cite[Proposition 3.4.12 and \S3.6, after Lemma 3.6.4]{GWCDHII}.
+The sign is positive because the target shift is four.
+
+Put $J=\ker\phi_T$. For $a\in J$, choose $y\in K_3(T)$ with
+$h^{[4]}(y)=a$. Then $q_{3,T}(y)=0$, so
+\eqref{loc:k3_window} gives $\zeta_0\in H^3_{\mot}(T,\Z(3))$
+with $j_T(\zeta_0)=y$. Proposition~\ref{loc:weight_three_units}
+gives $u\in\KM_3(T)$ and $\zeta\in H^3_{\mot}(T,\Z(3))$
+such that $\zeta_0=\operatorname{symbol}(u)+2\zeta$.
+The Quillen image of the unit-symbol term is the forgetful image
+of a product in $\GW_3^{[3]}(T)$, hence is killed by
+$h^{[4]}$. Therefore
+\[
+                   a=2h^{[4]}j_T(\zeta).
+\]
+The element obtained before multiplication by two still belongs to
+$J$, because $q_{3,T}j_T=0$. Thus $J=2J$. We next show that
+multiplication by two kills $J$. The identities
+\eqref{loc:duality_kernel} and \eqref{loc:hyperbolic_sign} give
+\[
+ a=h^{[4]}(y)=h^{[4]}(\tau y)=h^{[4]}(-y)=-a.
+\]
+Hence $2J=0$, and $J=0$. The generic assertion now follows
+from the natural comparison with $H^1_{\mot}(-,\Z(2))$.
+\end{proof}
+
+\begin{remark}
+The isomorphism in Theorem~\ref{loc:gw3_shift4} is induced by
+the hyperbolic quotient map in \eqref{loc:bott_k3}. Its compatibility
+with generic restriction follows from the naturality of that map
+and of the weight-two motivic edge.
+\end{remark}
+
+\begin{proposition}[Generic injectivity for the symmetric degree-two group]
+\label{loc:ko2_injection}
+If $\dim T\leq3$, then
+\[
+ \GW_2^{[4]}(T)\xrightarrow{\sim}\KO_2^{[4]}(T)
+       \lhook\joinrel\longrightarrow\KO_2^{[4]}(F).
+\]
+\end{proposition}
+\begin{proof}
+We first prove generic injectivity for the genuine group from its
+short exact Bott sequence. We then use the comparison fibre to obtain
+surjectivity from genuine to symmetric theory. Generic injectivity
+will supply injectivity of that comparison as well.
+
+Use the generic diagram of \eqref{loc:bott_k2}.
+Theorem~\ref{k2:thm:main} makes $K_2(T)\to K_2(F)$
+injective, and $T^\times[2]\to F^\times[2]$ is injective.
+A diagram chase therefore makes
+$\GW_2^{[4]}(T)\to\GW_2^{[4]}(F)$ injective.
+
+Put $\mathcal F_{\mathrm{cmp}}(T)=\operatorname{fib}(L^{\mathrm{gs}}(T)
+\to L^{\mathrm{s}}(T))$. The local negative-group
+vanishings of Theorem~\ref{gw:local_negative} give
+$L^{\mathrm{s}}_{-2}(T)=0$
+and $L^{\mathrm{gs}}_{-3}(T)=0$. The exact sequence
+\[
+ L^{\mathrm{gs}}_{-2}\longrightarrow L^{\mathrm{s}}_{-2}
+ \longrightarrow \pi_{-3}\mathcal F_{\mathrm{cmp}}(T)\longrightarrow L^{\mathrm{gs}}_{-3}
+\]
+gives $\pi_{-3}\mathcal F_{\mathrm{cmp}}(T)=0$. The genuine and homotopy-symmetric fundamental
+squares have the same $K$-theory-with-duality term, so their
+comparison fibre in shift four is $\mathcal F_{\mathrm{cmp}}(T)[4]$. Its first homotopy
+group is $\pi_{-3}\mathcal F_{\mathrm{cmp}}(T)$; hence
+$\GW_2^{[4]}(T)\to\KO_2^{[4]}(T)$ is onto.
+
+If a genuine class maps to zero under this comparison, its
+restriction to $F$ is zero, since two is invertible in $F$ and
+comparison there is an equivalence. Genuine generic injectivity
+already proved then makes that class zero over $T$. Comparison
+is thus also injective, and the displayed assertion follows.
+\end{proof}
+
+\subsection{The characteristic-zero degree-four cokernel and its edge}
+
+The field comparison in degree four is used through its cokernel.
+We compute that cokernel and identify how the hyperbolic map reaches
+it. The identity between the two edge maps is essential: together with
+the local degree-four edge, it will show that every cokernel class
+extends from the local ring.
+
+\begin{proposition}[A finite-slice cokernel calculation]
+\label{loc:field_cokernel}
+For every characteristic-zero field $F$ there is a natural exact
+sequence
+\begin{equation}\label{loc:field_cokernel_sequence}
+ \KMW_4(F)\xrightarrow{\mu_4}\KO_4^{[4]}(F)
+        \xrightarrow{c_F}H^0_{\mot}(F,\Z(2))\longrightarrow0.
+\end{equation}
+With the usual Bott orientation and symplectic half-rank convention,
+\begin{equation}\label{loc:hyperbolic_edge}
+                        c_Fh^{[4]}=q_{4,F}.
+\end{equation}
+Changing the common Bott orientation changes both sides by the
+same sign.
+\end{proposition}
+\begin{proof}
+The proof has two parts. A finite sequence of very-effective cover
+triangles gives the exact sequence. We then place the hyperbolic map
+in the corresponding source and target triangles and compute its map
+on the coefficient spectrum. The symplectic half-rank convention fixes
+that map as the identity.
+
+\proofstep{1. The relevant effective slices.}
+All the motivic spectra in this proof are over $F$. This is a
+perfect field with two invertible, so the published very-effective
+slice calculation of \cite[Theorem 16]{LOCBachmannSlices} applies.
+Write $\pi_{a,b}E=[S^{a,b},E]$, put $\mathbb T=S^{2,1}$, and
+write $\widetilde f_q$ for very-effective covers and
+$\widetilde s_q$ for their cofibres. Let
+$E_0=\widetilde s_0KQ$. The calculation gives
+\begin{align*}
+ \widetilde s_{-4}KQ&=\Sigma^{-8,-4}E_0,&
+ \widetilde s_{-3}KQ&=\Sigma^{-6,-3}\mathrm H\Z/2,\\
+ \widetilde s_{-2}KQ&=\Sigma^{-4,-2}\mathrm H\Z,&
+ \widetilde s_{-1}KQ&=0.
+\end{align*}
+The same theorem supplies the triangle
+\[
+       \Sigma^{1,0}\mathrm H\Z/2\longrightarrow E_0
+                     \longrightarrow\widetilde{\mathrm H}\Z,
+\]
+where $\widetilde{\mathrm H}\Z$ is the effective cover of the
+Eilenberg--Mac Lane spectrum of the Milnor--Witt homotopy module.
+It follows that $\pi_{4,0}E_0=\pi_{5,0}E_0=0$: the
+$\mathrm H\Z/2$ terms are negative-degree weight-zero motivic
+cohomology, and effective-cover adjunction computes the other
+terms in a homotopy-module spectrum, with zero positive
+homotopy groups.
+
+\proofstep{2. The cokernel sequence.}
+The sphere $S^{-4,-4}=\mathbb T^{-4}\wedge S^{4,0}$ belongs
+to very-effective degree $-4$. Adjunction therefore identifies
+\[
+ \pi_{-4,-4}\widetilde f_{-4}KQ
+       =\pi_{-4,-4}KQ=\KO_4^{[4]}(F).
+\]
+The adjacent groups of $\widetilde s_{-4}KQ$ are the two
+groups of $E_0$ shown above to vanish. Those of
+$\widetilde s_{-3}KQ$ are
+$H^{-3}_{\mot}(F,\Z/2(1))$ and $H^{-2}_{\mot}(F,\Z/2(1))$, also zero.
+The two finite cover triangles thus identify
+\[
+             \pi_{-4,-4}\widetilde f_{-2}KQ
+                       =\KO_4^{[4]}(F).
+\]
+Since $\widetilde s_{-1}=0$, the remaining relevant triangle is
+\[
+ \widetilde f_0KQ\longrightarrow\widetilde f_{-2}KQ
+                   \longrightarrow\Sigma^{-4,-2}\mathrm H\Z.
+\]
+Its homotopy sequence gives
+\begin{equation}\label{loc:finite_slice_edge}
+ \pi_{-4,-4}\widetilde f_0KQ\longrightarrow\KO_4^{[4]}(F)
+       \longrightarrow H^0_{\mot}(F,\Z(2))\longrightarrow0.
+\end{equation}
+Here $\pi_{-5,-4}\widetilde f_0KQ=0$, since a
+very-effective spectrum is connective in the homotopy
+$t$-structure and $-5-(-4)=-1$.
+
+\proofstep{3. The Milnor--Witt map.}
+The unit induces an isomorphism
+$\KMW_4(F)\simeq\pi_{-4,-4}\widetilde f_0KQ$.
+Indeed \cite[Theorem 3.30(1)]{BachmannHopkins} says that the
+unit from the motivic sphere to $KQ$ is an equivalence on
+$\widetilde s_0$. The covers $\widetilde f_1$ are
+one-connective in the homotopy $t$-structure, so the diagonal
+and its adjacent preceding groups identify through this
+zero-slice comparison. For the sphere the diagonal group is
+Morel's $\KMW_4(F)$. This unit is the product-symbol
+map $\mu_4$: it agrees in degree one with the chosen canonical
+unit class and is multiplicative. In positive degrees the
+presentation expresses all classes as sums of products of
+degree-one units, by eliminating factors
+$\eta[a][b]=[ab]-[a]-[b]$. Our convention sends the Milnor--Witt generator $\eta$ to
+$-\eta_{\mathrm g}$ in Grothendieck--Witt theory. Thus \eqref{loc:finite_slice_edge} proves
+\eqref{loc:field_cokernel_sequence} with its map.
+This identifies both the first group and its map in the finite cover
+sequence. It remains to compare the last arrow with the integral
+weight-two edge.
+
+\proofstep{4. The shifted hyperbolic map.}
+To identify the hyperbolic edge, consider the Wood map of motivic spectra
+\[
+                        h:KGL\longrightarrow\mathbb T\wedge KQ.
+\]
+Evaluate it at $\pi_{-2,-3}$. Its source is
+$K_{-2-2(-3)}(F)=K_4(F)$; its target is
+$\pi_{-4,-4}KQ=\KO_4^{[4]}(F)$. This is the map $h^{[4]}$.
+
+\proofstep{5. The two coefficient spectra.}
+The relevant source slice is
+$\widetilde s_{-1}KGL=\Sigma^{-2,-1}\mathrm H\Z$, whose
+$\pi_{-2,-3}$ is $H^0_{\mot}(F,\Z(2))$. Bott translation by
+three Tate suspensions identifies its edge with the ordinary
+weight-two $K_4$ edge $q_{4,F}$. The earlier slices have the
+required adjacent vanishing groups in negative degrees of
+weights zero and one. The corresponding target slice is
+\[
+ \widetilde s_{-1}(\mathbb T\wedge KQ)
+ =\mathbb T\wedge\widetilde s_{-2}KQ
+ =\Sigma^{-2,-1}\mathrm H\Z.
+\]
+Its edge is $c_F$, constructed in \eqref{loc:finite_slice_edge}.
+The hyperbolic map induces a map between these source and target
+cover triangles. Once its map between the displayed coefficient
+spectra is computed, naturality will compare the two edges.
+
+\proofstep{6. Normalization of the hyperbolic coefficient.}
+After one untwisting and the Bott identification for $KGL$,
+the map on this $\mathrm H\Z$ coefficient is the degree-zero map
+of the symplectic hyperbolic functor
+\[
+ h:\pi_0(KGL)_0=\Z\longrightarrow
+            \pi_0(KO^{[2]})_0=\Z.
+\]
+It is an isomorphism, explicitly used in the proof of
+\cite[Theorem 16, pp.~19--20 of the author manuscript]{LOCBachmannSlices}.
+A rank-one module maps to the alternating hyperbolic plane,
+whose half-rank is one. Lemma 13 there identifies the
+corresponding effective Eilenberg--Mac Lane coefficient
+with $\mathrm H\Z$. The degree-zero coefficient consequently
+fixes the map on this $\mathrm H\Z$ slice as $+1$ in the chosen
+orientation. This proves \eqref{loc:hyperbolic_edge} with coefficient $+1$.
+\end{proof}
+
+We now use the local results. Since the degree-zero motivic group is
+unchanged by generic restriction and is reached by the integral local
+edge, the field cokernel can be represented by classes defined over
+the ring. Subtracting these classes will preserve residues.
+
+\begin{corollary}[Extension of the entire field cokernel]
+\label{loc:residue_images}
+Every class in $\coker(\mu_4:\KMW_4(F)\to\KO_4^{[4]}(F))$
+has a representative which is the restriction of a hyperbolic class over $T$. Consequently the generic residue
+images of $\KMW_4(F)$ and $\KO_4^{[4]}(F)$ in
+\[
+          \bigoplus_{\mathfrak p\in(\Spec T)^{(1)}}
+          \KMW_3(\kappa(\mathfrak p),\omega_{\mathfrak p})
+\]
+are equal.
+\end{corollary}
+\begin{proof}
+Identify the cokernel with $H^0_{\mot}(F,\Z(2))$ using
+Proposition~\ref{loc:field_cokernel}. Extend a class uniquely
+to $H^0_{\mot}(T,\Z(2))$ by Theorem~\ref{loc:d_constancy}, lift it to
+$K_4(T)$ by Proposition~\ref{loc:k4_edge}, and apply the
+genuine hyperbolic map followed by comparison to $\KO$.
+Equation~\eqref{loc:hyperbolic_edge} gives the prescribed
+generic cokernel class. Its coniveau boundary is
+zero because it extends over $T$.
+
+Given an arbitrary generic $\KO_4^{[4]}$ class, subtract
+such an extending representative of its cokernel class.
+The difference belongs to $\im\mu_4$ and has the same
+boundary. The reverse containment of boundary images is
+immediate from the symbol factorization. This proves the equality of residue images.
+\end{proof}
+
+\subsection{The compatible Milnor--Witt row in degrees one and two}
+
+We assemble the comparisons into the field complex used later.
+The positive-codimension terms are identified by the symbol isomorphisms
+through degree three. At the generic term, the preceding corollary
+supplies the equality of residue images needed in place of a
+degree-four isomorphism.
+
+Let $Y$ be a regular Noetherian scheme of dimension at most
+three with characteristic-zero generic fields. At $x\in Y^{(c)}$
+write
+\[
+ \omega_x=\operatorname{Ext}^{c}_{\mathcal O_{Y,x}}
+                   (\kappa(x),\mathcal O_{Y,x}).
+\]
+These are the determinant lines supplied by purity. The
+homotopy-symmetric support spectral sequence is
+\begin{equation}\label{loc:ko_coniveau}
+ E_1^{c,q}=\bigoplus_{x\in Y^{(c)}}
+       \KO_{-c-q}^{[4-c]}(\kappa(x),\omega_x)
+       \ \Longrightarrow\ \KO_{-c-q}^{[4]}(Y),
+ \qquad d_s:(c,q)\longmapsto(c+s,q-s+1).
+\end{equation}
+This is the finite support tower of
+\cite[Proposition 4.5.1, Theorem 5.2.1, and Remark 5.1.10]{GWCHN}.
+Purity is computed at the closed point of the regular
+local ring $\mathcal O_{Y,x}$; its shift is $[4-c]$ because
+$i^!\mathcal O$ is $\omega_x[-c]$. The comparison between
+ordinary and Karoubi variants on these support categories is
+\cite[Remark 5.2.4]{GWCHN}, using their bounded Noetherian
+hearts. Only the finite columns $0\leq c\leq\dim Y$ occur.
+
+\begin{definition}[The compatible weight-four Milnor--Witt complex]\label{loc:mw_row}
+The compatible weight-four complex $C_{\mathrm{MW},4}(Y)$
+has terms
+\[
+ C^c_{\mathrm{MW},4}(Y)=
+ \bigoplus_{x\in Y^{(c)}}\KMW_{4-c}(\kappa(x),\omega_x).
+\]
+For $c\geq1$ its differentials are those of the $q=-4$ row
+of \eqref{loc:ko_coniveau}, transported through the field isomorphisms $\mu_3,\mu_2,\mu_1$ of
+Theorem~\ref{gw:field_symbols}. Its first differential is
+the generic map $\mu_4$ followed by that row's boundary.
+A coefficient line on $Y$ is included by tensoring the
+purity lines with its fibres.
+\end{definition}
+
+This is a complex with the support differentials.
+Its first arrow is the Milnor--Witt DVR residue. To verify the
+normalization, unit classes extending over the DVR have zero
+localization boundary, and the product with the uniformizer
+has residue the corresponding residue-field unit product with
+coefficient one, by the DVR formula \eqref{gw:dvr_coefficient_one}. The presentation calculation in
+Lemma~\ref{loc:dvr_image} below generates every generic class
+from these two kinds. The positive field symbol maps identify
+the resulting boundaries, with their determinant lines.
+The Milnor and Witt projections therefore commute with the
+Quillen and Witt boundaries.
+
+In the next two theorems, $H^i(C_{\mathrm{MW},4}(T))$ is cohomology
+of the field cochain complex, with degree given by codimension.
+The comparison with the cohomology of the naive Zariski sheaf is
+made in Theorem~\ref{global:naive_mw4}, using stalkwise support bounds.
+
+\begin{theorem}[Local degree-two exactness]
+\label{loc:mw4_h2}
+If $T$ is in the standing hypotheses and $\dim T\leq3$, then
+\[
+                         H^2(C_{\mathrm{MW},4}(T))=0.
+\]
+This holds with any invertible coefficient line.
+\end{theorem}
+\begin{proof}
+We place the desired cohomology group in the hermitian coniveau
+spectral sequence. There is only one possible higher incoming
+differential. The degree-three constancy theorem makes its source
+consist of extending classes, so that differential is zero. Generic
+injectivity of the abutment then kills the limiting term.
+
+The three positive-codimension terms of the $q=-4$ row in
+\eqref{loc:ko_coniveau} are
+\[
+ \bigoplus_{T^{(1)}}\KO_3^{[3]}
+ \longrightarrow\bigoplus_{T^{(2)}}\KO_2^{[2]}
+ \longrightarrow\bigoplus_{T^{(3)}}\KO_1^{[1]}.
+\]
+Their identification with $\KMW_3,\KMW_2,\KMW_1$ gives
+\[
+                   B:=H^2(C_{\mathrm{MW},4}(T))=E_2^{2,-4}.
+\]
+Changing the generic term cannot change this cohomology group.
+In dimensions at most three, no higher differential leaves
+$(2,-4)$. Its only possible higher incoming differential is
+\begin{equation}\label{loc:h2_differential}
+                        d_2:E_2^{0,-3}\longrightarrow E_2^{2,-4}.
+\end{equation}
+For $s\geq3$ an incoming source would have negative first
+coordinate; there is no incoming $d_3$.
+
+The generic group in the source row is
+\[
+             \KO_3^{[4]}(F)=\GW_3^{[4]}(F)=H^1_{\mot}(F,\Z(2)).
+\]
+Theorems~\ref{loc:gw3_shift4} and \ref{loc:g_constancy}
+show that every one of these generic classes extends to a
+genuine class over $T$, and hence to a $\KO_3^{[4]}(T)$ class. Each is therefore a permanent cycle
+of the support tower. In particular
+$E_2^{0,-3}$ is the whole generic group and
+\eqref{loc:h2_differential} is zero.
+
+By Proposition~\ref{loc:ko2_injection},
+$\KO_2^{[4]}(T)\to\KO_2^{[4]}(F)$ is injective. Its
+positive support filtration is consequently zero, so
+$E_\infty^{2,-4}=0$. Since the only possible higher
+incoming differential has just been shown to be zero and no
+higher differential leaves $B$, one has
+$B=E_\infty^{2,-4}=0$.
+An invertible line on the local ring is trivializable; the
+argument applied after such a trivialization proves the
+twisted assertion.
+\end{proof}
+
+\begin{theorem}[Ordinary local surface degree-one exactness]
+\label{loc:mw4_h1}
+If $T$ is a regular local surface in the standing hypotheses, then
+\[
+                         H^1(C_{\mathrm{MW},4}(T))=0.
+\]
+The vanishing also holds with coefficients in any invertible line.
+\end{theorem}
+\begin{proof}
+The genuine-to-homotopy-symmetric comparison is an
+isomorphism at homotopy degree three and shift four over a
+regular local surface: its difference is $3-4=-1$, the
+surface endpoint of Proposition~\ref{gw:comparison_window}.
+Combined with Theorem~\ref{loc:gw3_shift4}, it makes
+$\KO_3^{[4]}(T)\to\KO_3^{[4]}(F)$ injective.
+
+The $q=-4$ row on this surface is
+\[
+ \KO_4^{[4]}(F)\longrightarrow
+ \bigoplus_{T^{(1)}}\KMW_3(\kappa(\mathfrak p),\omega_{\mathfrak p})
+ \longrightarrow\KMW_2(\kappa(\mathfrak m_T),\omega_{\mathfrak m_T}).
+\]
+Its degree-one cohomology is $E_2^{1,-4}$. Dimension two
+excludes every higher incoming and outgoing differential
+at this position. It is a positive associated graded piece
+of $\KO_3^{[4]}(T)$ and is zero by the generic injection.
+Every degree-one cocycle is therefore the boundary of a class in
+$\KO_4^{[4]}(F)$.
+
+Corollary~\ref{loc:residue_images} identifies the image of this boundary
+map with the image from $\KMW_4(F)$. We may thus choose a
+Milnor--Witt class with the same boundary.
+This proves the assertion, with all differentials
+and residue lines unchanged. Trivializing a coefficient
+line over $T$ proves the last statement.
+\end{proof}
+
+\begin{remark}\label{loc:no_weight_four_symbols}
+The surface calculation combines the degree-four field cokernel
+sequence with constancy of $H^0_{\mot}(-,\Z(2))$ and the surjective integral $K_4$
+edge. An extending hyperbolic class represents each cokernel class;
+subtracting it leaves a Milnor--Witt class with the prescribed residue.
+This is the mechanism by which the field comparison gives local
+surface exactness.
+\end{remark}
+
+\subsection{DVR image exactness for the naive presentation}
+
+\begin{lemma}[All-characteristic naive DVR image exactness]
+\label{loc:dvr_image}
+Let $V$ be any DVR, with fraction field $E$, residue field $k$,
+uniformizer $\pi$, and invertible coefficient module $L$.
+Write $\omega=\operatorname{Ext}^1_V(k,V)$ for the exceptional
+line at its closed point.
+In every degree $n$ the sequence
+\begin{equation}\label{loc:dvr_sequence}
+ K_n^{\mathrm{MW},\operatorname{naive}}(V,L)
+ \longrightarrow\KMW_n(E,L_E)
+ \xrightarrow{\partial}\KMW_{n-1}(k,\omega\otimes L_k)
+ \longrightarrow0
+\end{equation}
+is exact at its two right-hand groups.
+\end{lemma}
+\begin{proof}
+After trivializing the coefficient line, we quotient the generic
+group by the image of the ring's unit symbols. Every class in this
+quotient can be written using one uniformizer factor. The main point
+is that its other factors depend only on their residues; the resulting
+map from residue-field symbols is inverse to the residue map.
+
+\proofstep{1. The DVR presentation and residue map.}
+We prove the image-exactness statement of
+\cite[Theorem 2.5.9(1), with Remarks 2.2.8 and 2.4.5]{DegliseMW}
+using the unit-symbol presentation; compare
+\cite[Theorem 3.22]{LOCMorelBook}.
+
+\proofstep{2. The unit-generated quotient.}
+Trivialize $L$ over $V$. Let $U_*$ be the subring of
+$\KMW_*(E)$ generated by $\eta$ and the symbols $[u]$
+for $u\in V^\times$. It is exactly the image of the
+naive presentation over $V$. Let $Q_* =\KMW_*(E)/U_*$
+as a graded abelian group. The presentation identities
+\[
+ [ab]=[a]+[b]+\eta[a][b],\qquad [a]^2=[a][-1],
+ \qquad \langle a\rangle=1+\eta[a]
+\]
+and the inverse-symbol identity reduce every class in
+$Q_*$ to sums of symbols having exactly one $[\pi]$
+factor and otherwise unit entries, with possible powers
+of $\eta$. This follows by writing $a=\pi^m u$ and using
+the product and inverse formulas; repeated $[\pi]$
+factors reduce by $[\pi]^2=[\pi][-1]$.
+
+\proofstep{3. Independence of unit lifts.}
+To show that the unit factors depend only on their residues, it
+suffices to prove the principal-unit identity
+\begin{equation}\label{loc:principal_unit_identity}
+                    [\beta][\pi]\in U_*
+                    \quad\hbox{for }\beta\in1+\pi V.
+\end{equation}
+If $\beta\ne1$, write $\beta=1-\pi^nv$ with
+$n\geq1$ and $v\in V^\times$. For $n=1$, the
+Steinberg relation for $\pi v$ gives
+\[
+             [\beta][\pi]\langle v\rangle=-[\beta][v].
+\]
+The right side belongs to $U_*$ and $\langle v\rangle$
+is an invertible element of $U_0$. For $n\geq2$, set
+\[
+                 w=\frac{\pi^{n-1}v-1}{1-\pi}\in V^\times.
+\]
+Then $\beta=(1-\pi)(1-\pi w)$. Expand
+$[\beta][\pi]$ using the product formula. The
+$[1-\pi][\pi]$ term is zero by Steinberg. In the
+$\eta$ cross term, graded commutativity and
+$\eta(-\langle-1\rangle)=\eta$ move $[1-\pi]$ beside $[\pi]$,
+again giving zero. The remaining term is the case
+$n=1$ already proved. This establishes \eqref{loc:principal_unit_identity}. The argument
+uses only the presentation identities and units in $V$, so it also
+applies when $k=\mathbb F_2$.
+
+\proofstep{4. The quotient and the residue map.}
+The same identity, the power formulas, and graded
+commutativity imply that multiplication on $Q_*$ by a
+unit lift depends only on its residue. Together with
+$\eta$, these operations satisfy the Milnor--Witt
+relations over $k$. The product and $\eta$ relations
+descend directly; for the Steinberg relation choose
+lifts $u$ and $1-u$ when both residue entries are
+nonzero. Thus, putting $[\pi]$ first and using the
+corresponding right action, multiplication of its class
+by residue symbols defines a surjective degree-shifted
+map $\KMW_*(k)\to Q_*$. Residue sends $[\pi]$ to
+$1$ and is its inverse. Hence its kernel in
+$\KMW_*(E)$ is exactly $U_*$, as required.
+
+\proofstep{5. Coefficients in an invertible line.}
+In particular the coefficient-one formula is
+\[
+ \partial\bigl(\eta^a[\pi][u_1]\cdots[u_b]\bigr)
+       =\eta^a[\bar u_1]\cdots[\bar u_b],
+\]
+with the fixed ordering and uniformizer orientation.
+Every residue symbol lifts by this formula. Changing
+uniformizer or line trivialization changes both sides
+by the standard square-class action; consequently the
+statement descends to the displayed determinant-line
+and coefficient-line twists.
+\end{proof}
+
+\begin{corollary}[The local inputs on the original parameter open]
+\label{loc:original_open}
+Let $R$ be a regular local mixed-characteristic domain of
+dimension four and let $r$ be a nonzero regular parameter.
+Put $A=R[1/r]$ and $X=\Spec A$. At every point of $X$:
+\begin{enumerate}
+ \item the local ring has characteristic-zero fraction field
+       and dimension at most three;
+ \item its compatible weight-four row has zero degree-two
+       cohomology;
+ \item at a height-two point that row has zero degree-one
+       cohomology;
+ \item at a height-one point the naive local-to-generic
+       map has image equal to the kernel of the DVR residue,
+       and that residue map is surjective.
+\end{enumerate}
+The ordinary Zariski sheaf associated to either $H^1_{\mot}(-,\Z(2))$ or genuine
+$\GW_3^{[4]}$ is naturally the generic-point sheaf
+$i_{\xi*}H^1_{\mot}(\Frac R,\Z(2))$, where $\xi$ is the generic point, and is therefore flasque.
+\end{corollary}
+\begin{proof}
+The maximal ideal of $R$ contains $r$ and is absent from
+$X$, so all its remaining local rings have dimension at
+most three. These local rings are the regular localizations $R_{\mathfrak p}$. Their fraction
+field is $\Frac R$, of characteristic zero. The four
+assertions are respectively this observation,
+Theorem~\ref{loc:mw4_h2}, Theorem~\ref{loc:mw4_h1},
+and Lemma~\ref{loc:dvr_image}. In dimension one the
+latter lemma also gives degree-one row exactness; in
+dimension zero the positive row is empty.
+
+Motivic cohomology and the genuine groups in use commute
+with these filtered localizations. Hence their Zariski
+stalks are the groups just computed.
+Theorems~\ref{loc:g_constancy} and \ref{loc:gw3_shift4}
+identify their natural maps to the generic-point sheaf
+on every stalk. This proves the sheaf identifications.
+Every nonempty open of the integral scheme contains its
+generic point, so the restriction maps of that sheaf
+are surjective, proving flasqueness.
+\end{proof}
+
+These local results give codimension bounds for the augmentation
+kernel, its cokernel, and the positive cohomology sheaves on the
+small Zariski site of $X$. Part~IV uses those bounds to identify
+the degree-three cohomology of the naive Milnor--Witt sheaf with
+that of its field complex.

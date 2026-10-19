@@ -1,0 +1,3554 @@
+\documentclass[12pt]{amsart}
+
+\usepackage{etex}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage[mathscr]{eucal}
+\usepackage[all,cmtip]{xy}
+\usepackage{multicol}          %xypic macro for latex2.09
+\usepackage{bm}
+\usepackage{bbm}
+\usepackage{bbding}
+\usepackage{graphicx}
+\usepackage{txfonts}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage[shortlabels]{enumitem}
+\usepackage{ifpdf}
+\ifpdf
+  \usepackage[colorlinks,final,backref=page,hyperindex]{hyperref}
+\else
+  \usepackage[colorlinks,final,backref=page,hyperindex,hypertex]{hyperref}
+\fi
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage[active]{srcltx}
+\usepackage{caption}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{geometry}
+\usepackage{tikz-cd}
+%\usepackage{hyperref}
+
+\geometry{margin=1in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+}
+%pdftitle  = {Anti-Successors and Anti-Replicators, Manin Products and Koszul Duality},
+%  pdfauthor = {Chengming Bai, Li Guo, Yunhe Sheng, You Wang},
+%  pdfsubject= {Mathematics -- Algebra -- Operads},
+%  pdfkeywords={Operad, Manin product, Rota-Baxter operator, successor,
+%               post-Lie algebra, pre-Lie algebra},
+%}
+
+
+%======================================================================
+\renewcommand\baselinestretch{1}    %was    1, 1.5 for double sp
+%======================================================================
+%%standard setting
+%\topmargin -0.3truein \textheight 8.4truein
+%\oddsidemargin 0.2truein
+%\evensidemargin 0.2truein \textwidth 440pt
+%======================================================================
+%%little larger standard setting: good setting
+\topmargin -.8cm \textheight 22.8cm \oddsidemargin 0cm \evensidemargin -0cm \textwidth 16.3cm
+%========================================================================================%%wide
+%%lower setting for 1920x1080
+%%\topmargin -.9cm \textheight 21cm \oddsidemargin 0cm \evensidemargin -0cm \textwidth 16.3cm
+%%%%%%%%%%%%%%
+
+\makeatletter
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{pro}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{defi}[thm]{Definition}
+
+
+\setlength{\baselineskip}{1.8\baselineskip}
+\newcommand {\comment}[1]{{\marginpar{*}\scriptsize\textbf{Comments:} #1}}
+\newcommand {\emptycomment}[1]{}
+\newcommand {\yh}[1]{{\marginpar{*}\scriptsize\textcolor{purple}{yh: #1}}}
+\newcommand {\jj}[1]{{\marginpar{*}\scriptsize\textcolor{read}{jj: #1}}}
+\newcommand {\nrn}[1]{   [    #1   ]^{\rm{3Lie}}}
+\newcommand{\li}[1]{\textcolor{blue}{#1}}
+\newcommand{\liu}[1]{\textcolor{blue}{\underline{Liu:}#1 }}
+
+\newcommand{\delete}[1]{{}}
+
+\newcommand{\dr}{\dM^{\rm reg}}
+
+\newcommand{\lon }{\,\rightarrow\,}
+\newcommand{\be }{\begin{equation}}
+\newcommand{\ee }{\end{equation}}
+
+\newcommand{\defbe}{\triangleq}
+%\newcommand{\pf}{\noindent{\bf Proof.}\ }
+\newcommand{\Mat}{\mathrm {Mat}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+
+\newcommand{\G}{\mathbb G}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Numb}{\mathbb N}
+\newcommand{\huaB}{\mathcal{B}}%{{\mathcal{E}}}%{\mathcal{B}}
+\newcommand{\huaS}{\mathcal{S}}
+%\newcommand{\A}{\mathcal{A}}
+\newcommand{\huaA}{\mathcal{A}}%{{\mathcal{F}}}%{\mathcal{A}}
+\newcommand{\huaL}{\mathcal{L}}
+\newcommand{\huaR}{\mathcal{R}}
+\newcommand{\huaE}{\mathcal{E}}
+\newcommand{\huaF}{\mathcal{F}}
+\newcommand{\huaG}{\mathcal{G}}
+
+
+\newcommand{\huaU}{\mathcal{U}}
+\newcommand{\huaV}{\mathcal{V}}
+\newcommand{\huaW}{\mathcal{W}}
+\newcommand{\huaX}{\mathcal{X}}
+\newcommand{\huaY}{\mathcal{Y}}
+\newcommand{\huaQ}{\mathcal{Q}}
+\newcommand{\huaP}{\mathcal{P}}
+\newcommand{\huaC}{{\mathcal{C}}}%{\mathcal{C}}
+\newcommand{\huaD}{\mathcal{D}}
+\newcommand{\huaI}{\mathcal{I}}
+\newcommand{\huaJ}{\mathcal{J}}
+\newcommand{\huaH}{\mathcal{H}}
+\newcommand{\huaK}{\mathcal{K}}
+\newcommand{\huaO}{{\mathcal{O}}}
+\newcommand{\huaT}{\mathcal{T}}
+\newcommand{\huaZ}{\mathcal{Z}}
+\newcommand{\huaN}{\mathcal{N}}
+\newcommand{\CWM}{C^{\infty}(M)}
+\newcommand{\CWN}{C^{\infty}(N)}
+\newcommand{\adjoint}{{ad}}
+\newcommand{\CWGamma}{C^{\infty}(\Gamma)}
+\newcommand{\XGamma}{\huaX(\Gamma)}
+\newcommand{\XM}{\mathcal{X}(M)}
+\newcommand{\XN}{\mathcal{X}(N)}
+\newcommand{\XalphaGamma}{\chi^\phi(\Gamma)}
+\newcommand{\TalphaGamma}{T^\phi\Gamma}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\huaMC}{\mathcal{MC}}
+
+\newcommand{\LeftMove}[1]{\overleftarrow{#1}}
+\newcommand{\RightMove}[1]{\overrightarrow{#1}}
+
+\newcommand{\frka}{\mathfrak a}
+\newcommand{\frkb}{\mathfrak b}
+\newcommand{\frkc}{\mathfrak c}
+\newcommand{\frkd}{\mathfrak d}
+\newcommand{\frke}{\mathfrak e}
+\newcommand{\frkf}{\mathfrak f}
+\newcommand{\frkg}{\mathfrak g}
+\newcommand{\frkh}{\mathfrak h}
+\newcommand{\frki}{\mathfrak i}
+\newcommand{\frkj}{\mathfrak j}
+\newcommand{\frkk}{\mathfrak k}
+\newcommand{\frkl}{\mathfrak l}
+\newcommand{\frkm}{\mathfrak m}
+\newcommand{\frkn}{\mathfrak n}
+\newcommand{\frko}{\mathfrak o}
+\newcommand{\frkp}{\mathfrak p}
+\newcommand{\frkq}{\mathfrak q}
+\newcommand{\frkr}{\mathfrak r}
+\newcommand{\frks}{\mathfrak s}
+\newcommand{\frkt}{\mathfrak t}
+\newcommand{\frku}{\mathfrak u}
+\newcommand{\frkv}{\mathfrak v}
+\newcommand{\frkw}{\mathfrak w}
+\newcommand{\frkx}{\mathfrak x}
+\newcommand{\frky}{\mathfrak y}
+\newcommand{\frkz}{\mathfrak z}
+
+\newcommand{\frkA}{\mathfrak A}
+\newcommand{\frkB}{\mathfrak B}
+\newcommand{\frkC}{\mathfrak C}
+\newcommand{\frkD}{\mathfrak D}
+\newcommand{\frkE}{\mathfrak E}
+\newcommand{\frkF}{\mathfrak F}
+\newcommand{\frkG}{\mathfrak G}
+\newcommand{\frkH}{\mathfrak H}
+\newcommand{\frkI}{\mathfrak I}
+\newcommand{\frkJ}{\mathfrak J}
+\newcommand{\frkK}{\mathfrak K}
+\newcommand{\frkL}{\mathfrak L}
+\newcommand{\frkM}{\mathfrak M}
+\newcommand{\frkN}{\mathfrak N}
+\newcommand{\frkO}{\mathfrak O}
+\newcommand{\frkP}{\mathfrak P}
+\newcommand{\frkQ}{\mathfrak Q}
+\newcommand{\frkR}{\mathfrak R}
+\newcommand{\frkS}{\mathfrak S}
+\newcommand{\frkT}{\mathfrak T}
+\newcommand{\frkU}{\mathfrak U}
+\newcommand{\frkV}{\mathfrak V}
+\newcommand{\frkW}{\mathfrak W}
+\newcommand{\frkX}{\mathfrak X}
+\newcommand{\frkY}{\mathfrak Y}
+\newcommand{\frkZ}{\mathfrak Z}
+%\def\qed{\hfill ~\vrule height6pt width6pt depth0pt}
+\newcommand{\rhowx}{\rho^{\star}}
+\newcommand{\Cinf}{C^\infty}%{\mathbf{Diff}}
+\newcommand{\half}{\frac{1}{2}}
+\newcommand{\Deg}{\mathrm{deg}}
+\newcommand{\dM}{\mathrm{d}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\RB}{\mathrm{RB}}
+\newcommand{\re}{\mathrm{Re}}
+\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\pomnib}{\mathbf{b}}
+\newcommand{\pair}[1]{\left\langle #1\right\rangle}
+\newcommand{\ppairingE}[1]{\left ( #1\right )_E}
+\newcommand{\starpair}[1]{\left ( #1\right )_{*}}
+\newcommand{\ppairing}[1]{\left ( #1\right )}
+\newcommand{\pibracket}[1]{\left [ #1\right ]_{\pi}}
+\newcommand{\conpairing}[1]{\left\langle  #1\right\rangle }
+\newcommand{\Courant}[1]{\left\llbracket  #1\right\rrbracket }
+\newcommand{\Dorfman}[1]{\{ #1\}}
+\newcommand{\CDorfman}[1]{   [    #1   ]_{\huaK}   }
+\newcommand{\jetc}[1]{   [    #1   ]_{\jet{C}}   }
+\newcommand{\Lied}{\frkL}
+\newcommand{\jet}{\mathfrak{J}}
+\newcommand{\WJ}{\mathbf{wJ}}
+\newcommand{\jetd}{\mathbbm{d}}
+\newcommand{\dev}{\mathfrak{D}}
+\newcommand{\spray}[2]{\frkX(#1)}%{\frac{#1}{#2}}
+\newcommand{\prolong}[3]{{#1}\diamond[{{#2}},{{#3}}]}
+\newcommand{\pie}{^\prime}
+\newcommand{\Id}{{\rm{Id}}}
+\newcommand{\huaAStar}{\mathcal{A}^*}
+\newcommand{\e}{\mathbbm{e}}
+\newcommand{\p}{\mathbbm{p}}
+\newcommand{\br}[1]{   [ \cdot,    \cdot  ]   }
+\newcommand{\id}{\mathbbm{i}}
+\newcommand{\jd}{\mathbbm{j}}
+\newcommand{\jE}{\mathscr{J}{E}}
+\newcommand{\dE}{\mathscr{D}{E}}
+\newcommand{\wedgeE}{\wedge_{E}}
+\newcommand{\dA}{\mathrm{d}^A}
+\newcommand{\CE}{\mathsf{CE}}
+\newcommand{\dB}{\mathrm{d}^B}
+\newcommand{\djet}{\mathrm{d}_{\jet}}
+\newcommand{\dimension}{\mathrm{dim}}
+\newcommand{\omni}{\mathcal{E}}
+\newcommand{\omnirho}{\rho_{\varepsilon}}
+\newcommand{\huai}{\mathrm{I}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\CHom}{\mathrm{CHom}}
+\newcommand{\Gr}{\mathrm{Gr}}
+%\newcommand{\Sym}{\mathrm{Sym}}
+
+\newcommand{\Der}{\mathrm{Der}}
+\newcommand{\Lie}{\mathrm{Lie}}
+\newcommand{\Rep}{\mathrm{Rep}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\MN}{\mathrm{MN}}
+
+\newcommand{\Set}{\mathrm{Set}}
+\newcommand{\Nij}{\mathrm{Nij}}
+\newcommand{\Ob}{\mathsf{Ob^2_{T}}}
+\newcommand{\Inn}{\mathrm{Inn}}
+\newcommand{\Out}{\mathrm{Out}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\diver}{\mathrm{div}}
+\newcommand{\gl}{\mathfrak {gl}}
+\newcommand{\sln}{\mathfrak {sl}}
+\newcommand{\so}{\mathfrak {so}}
+\newcommand{\Symm}{\mathrm {Symm}}
+\newcommand{\Hgroup}{\mathrm{H}}
+\newcommand{\splinear}{\mathrm{sl}}
+\newcommand{\jetwedge}{\curlywedge}
+\newcommand{\Ker}{\mathrm{Ker}}
+\newcommand{\Op}{$\mathcal O$-operator}
+\newcommand{\Ops}{$\mathcal O$-operators}
+\newcommand{\AD}{\mathfrak{ad}}
+
+
+\newcommand{\BSu}{\mathrm{BSu}}
+\newcommand{\TSu}{\mathrm{TSu}}
+\newcommand{\ABSu}{\mathrm{ABSu}}
+\newcommand{\ATSu}{\mathrm{ATSu}}
+\newcommand{\ADup}{\mathrm{ADup}}
+\newcommand{\ATrip}{\mathrm{ATrip}}
+
+
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\Img}{\mathrm{Im}}
+\newcommand{\ve}{\mathrm{v}}
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\Ksgn}{\mathrm{Ksgn}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\pat}{\partial_t}
+\newcommand{\pau}{\partial_u}
+\newcommand{\pae}{\partial_s}
+\newcommand{\V}{\mathbb{V}}
+\newcommand{\W}{\mathbb{W}}
+\newcommand{\K}{\mathbf{k}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Sym}{\mathsf{S}}
+\newcommand{\Ten}{\mathsf{T}}
+
+%\nc{\oop}{$\mathcal{O}$-operator\xspace}
+%\nc{\oops}{$\mathcal{O}$-operators\xspace}
+
+\newcommand{\jetrho}{\rho_{\pi}}
+\newcommand{\eomnib}{\mathbf{a}}
+
+\newcommand{\wrelated}[1]{ ~\stackrel{#1}{\sim}~ }
+\newcommand{\connection}{\gamma}
+\newcommand{\rhoAWuXing}{\rho_A^{\star}}
+\newcommand{\rhoBWuXing}{\rho_B^{\star}}
+\newcommand{\Li}{\mathsf{3Lie}}
+
+
+
+\newcommand{\nc}{\newcommand}
+
+\nc{\liead}{{\mathit{LieAd}}}
+\nc{\ass}{{\mathit{Ass}}}
+\nc{\antiden}{{\mathit{AntiDend}}}
+\nc{\antitriden}{{\mathit{AntiTriDend}}}
+\nc{\antiprelie}{{\mathit{AntiPreLie}}}
+\nc{\antipostlie}{{\mathit{AntiPostLie}}}
+\nc{\antipostcom}{{\mathit{AntiPostCom}}}
+\nc{\antizinbiel}{{\mathit{AntiZinbiel}}}
+\nc{\antiperm}{{\mathit{AntiDupliCom}}}
+\nc{\antileibniz}{{\mathit{AntiDupliLie}}}
+\nc{\com}{{\mathit{Com}}}
+\nc{\antiprepoisson}{{\mathit{AntiPrePoisson}}}
+\nc{\poisson}{{\mathit{Poisson}}}
+\nc{\comtri}{{\mathit{ComTri}}}
+\nc{\triLeib}{{\mathit{TriLeib}}}
+\nc{\dend}{{\mathit{Dend}}}
+\nc{\dias}{{\mathit{Dias}}}
+\nc{\leib}{{\mathit{Leib}}}
+\nc{\ldend}{{\mathit{LDend}}}
+\nc{\lie}{{\mathit{Lie}}}
+\nc{\lquad}{{\mathit{LQuad}}}
+\nc{\octo}{{\mathit{Octo}}}
+\nc{\perm}{{\mathit{Perm}}}
+\nc{\postlie}{{\mathit{PostLie}}}
+\nc{\prelie}{{\mathit{PreLie}}}
+\nc{\postprelie}{{\mathit{PostPreLie}}}
+\nc{\quado}{{\mathit{Quad}}}
+\nc{\tridend}{{\mathit{TriDend}}}
+\nc{\zinb}{{\mathit{Zinb}}}
+\nc{\permtri}{{\mathit{PermTri}}}
+
+
+\nc{\calt}{{\mathscr T}} \nc{\caltr}{{\mathcal T}^{\,r}}
+\nc{\vertset}{\Omega}
+\nc{\vin}{{\mathrm{Vin}}}    %decoration set of indices
+\nc{\lin}{{\mathrm{Lin}}}    %decoration set of leaves
+\nc{\inv}{{\mathrm{In}}}
+\nc{\st}{{\mathrm{st}}}
+\nc{\ST}{{\mathrm{ST}}}
+\nc{\weak}{{\mathrm{weak}}}
+\nc{\comp}{{\mathrm{comp}}}
+\nc{\COMP}{{\mathrm{COMP}}}
+\nc{\WK}{{\mathrm{WK}}}
+
+\nc{\spann}{{\mathrm{span}}}
+\nc{\AntiRB}{{\mathrm{AntiRB}}}
+
+
+
+\nc{\gop}{{\,\omega\,}}     % generic binary operation
+\nc{\gopb}{{\,\nu\,}}
+\nc{\gensp}{V}
+\nc{\genbas}{\mathcal{V}}
+\nc{\genbi}{\widetilde{V}}
+\nc{\gentri}{\widehat{V}}
+\nc{\gendup}{\overline{V}}
+\nc{\gentrip}{\overrightarrow{V}}
+
+
+
+\nc{\svec}[2]{{\textrm{\tiny{$\left(\begin{matrix}#1\\
+#2\end{matrix}\right)$}}}}  % column vector
+\nc{\cala}{{\mathcal A}}
+\nc{\rmi}{{\mathrm{I}}}
+\nc{\rmii}{{\mathrm{II}}}
+\nc{\rmiii}{{\mathrm{III}}}
+
+\nc{\opd}{\mathcal{P}} %operad P
+\nc{\oqd}{\mathcal{Q}}
+\nc{\relsp}{R}
+\nc{\bvp}{V_P}
+\nc{\leafsp}{\mathcal{X}}
+
+\nc{\lir}[1]{\textcolor{red}{Li: #1}}
+
+\begin{document}
+
+\title[Anti-successors and anti-replicators]{Anti-successors and anti-replicators, Manin products and Koszul duality}
+
+\author{Chengming Bai}
+\address{Chern Institute of Mathematics and LPMC, Nankai University,
+Tianjin 300071, China}
+\email{baicm@nankai.edu.cn}
+
+\author{Li Guo}
+\address{Department of Mathematics and Computer Science,
+         Rutgers University,
+         Newark, NJ 07102}
+\email{liguo@rutgers.edu}
+
+\author{Yunhe Sheng}
+\address{Department of Mathematics, Jilin University, Changchun 130012, Jilin, China}
+\email{shengyh@jlu.edu.cn}
+
+\author{You Wang}
+\address{Department of Mathematics, Jilin University, Changchun 130012, Jilin, China}
+\email{wangyou888@jlu.edu.cn}
+%\date{\today}
+
+\begin{abstract}
+
+We develop an operadic theory of anti-splitting and anti-replication for binary operads. For a binary operad $\opd$, we define its anti-bisuccessor $\ABSu(\opd)$ and anti-trisuccessor $\ATSu(\opd)$, with the property that an operation of $\opd$ splits into a negative sum of two or three operations, yielding canonical operad morphisms $\opd \to\ABSu(\opd)$ and $\opd\to\ATSu(\opd)$.
+For binary quadratic operads, the process gives Manin black products,
+\[
+\ABSu(\opd) \cong \antiprelie \bullet \opd,
+ \qquad
+ \ATSu(\opd)\cong \antipostlie\bullet\opd.
+\]
+Dually, we introduce the anti-duplicator \(\ADup(\mathcal P)\) and anti-triplicator \(\ATrip(\mathcal P)\) and prove
+\[
+ \ADup(\opd^!)\cong \ABSu(\opd)^!,
+ \qquad
+ \ATrip(\opd^!)\cong \ATSu(\opd)^!.
+\]
+Consequently, the anti-duplicator gives a new way to calculate Manin white products.
+%, in particular, $\ADup(\opd)\cong \antiperm\circ\opd$.
+The framework recovers known anti-splittings, including anti-dendriform, anti-pre-Lie, and anti-pre-Poisson structures, in a uniform operadic form and produces further examples and dual pairs.
+
+\end{abstract}
+
+\subjclass[2020]{
+%    17A36,  %Automorphisms, derivations, other operators (nonassociative rings and algebras)
+%    17A40,  %Ternary compositions
+18M70,  %Algebraic operads, cooperads, and Koszul duality
+    %%%%17B:Lie algebras and Lie superalgebras
+%    17B10,	%Representations of Lie algebras and Lie superalgebras, algebraic theory (weights)
+%    17B38, %Yang-Baxter equations and Rota-Baxter operators
+   % 17B40, %Automorphisms,derivations,other operators for Lie algebras and super algebras
+    17B60, %Lie (super)algebras associated with other structures (associative, Jordan, ect.)
+18M60,
+ % Operadic categories, multicategories
+17B63,  %Poisson algebras
+%    17D25,  %Lie-admissible algebras
+%    37J39,   %Relations of finite-dimensional Hamiltonian and Lagrangian systems with topology, geometry and differential geometry (symplectic geometry, Poisson geometry, etc.
+%    53D17  %Poisson manifolds; Poisson groupoids and algebroids
+}
+
+
+\keywords{Operad, successor, replicator, Manin product, Koszul duality, post-Lie algebra, pre-Lie algebra}
+
+\maketitle
+
+\vspace{-1.4cm}
+
+\tableofcontents
+
+\vspace{-1.6cm}
+
+%\setcounter{section}{0}
+
+\allowdisplaybreaks
+
+
+\section{Introduction}
+Splitting and replicating algebraic operations provide two complementary ways to construct
+and organize nonassociative structures.  In the ordinary theory these processes are tied to
+Manin black and white products, and quadratic duality.
+Motivated by the recent appearance of anti-pre-Lie and anti-dendriform algebras, we develop
+an operadic anti-version of this picture, introducing anti-successors and anti-replicators and
+relating them to Manin black and white products.  A central point is that the anti-theory is not obtained by merely changing signs: additional compatibility
+relations, and their dual intersections, are essential---and it is precisely these extra relations that force the anti-successor and anti-replicator constructions to be Koszul dual to each other.
+
+\subsection{Splitting and replicating operations}
+\label{ss:split}
+A basic example of splitting is provided by dendriform algebras: two binary operations are
+combined to recover an associative product, and related constructions lead to tridendriform, pre-Lie, pre-Poisson and
+other structures; see, among many sources,
+\cite{Aguiar2000,BGN,Fard,Loday1,LR}.
+
+The theory of operads provides a natural framework for
+understanding such constructions in a unified manner.
+In this direction, Dotsenko and his collaborators made
+important contributions to the study of compatible operations,
+quadratic operads and Koszul duality, as well as to the
+development of Gr\"obner basis methods for operads
+\cite{Dotsenko2009,DK,BDK2007,Dotsenko2019}. These works provide valuable perspectives on the construction
+and analysis of new operadic structures arising from
+prescribed algebraic identities. Subsequently, authors of~\cite{BBGN} introduced the bisuccessor and trisuccessor of a
+binary operad and showed, for binary quadratic operads, that these constructions are governed
+by Manin black products and Rota--Baxter operators.  The splitting procedure was later
+extended from binary operads to general algebraic operads through the configuration
+formalism~\cite{PBG2017}. The theory of splitting of operations has been extended to alternative and Malcev structures by Madariaga \cite{Madariaga}, and further explored in connection with derived operations and Manin products of operads by Kolesnikov, Sartayev and Orazgaliev \cite{KSO}. Subsequently, Kolesnikov, Mashurov and Sartayev \cite{KMS} investigated pre-Novikov algebras and derived Zinbiel varieties, while Kolesnikov and Sartayev \cite{KS} studied the behavior of the Dong property under various operadic constructions, including dendriform splitting and Manin products.
+
+The complementary process of \emph{replicating} operations has its motivation in the instances of Leibniz algebras, perm algebras, dialgebras and trialgebras~\cite{Loday1,LR}. A general theory was carried out in terms of varieties in universal algebra in \cite{KolesnikovVoronin2013,GubarevKolesnikov2013}.
+The terms \emph{duplicator} and \emph{triplicator} were subsequently used in~\cite{PBGN} to give a closely related treewise operadic treatment.
+Their formulation makes especially transparent three additional features: the quadratic duality with successors, the description by Manin white products, and the realization by averaging operators. A concise
+overview putting bisuccessors and duplicators, Manin products, Rota--Baxter operators and
+averaging operators into one picture was given earlier in the proceedings survey
+\cite{PBGNSurvey2013}.  These works are the direct ordinary counterparts of the constructions developed below.
+
+\subsection{Anti-structures}
+In recent years, several new algebraic structures arising from the so-called ``anti-splitting'' of operations have attracted increasing attention. One of the earliest examples is the notion of anti-pre-Lie algebras, arising from  nondegenerate commutative $2$-cocycles on Lie algebras~\cite{LB}. Anti-pre-Lie algebras are also closely related to transposed Poisson algebras~\cite{LB2}. Since then, considerable progress has been made in the study of anti-pre-Lie algebras and related structures~\cite{BGao,ChenZhao}, including compatible anti-pre-Lie algebras~\cite{Zafar} and anti-dendriform algebras~\cite{AANS,BasB}. See \cite{CL} for the geometric structures associated with anti-pre-Lie algebras. Beyond these algebraic constructions, the corresponding anti-Rota-Baxter operators and bialgebra theories have also been developed, which led to analogues of the classical Yang-Baxter equation~\cite{LB,SZ}.
+
+These rapid developments in this direction provide us with the motivation to develop a general framework comparable to the above-mentioned successor process and replication process, that can include these new structures in a uniform context. The purpose of this paper is to carry this out.
+
+
+\subsection{Main results and organization}
+
+Let \(\mathcal P\) be a binary quadratic operad over a field of characteristic \(0\).  We
+introduce its anti-bisuccessor \(\operatorname{ABSu}(\mathcal P)\) and anti-trisuccessor
+\(\operatorname{ATSu}(\mathcal P)\).  These constructions recover the known
+anti-dendriform, anti-pre-Lie and anti-pre-Poisson operads and lead, in particular, to anti-post-Lie algebras.
+
+
+Conceptually, the anti-successor construction has two complementary structural features. First, the term \emph{anti-splitting} is intrinsic: if $\omega$ is a generating operation of $\opd$, then the negative total operation $\omega_\star=-(\omega_\prec+\omega_\succ)$ in the anti-bisuccessor, and respectively $\omega_\star=-(\omega_\prec+\omega_\succ+\omega_\cdot)$ in the anti-trisuccessor, satisfies the original relations of $\opd$. Equivalently, there are canonical operad morphisms $\opd\to\ABSu(\opd)$ and $\opd\to\ATSu(\opd)$. Thus the new operations indeed split the original structure, with the ``anti-'' encoded by the negative total product. Second, for binary quadratic operads these constructions fit into the successor/replicator--Manin-product picture:
+\begin{equation}\label{eq:intro-black-v3}
+ \operatorname{ABSu}(\mathcal P)
+   \cong \operatorname{AntiPreLie}\,\bullet\,\mathcal P,
+ \qquad
+ \operatorname{ATSu}(\mathcal P)
+   \cong \operatorname{AntiPostLie}\,\bullet\,\mathcal P.
+\end{equation}
+
+
+Dually, we introduce the anti-duplicator \(\operatorname{ADup}(\mathcal P)\) and
+anti-triplicator \(\operatorname{ATrip}(\mathcal P)\).  Their defining intersections are
+explained by the central quadratic-duality theorem
+\begin{equation}\label{eq:intro-dual-v3}
+ \operatorname{ADup}(\mathcal P^!)
+   \cong \operatorname{ABSu}(\mathcal P)^!,
+ \qquad
+ \operatorname{ATrip}(\mathcal P^!)
+   \cong \operatorname{ATSu}(\mathcal P)^!.
+\end{equation}
+In particular, we introduce the notions of anti-dupli-com algebras and anti-dupli-Lie algebras, and the following properties hold at the operadic level:
+\[
+ \operatorname{AntiDupliCom}\cong\operatorname{AntiPreLie}^{!},
+ \qquad
+ \operatorname{AntiDupliLie}\cong\operatorname{AntiZinbiel}^{!}.
+\]
+As a further consequence, the anti-duplicator is described by a Manin white product:
+\begin{equation}\label{eq:intro-white-v3}
+  \operatorname{ADup}(\mathcal P)
+   \cong
+  \operatorname{AntiDupliCom}\, \bigcirc \,\mathcal P.
+\end{equation}
+Thus the anti-replicator supplies, as in the ordinary theory
+\cite{GubarevKolesnikov2013,PBGN}, an effective way to compute a class of Manin white
+products.
+
+On the tree level, it might appear that the anti-constructions are merely obtained from the ordinary successor and replicator constructions by a uniform change of sign. This is by far not the case.
+%The essential point is that the anti-constructions are not obtained from the ordinary successor and replicator constructions by a uniform change of sign.
+On the successor side,
+the signed off-path replacement must be supplemented by a total compatibility relation.
+On the replicator side this produces, under quadratic duality, an intersection of two
+relation spaces.  The latter feature is forced by the elementary duality
+$(U+W)^\perp=U^\perp\cap W^\perp.$
+Thus the additional relations are not auxiliary: they are precisely what makes the anti-successor and anti-replicator constructions dual.
+This leads simultaneously to Manin black-product descriptions on the splitting side and
+Manin white-product descriptions on the replicating side.
+
+The processes of splitting and replicating operads can be described by the action of Rota-Baxter operators and averaging operators \cite{BBGN,PBGN}. For the anti-splitting and anti-replicating processes, studies of special instances such as the anti-pre-Lie algebra and anti-dendriform algebra  \cite{GLB,LB} showed that they are closely related to anti-Rota-Baxter operators and anti-averaging operators. Generalizing these instances to a uniform framework is outside the scope of this study and will be pursued separately.
+
+The paper is organized as follows.  Section~\ref{sec:anti-BSu} develops anti-bisuccessors and
+anti-trisuccessors for decorated binary trees and binary operads and gives the principal
+examples.  Section~\ref{sec:manin} identifies them with Manin black products with the anti-pre-Lie algebra and anti-post-Lie algebra.  Section~\ref{sec:anti-rep} introduces anti-duplicators and anti-triplicators and
+resulting new structures, such as the anti-dupli-com algebra and anti-dupli-Lie algebra.  Section~\ref{sec:dual} proves
+the quadratic-duality relations in Eq.~\eqref{eq:intro-dual-v3} and derives the Manin
+white-product description in Eq.~\eqref{eq:intro-white-v3}.
+
+
+
+\smallskip
+
+\noindent
+{\bf Notations. }
+Unless otherwise stated, the
+ground field $\K$ is assumed to have characteristic $0$.
+
+\section{The anti-successors of a binary operad}\label{sec:anti-BSu}
+
+In this section, we first introduce the notion of the anti-bisuccessors and anti-trisuccessors of a labeled planar binary tree. Then we apply these methods to define the anti-bisuccessor and anti-trisuccessor for a nonsymmetric operad and a (symmetric) operad. Consequently, we provide several new operads as examples after considering the anti-bisuccessors and anti-trisuccessors of some well-known operads.
+
+\subsection{The anti-successors of labeled planar binary trees}
+
+\subsubsection{Labeled planar binary trees}
+
+\begin{defi}
+{\rm
+\begin{enumerate}
+\item[{\rm(i)}]
+Let $\calt$ denote the set of planar binary reduced rooted trees together with the trivial tree $\vcenter{\xymatrix@M=4pt@R=8pt@C=4pt{\ar@{-}[d]\\ \\}}$. If $t\in \calt$ has $n$ leaves, we call $t$ an {\bf $n$-tree}. The trivial tree $\vcenter{\xymatrix@M=4pt@R=8pt@C=4pt{\ar@{-}[d]\\ \\}}$ has one leaf.
+\item[{\rm(ii)}]
+ Let $\vertset$ be a set. By a {\bf decorated tree} we mean a tree $t$ of $\calt$ together with a decoration on the vertices of $t$ by elements of $\vertset$ and a decoration on the leaves of $t$ by distinct positive integers. Let $t(\vertset)$ denote the set of decorated trees for $t$ and denote by
+\begin{equation*}
+\calt(\vertset):=\coprod_{ t \in \calt} t(\vertset).
+\end{equation*}
+If $\tau\in t(\vertset)$ for an $n$-tree $t$, we call $\tau$ a {\bf labeled $n$-tree}.
+\item[{\rm(iii)}]
+For $\tau\in \calt(\vertset)$, we let $\vin(\tau)$ (resp. $\lin(\tau)$) denote the set (resp. ordered set) of labels of the vertices (resp. leaves) of $\tau$.
+\item[{\rm(iv)}]
+Let $\tau_{l},\tau_{r}\in \calt(\vertset)$ with disjoint sets of leaf labels and $\omega\in \vertset$. The {\bf grafting of $\tau_{l}$ and $\tau_{r}$ along} $\omega$ is denoted by $\tau=
+  \tau_{l} \vee_{\omega} \tau_{r}$, which is an element in $\calt(\vertset)$.
+\item[{\rm(v)}]
+ For $\tau\in \calt(\vertset)$ with $|\lin(\tau)|>1$, we let $\tau= \tau_{l} \vee_{\omega} \tau_{r}$ denote the unique decomposition of $\tau$ as a grafting of $\tau_{l}$ and $\tau_{r}$
+  in $\calt(\vertset)$ along $\omega \in \vertset$.
+\end{enumerate}}
+\end{defi}
+
+For a tree $t$ and a graded vector space $V$ concentrated in arity $2$: $V=V(2)$. Recall that the free nonsymmetric operad $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gensp)$ on $V$ is given by the vector space
+$$
+\mathcal{T}_{\hspace*{-0.1cm}ns}(\gensp) := \displaystyle{ \bigoplus_{t \in \calt } } \ t[\gensp],
+$$
+where $t[\gensp]$ is the treewise tensor module associated to $t$. This module is explicitly given by
+$$
+t[\gensp] := \displaystyle{\bigotimes_{v \in \vin(t)}} \gensp_{|\inv(v)|},
+$$
+where $\inv(v)$ denotes the incoming edges of $v$, labeled by $1,\cdots,|\inv(v)|$ from the left to the right. See \cite{LV} for more details. A basis $\genbas$ of $\gensp$ induces a basis $t(\genbas)$ of $t[\gensp]$ and a basis $\calt(\genbas)$ of $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gensp)$. Consequently, any element of $t[\gensp]$ can be represented as a linear combination of elements in $t(\genbas)$.
+
+
+\subsubsection{Anti-bisuccessors of labeled planar binary trees}
+
+\begin{defi}\label{def:anti-bisu}{\rm
+Let $\gensp$ be a vector space with a basis $\genbas$.
+\begin{enumerate}
+\item[{\rm(i)}]
+Define a vector space
+\begin{equation}\label{genbi}
+\genbi= \gensp \otimes (\mathbf{k} \prec \oplus~ \mathbf{k} \succ),
+\end{equation}
+where we denote $(\omega~\otimes \prec)$ (resp. $(\omega~\otimes \succ)$) by
+$\begin{pmatrix}
+  \omega \\
+  \prec
+  \end{pmatrix}$
+(resp. $\begin{pmatrix}
+  \omega \\
+  \succ
+  \end{pmatrix}$)
+for $\omega\in \gensp$. Then $\genbas \times \{ \prec,\succ\}$ is a basis of $\genbi$. $\genbi$ can be viewed as a graded module concentrated in arity $2$.
+\item[{\rm(ii)}]
+For a labeled $n$-tree $\tau$ in $\calt(\genbas)$, define $\widetilde{\tau}$ in $\mathcal{T}_{\hspace*{-0.1cm}ns}(\genbi)$ as follows:
+\begin{itemize}
+ \item[$\bullet$] $  \widetilde{|}=|$
+ \item[$\bullet$] when $n\geq 2$, $\widetilde{\tau}$ is obtained by replacing each decoration $\gop \in \vin(\tau)$ by
+     $$\begin{pmatrix}
+  \gop \\
+  \ast
+  \end{pmatrix}:=-\begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}-\begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}.$$
+\end{itemize}
+We extend this definition to $\mathcal{T}_{\hspace*{-0.1cm}ns}(\genbi)$ by linearity.
+\end{enumerate}
+}\end{defi}
+
+\begin{defi}
+Let $\gensp$ be a vector space with a basis $\genbas$. Let $\tau$ be a labeled $n$-tree in
+$\calt(\genbas)$. The {\bf anti-bisuccessor} $\ABSu_{x}(\tau)$ of $\tau$ with respect to a leaf $x\in \lin(\tau)$ is an element of $\mathcal{T}_{\hspace*{-0.1cm}ns}(\genbi)$ defined by induction on
+$|\lin(\tau)|$ as follows:
+\begin{itemize}
+ \item[$\bullet$] $\ABSu_{x}(~|~)=|$~;
+ \item[$\bullet$] Let $k\geq 0$. Assume that $\ABSu_{x}(\tau)$ have been defined for $\tau$ with $|\lin(\tau)|\leq k$.  Then for a labeled $(k+1)$-tree $\tau\in \calt(\genbas)$ with its decomposition $\tau_{l} \vee_{\gop} \tau_{r}$, we define
+{\small     $$
+     \ABSu_{x}(\tau)= \ABSu_{x}(\tau_{l} \vee_{\gop} \tau_{r}) = \left\{\begin{array}{ll}  \ABSu_{x}(\tau_{l}) \vee_{\begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}} \widetilde{\tau_{r}},\quad & \text{if}~x \in \lin(\tau_{l});  \\
+     \widetilde{\tau_{l}} \vee_{\begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}} \ABSu_{x}(\tau_{r}), \quad & \text{if}~x \in \lin(\tau_{r}). \end{array}\right.
+     $$
+}
+\end{itemize}
+\end{defi}
+
+The following proposition characterizes the anti-bisuccessors of labeled trees explicitly.
+
+\begin{pro}\label{pro:ABSu}
+Let $\gensp$ be a vector space with a basis $\genbas$, $\tau$ be a labeled $n$-tree in
+$\calt(\genbas)$ and $x$ be in $\lin(\tau)$. The anti-bisuccessor $\ABSu_{x}(\tau)$ of $\tau$ is obtained by relabeling each vertex of $\tau$ according to the following rules:
+\begin{enumerate}
+\item[{\rm(a)}]
+we replace the label $\gop$ of each vertex on the path from the root to the leaf $x$ of $\tau$ by
+\begin{itemize}
+ \item[{\rm(i)}] $\begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}$,\quad if the path turns left at this vertex;
+\item[\rm{(ii)}] $\begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}$,\quad if the path turns right at this vertex;
+\end{itemize}
+\item[{\rm(b)}]
+we replace the label $\gop$ of each vertex not on the path from the root to the leaf $x$ of $\tau$ by
+$$\begin{pmatrix}
+  \gop \\
+  \ast
+  \end{pmatrix}:=-\begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}-\begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}.$$
+\end{enumerate}
+\end{pro}
+
+\begin{proof}
+We can prove it by induction on $|\lin(\tau)|\geq 1$. We omit the details for brevity.
+\end{proof}
+
+\begin{ex}
+$$\ABSu_{x_{2}} \left( \begin{xy}
+(0,8)*+{x_{1}}="v1";(10,8)*+{x_{2}}="v2";(20,8)*+{x_{3}}="v3"; (30,8)*+{x_{4}}="v4";
+(5,0)*+{\omega_{1}}="v5";(25,0)*+{\omega_{2}}="v6"; (15,-6)*+{\omega_{3}}="v7";(15,-12)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{-}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{-}"v8";"v7"}
+\end{xy} \right)= \begin{xy}
+(0,10)*+{x_{1}}="v1";(10,10)*+{x_{2}}="v2";(20,10)*+{x_{3}}="v3"; (30,10)*+{x_{4}}="v4";
+(5,0)*+{\svec{\omega_{1}}{\succ}}="v5";(25,0)* +{\svec{\omega_{2}}{\ast}}="v6"; (15,-6)*+{\svec{\omega_{3}}{\prec}}="v7";(15,-15)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{->}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{->}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{->}"v8";"v7"}
+\end{xy}
+$$
+$$
+=-\begin{xy}
+(0,10)*+{x_{1}}="v1";(10,10)*+{x_{2}}="v2";(20,10)*+{x_{3}}="v3"; (30,10)*+{x_{4}}="v4";
+(5,0)*+{\svec{\omega_{1}}{\succ}}="v5";(25,0)* +{\svec{\omega_{2}}{\prec}}="v6"; (15,-6)*+{\svec{\omega_{3}}{\prec}}="v7";(15,-15)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{-}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{-}"v8";"v7"}
+\end{xy}-\begin{xy}
+(0,10)*+{x_{1}}="v1";(10,10)*+{x_{2}}="v2";(20,10)*+{x_{3}}="v3"; (30,10)*+{x_{4}}="v4";
+(5,0)*+{\svec{\omega_{1}}{\succ}}="v5";(25,0)* +{\svec{\omega_{2}}{\succ}}="v6"; (15,-6)*+{\svec{\omega_{3}}{\prec}}="v7";(15,-15)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{-}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{-}"v8";"v7"}
+\end{xy}
+$$
+\end{ex}
+
+\begin{lem}\label{group-act}
+Let $\gensp$ be a vector space with a basis $\genbas$, $\tau$ be a labeled $n$-tree in
+$\calt(\genbas)$ and $x$ be in $\lin(\tau)$. Then the following relation holds
+$$ \ABSu_{\sigma^{-1}(x)}(\tau^{\sigma})=\ABSu_{x}(\tau) ^{\sigma},\quad \forall \sigma \in \mathbb{S}_n.   $$
+\end{lem}
+
+\begin{proof}
+It follows from inspecting the action of the symmetric group on a tree.
+\end{proof}
+
+
+\subsubsection{Anti-trisuccessors of labeled planar binary trees}
+
+\begin{defi}\label{def:anti-trisu}
+Let $\gensp$ be a vector space with basis $\genbas$.
+\begin{enumerate}
+\item[{\rm(i)}]
+Define a vector space
+\begin{eqnarray}\label{gentri}
+\gentri= \gensp \otimes (\mathbf{k} \prec \oplus~ \mathbf{k}\succ\oplus~\mathbf{k}~\cdot~),
+\end{eqnarray}
+where we denote $(\omega~\otimes \prec)$ (resp. $(\omega~\otimes \succ)$, resp. $(\omega~\otimes\cdot)$) by
+$\begin{pmatrix}
+  \omega \\
+  \prec
+  \end{pmatrix}$
+(resp. $\begin{pmatrix}
+  \omega \\
+  \succ
+  \end{pmatrix}$, resp. $\begin{pmatrix}
+  \omega \\
+  \cdot
+  \end{pmatrix}$
+  )
+for $\omega\in \gensp$. Then $\genbas \times \{ \prec,\succ,\cdot \}$ is a basis of $\gentri$. $\gentri$ can be viewed as an arity graded vector space concentrated in arity $2$.
+\item[{\rm(ii)}]
+For a labeled $n$-tree $\tau$ in $\calt(\genbas)$, define $\widehat{\tau}$ in $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gentri)$ as follows:
+\begin{itemize}
+ \item[$\bullet$] $  \widehat{|}=|$
+ \item[$\bullet$] when $n\geq 2$, $\widehat{\tau}$ is obtained by replacing each decoration $\gop \in \vin(\tau)$ by
+     $$\begin{pmatrix}
+  \gop \\
+  \star
+  \end{pmatrix}:=-\begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}-\begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}-\begin{pmatrix}
+  \gop \\
+  \cdot
+  \end{pmatrix}.$$
+\end{itemize}
+We extend this definition to $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gentri)$ by linearity.
+\end{enumerate}
+\end{defi}
+
+\begin{defi}
+Let $\gensp$ be a vector space with a basis $\genbas$. Let $\tau$ be a labeled $n$-tree in
+$\calt(\genbas)$ and $J$ be a nonempty subset of $\lin(\tau)$. The {\bf anti-trisuccessor} $\ATSu_{J}(\tau)$ of $\tau$ with respect to $J$ is an element of $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gentri)$ defined by induction on
+$|\lin(\tau)|$ as follows:
+\begin{itemize}
+ \item[$\bullet$] $\ATSu_{J}(~|~)=|$~;
+ \item[$\bullet$] Assume that $\ATSu_{J}(\tau)$ have been defined for $\tau$ with $|\lin(\tau)|\leq k$. Then for a labeled $(k+1)$-tree $\tau\in \calt(\genbas)$ with its decomposition $\tau_{l} \vee_{\gop} \tau_{r}$, we define
+     $$
+     \ATSu_{J}(\tau)= \ATSu_{J}(\tau_{l} \vee_{\gop} \tau_{r}) = \left\{\begin{array}{lll}  \ATSu_{J}(\tau_{l}) \vee_{\begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}} \widehat{\tau_{r}},\quad & \text{if}~J \subseteq \lin(\tau_{l}),  \\
+     \widehat{\tau_{l}} \vee_{\begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}} \ATSu_{J}(\tau_{r}), \quad & \text{if}~J \subseteq \lin(\tau_{r}), \\
+  \ATSu_{J\cap \lin(\tau_{l})}(\tau_{l}) \vee_{\begin{pmatrix}
+  \gop \\
+  \cdot
+  \end{pmatrix}}
+  \ATSu_{J\cap \lin(\tau_{r})}(\tau_{r}), \quad & {\mathrm{otherwise.}}
+   \end{array}\right.
+     $$
+\end{itemize}
+\end{defi}
+
+The following proposition gives an explicit characterization of the anti-trisuccessors.
+
+\begin{pro}
+Let $\gensp$ be a vector space with a basis $\genbas$, $\tau$ be a labeled $n$-tree in
+$\calt(\genbas)$ and $J$ be a nonempty subset of $\lin(\tau)$. The anti-trisuccessor $\ATSu_{J}(\tau)$ is obtained by relabeling each vertex of $\tau$ according to the following rules:
+\begin{enumerate}
+\item[{\rm(a)}]
+We replace the label $\gop$ of each vertex on at least one of the paths from the root to the leaves in $J$ by
+\begin{itemize}
+ \item[\rm{(i)}] $\begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}$, if all such paths turn left at this vertex;
+\item[\rm{(ii)}] $\begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}$, if all such paths turn right at this vertex;
+\item[\rm{(iii)}] $\begin{pmatrix}
+  \gop \\
+  \cdot
+  \end{pmatrix}$, if some of such paths turn left and some of such paths turn right at this vertex;
+\end{itemize}
+\item[{\rm(b)}]
+We replace the label $\gop$ of each other vertex by
+$$\begin{pmatrix}
+  \gop \\
+  \star
+  \end{pmatrix}:=-\begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}-\begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}-\begin{pmatrix}
+  \gop \\
+  \cdot
+  \end{pmatrix}.$$
+\end{enumerate}
+\end{pro}
+
+\begin{ex}
+$$\ATSu_{\{x_{1},x_{4}\}} \left( \begin{xy}
+(0,8)*+{x_{1}}="v1";(10,8)*+{x_{2}}="v2";(20,8)*+{x_{3}}="v3"; (30,8)*+{x_{4}}="v4";
+(5,0)*+{\omega_{1}}="v5";(25,0)*+{\omega_{2}}="v6"; (15,-6)*+{\omega_{3}}="v7";(15,-12)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{-}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{-}"v8";"v7"}
+\end{xy} \right)= \begin{xy}
+(0,10)*+{x_{1}}="v1";(10,10)*+{x_{2}}="v2";(20,10)*+{x_{3}}="v3"; (30,10)*+{x_{4}}="v4";
+(5,0)*+{\svec{\omega_{1}}{\prec}}="v5";(25,0)* +{\svec{\omega_{2}}{\succ}}="v6"; (15,-6)*+{\svec{\omega_{3}}{\cdot}}="v7";(15,-15)*+{}="v8";
+{\ar@{->}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{->}"v6";"v4"};{\ar@{->}"v7";"v5"};{\ar@{->}"v7";"v6"};{\ar@{->}"v8";"v7"}
+\end{xy}
+$$
+\end{ex}
+
+We have the following property of the anti-trisuccessor with permutations.
+
+\begin{lem}\label{group-act-2}
+Let $\gensp$ be a vector space with a basis $\genbas$, $\tau$ be a labeled $n$-tree in
+$\calt(\genbas)$ and $J$ be a nonempty subset of $\lin(\tau)$. Then the following relation holds
+$$ \ATSu_{\sigma^{-1}(J)}(\tau^{\sigma})=\ATSu_{J}(\tau) ^{\sigma},\quad \forall \sigma \in \mathbb{S}_n.   $$
+\end{lem}
+
+\begin{proof}
+By inspection of the action of the symmetric group on a tree.
+\end{proof}
+
+%\subsection{Background and preliminaries on operads}
+\subsection{The anti-successors of a binary operad}
+
+We first recall some preliminaries and properties of a binary quadratic operad for later application. See \cite{LV,Val2} for more details.
+
+\begin{defi}
+\begin{enumerate}
+\item[{\rm(a)}] An {\bf $\mathbb{S}$-module} over $\mathbf{k}$ is a family
+  $$ M:=\{ M(n)\}_{n \geq 0}=\{M(0),M(1),\dots,M(n),\dots\} $$
+  of right $\mathbf{k} \mathbb{S}_{n}$-modules $M(n)$, where $\mathbb{S}_{n}$ is the symmetric group for all $n \geq 0$. If every $M(n)$ is the trivial $\mathbf{k} \mathbb{S}_{n}$-module, then $M$ is called an {\bf $\mathbb{N}$-module}.
+\item[{\rm(b)}] A nonsymmetric operad is an $\mathbb{N}$-module $\opd=\{ \opd(n)\}_{n \geq 0}$ equipped with {\bf partial compositions}:
+    $$ \circ_{i}:=\circ_{m,n,i}: \opd(m) \otimes \opd(n) \to \opd(m+n-1),\quad 1\leq i\leq m$$
+    such that the following equalities hold for all $\eta\in \opd(l),\mu \in \opd(m)$ and $\nu\in \opd(n)$:
+    \begin{enumerate}
+  \item[{\rm(i)}] $(\eta \circ_i \mu) \circ_{i-1+j} \nu= \eta \circ_i (\mu \circ_j \nu), \quad 1\leq i\leq l,1\leq j\leq m.$
+  \item[{\rm(ii)}]  $(\eta \circ_i \mu) \circ_{k-1+m} \nu= (\eta \circ_k \nu)\circ_i \mu,\quad 1 \leq i <k \leq l.$
+  \item[{\rm(iii)}] There is an element $\Id \in \opd(1)$ such that $\mu \circ \Id=\mu$ and $\Id \circ \mu=\mu$.
+     \end{enumerate}
+\item[{\rm(c)}] A nonsymmetric operad $\opd=\{ \opd(n)\}_{n \geq 0}$ is called {\bf a (symmetric) operad}, if $\opd=\{ \opd(n)\}_{n \geq 0}$ is an $\mathbb{S}$-module and satisfies the following additional conditions
+    \begin{enumerate}
+  \item[{\rm(iv)}] For any $\sigma \in \mathbb{S}_{m}$, we have
+  $$ \mu^{\sigma} \circ_i \nu=(\mu \circ_{\sigma(i)} \nu)^{\sigma'},\quad 1 \leq i\leq  m, $$
+  where $\sigma'\in \mathbb{S}_{m+n-1}$ restricts to the bijection from $\{1,\dots,m+n-1\} \backslash \{i,\dots,i+n-1\}$ to $\{1,\dots,m+n-1\} \backslash \{\sigma(1),\dots,\sigma(i)+n-1\}$ according to
+  $\sigma$ and restricts to the bijection from $\{i,\dots,i+m-1\}$ to $\{\sigma(i),\dots,\sigma(i)+m-1\}$ according to the identity (in the natural order).
+  \item[{\rm(v)}] For any $\tau \in \mathbb{S}_{n}$, we have
+  $$ \mu \circ_i \nu^{\tau}=(\mu \circ_{i} \nu)^{\tau'},\quad 1 \leq i\leq  m, $$
+  where $\tau'\in \mathbb{S}_{m+n-1}$ is the permutation which acts by the identity, except on the block $\{i,\dots,i+n-1\}$ on which it acts via $\tau$.
+  \end{enumerate}
+\end{enumerate}
+\end{defi}
+
+A {\bf morphism of operads} from $\opd$ to $\oqd$ is a family of $\mathbb{S}_{n}$-equivariant maps $f_n:\opd(n) \to \oqd(n)$ that is compatible with the compositions of operads. An operad
+$\opd$ is called {\bf reduced} if $\opd(0)=0$. In the paper, all operads are assumed to be reduced.
+
+A concrete example of operads is the {\bf endomorphism operad}  $\End_{V}$ for a vector space $V$, given by
+$ \End_{V}(n):=\Hom(V^{\otimes n},V). $ Let $\opd$ be an operad. A {\bf $\opd$-algebra} is a vector space $V$ with a morphism of operads $\rho:\opd \to \End_{V}$. In this case, we say that the operad $\opd$ {\bf encodes} $\opd$-algebras.
+
+A class of operads can be given more explicitly as follows \cite[Section 7.6.2]{LV}.
+Let $V=\{V(n)\}_{n \geq 0}$ be an $\mathbb{S}$-module with $V(1)=\mathbf{k} \Id$. If $V(k)=0$ for all $k\neq 1,2$, we call $V$ {\bf binary}. In this case, we denote $V:=V(2)$. Thus an arbitrary binary operad is a quotient
+$$ \opd(V,R):= \huaT(V)/(R)$$
+for some $\mathbb{S}_2$-module $V$ and an operadic ideal $(R)$ of $\huaT(V)$ generated by a subset $R\subseteq \huaT(V)$. V is called the {\bf space of generators} and $R$ is called the {\bf relation space}. If all elements of $R$ are quadratic, namely linear combinations of the form $\omega \circ_{i} \nu$ for $\omega,\nu \in V, i=1,2$, then the operad  $ \opd(V,R)$ is called {\bf binary quadratic}.
+
+To determine the possible quadratic relations for $V$, we note that
+$$ \huaT(V)(3)=(V \otimes_{\mathbb{S}_2} (V \otimes \mathbf{k} \oplus \mathbf{k} \otimes V))\otimes_{\mathbb{S}_2} \mathbf{k}[\mathbb{S}_3],    $$
+which can be identified with $3$ copies of $V \otimes V$, denoted by $V \circ_{\rmi} V, V \circ_{\rmii} V$ and $V \circ_{\rmiii} V$, following the convention in \cite{Val2}. Then as an abelian group, $\huaT(V)(3)$ is generated by elements of the form
+\begin{equation}\label{eq:i-ii-iii}
+\omega \circ_{\rmi} \nu (\leftrightarrow  (x \nu y)\omega z),\quad \omega \circ_{\rmii} \nu (\leftrightarrow  (y \nu z)\omega x),\quad \omega \circ_{\rmiii} \nu (\leftrightarrow  (z \nu x)\omega y), \quad \forall \omega,\nu \in V.
+\end{equation}
+
+For an operad whose space of binary generators is
+$V(2):=\mathbf{k}\mu\oplus \mathbf{k}\mu'$, regarded as a right ${\mathbb S}_2$-module via
+$\mu\cdot(12)=\mu'$ (equivalently, $\mu'\cdot(12)=\mu$), we will adopt the convention in \cite[p. 129]{Val2} and denote the twelve elements of $ \huaT(V)(3)$ by $v_i~(1\leq i \leq 12)$ in the following table.
+\begin{equation}
+\label{eq:table}
+\begin{tabular}{|c|l|c|l|c|l|}
+\hline
+\(v_1\) & \(\mu \circ_{\rmi} \mu \leftrightarrow (xy)z\) & \(v_5\) & \(\mu \circ_{\rmiii} \mu \leftrightarrow (zx)y\) & \(v_9\) & \(\mu \circ_{\rmii} \mu \leftrightarrow (yz)x\) \\
+\hline
+\(v_2\) & \(\mu' \circ_{\rmii} \mu \leftrightarrow x(yz)\) & \(v_6\) & \(\mu' \circ_{\rmi} \mu \leftrightarrow z(xy)\) & \(v_{10}\) & \(\mu' \circ_{\rmiii} \mu \leftrightarrow y(zx)\) \\
+\hline
+\(v_3\) & \(\mu' \circ_{\rmii} \mu' \leftrightarrow x(zy)\) & \(v_7\) & \(\mu' \circ_{\rmi} \mu' \leftrightarrow z(yx)\) & \(v_{11}\) & \(\mu' \circ_{\rmiii} \mu' \leftrightarrow y(xz)\) \\
+\hline
+\(v_4\) & \(\mu \circ_{\rmiii} \mu' \leftrightarrow (xz)y\) & \(v_8\) & \(\mu \circ_{\rmii} \mu' \leftrightarrow (zy)x\) & \(v_{12}\) & \(\mu \circ_{\rmi} \mu' \leftrightarrow (yx)z\) \\
+\hline
+\end{tabular}
+\end{equation}
+
+\emptycomment{
+\begin{ex}[Three classical binary quadratic operads] \lir{Skip if not needed later.}
+Let \(\mathcal{T}(E)\) denote the free operad (over the symmetric group actions) generated by a set \(E\) of binary operations. The following three fundamental operads are presented by generators and relations:
+\begin{itemize}
+  \item[{\rm(i)}]\textbf{Associative operad} \(\operatorname{\ass}\):
+    generated by one binary product \(\nu\), subject to the associativity relation
+    \[
+    \operatorname{\ass}
+    =\mathcal{T}(\nu) \Big/ \Big(\nu \circ_{\rmi} \nu-\nu' \circ_{\rmii} \nu
+    \Big).
+    \]
+    Note that the associative operad $\operatorname{\ass}$ can be viewed as a nonsymmetric operad if we ignore the symmetric group actions.
+    \item[{\rm(ii)}] \textbf{Commutative operad} \(\operatorname{\com}\):
+    generated by one binary product \(\omega\), with relations for commutativity and associativity:
+    \[
+    \operatorname{\com}
+    = \mathcal{T}(\omega) \Big/ \Big(
+    \omega'-\omega,\
+    \omega \circ_{\rmi} \omega-\omega \circ_{\rmii} \omega \Big).
+    \]
+    \item[{\rm(iii)}] \textbf{Lie operad} \(\operatorname{\lie}\):
+    generated by one binary operation \(\mu\), subject to anti-commutativity and the Jacobi identity:
+    \[
+    \operatorname{\lie}
+    =\mathcal{T}(\mu) \Big/ \Big(
+    \mu'+\mu,~ \mu \circ_{\rmi} \mu+\mu \circ_{\rmii} \mu+\mu \circ_{\rmiii} \mu \Big).
+    \]
+\end{itemize}
+\end{ex}
+}
+
+
+
+
+When $\gensp=\gensp(2)$ is an $\mathbb{S}$-module concentrated in arity $2$ with a linear basis $\genbas$. For any finite set $\leafsp$ of cardinal $n$, we can define the following coinvariant space
+$$  \gensp(\leafsp):=\begin{pmatrix} \bigoplus\limits_{f:\b{n}\to \leafsp} \gensp(n)  \end{pmatrix}_{\mathbb{S}_n}, $$
+where the sum is over all the bijections from $\b{n}:\{1,\cdots,n\}$ to $\leafsp$ and the symmetric group $\mathbb{S}_n$ acts diagonally.
+
+Denote by $\mathbb{T}$ the set of isomorphism classes of reduced binary trees \cite[Appendix C]{LV}. For $\mathrm{t}\in \mathbb{T}$, define $\mathrm{t}[\gensp]$ as the treewise tensor $\mathbb{S}$-module associated to $\mathrm{t}$, which is explicitly given by
+$$
+\mathrm{t}[\gensp] := \displaystyle{\bigotimes_{v \in \vin(\mathrm{t})}} \gensp(\inv(v)),
+$$
+more details can be seen in \cite[Section 5.5.1]{LV}. Then the free operad $\mathcal{T}(\gensp)$ on an $\mathbb{S}$-module $\gensp=\gensp(2)$ is given by the $\mathbb{S}$-module
+$$
+\mathcal{T}(\gensp) := \displaystyle{ \bigoplus_{\mathrm{t} \in \mathbb{T} } } \ \mathrm{t}[\gensp].
+$$
+Each tree $\mathrm{t}\in \mathbb{T}$ can be represented by a planar tree $t$ in $\calt$ by choosing a total order on the set of inputs of each vertex of $\mathrm{t}$. We can define an equivalence relation $\thicksim$ on $\calt$ as follows: two planar binary trees in $\calt$ are equivalent if they represent the same tree in $\mathbb{T}$. It gives rise to a bijection $\mathbb{T}\cong \calt/\thicksim$. Furthermore, for any planar binary tree $t$ in $\calt$ which represents $\mathrm{t}\in \mathbb{T}$, we have $t[\gensp]\cong\mathrm{t}[\gensp]$ according to \cite[Section 2.8]{Hoffbeck}. Thus we have
+$$
+\mathcal{T}(\gensp) \cong \displaystyle{ \bigoplus_{t \in \mathfrak{R} } } \ t[\gensp],
+$$
+where $\mathfrak{R}$ is a set of representatives of $\calt/\thicksim$ and $\mathfrak{R}\cong \mathbb{T}$. It is straightforward to check that
+$\mathfrak{R}(\genbas):=\{ \tau\in t(\genbas)| t \in \mathfrak{R}\}$ is a linear basis of the free operad $\mathcal{T}(\gensp)$.
+
+Now we introduce the anti-successors of a binary (symmetric) operad.
+
+\begin{defi}\label{def:ATBSu-sym-operad}
+Let $\opd=\mathcal{T}(\gensp)/ (\relsp)$ be a binary (symmetric) operad on the $\mathbb{S}$-module $\gensp=\gensp(2)$ concentrated in arity $2$ with a $\mathbf{k}[\mathbb{S}_2]$-basis $\genbas$, such that the space of relations $\relsp$ is spanned as an $\mathbb{S}$-module, by locally homogeneous elements of the form
+\begin{equation}\label{eq:relation-1}
+R:=\Biggl\{  r_s:=\sum_{i} c_{s,i} \tau_{s,i}~|~ c_{s,i} \in \mathbf{k}, \tau_{s,i} \in  \{t(\genbas),t\in \mathfrak{R}\}, 1 \leq s\leq k, k\geq 1 \Biggr\},
+\end{equation}
+where $\mathfrak{R}$ is a set of representatives of $\calt/\thicksim$ defined as above. For each fixed $s$, all trees $\tau_{s,i}$ have the same set of leaves $\lin(\tau_{s,i})$.
+
+\begin{enumerate}
+\item[{\rm(i)}]
+The {\bf anti-bisuccessor} of $\opd$ is defined to be the binary operad
+$$\ABSu(\opd):=\mathcal{T}(\genbi)/ (\ABSu(\relsp),\st(\relsp)),$$
+where the $\mathbb{S}_2$-action on $\genbi$ is given by
+$$ \begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}^{(12)}:=\begin{pmatrix}
+  \gop^{(12)} \\
+  \succ
+  \end{pmatrix},\quad
+  \begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}^{(12)}:=\begin{pmatrix}
+  \gop^{(12)} \\
+  \prec
+  \end{pmatrix}, \quad
+  \forall \gop\in \gensp.
+$$
+The space of relations is generated as an $\mathbb{S}$-module, given by
+$$ \ABSu(\relsp):=\Biggl\{ \ABSu_x(r_s)=\sum_{i} c_{s,i} \ABSu_x(\tau_{s,i})~|~ x\in \lin(\tau_{s,i}), 1 \leq s \leq k \Biggr\}  $$
+and
+$$  \st(\relsp):=\Biggl\{  \sum_{i} c_{s,i} \st(\tau_{s,i})=\sum_{i} c_{s,i} \widetilde{\tau}_{s,i}~|~1 \leq s \leq k   \Biggr\}.    $$
+Here $\st(\tau_{s,i})=\widetilde{\tau}_{s,i}$ is obtained by replacing each vertex decoration $\gop$ of $\tau_{s,i}$ by
+$$\begin{pmatrix}
+  \gop \\
+  \ast
+  \end{pmatrix}:=-\begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}-\begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}.$$
+\item[{\rm(ii)}]
+The {\bf anti-trisuccessor} of $\opd$ is defined to be the binary operad
+$$\ATSu(\opd):=\mathcal{T}(\gentri)/ (\ATSu(\relsp),\ST(\relsp)),$$
+where the $\mathbb{S}_2$-action on $\gentri$ is given by
+$$ \begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}^{(12)}:=\begin{pmatrix}
+  \gop^{(12)} \\
+  \succ
+  \end{pmatrix},\quad
+  \begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}^{(12)}:=\begin{pmatrix}
+  \gop^{(12)} \\
+  \prec
+  \end{pmatrix}, \quad
+    \begin{pmatrix}
+  \gop \\
+  \cdot
+  \end{pmatrix}^{(12)}:=\begin{pmatrix}
+  \gop^{(12)} \\
+  \cdot
+  \end{pmatrix},\quad
+  \forall \gop\in \gensp.
+$$
+The space of relations is generated as an $\mathbb{S}$-module, given by
+$$ \ATSu(\relsp):=\Biggl\{ \ATSu_{J}(r_s)=\sum_{i} c_{s,i} \ATSu_{J}(\tau_{s,i})~| \varnothing \neq J \subseteq \lin(\tau_{s,i}), 1 \leq s \leq k \Biggr\}  $$
+and
+$$  \ST(\relsp):=\Biggl\{  \sum_{i} c_{s,i} \ST(\tau_{s,i})=\sum_{i} c_{s,i} \widetilde{\tau}_{s,i}~|~1 \leq s \leq k   \Biggr\}.    $$
+Here $\ST(\tau_{s,i})=\widehat{\tau}_{s,i}$ is obtained by replacing each vertex decoration $\gop$ of $\tau_{s,i}$ by
+$$\begin{pmatrix}
+  \gop \\
+  \star
+  \end{pmatrix}:=-\begin{pmatrix}
+  \gop \\
+  \prec
+  \end{pmatrix}-\begin{pmatrix}
+  \gop \\
+  \succ
+  \end{pmatrix}-\begin{pmatrix}
+  \gop \\
+  \cdot
+  \end{pmatrix}.$$
+\end{enumerate}
+\end{defi}
+
+With a similar argument to the proof of Proposition $2.20$ in \cite{BBGN}, it is straightforward to obtain that the anti-successor of a binary operad $\opd=\mathcal{T}(\gensp)/ (\relsp)$ depends neither on the linear basis $\genbas$ of $\gensp$ nor on the set $\mathfrak{R}$.
+
+
+
+\begin{rmk}
+The symbols $\star$ and $\ast$ record the signed total operations underlying the anti-successor construction. In contrast with an ordinary splitting, the original operation will be recovered from the split operations through the \emph{negative} total sum. Theorem~\ref{pro:operad-sub-adj} below makes this precise by showing that these signed total operations satisfy the defining relations of the original operad.
+\end{rmk}
+
+
+\begin{rmk}
+The above definitions also apply to binary nonsymmetric operads by omitting the symmetric group actions and replacing the free symmetric operad $\mathcal{T}(\gensp)$ with the free nonsymmetric operad $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gensp)$. More precisely, let
+$$
+\opd=\mathcal{T}_{\hspace*{-0.1cm}ns}(\gensp)/(\relsp),
+$$
+where $\gensp=\gensp(2)$ is a vector space with a linear basis $\genbas$, and $\relsp$ is spanned by locally homogeneous elements of the form
+$$
+r_s=\sum_i c_{s,i}\tau_{s,i},\qquad
+c_{s,i}\in\mathbf{k},\quad \tau_{s,i}\in\calt(\genbas),
+\quad 1\leq s\leq k.
+$$
+For each fixed $s$, all trees $\tau_{s,i}$ have the same arity $n_s$. The anti-bisuccessor and anti-trisuccessor are then defined by the same formulas:
+$$
+\ABSu(\opd):=
+\mathcal{T}_{\hspace*{-0.1cm}ns}(\genbi)/
+(\ABSu(\relsp),\st(\relsp)),
+\qquad
+\ATSu(\opd):=
+\mathcal{T}_{\hspace*{-0.1cm}ns}(\gentri)/
+(\ATSu(\relsp),\ST(\relsp)),
+$$
+where the relations are understood as nonsymmetric operadic relations. In this setting, both constructions are independent of the choice of a basis of the vector space of generating operations, by linearity of the anti-successor constructions and the treewise tensor structure of the free nonsymmetric operad.
+\end{rmk}
+
+We now justify the terminology \emph{anti-splitting}. Although the defining operations are obtained by splitting each generator into two or three pieces, the operation that reconstructs the original $\opd$-structure is the negative total operation introduced in Definition~\ref{def:ATBSu-sym-operad}. The following theorem expresses this fact intrinsically at the operad level.
+
+
+\begin{thm}\label{pro:operad-sub-adj}
+Let $\opd=\mathcal{T}(\gensp)/ (\relsp)$ be a binary operad.
+\begin{enumerate}
+\item[\rm (i)]
+There is a morphism of operads from $\opd$ to $\ABSu(\opd)$ which extends the linear map from $\gensp$ to $\widetilde{V}$ defined by
+\begin{equation}\label{opd-ABSuopd}
+\omega \to \begin{pmatrix}
+  \omega\\
+  \ast
+  \end{pmatrix},\quad \forall \omega\in \gensp.
+\end{equation}
+\item[\rm (ii)]
+There is a morphism of operads from $\opd$ to $\ATSu(\opd)$ which extends the linear map from $\gensp$ to $\widetilde{V}$ defined by
+\begin{equation}\label{opd-ATSuopd-1}
+\omega \to \begin{pmatrix}
+  \omega\\
+  \star
+  \end{pmatrix},\quad \forall \omega\in \gensp.
+\end{equation}
+\item[\rm (iii)]
+There is a morphism of operads from $\opd$ to $\ATSu(\opd)$ which extends the linear map from $\gensp$ to $\widetilde{V}$ defined by
+\begin{equation}\label{opd-ATSuopd-2}
+\omega \to \begin{pmatrix}
+  \omega\\
+  \cdot
+  \end{pmatrix},\quad \forall \omega\in \gensp.
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Assume that $R$ is given by Eq. \eqref{eq:relation-1}.
+
+{\rm (i)} It is easy to check that the linear map defined in Eq. \eqref{opd-ABSuopd} is $\mathbb{S}_2$-equivariant so it induces a morphism of operads from $\mathcal{T}(\gensp)$ to $\ABSu(\opd)$. Since $\sum_i c_{s,i}\widetilde{\tau}_{s,i}\in \st(R)$, thus there exists a morphism of operads from $\opd$ to $\ABSu(\opd)$.
+
+{\rm (ii)}  Since we have $\sum_i c_{s,i}\widehat{\tau}_{s,i}\in \ST(R)$, the other part of proof is similar to the proof of {\rm (i)}.
+
+{\rm (iii)} it is straightforward to check that the linear map defined in Eq. \eqref{opd-ATSuopd-2} is $\mathbb{S}_2$-equivariant so it induces a morphism of operads from $\mathcal{T}(\gensp)$ to $\ATSu(\opd)$. Moreover, by the definition of an anti-trisuccessor, the following equation holds:
+$$  \sum_i c_{s,i}\ATSu_{\lin(\tau_{s,i})} (\tau_{s,i})=0. \quad 1\leq s\leq k. $$
+Note that the labeled tree $\ATSu_{\lin(\tau_{s,i})} (\tau_{s,i})$ is obtained by replacing the label of each vertex $\omega$ of $\tau_{s,i}$ to $\begin{pmatrix}
+  \omega\\
+  \cdot
+  \end{pmatrix}$. Thus the conclusion holds.
+\end{proof}
+
+\begin{rmk}\label{rmk:sub-adj}
+Note that a morphism of operads $f:\opd\to\oqd$ induces a functor from the category of $\oqd$-algebras to the category of $\opd$-algebras. More precisely, if $(V,\rho:\oqd\to \End_V)$ is a $\oqd$-algebra, then the composite
+$$ \opd \xrightarrow{f} \oqd \xrightarrow{\rho} \End_V $$
+makes $V$ into a $\opd$-algebra.
+\end{rmk}
+\begin{rmk}
+Theorem~\ref{pro:operad-sub-adj} gives an intrinsic explanation of the term \emph{anti-splitting}. Indeed, the morphism $\opd\to\ABSu(\opd)$ sends each generator $\omega$ to $\omega_\star=-(\omega_\prec+\omega_\succ)$. Hence every $\ABSu(\opd)$-algebra canonically becomes a $\opd$-algebra under the negative total operation. Likewise, every $\ATSu(\opd)$-algebra carries the original $\opd$-structure through $\omega_\star=-(\omega_\prec+\omega_\succ+\omega_\cdot)$. Thus the construction is a genuine splitting procedure, with the prefix ``anti-'' reflected precisely in the negative reconstruction of the original operation.
+\end{rmk}
+
+
+\subsection{Examples of anti-successors of binary operads}
+
+We give some examples of anti-successors of some binary operads.
+
+\subsubsection{Examples of anti-bisuccessors}
+
+Recall that an {\bf anti-dendriform algebra} \cite{GLB} is a vector space $A$ equipped with two bilinear operations $\lhd,\rhd$ satisfying the following equations:
+\begin{eqnarray}
+\label{anti-den-5} &&x\rhd (y\rhd z)=-(x \bullet y)\rhd z=-x\lhd (y \bullet z)=(x\lhd y)\lhd z;\\
+\label{anti-den-6} &&(x\rhd y)\lhd z=x\rhd (y \lhd z),
+\end{eqnarray}
+for all $x,y,z\in A$, where $x \bullet y:=x \rhd y+ x \lhd y$.
+ 
+
+\begin{pro}\label{pro:antiden}
+The operad $\antiden$ encoding anti-dendriform algebras is the anti-bisuccessor of the nonsymmetric operad $\ass$ encoding associative algebras.
+\end{pro}
+
+\begin{proof}
+Let $\ass$ be the nonsymmetric operad of the associative algebra with product $\cdot$. Using the abbreviations $\rhd:=\begin{pmatrix}
+  \cdot\\
+  \succ
+  \end{pmatrix}$, $\lhd:=\begin{pmatrix}
+  \cdot\\
+  \prec
+  \end{pmatrix}$ and $\bullet:=\rhd + \lhd$, by a direct calculation, we have
+\begin{eqnarray}
+\label{anti-den-1} \ABSu_{x}((x \cdot y)\cdot z- x\cdot (y\cdot z)) &=& (x\lhd y)\lhd z+ x\lhd (y \bullet z);\\
+\label{anti-den-2} \ABSu_{y}((x \cdot y)\cdot z- x\cdot (y\cdot z)) &=& (x\rhd y)\lhd z- x\rhd (y \lhd z);\\
+\label{anti-den-3} \ABSu_{z}((x \cdot y)\cdot z- x\cdot (y\cdot z)) &=& -(x \bullet y)\rhd z- x\rhd (y \rhd z);\\
+\label{anti-den-4} \st((x \cdot y)\cdot z- x\cdot (y\cdot z)) &=& (x \bullet y)\bullet z-x\bullet (y \bullet z),
+\end{eqnarray}
+giving the same relations \eqref{anti-den-5}-\eqref{anti-den-6} of anti-dendriform algebras introduced in \cite{GLB}. Therefore, the operad $\antiden$ is the anti-bisuccessor of the operad $\ass$.
+\end{proof}
+
+Recall that a {\bf (left) anti-pre-Lie algebra} \cite{LB} is a vector space $\g$ equipped with a bilinear operation $\circ$ satisfying the following relations
+\begin{eqnarray}
+\label{anti-prelie-1} x \circ (y \circ z)-y \circ (x \circ z)+[x,y]_{\circ} \circ z &=&0;\\
+\label{anti-prelie-2} [[x,y]_{\circ},z]_{\circ}+[[y,z]_{\circ},x]_{\circ}+[[z,x]_{\circ},y]_{\circ}&=&0,
+\end{eqnarray}
+where $[x,y]_{\circ}:= x \circ y-y \circ x$, for all $x,y \in \g$.
+
+ 
+
+\begin{pro}\label{pro:anti-pre-lie}
+The operad $\antiprelie$ encoding anti-pre-Lie algebras is the anti-bisuccessor of the operad $\lie$ encoding Lie algebras.
+\end{pro}
+
+\begin{proof}
+Let $\mu$ be the generating operation of the operad $\lie$. Set $\circ:=\begin{pmatrix}
+  \mu\\
+  \succ
+  \end{pmatrix}$. Since $\begin{pmatrix}
+  \mu\\
+  \prec
+  \end{pmatrix}^{(12)}=\begin{pmatrix}
+  \mu^{(12)}\\
+  \succ
+  \end{pmatrix}=-\begin{pmatrix}
+  \mu\\
+  \succ
+  \end{pmatrix}=-~\circ$, we have $\begin{pmatrix}
+  \mu\\
+  \prec
+  \end{pmatrix}=-\circ^{(12)}.$ The space of the relations of $\lie$ is generated as an $\mathbb{S}_3$-module by
+$$ v_1+v_5+v_9= \mu \circ_{\rmi} \mu+\mu \circ_{\rmii} \mu+\mu \circ_{\rmiii} \mu. $$
+Then we have
+\begin{eqnarray*}
+\ABSu_{x}(v_1+v_5+v_9)&=& z \circ (y \circ x)-[y,z]_{\circ} \circ x-y \circ (z \circ x);\\
+\ABSu_{y}(v_1+v_5+v_9)&=& x \circ (z \circ y)-[z,x]_{\circ} \circ y-z \circ (x \circ y);\\
+\ABSu_{z}(v_1+v_5+v_9)&=& y \circ (x \circ z)-[x,y]_{\circ} \circ z-x \circ (y \circ z);\\
+\st(v_1+v_5+v_9)&=& [[x,y]_{\circ},z]_{\circ}+[[y,z]_{\circ},x]_{\circ}+[[z,x]_{\circ},y]_{\circ},
+\end{eqnarray*}
+which corresponds to the relations \eqref{anti-prelie-1} and \eqref{anti-prelie-2} of anti-pre-Lie algebras. Therefore, $\ABSu(\lie)=\antiprelie$.
+\end{proof}
+
+Now we recall the notions of anti-Zinbiel algebras and anti-Poisson algebras introduced in \cite{LB2023} in the study of new splittings of Poisson algebras, and show that the operads $\antizinbiel$ and $\antiprepoisson$ encoding anti-Zinbiel algebras and anti-pre-Poisson algebras are anti-bisuccessors of the operads $\com$ and $\poisson$ encoding commutative algebras and Poisson algebras respectively.
+
+\begin{defi}{\rm(\cite{LB2023})}
+An {\bf anti-Zinbiel algebra} $(A,\diamond)$ is a vector space $A$ equipped with a bilinear operation $\diamond:A \otimes A \to A$ satisfying the following equation
+\begin{equation}\label{anti-zinbiel-5}
+x \diamond (y \diamond z)=-(x \diamond y+ y\diamond x)\diamond z=z \diamond (y \diamond x),\quad \forall x,y,z\in A.
+\end{equation}
+\end{defi}
+
+
+\begin{defi}{\rm(\cite{LB2023})}\label{def:anti-pre-poisson}
+An {\bf anti-pre-Poisson algebra} $(A,\diamond,\circ)$ is a vector space $A$ equipped with two bilinear operations $\diamond,\circ:A \otimes A \to A$
+such that $(A,\diamond)$ is an anti-Zinbiel algebra and $(A,\circ)$ is an anti-pre-Lie algebra and for all $x,y,z\in A,$ the following conditions hold:
+\begin{eqnarray}
+\label{anti-pre-poisson-1} (y \diamond z+z \diamond y)\circ x+z \diamond (y \circ x)+y \diamond (z \circ x)&=&0;\\
+\label{anti-pre-poisson-2} (x \circ z- z\circ x)\diamond y+x \circ (z \diamond y)- z \diamond (x \circ y)&=&0;\\
+\label{anti-pre-poisson-3} (y \diamond z+z \diamond y)\circ x+(x \circ z- z\circ x)\diamond y+(x \circ y- y\circ x)\diamond z&=&0.
+\end{eqnarray}
+
+\end{defi}
+
+
+ 
+\begin{pro}\label{pro:antizinbiel}
+\begin{itemize}
+  \item[{\rm(i)}] The operad $\antizinbiel$  is the anti-bisuccessor of the operad $\com$;
+  
+   \item[{\rm(ii)}] The operad $\antiprepoisson$  is the anti-bisuccessor of the operad $\poisson$.
+\end{itemize}
+\end{pro}
+
+\begin{proof}
+We only prove (ii) and (i) can be proved similarly.
+Recall that the operad $\poisson:=\huaT(V)/(R_{Poisson})$ is a binary operad on the $\mathbb{S}$-module $V=V(2)$ concentrated in arity $2$ with a $\mathbf{k}[\mathbb{S}_2]$-basis $\huaV:=\{\omega,\mu\}$, such that the space of relations $R_{Poisson}$ is generated as an $\mathbb{S}_3$-module by
+\[
+\left\{
+\begin{array}{l}
+\omega \circ_{\rmi} \omega-\omega \circ_{\rmii} \omega;\\
+\mu \circ_{\rmi} \mu+\mu \circ_{\rmii} \mu+\mu \circ_{\rmiii} \mu;\\
+\mu' \circ_{\rmii} \omega-\omega \circ_{\rmi} \mu-\omega' \circ_{\rmiii} \mu'.
+\end{array}
+\right.
+\]
+By a direct calculation, we have
+\begin{eqnarray*}
+\ABSu_{x}(\mu' \circ_{\rmii} \omega-\omega \circ_{\rmi} \mu-\omega' \circ_{\rmiii} \mu')&=& (y \diamond z+z \diamond y)\circ x+z \diamond (y \circ x)+y \diamond (z \circ x);\\
+\ABSu_{y}(\mu' \circ_{\rmii} \omega-\omega \circ_{\rmi} \mu-\omega' \circ_{\rmiii} \mu')&=& x \circ (z \diamond y)- z \diamond (x \circ y)+(x \circ z- z\circ x)\diamond y;\\
+\ABSu_{z}(\mu' \circ_{\rmii} \omega-\omega \circ_{\rmi} \mu-\omega' \circ_{\rmiii} \mu')&=& x \circ (y \diamond z)+(x \circ y- y\circ x)\diamond z- y \diamond (x \circ z);\\
+\st(\mu' \circ_{\rmii} \omega-\omega \circ_{\rmi} \mu-\omega' \circ_{\rmiii} \mu') &=& \{x, y\cdot z\}-\{x, y\}\cdot z-y \cdot \{x, z\},
+\end{eqnarray*}
+where $\{x, y\}:= x \circ y-y \circ x$ and $ x\cdot y:=x \diamond y+y \diamond x$. It is easy to check that they correspond to the relations \eqref{anti-pre-poisson-1}-\eqref{anti-pre-poisson-3} in Definition \ref{def:anti-pre-poisson}. Therefore, we have $\ABSu(\poisson)=\antiprepoisson$.
+\end{proof}
+
+\subsubsection{Examples of anti-trisuccessors}
+Now we give some examples of anti-trisuccessors of binary operads. We first introduce the notion of anti-tridendriform algebras and show that the operad $\antitriden$ encoding anti-tridendriform algebras is the anti-trisuccessor of the operad $\ass$.
+
+\begin{defi}
+An {\bf anti-tridendriform algebra} $(A,<,>,\cdot)$ is a vector space $A$ equipped with an associative product $\cdot$ and two bilinear operations $<,>:A \otimes A \to A$ satisfying the following equations
+\begin{eqnarray}
+\label{anti-den-tri-1} &&(x < y)< z=-x < (y \star z), \quad (x > y)< z=x > (y < z),\quad (x > y)> z=-(x \star y)> z,\\
+\label{anti-den-tri-2} && (x \cdot y)< z=x \cdot (y < z), \quad (x > y)\cdot z=x > (y \cdot z), \quad (x < y)\cdot z=x \cdot (y > z),\\
+\label{anti-den-tri-3} &&(x \star y)\star z=x \star (y \star z),
+\end{eqnarray}
+for all $x,y,z\in A$, where the binary operation $\star:A \otimes A \to A$ is given by $x \star y=x\cdot y+x > y+x < y$.
+\end{defi}
+
+\begin{rmk}
+Let $(A,<,>,\cdot)$ be an anti-tridendriform algebra. If the associative algebra $(A,\cdot)$ is trivial, then $(A,<,>)$ becomes an anti-dendriform algebra. Therefore, an anti-tridendriform algebra can be viewed as a generalization of an anti-dendriform algebra.
+\end{rmk}
+
+By Theorem \ref{pro:operad-sub-adj} and Remark \ref{rmk:sub-adj}, we obtain the following result.
+
+\begin{pro}\label{pro:sub-adj-anti-triden}
+Let $(A,<,>,\cdot)$ be an anti-tridendriform algebra. Then we have
+\begin{itemize}
+  \item[{\rm(i)}] $(A,\star)$ is an associative algebra, which is called the {\bf sub-adjacent associative algebra} of $(A,<,>,\cdot)$ and denoted by $A^c$, where the multiplication
+      $\star:A \otimes A \to A$ is given by
+      $$x \star y=x\cdot y+x > y+x < y, \quad \forall x,y \in A.$$
+  \item[{\rm(ii)}] $(-L_>,-R_<):A \to \End(A)$ gives an action of the associative algebra $A^c$ on $A$, where the left and right multiplication operators $L_>,R_<:A \to \End(A)$ are defined by $L_>(x)(y)=x > y, R_<(x)(y)=y < x$ respectively, for all $x,y\in A$.
+\end{itemize}
+\end{pro}
+
+\begin{pro}\label{pro:anti-den-tri}
+The operad $\antitriden$ is the anti-trisuccessor of the operad $\ass$.
+\end{pro}
+
+\begin{proof}
+Let $\nu$ be the generating operation of the operad $\ass$ satisfying the relation $v_1-v_2=\nu \circ_{\rmi} \nu-\nu' \circ_{\rmii} \nu$. Using the abbreviations $>:=\begin{pmatrix}
+  \nu\\
+  \succ
+  \end{pmatrix}$, $<:=\begin{pmatrix}
+  \nu\\
+  \prec
+  \end{pmatrix}$, $\cdot:=\begin{pmatrix}
+  \nu\\
+  \cdot
+  \end{pmatrix}$ and $\star:=>+<+~\cdot$, by a direct calculation, we have
+\begin{eqnarray}
+\label{eq:anti-den-tri-1} \ATSu_{\{x\}}(v_1-v_2)&=& (x < y)< z+x < (y \star z);\\
+\label{eq:anti-den-tri-2} \ATSu_{\{y\}}(v_1-v_2)&=& (x > y)< z-x > (y < z);\\
+\label{eq:anti-den-tri-3} \ATSu_{\{z\}}(v_1-v_2)&=& -(x > y)> z-(x \star y)> z;\\
+\label{eq:anti-den-tri-4} \ATSu_{\{x,y\}}(v_1-v_2)&=& (x \cdot y)< z-x \cdot (y < z);\\
+\label{eq:anti-den-tri-5} \ATSu_{\{x,z\}}(v_1-v_2)&=& (x > y)\cdot z-x > (y \cdot z);\\
+\label{eq:anti-den-tri-6} \ATSu_{\{y,z\}}(v_1-v_2)&=& (x < y)\cdot z-x \cdot (y > z);\\
+\label{eq:anti-den-tri-7} \ATSu_{\{x,y,z\}}(v_1-v_2)&=& (x \cdot y)\cdot z-x \cdot (y \cdot z);\\
+\label{anti-den-tri-ST} \ST(v_1-v_2)&=& (x \star y)\star z-x \star (y \star z),
+\end{eqnarray}
+which corresponds to the relation of anti-tridendriform algebras. Thus, the operad $\antitriden$ is the anti-trisuccessor of the operad $\ass$.
+\end{proof}
+
+The notion of post-Lie algebras was introduced in \cite{Val1} in the study of operads, and has been found various applications in geometric numerical analysis and regularity structures. Now we introduce the notion of anti-post-Lie algebras and show that the operad $\antipostlie$ is the anti-trisuccessor of the operad $\lie$.
+
+\begin{defi}
+An {\bf anti-post-Lie algebra} $(\g,[\cdot,\cdot]_\g,\triangleright)$ consists of a Lie algebra $(\g,[\cdot,\cdot]_\g)$ and a binary operation $\triangleright:\g \otimes \g \to \g$ such that
+\begin{eqnarray}
+\label{Post-1} &&x\triangleright [y,z]_\g=[x\triangleright y,z]_\g+[y,x\triangleright z]_\g,\\
+\label{Post-2} &&([x,y]_\g+x\triangleright y-y\triangleright x) \triangleright z=-x\triangleright(y\triangleright z)+y\triangleright(x\triangleright z),\\
+\label{Post-3} &&([x,y]_\g+x\triangleright y-y\triangleright x) \triangleright z+([y,z]_\g+y\triangleright z-z\triangleright y) \triangleright x+([z,x]_\g+z\triangleright x-x\triangleright z) \triangleright y=0,
+\end{eqnarray}
+for all $x,y,z\in \g$.
+\end{defi}
+
+\begin{rmk}
+Let $(\g,[\cdot,\cdot]_\g,\triangleright)$ be an anti-post-Lie algebra. If the Lie bracket $(\g,[\cdot,\cdot]_\g)$ vanishes, then $(\g,\triangleright)$ degenerates to an anti-pre-Lie algebra.
+Thus, an anti-post-Lie algebra can be viewed as a nonabelian generalization of an anti-pre-Lie algebra.
+\end{rmk}
+
+We obtain the following proposition by Theorem \ref{pro:operad-sub-adj} and Remark \ref{rmk:sub-adj}.
+
+\begin{pro}\label{pro:sub-adj-anti-postlie}
+Any anti-post-Lie algebra $(\g,[\cdot,\cdot]_\g,\triangleright)$ gives rise to a new Lie algebra $(\g,[\cdot,\cdot]_\triangleright)$ given by
+\begin{eqnarray}\label{eq:sub-adj-Lie}
+ [x,y]_\triangleright:=x \triangleright y-y \triangleright x+[x,y]_\g,\quad \forall x,y\in \g,
+\end{eqnarray}
+which is called the {\bf sub-adjacent Lie algebra} of the anti-post-Lie algebra $(\g,[\cdot,\cdot]_\g,\triangleright)$ and denoted by $\g_{\triangleright}$. Moreover, $-L_{\triangleright}:\g \to \Der(\g)$ defined by $-L_{\triangleright}(x)(y)=-x \triangleright y$ is an action of $\g_{\triangleright}$ on the Lie algebra $(\g,[\cdot,\cdot]_\g)$.
+\end{pro}
+
+
+
+
+\begin{pro}
+The operad $\antipostlie$ encoding anti-post-Lie algebras is the anti-trisuccessor of the operad $\lie$.
+\end{pro}
+
+\begin{proof}
+Let $\mu$ be the generating operation of the operad $\lie$. Set $\triangleright:=\begin{pmatrix}
+  \mu\\
+  \succ
+  \end{pmatrix}$ and $[\cdot,\cdot]:=\begin{pmatrix}
+  \mu\\
+  \cdot
+  \end{pmatrix}$. Since $\begin{pmatrix}
+  \mu\\
+  \prec
+  \end{pmatrix}^{(12)}=\begin{pmatrix}
+  \mu^{(12)}\\
+  \succ
+  \end{pmatrix}=-\begin{pmatrix}
+  \mu\\
+  \succ
+  \end{pmatrix}=-\triangleright$, we have $\begin{pmatrix}
+  \mu\\
+  \prec
+  \end{pmatrix}=-\triangleright^{(12)}.$ The space of the relations of $\lie$ is generated as an $\mathbb{S}_3$-module by
+$$ v_1+v_5+v_9= \mu \circ_{\rmi} \mu+\mu \circ_{\rmii} \mu+\mu \circ_{\rmiii} \mu. $$
+Then we have
+\begin{eqnarray*}
+\ATSu_{\{x\}}(v_1+v_5+v_9)&=& z \triangleright (y \triangleright x)-y \triangleright (z \triangleright x)+(z\triangleright y-y \triangleright z-[y,z])\triangleright x;\\
+\ATSu_{\{y\}}(v_1+v_5+v_9)&=& x \triangleright (z \triangleright y)-z \triangleright (x \triangleright y)+(x\triangleright z-z \triangleright x-[z,x])\triangleright y;\\
+\ATSu_{\{z\}}(v_1+v_5+v_9)&=& y \triangleright (x \triangleright z)-x \triangleright (y \triangleright z)+(y\triangleright x-x \triangleright y-[x,y])\triangleright z;\\
+\ATSu_{\{x,y\}}(v_1+v_5+v_9)&=& -z \triangleright [x,y]-[z\triangleright y,x]+[z \triangleright x,y];\\
+\ATSu_{\{x,z\}}(v_1+v_5+v_9)&=& -y \triangleright [z,x]-[y\triangleright x,z]+[y \triangleright z,x];\\
+\ATSu_{\{y,z\}}(v_1+v_5+v_9)&=& -x \triangleright [y,z]-[x\triangleright z,y]+[x \triangleright y,z];\\
+\ATSu_{\{x,y,z\}}(v_1+v_5+v_9)&=& [[x,y],z]+
+[[y,z],x]+[[z,x],y];\\
+\ST(v_1+v_5+v_9)&=& [[x,y]_\triangleright,z]_\triangleright+
+[[y,z]_\triangleright,x]_\triangleright+[[z,x]_\triangleright,y]_\triangleright,
+\end{eqnarray*}
+which corresponds to the relations \eqref{Post-1}-\eqref{Post-3} of anti-post-Lie algebras. Therefore, $\ATSu(\lie)=\antipostlie$.
+\end{proof}
+
+Now we introduce the notion of anti-post-com algebras and show that the operad $\antipostcom$ encoding anti-post-com algebras is the anti-trisuccessor of the operad $\com$.
+
+\begin{defi}
+An {\bf anti-post-com algebra} $(A,\cdot,\rhd)$ consists of a commutative associative algebra $(A,\cdot)$ and a binary operation $\rhd:A \otimes A \to A$ such that
+\begin{eqnarray}
+\label{Post-com-1} -(x \star y) \rhd z &=& x \rhd (y \rhd z);\\
+\label{Post-com-2} z \rhd (x \cdot y) &=& x \cdot (z \rhd y);\\
+\label{Post-com-3} x \rhd (y \rhd z) &=& z \rhd (y \rhd x),
+\end{eqnarray}
+where the bilinear product $\star:A \otimes A \to A$ is given by $x \star y:=x \rhd y+y \rhd x+x \cdot y$, for all $x,y,z\in A$.
+\end{defi}
+
+\begin{rmk}
+Let $(A,\cdot,\rhd)$ be an anti-post-com algebra. If the commutative associative algebra $(A,\cdot)$ is trivial, then $(A,\rhd)$ degenerates to an anti-Zinbiel algebra.
+Thus, an anti-post-com algebra can be viewed as a generalization of an anti-Zinbiel algebra.
+
+Moreover, let $(A,<,>,\cdot)$ be an anti-tridendriform algebra. If the associative algebra $(A,\cdot)$ is commutative and two operations $<,>$ satisfy $x < y=y > x$, then $(A,\cdot,>)$ is an anti-post-com algebra.
+\end{rmk}
+
+Similar to the case of anti-post-Lie algebras, we have the following result as the consequence of Theorem \ref{pro:operad-sub-adj} and Remark \ref{rmk:sub-adj}.
+
+\begin{pro}\label{pro:sub-adj-anti-postcom}
+Any anti-post-com algebra $(A,\cdot,\rhd)$ gives rise to a new commutative associative algebra $(A,\star)$ given by
+\begin{eqnarray}\label{eq:sub-adj-com}
+x \star y:=x \rhd y+y \rhd x+x \cdot y, \quad \forall x,y\in A,
+\end{eqnarray}
+which is called the {\bf sub-adjacent commutative (associative) algebra} of the anti-post-com algebra $(A,\cdot,\rhd)$ and denoted by $A_{\rhd}$. Moreover, $-L_{\rhd}:A \to \End(A)$ defined by $-L_{\rhd}(x)(y)=-x \rhd y$ is an action of $A_{\rhd}$ on the commutative associative algebra $(A,\cdot)$.
+\end{pro}
+
+Let $\antipostcom$ be the operad encoding anti-post-com algebras.
+
+\begin{pro}\label{pro:anti-postcom}
+The operad $\antipostcom$  is the anti-trisuccessor of the operad $\com$.
+\end{pro}
+
+\begin{proof}
+Let $\omega$ be the generating operation of the operad $\com$. Set $\rhd:=\begin{pmatrix}
+  \omega\\
+  \succ
+  \end{pmatrix}$ and $\cdot:=\begin{pmatrix}
+  \omega\\
+  \cdot
+  \end{pmatrix}$. Since $\begin{pmatrix}
+  \omega\\
+  \prec
+  \end{pmatrix}^{(12)}=\begin{pmatrix}
+  \omega^{(12)}\\
+  \succ
+  \end{pmatrix}=\begin{pmatrix}
+  \omega\\
+  \succ
+  \end{pmatrix}=\rhd$, we have $\begin{pmatrix}
+  \omega\\
+  \prec
+  \end{pmatrix}=\rhd^{(12)}.$ The space of relations of $\com$ is generated as an $\mathbb{S}_3$-module by
+$$ v_1-v_9= \omega \circ_{\rmi} \omega-\omega \circ_{\rmii} \omega. $$
+Then we have
+{\small
+\begin{eqnarray}
+\label{anti-post-com-1} \ATSu_{\{x\}}(v_1-v_9)&=& z \rhd (y \rhd x)+(y \star z)\rhd x;\\
+\label{anti-post-com-2} \ATSu_{\{y\}}(v_1-v_9)&=& z \rhd (x \rhd y)-x \rhd (z \rhd y);\\
+\label{anti-post-com-3} \ATSu_{\{z\}}(v_1-v_9)&=& -(x \star y)\rhd z-x \rhd (y \rhd z);\\
+\label{anti-post-com-4} \ATSu_{\{x,y\}}(v_1-v_9)&=& z \rhd (x \cdot y)-(z \rhd y) \cdot x;\\
+\label{anti-post-com-5} \ATSu_{\{x,z\}}(v_1-v_9)&=& (y \rhd x)\cdot z-(y \rhd z)\cdot x;\\
+\label{anti-post-com-6} \ATSu_{\{y,z\}}(v_1-v_9)&=& (x \rhd y)\cdot z- x \rhd (y \cdot z);\\
+\label{anti-post-com-7} \ATSu_{\{x,y,z\}}(v_1-v_9)&=& (x \cdot y)\cdot z-(y \cdot z)\cdot x;\\
+\label{anti-post-com-st} \ST(v_1-v_9)&=& (x \star y)\star z-(y \star z)\star x,
+\end{eqnarray}
+}
+which corresponds to the relations Eqs. \eqref{Post-com-1}-\eqref{Post-com-3} of anti-post-com algebras. Thus, the operad $\antipostcom$ is the anti-trisuccessor of the operad $\com$.
+\end{proof}
+
+
+\section{Anti-successors and Manin product}
+\label{sec:manin}
+
+In this section, we identify the anti-trisuccessor of a binary quadratic operad $\opd$ with the Manin black product of $\antipostlie$ with $\opd$. Similarly, we also prove that there is an operadic isomorphism between the anti-bisuccessor of a binary quadratic operad $\opd$ and the Manin black product of $\antiprelie$ with $\opd$.
+%Moreover, we establish the relationship between the anti-bisuccessor of an operad and the action of the anti-Rota-Baxter operators of weight zero on this operad. A similar conclusion also holds for anti-trisuccessor of an operad and the action of the anti-Rota-Baxter operators of weight one on this operad.
+
+\begin{defi}{\rm(\cite{Ginzburg,Val2})}
+Let $\huaP=\huaT(V)/(R)$ and $\huaQ=\huaT(W)/(S)$ be two binary quadratic operads with finite-dimensional generating spaces. Define their {\bf Manin black product} by the formula
+$$ \huaP \bullet \huaQ:= \huaT(V \otimes W \otimes \mathbf{k}. \sgn_{\mathbb{S}_2})/(\Psi(R \otimes S)), $$
+where $\Psi$ is defined in \cite[Section 4.3]{Val2}.
+\end{defi}
+
+Note that the Manin black product is a bifunctor, which is symmetric and associative. See \cite[Proposition 25]{Val2} for more details.
+
+\begin{thm}\label{thm:Manin-product-post}
+Let $\opd$ be a binary quadratic operad. We have the isomorphism of operads
+$$ \ATSu(\opd) \cong \antipostlie \bullet \opd. $$
+\end{thm}
+
+\begin{proof}
+Denote the generating operations $[\cdot,\cdot]$ and $\triangleright$ of $\antipostlie$ by $\beta$ and $\varepsilon$ respectively. Then we have $\beta'=-\beta$. The space of relations of $\antipostlie$ is generated as a vector space by
+\begin{eqnarray*}
+ &&\beta \circ_{\rmi} \beta +\beta  \circ_{\rmii} \beta +\beta  \circ_{\rmiii} \beta,\\
+ &&-\varepsilon' \circ_{\rmi} \beta+\beta \circ_{\rmiii} \varepsilon+\beta' \circ_{\rmii} \varepsilon',\\
+ &&-\varepsilon' \circ_{\rmii} \beta+\beta \circ_{\rmi} \varepsilon+\beta' \circ_{\rmiii} \varepsilon',\\
+ &&-\varepsilon' \circ_{\rmiii} \beta+\beta \circ_{\rmii} \varepsilon+\beta' \circ_{\rmi} \varepsilon',\\
+ &&-\varepsilon \circ_{\rmii} \beta-\varepsilon \circ_{\rmii} \varepsilon+\varepsilon \circ_{\rmii} \varepsilon'-\varepsilon'\circ_{\rmiii} \varepsilon+\varepsilon'\circ_{\rmi} \varepsilon',\\
+ &&-\varepsilon \circ_{\rmiii} \beta-\varepsilon \circ_{\rmiii} \varepsilon+\varepsilon \circ_{\rmiii} \varepsilon'-\varepsilon'\circ_{\rmi} \varepsilon+\varepsilon'\circ_{\rmii} \varepsilon',\\
+ &&-\varepsilon \circ_{\rmi} \beta-\varepsilon \circ_{\rmi} \varepsilon+\varepsilon \circ_{\rmi} \varepsilon'-\varepsilon'\circ_{\rmii} \varepsilon+\varepsilon'\circ_{\rmiii} \varepsilon',\\
+ &&\varepsilon \circ_{\rmi} \beta+\varepsilon \circ_{\rmi} \varepsilon-\varepsilon \circ_{\rmi} \varepsilon'+\varepsilon \circ_{\rmii} \beta+\varepsilon \circ_{\rmii} \varepsilon-\varepsilon \circ_{\rmii} \varepsilon'+\varepsilon \circ_{\rmiii} \beta+\varepsilon \circ_{\rmiii} \varepsilon-\varepsilon \circ_{\rmiii} \varepsilon'.
+\end{eqnarray*}
+We define an isomorphism of $\mathbb{S}_2$-modules by
+\begin{eqnarray*}
+\eta: \antipostlie(2) \otimes \opd(2) \otimes \mathbf{k}. \sgn_{\mathbb{S}_2} &\to& \ATSu(\opd)(2)\\
+\beta \otimes \omega \otimes 1 &\mapsto& \begin{pmatrix}
+  \omega\\
+  \cdot
+  \end{pmatrix},\\
+\varepsilon \otimes \omega \otimes 1 &\mapsto& \begin{pmatrix}
+  \omega\\
+  \succ
+  \end{pmatrix},
+\end{eqnarray*}
+which induces an isomorphism of $\mathbb{S}_3$-modules:
+$$ \overline{\eta}: 3(\antipostlie(2) \otimes \opd(2) \otimes \mathbf{k}. \sgn_{\mathbb{S}_2})^{\otimes 2} \to 3\ATSu(\opd)^{\otimes 2}. $$
+Then we just need to prove that the following equations hold for every relation $\gamma$ of $\opd$:
+\begin{align}
+\label{black-product-post-1}
+& \overline{\eta}(\Psi((\beta \circ_{\rmi} \beta +\beta  \circ_{\rmii} \beta +\beta  \circ_{\rmiii} \beta)\otimes \gamma))=\ATSu_{\{x,y,z\}}(\gamma);\\
+\label{black-product-post-2}
+& \left\{
+\begin{aligned}
+& \overline{\eta}(\Psi((-\varepsilon' \circ_{\rmi} \beta+\beta \circ_{\rmiii} \varepsilon+\beta' \circ_{\rmii} \varepsilon')\otimes \gamma))=\ATSu_{\{x,y\}}(\gamma);\\
+& \overline{\eta}(\Psi((-\varepsilon' \circ_{\rmii} \beta+\beta \circ_{\rmi} \varepsilon+\beta' \circ_{\rmiii} \varepsilon')\otimes \gamma))=\ATSu_{\{y,z\}}(\gamma);\\
+& \overline{\eta}(\Psi((-\varepsilon' \circ_{\rmiii} \beta+\beta \circ_{\rmii} \varepsilon+\beta' \circ_{\rmi} \varepsilon')\otimes \gamma))=\ATSu_{\{x,z\}}(\gamma);
+\end{aligned}
+\right.\\
+\label{black-product-post-3}
+& \left\{
+\begin{aligned}
+& \overline{\eta}(\Psi((-\varepsilon \circ_{\rmii} \beta-\varepsilon \circ_{\rmii} \varepsilon+\varepsilon \circ_{\rmii} \varepsilon'-\varepsilon'\circ_{\rmiii} \varepsilon+\varepsilon'\circ_{\rmi} \varepsilon')\otimes \gamma))=\ATSu_{\{x\}}(\gamma);\\
+& \overline{\eta}(\Psi((-\varepsilon \circ_{\rmiii} \beta-\varepsilon \circ_{\rmiii} \varepsilon+\varepsilon \circ_{\rmiii} \varepsilon'-\varepsilon'\circ_{\rmi} \varepsilon+\varepsilon'\circ_{\rmii} \varepsilon')\otimes \gamma))=\ATSu_{\{y\}}(\gamma);\\
+& \overline{\eta}(\Psi((-\varepsilon \circ_{\rmi} \beta-\varepsilon \circ_{\rmi} \varepsilon+\varepsilon \circ_{\rmi} \varepsilon'-\varepsilon'\circ_{\rmii}
+\varepsilon+\varepsilon'\circ_{\rmiii} \varepsilon')\otimes \gamma))=\ATSu_{\{z\}}(\gamma);
+\end{aligned}
+\right.\\
+\label{black-product-post-4}
+& \overline{\eta}(\Psi((\varepsilon \circ_{\rmi} \beta+\varepsilon \circ_{\rmi} \varepsilon-\varepsilon \circ_{\rmi} \varepsilon'+\varepsilon \circ_{\rmii} \beta+\varepsilon \circ_{\rmii} \varepsilon-\varepsilon \circ_{\rmii} \varepsilon'+\varepsilon \circ_{\rmiii} \beta+\varepsilon \circ_{\rmiii} \varepsilon-\varepsilon \circ_{\rmiii} \varepsilon')\otimes \gamma))\\
+& \quad =\ST(\gamma). \notag
+\end{align}
+
+First we prove that Eq. \eqref{black-product-post-1} holds for every $\gamma\in \huaT(V)(3)$ using Eq. \eqref{eq:i-ii-iii}. Note that for all $\omega$ and $\nu$ in $V$, we have
+{\small
+\begin{eqnarray*}
+\ATSu_{\{x,y,z\}}(\omega \circ_{\rmi} \nu)=\begin{pmatrix}
+  \omega\\
+  \cdot
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  \nu\\
+  \cdot
+  \end{pmatrix},~
+\ATSu_{\{x,y,z\}}(\omega \circ_{\rmii} \nu)=\begin{pmatrix}
+  \omega\\
+  \cdot
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  \nu\\
+  \cdot
+  \end{pmatrix},~
+\ATSu_{\{x,y,z\}}(\omega \circ_{\rmiii} \nu)=\begin{pmatrix}
+  \omega\\
+  \cdot
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  \nu\\
+  \cdot
+  \end{pmatrix}.
+\end{eqnarray*}
+}
+Then we obtain that
+\begin{eqnarray*}
+\overline{\eta}(\Psi((\beta \circ_{\rmi} \beta +\beta  \circ_{\rmii} \beta +\beta  \circ_{\rmiii} \beta)\otimes (\omega \circ_{\rmi} \nu)))=\ATSu_{\{x,y,z\}}(\omega \circ_{\rmi} \nu).
+\end{eqnarray*}
+The same argument proves Eq. \eqref{black-product-post-1} for the monomials $\omega \circ_{\rmii} \nu$ and $\omega \circ_{\rmiii} \nu$. Since $\huaT(V)(3)$ is generated by elements of the form $\omega \circ_{\rmi} \nu$, $\omega \circ_{\rmii} \nu$ and $\omega \circ_{\rmiii} \nu$, it is straightforward to check that Eq. \eqref{black-product-post-1} holds for every relation $\gamma\in \huaT(V)(3)$.
+
+Second we prove that Eq. \eqref{black-product-post-2} holds for every $\gamma\in \huaT(V)(3)$ by Eq. \eqref{eq:i-ii-iii}. Since we have
+{\small
+\begin{eqnarray*}
+\ATSu_{\{x,y\}}(\omega \circ_{\rmi} \nu)=\begin{pmatrix}
+  \omega\\
+  \prec
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  \nu\\
+  \cdot
+  \end{pmatrix},~
+\ATSu_{\{x,y\}}(\omega \circ_{\rmii} \nu)=\begin{pmatrix}
+  \omega\\
+  \cdot
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  \nu\\
+  \prec
+  \end{pmatrix},~
+\ATSu_{\{x,y\}}(\omega \circ_{\rmiii} \nu)=\begin{pmatrix}
+  \omega\\
+  \cdot
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  \nu\\
+  \succ
+  \end{pmatrix},
+\end{eqnarray*}
+}
+which implies that
+\begin{eqnarray*}
+\overline{\eta}(\Psi((-\varepsilon' \circ_{\rmi} \beta+\beta \circ_{\rmiii} \varepsilon+\beta' \circ_{\rmii} \varepsilon')\otimes (\omega \circ_{\rmi} \nu)))=\ATSu_{\{x,y\}}(\omega \circ_{\rmi} \nu).
+\end{eqnarray*}
+Similarly, Eq. \eqref{black-product-post-2} also holds for the monomials $\omega \circ_{\rmii} \nu$ and $\omega \circ_{\rmiii} \nu$. Thus, Eq. \eqref{black-product-post-2} holds for every relation $\gamma\in \huaT(V)(3)$.
+
+Third, we prove that Eq. \eqref{black-product-post-3} holds for every $\gamma\in \huaT(V)(3)$ according to Eq. \eqref{eq:i-ii-iii}. Since we have
+{\small
+\begin{eqnarray*}
+\ATSu_{\{x\}}(\omega \circ_{\rmi} \nu)=\begin{pmatrix}
+  \omega\\
+  \prec
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  \nu\\
+  \prec
+  \end{pmatrix},~
+\ATSu_{\{x\}}(\omega \circ_{\rmii} \nu)=\begin{pmatrix}
+  \omega\\
+  \succ
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  \nu\\
+  \star
+  \end{pmatrix},~
+\ATSu_{\{x\}}(\omega \circ_{\rmiii} \nu)=\begin{pmatrix}
+  \omega\\
+  \prec
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  \nu\\
+  \succ
+  \end{pmatrix},
+\end{eqnarray*}
+}
+which implies that
+\begin{eqnarray*}
+\overline{\eta}(\Psi((-\varepsilon \circ_{\rmii} \beta-\varepsilon \circ_{\rmii} \varepsilon+\varepsilon \circ_{\rmii} \varepsilon'-\varepsilon'\circ_{\rmiii} \varepsilon+\varepsilon'\circ_{\rmi} \varepsilon')\otimes (\omega \circ_{\rmi} \nu)))=
+\ATSu_{\{x\}}(\omega \circ_{\rmi} \nu).
+\end{eqnarray*}
+Similarly, Eq. \eqref{black-product-post-3} also holds for the monomials $\omega \circ_{\rmii} \nu$ and $\omega \circ_{\rmiii} \nu$. Thus, Eq. \eqref{black-product-post-3} holds for every relation $\gamma\in \huaT(V)(3)$.
+
+Finally, we prove that Eq. \eqref{black-product-post-4} holds for every $\gamma\in \huaT(V)(3)$ by Eq. \eqref{eq:i-ii-iii}. Since we have
+{\small
+\begin{eqnarray*}
+\ST(\omega \circ_{\rmi} \nu)=\begin{pmatrix}
+  \omega\\
+  \star
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  \nu\\
+  \star
+  \end{pmatrix},~
+\ST(\omega \circ_{\rmii} \nu)=\begin{pmatrix}
+  \omega\\
+  \star
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  \nu\\
+  \star
+  \end{pmatrix},~
+\ST(\omega \circ_{\rmiii} \nu)=\begin{pmatrix}
+  \omega\\
+  \star
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  \nu\\
+  \star
+  \end{pmatrix},
+\end{eqnarray*}
+}
+which implies that
+\begin{eqnarray*}
+&&\overline{\eta}(\Psi((\varepsilon \circ_{\rmi} \beta+\varepsilon \circ_{\rmi} \varepsilon-\varepsilon \circ_{\rmi} \varepsilon'+\varepsilon \circ_{\rmii} \beta+\varepsilon \circ_{\rmii} \varepsilon-\varepsilon \circ_{\rmii} \varepsilon'+\varepsilon \circ_{\rmiii} \beta+\varepsilon \circ_{\rmiii} \varepsilon-\varepsilon \circ_{\rmiii} \varepsilon')\\
+&&\otimes (\omega \circ_{\rmi} \nu)))=\ST(\omega \circ_{\rmi} \nu).
+\end{eqnarray*}
+Similarly, Eq. \eqref{black-product-post-4} also holds for the monomials $\omega \circ_{\rmii} \nu$ and $\omega \circ_{\rmiii} \nu$. Thus, Eq. \eqref{black-product-post-4} holds for every relation $\gamma\in \huaT(V)(3)$. The proof is finished.
+\end{proof}
+
+Similar to Theorem \ref{thm:Manin-product-post}, we also have the following result.
+
+\begin{thm}\label{thm:Manin-product}
+Let $\opd$ be a binary quadratic operad. We have the isomorphism of operads
+$$ \ABSu(\opd) \cong \antiprelie \bullet \opd. $$
+\end{thm}
+
+\begin{proof}
+It follows from Theorem \ref{thm:Manin-product-post} by using the following commutative diagram:
+\begin{eqnarray*}
+\xymatrix{
+  \ATSu(\opd)\ar[d] \ar[r]^{\cong\quad}
+                & \antipostlie \bullet \opd \ar[d]  \\
+  \ABSu(\opd)  \ar[r]
+                & \antiprelie \bullet \opd.  }
+\end{eqnarray*}
+Here the two vertical maps are surjective and the top isomorphism preserves their kernels. Thus, the bottom map turns out to be an isomorphism of operads.
+\end{proof}
+
+In the nonsymmetric setting, we obtain the following analogue of Theorems \ref{thm:Manin-product-post} and \ref{thm:Manin-product}, which can be proved by similar arguments.
+
+\begin{pro}
+Let $\opd$ be a binary quadratic nonsymmetric operad. There are isomorphisms of nonsymmetric operads
+$$ \ABSu(\opd) \cong \antiden~\blacksquare~\opd, \quad \ATSu(\opd) \cong \antitriden~\blacksquare~\opd. $$
+where $\blacksquare$ denotes the black square product in \cite{FG,Val2}.
+\end{pro}
+
+Theorems \ref{thm:Manin-product-post} and \ref{thm:Manin-product} give an efficient way to compute the Manin black product of a binary operad with the operad $\antiprelie$ or $\antipostlie$, as we can see some examples from the following corollaries.
+
+\begin{cor}
+We have $\antiprelie \bullet \com\cong \antizinbiel$, $\antiprelie \bullet \ass\cong \antiden$ and  $\antiprelie \bullet \poisson\cong \antiprepoisson$.
+\end{cor}
+
+\begin{cor}
+We have $\antipostlie \bullet \com\cong \antipostcom$, $\antipostlie \bullet \lie\cong \antipostlie$ and $\antitriden~\blacksquare~\ass\cong\antitriden$.
+\end{cor}
+
+ 
+
+ 
+
+\section{The anti-replicators of a binary operad}\label{sec:anti-rep}
+
+In this section, we first introduce the notion of the anti-replicators, namely the anti-duplicator and the anti-triplicator, of a labeled planar binary tree. Then we apply them to define the anti-replicators for operads.
+
+\subsection{The anti-replicators of labeled planar binary trees}
+
+\subsubsection{Anti-duplicators of labeled planar binary trees}
+
+\begin{defi}\label{def:anti-dup}{\rm
+Let $\gensp$ be a vector space with a basis $\genbas$.
+\begin{enumerate}
+\item[{\rm(i)}]
+Define a vector space
+\begin{equation}\label{gendup}
+\gendup= \gensp \otimes (\mathbf{k} \dashv \oplus~ \mathbf{k} \vdash),
+\end{equation}
+where we denote $(\omega~\otimes \dashv)$ (resp. $(\omega~\otimes \vdash)$) by
+$\begin{pmatrix}
+  \omega \\
+  \dashv
+  \end{pmatrix}$
+(resp. $\begin{pmatrix}
+  \omega \\
+  \vdash
+  \end{pmatrix}$)
+for $\omega\in \gensp$. Then $\bigcup\limits_{\omega\in \gensp} \Biggl\{\begin{pmatrix}
+  \omega \\
+  \dashv
+  \end{pmatrix},\begin{pmatrix}
+  \omega \\
+  \vdash
+  \end{pmatrix}\Biggr\}$ is a basis of $\gendup$. $\gendup$ can be viewed as an arity graded vector space concentrated in arity $2$.
+\item[{\rm(ii)}]
+For a labeled $n$-tree $\tau$ in $\calt(\genbas)$, define $\overline{\tau}$ in $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gendup)$ as follows:
+\begin{itemize}
+ \item[$\bullet$] $  \overline{~|~}=|$
+ \item[$\bullet$] when $n\geq 2$, $\overline{\tau}$ is obtained by replacing each decoration $\gop \in \vin(\tau)$ by
+     $$\begin{pmatrix}
+  \gop \\
+  \dagger
+  \end{pmatrix}:=\Biggl\{-\begin{pmatrix}
+  \gop \\
+  \dashv
+  \end{pmatrix},-\begin{pmatrix}
+  \gop \\
+  \vdash
+  \end{pmatrix}\Biggr\}.$$
+\end{itemize}
+Thus, $\overline{\tau}$ is a set of labeled trees. Then we extend this definition to $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gendup)$ by linearity.
+\end{enumerate}
+}\end{defi}
+
+\begin{defi}
+Let $\gensp$ be a vector space with a basis $\genbas$. Let $\tau$ be a labeled $n$-tree in
+$\calt(\genbas)$. The {\bf anti-duplicator} $\ADup_{x}(\tau)$ of $\tau$ with respect to a leaf $x\in \lin(\tau)$ is a subset of $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gendup)$ defined by induction on
+$|\lin(\tau)|$ as follows:
+\begin{itemize}
+ \item[$\bullet$] $\ADup_{x}(~|~)=\{~|~\}$~;
+ \item[$\bullet$] Assume that $\ADup_{x}(\tau)$ have been defined for $\tau$ with $|\lin(\tau)|\leq k$ for any $k\geq 1$.  Then for a labeled $(k+1)$-tree $\tau\in \calt(\genbas)$ with its decomposition $\tau_{l} \vee_{\gop} \tau_{r}$, we define
+     $$
+     \ADup_{x}(\tau)= \ADup_{x}(\tau_{l} \vee_{\gop} \tau_{r}) = \left\{\begin{array}{ll}  \ADup_{x}(\tau_{l}) \vee_{\begin{pmatrix}
+  \gop \\
+  \dashv
+  \end{pmatrix}} \overline{\tau_{r}},\quad & \text{if}~x \in \lin(\tau_{l});  \\
+     \overline{\tau_{l}} \vee_{\begin{pmatrix}
+  \gop \\
+  \vdash
+  \end{pmatrix}} \ADup_{x}(\tau_{r}), \quad & \text{if}~x \in \lin(\tau_{r}). \end{array}\right.
+     $$
+\end{itemize}
+\end{defi}
+
+For labeled $n$-trees $\tau_i$ with the same set of leaf decorations and $c_i\in \K$ for all $1\leq i \leq r$, define
+\begin{eqnarray}
+\ADup_{x} (\sum\limits_{i=1}^r c_i \tau_i):=\sum\limits_{i=1}^r c_i \ADup_{x} (\tau_i).
+\end{eqnarray}
+In the rest of the paper, we use the following notation
+\begin{eqnarray}\label{eq:convention}
+\sum\limits_{i=1}^r c_i W_i:=\Biggl\{ \sum\limits_{i=1}^r c_i w_i~|~w_i\in W_i,\quad 1\leq i \leq r  \Biggr\},
+\end{eqnarray}
+for nonempty subsets $W_i$ of a $\K$-module.
+
+The following proposition characterizes the anti-duplicators of labeled trees explicitly.
+
+\begin{pro}\label{pro:ADup}
+Let $\gensp$ be a vector space with a basis $\genbas$, $\tau$ be a labeled $n$-tree in
+$\calt(\genbas)$ and $x$ be in $\lin(\tau)$. The anti-duplicator $\ADup_{x}(\tau)$ of $\tau$ is obtained by relabeling each vertex of $\tau$ according to the following rules:
+\begin{enumerate}
+ \item[\rm{(a)}]
+We replace the label $\gop$ of each vertex on the path from the root to the leaf $x$ of $\tau$ by
+\begin{itemize}
+ \item[\rm{(i)}] $\begin{pmatrix}
+  \gop \\
+  \dashv
+  \end{pmatrix}$,\quad if the path turns left at this vertex;
+\item[\rm{(ii)}] $\begin{pmatrix}
+  \gop \\
+  \vdash
+  \end{pmatrix}$,\quad if the path turns right at this vertex;
+\end{itemize}
+ \item[\rm{(b)}]
+We replace the label $\gop$ of each vertex not on the path from the root to the leaf $x$ of $\tau$ by
+$$\begin{pmatrix}
+  \gop \\
+  \dagger
+  \end{pmatrix}:=\Biggl\{-\begin{pmatrix}
+  \gop \\
+  \dashv
+  \end{pmatrix},-\begin{pmatrix}
+  \gop \\
+  \vdash
+  \end{pmatrix}\Biggr\}.$$
+\end{enumerate}
+\end{pro}
+
+\begin{proof}
+We can prove it by induction on $|\lin(\tau)|\geq 1$. We omit the details for brevity.
+\end{proof}
+
+\begin{ex}
+$$\ADup_{x_{2}} \left( \begin{xy}
+(0,8)*+{x_{1}}="v1";(10,8)*+{x_{2}}="v2";(20,8)*+{x_{3}}="v3"; (30,8)*+{x_{4}}="v4";
+(5,0)*+{\omega_{1}}="v5";(25,0)*+{\omega_{2}}="v6"; (15,-6)*+{\omega_{3}}="v7";(15,-12)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{-}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{-}"v8";"v7"}
+\end{xy} \right)= \begin{xy}
+(0,10)*+{x_{1}}="v1";(10,10)*+{x_{2}}="v2";(20,10)*+{x_{3}}="v3"; (30,10)*+{x_{4}}="v4";
+(5,0)*+{\svec{\omega_{1}}{\vdash}}="v5";(25,0)* +{\svec{\omega_{2}}{\dagger}}="v6"; (15,-6)*+{\svec{\omega_{3}}{\dashv}}="v7";(15,-15)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{->}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{->}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{->}"v8";"v7"}
+\end{xy}
+$$
+$$
+= \left\{-\begin{xy}
+(0,10)*+{x_{1}}="v1";(10,10)*+{x_{2}}="v2";(20,10)*+{x_{3}}="v3"; (30,10)*+{x_{4}}="v4";
+(5,0)*+{\svec{\omega_{1}}{\vdash}}="v5";(25,0)* +{\svec{\omega_{2}}{\dashv}}="v6"; (15,-6)*+{\svec{\omega_{3}}{\dashv}}="v7";(15,-15)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{-}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{-}"v8";"v7"}\end{xy},\quad
+-\begin{xy}
+(0,10)*+{x_{1}}="v1";(10,10)*+{x_{2}}="v2";(20,10)*+{x_{3}}="v3"; (30,10)*+{x_{4}}="v4";
+(5,0)*+{\svec{\omega_{1}}{\vdash}}="v5";(25,0)* +{\svec{\omega_{2}}{\vdash}}="v6"; (15,-6)*+{\svec{\omega_{3}}{\dashv}}="v7";(15,-15)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{-}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{-}"v8";"v7"}
+\end{xy}\right\}
+$$
+\end{ex}
+
+\subsubsection{Anti-triplicators of labeled planar binary trees}
+
+\begin{defi}\label{def:anti-trip}{\rm
+Let $\gensp$ be a vector space with a basis $\genbas$.
+\begin{enumerate}
+\item[{\rm(i)}]
+Define a vector space
+\begin{equation}\label{gentrip}
+\gentrip= \gensp \otimes (\mathbf{k} \dashv \oplus~ \mathbf{k} \vdash\oplus~ \mathbf{k} \perp),
+\end{equation}
+where we denote $(\omega~\otimes \dashv)$ (resp. $(\omega~\otimes \vdash)$, resp. $(\omega~\otimes \perp)$) by
+$\begin{pmatrix}
+  \omega \\
+  \dashv
+  \end{pmatrix}$
+(resp. $\begin{pmatrix}
+  \omega \\
+  \vdash
+  \end{pmatrix}$, resp. $\begin{pmatrix}
+  \omega \\
+  \perp
+  \end{pmatrix}$)
+for $\omega\in \gensp$. Then $\bigcup\limits_{\omega\in \gensp} \Biggl\{\begin{pmatrix}
+  \omega \\
+  \dashv
+  \end{pmatrix},\begin{pmatrix}
+  \omega \\
+  \vdash
+  \end{pmatrix},\begin{pmatrix}
+  \omega \\
+  \perp
+  \end{pmatrix}\Biggr\}$ is a basis of $\gentrip$. $\gentrip$ can be viewed as an arity graded vector space concentrated in arity $2$.
+\item[{\rm(ii)}]
+For a labeled $n$-tree $\tau$ in $\calt(\genbas)$, define $\overrightarrow{\tau}$ in $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gentrip)$ as follows:
+\begin{itemize}
+ \item[$\bullet$] $  \overrightarrow{~|~}=|$
+ \item[$\bullet$] when $n\geq 2$, $\overrightarrow{\tau}$ is obtained by replacing each decoration $\gop \in \vin(\tau)$ by
+     $$\begin{pmatrix}
+  \gop \\
+  \ddagger
+  \end{pmatrix}:=\Biggl\{-\begin{pmatrix}
+  \gop \\
+  \dashv
+  \end{pmatrix},-\begin{pmatrix}
+  \gop \\
+  \vdash
+  \end{pmatrix},-\begin{pmatrix}
+  \gop \\
+  \perp
+  \end{pmatrix}\Biggr\}.$$
+\end{itemize}
+Thus, $\overrightarrow{\tau}$ is a set of labeled trees. Then we extend this definition to $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gentrip)$ by linearity.
+\end{enumerate}
+}\end{defi}
+
+\begin{defi}
+Let $\gensp$ be a vector space with a basis $\genbas$. Let $\tau$ be a labeled $n$-tree in
+$\calt(\genbas)$. The {\bf anti-triplicator} $\ATrip_{J}(\tau)$ of $\tau$ with respect to a subset $J \subseteq \lin(\tau)$ is a subset of $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gentrip)$ defined by induction on $|\lin(\tau)|$ as follows:
+\begin{itemize}
+ \item[$\bullet$] $\ATrip_{J}(~|~)=\{~|~\}$~;
+ \item[$\bullet$] $\ATrip_{\emptyset}(\tau)=\overrightarrow{\tau}$;
+ \item[$\bullet$] Assume that $\ATrip_{J}(\tau)$ have been defined for $\tau$ with $|\lin(\tau)|\leq k$ for any $k\geq 1$.  Then for a labeled $(k+1)$-tree $\tau\in \calt(\genbas)$ with its decomposition $\tau_{l} \vee_{\gop} \tau_{r}$, we define
+     $$
+     \ATrip_{J}(\tau)= \ATrip_{J}(\tau_{l} \vee_{\gop} \tau_{r}) = \left\{\begin{array}{ll}  \ATrip_{J}(\tau_{l}) \vee_{\begin{pmatrix}
+  \gop \\
+  \dashv
+  \end{pmatrix}} \overrightarrow{\tau_{r}},\quad & \text{if}~J \subseteq \lin(\tau_l);  \\
+     \overrightarrow{\tau_{l}} \vee_{\begin{pmatrix}
+  \gop \\
+  \vdash
+  \end{pmatrix}} \ATrip_{J}(\tau_{r}), \quad & \text{if}~J \subseteq \lin(\tau_r);\\
+  \overrightarrow{\tau_{l}} \vee_{\begin{pmatrix}
+  \gop \\
+  \ddagger
+  \end{pmatrix}} \overrightarrow{\tau_{r}},\quad & \text{if}~J=\emptyset;  \\
+  \ATrip_{J\cap \lin(\tau_l)}(\tau_{l}) \vee_{\begin{pmatrix}
+  \gop \\
+  \perp
+  \end{pmatrix}} \ATrip_{J\cap \lin(\tau_r)}(\tau_{r}),\quad & \text{otherwise.}
+  \end{array}\right.
+     $$
+\end{itemize}
+\end{defi}
+
+The following proposition gives an explicit characterization of the anti-triplicators.
+
+\begin{pro}
+Let $\gensp$ be a vector space with a basis $\genbas$, $\tau$ be a labeled $n$-tree in
+$\calt(\genbas)$ and $J$ be a nonempty subset of $\lin(\tau)$. The anti-triplicator $\ATrip_{J}(\tau)$ of $\tau$ is obtained by relabeling each vertex of $\vin(\tau)$ by the following rules:
+\begin{enumerate}
+ \item[\rm{(a)}]
+We replace the label $\gop$ of each vertex on the paths from the root of $\tau$ to some leaves (possibly multiple) in $J$ by
+\begin{itemize}
+ \item[\rm{(i)}] $\begin{pmatrix}
+  \gop \\
+  \dashv
+  \end{pmatrix}$,\quad if all of such paths turn left at this vertex;
+\item[\rm{(ii)}] $\begin{pmatrix}
+  \gop \\
+  \vdash
+  \end{pmatrix}$,\quad if all of such paths turn right at this vertex;
+\item[\rm{(iii)}] $\begin{pmatrix}
+  \gop \\
+  \perp
+  \end{pmatrix}$,\quad if some of such paths turn left and some of such paths turn right.
+\end{itemize}
+ \item[\rm{(b)}]
+We replace the label $\gop$ of each vertex not on the path from the root to any leaf $x\in J$ by
+$$\begin{pmatrix}
+  \gop \\
+  \ddagger
+  \end{pmatrix}:=\Biggl\{-\begin{pmatrix}
+  \gop \\
+  \dashv
+  \end{pmatrix},-\begin{pmatrix}
+  \gop \\
+  \vdash
+  \end{pmatrix},-\begin{pmatrix}
+  \gop \\
+  \perp
+  \end{pmatrix}\Biggr\}.$$
+\end{enumerate}
+\end{pro}
+
+\begin{proof}
+We can prove it by induction on $|\lin(\tau)|\geq 1$. We omit the details for brevity.
+\end{proof}
+
+\begin{ex}
+$$\ATrip_{\{x_{1},x_{2}\}} \left( \begin{xy}
+(0,8)*+{x_{1}}="v1";(10,8)*+{x_{2}}="v2";(20,8)*+{x_{3}}="v3"; (30,8)*+{x_{4}}="v4";
+(5,0)*+{\omega_{1}}="v5";(25,0)*+{\omega_{2}}="v6"; (15,-6)*+{\omega_{3}}="v7";(15,-12)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{-}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{-}"v8";"v7"}
+\end{xy} \right)= \begin{xy}
+(0,10)*+{x_{1}}="v1";(10,10)*+{x_{2}}="v2";(20,10)*+{x_{3}}="v3"; (30,10)*+{x_{4}}="v4";
+(5,0)*+{\svec{\omega_{1}}{\perp}}="v5";(25,0)* +{\svec{\omega_{2}}{\ddagger}}="v6"; (15,-6)*+{\svec{\omega_{3}}{\dashv}}="v7";(15,-15)*+{}="v8";
+{\ar@{->}"v5";"v1"};{\ar@{->}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{->}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{->}"v8";"v7"}
+\end{xy}
+$$
+$$
+= \left\{-\begin{xy}
+(0,10)*+{x_{1}}="v1";(10,10)*+{x_{2}}="v2";(20,10)*+{x_{3}}="v3"; (30,10)*+{x_{4}}="v4";
+(5,0)*+{\svec{\omega_{1}}{\perp}}="v5";(25,0)* +{\svec{\omega_{2}}{\dashv}}="v6"; (15,-6)*+{\svec{\omega_{3}}{\dashv}}="v7";(15,-15)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{-}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{-}"v8";"v7"}\end{xy},\quad
+-\begin{xy}
+(0,10)*+{x_{1}}="v1";(10,10)*+{x_{2}}="v2";(20,10)*+{x_{3}}="v3"; (30,10)*+{x_{4}}="v4";
+(5,0)*+{\svec{\omega_{1}}{\perp}}="v5";(25,0)* +{\svec{\omega_{2}}{\vdash}}="v6"; (15,-6)*+{\svec{\omega_{3}}{\dashv}}="v7";(15,-15)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{-}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{-}"v8";"v7"}
+\end{xy},\quad
+-\begin{xy}
+(0,10)*+{x_{1}}="v1";(10,10)*+{x_{2}}="v2";(20,10)*+{x_{3}}="v3"; (30,10)*+{x_{4}}="v4";
+(5,0)*+{\svec{\omega_{1}}{\perp}}="v5";(25,0)* +{\svec{\omega_{2}}{\perp}}="v6"; (15,-6)*+{\svec{\omega_{3}}{\dashv}}="v7";(15,-15)*+{}="v8";
+{\ar@{-}"v5";"v1"};{\ar@{-}"v5";"v2"};{\ar@{-}"v6";"v3"};{\ar@{-}"v6";"v4"};{\ar@{-}"v7";"v5"};{\ar@{-}"v7";"v6"};{\ar@{-}"v8";"v7"}
+\end{xy}\right\}
+$$
+\end{ex}
+
+
+\subsection{The anti-replicators of a binary operad}
+
+We introduce the notions of the anti-duplicator and the anti-triplicator of a binary (symmetric) operad.
+
+Let $\opd=\mathcal{T}(\gensp)/(\relsp)$ be a binary (symmetric) operad on the $\mathbb{S}$-module $\gensp=\gensp(2)$ concentrated in arity $2$ with a $\mathbf{k}[\mathbb{S}_2]$-basis $\genbas$, such that the space of relations $\relsp$ is spanned as an $\mathbb{S}$-module, by locally homogeneous elements of the form
+\begin{equation*}
+R:=\Biggl\{r_s:=\sum_i c_{s,i}\tau_{s,i}~\Big|~
+c_{s,i}\in\mathbf{k},\
+\tau_{s,i}\in\{t(\genbas)\mid t\in\mathfrak{R}\},\
+1\leq s\leq k,\ k\geq1\Biggr\}.
+\end{equation*}
+For each fixed $s$, the trees $\tau_{s,i}$ have the same set of leaves $\lin(\tau_{s,i})$.
+
+\begin{defi}\label{def:ADup-sym-operad}
+\begin{enumerate}
+\item[{\rm(i)}]
+The {\bf anti-duplicator} of $\opd$ is defined to be the binary operad
+$$
+\ADup(\opd):=\mathcal{T}(\gendup)/
+\bigl((\ADup(\relsp))\cap(\comp(\relsp))\bigr),
+$$
+where $\gendup=\gensp\otimes(\mathbf{k}\dashv\oplus\mathbf{k}\vdash)$ is concentrated in arity $2$, and the $\mathbb{S}_2$-action on $\gendup$ is given by
+$$
+\begin{pmatrix}\gop\\ \dashv\end{pmatrix}^{(12)}
+:=\begin{pmatrix}\gop^{(12)}\\ \vdash\end{pmatrix},
+\quad
+\begin{pmatrix}\gop\\ \vdash\end{pmatrix}^{(12)}
+:=\begin{pmatrix}\gop^{(12)}\\ \dashv\end{pmatrix},
+\quad \forall\,\gop\in\gensp.
+$$
+The space of relations is generated as an $\mathbb{S}$-module by
+$$
+\ADup(\relsp):=
+\bigcup_{s=1}^k\Bigl(\bigcup_{x\in\lin(r_s)}
+\ADup_x(r_s)\Bigr),
+\quad
+\text{where }\ADup_x(r_s):=\sum_i c_{s,i}\ADup_x(\tau_{s,i}),
+$$
+according to the notation by Eq.~\eqref{eq:convention}. Moreover, $(\comp(\relsp))$ is spanned by
+$$
+\comp(\relsp):=\bigcup_{s=1}^k\comp(r_s),
+\quad
+\text{where }\comp(r_s):=\sum_i c_{s,i}\overline{\tau_{s,i}}.
+$$
+Here $\comp(\tau_{s,i})=\overline{\tau_{s,i}}$ is obtained by replacing each vertex decoration $\gop$ of $\tau_{s,i}$ by
+$$
+\begin{pmatrix}\gop\\ \dagger\end{pmatrix}
+:=\Biggl\{
+-\begin{pmatrix}\gop\\ \dashv\end{pmatrix},
+-\begin{pmatrix}\gop\\ \vdash\end{pmatrix}
+\Biggr\}.
+$$
+
+\item[{\rm(ii)}]
+The {\bf anti-triplicator} of $\opd$ is defined to be the binary operad
+$$
+\ATrip(\opd):=\mathcal{T}(\gentrip)/
+\bigl((\ATrip(\relsp))\cap(\COMP(\relsp))\bigr),
+$$
+where $\gentrip=\gensp\otimes
+(\mathbf{k}\dashv\oplus\mathbf{k}\vdash\oplus\mathbf{k}\perp)$
+is concentrated in arity $2$, and the $\mathbb{S}_2$-action on $\gentrip$ is given by
+$$
+\begin{pmatrix}\gop\\ \dashv\end{pmatrix}^{(12)}
+:=\begin{pmatrix}\gop^{(12)}\\ \vdash\end{pmatrix},
+\quad
+\begin{pmatrix}\gop\\ \vdash\end{pmatrix}^{(12)}
+:=\begin{pmatrix}\gop^{(12)}\\ \dashv\end{pmatrix},
+\quad
+\begin{pmatrix}\gop\\ \perp\end{pmatrix}^{(12)}
+:=\begin{pmatrix}\gop^{(12)}\\ \perp\end{pmatrix},
+\quad \forall\,\gop\in\gensp.
+$$
+The space of relations is generated as an $\mathbb{S}$-module by
+$$
+\ATrip(\relsp):=
+\bigcup_{s=1}^k\Bigl(
+\bigcup_{\emptyset\neq J\subseteq\lin(r_s)}
+\ATrip_J(r_s)\Bigr),
+\quad
+\text{where }\ATrip_J(r_s):=\sum_i c_{s,i}\ATrip_J(\tau_{s,i}),
+$$
+and
+$$
+\COMP(\relsp):=\bigcup_{s=1}^k\COMP(r_s),
+\quad
+\text{where }\COMP(r_s):=\sum_i c_{s,i}\overrightarrow{\tau_{s,i}}.
+$$
+Here $\COMP(\tau_{s,i})=\overrightarrow{\tau_{s,i}}$ is obtained by replacing each vertex decoration $\gop$ of $\tau_{s,i}$ by
+$$
+\begin{pmatrix}\gop\\ \ddagger\end{pmatrix}
+:=\Biggl\{
+-\begin{pmatrix}\gop\\ \dashv\end{pmatrix},
+-\begin{pmatrix}\gop\\ \vdash\end{pmatrix},
+-\begin{pmatrix}\gop\\ \perp\end{pmatrix}
+\Biggr\}.
+$$
+\end{enumerate}
+\end{defi}
+
+With a similar argument to the proof of Proposition $2.20$ in \cite{BBGN}, it is easy to check that the anti-replicator of a binary operad $\opd=\mathcal{T}(\gensp)/ (\relsp)$ depends neither on the linear basis $\genbas$ of $\gensp$ nor on the set $\mathfrak{R}$.
+
+
+\begin{rmk}
+The above definitions also apply to binary nonsymmetric operads by omitting the symmetric group actions and replacing the free symmetric operad $\mathcal{T}(\gensp)$ with the free nonsymmetric operad $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gensp)$. In this setting, the definitions of the anti-duplicator and the anti-triplicator do not depend on the choice of a basis of the vector space of generating operations. This follows from the linearity of the constructions and the treewise tensor module structure on $\mathcal{T}_{\hspace*{-0.1cm}ns}(\gensp)$.
+\end{rmk}
+
+\emptycomment{
+More precisely, let
+$$
+\opd=\mathcal{T}_{\hspace*{-0.1cm}ns}(\gensp)/(\relsp),
+$$
+where $\gensp=\gensp(2)$ is a vector space with a linear basis $\genbas$, and $\relsp$ is spanned by locally homogeneous relations
+$$
+r_s=\sum_i c_{s,i}\tau_{s,i},
+\quad c_{s,i}\in\mathbf{k},\quad
+\tau_{s,i}\in\calt(\genbas),\quad 1\leq s\leq k.
+$$
+For each fixed $s$, all trees $\tau_{s,i}$ have the same arity. The corresponding anti-duplicator and anti-triplicator are defined by the same formulas:
+$$
+\ADup(\opd):=
+\mathcal{T}_{\hspace*{-0.1cm}ns}(\gendup)/
+\bigl((\ADup(\relsp))\cap(\comp(\relsp))\bigr),
+$$
+$$
+\ATrip(\opd):=
+\mathcal{T}_{\hspace*{-0.1cm}ns}(\gentrip)/
+\bigl((\ATrip(\relsp))\cap(\COMP(\relsp))\bigr).
+$$
+}
+
+
+\subsection{Examples of anti-replicators of binary operads}
+
+We give some examples of anti-replicators of some binary (symmetric) operads.
+
+
+\begin{defi}
+An {\bf anti-dupli-com algebra} $(A,\diamond)$ is a vector space $A$ equipped with a bilinear operation $\diamond:A \otimes A \to A$ satisfying the following equations
+\begin{eqnarray}
+\label{anti-perm-1} (x \diamond y) \diamond z &=& (y \diamond x) \diamond z;\\
+\label{anti-perm-2} x \diamond (y \diamond z) &=& y \diamond (x \diamond z);\\
+\label{anti-perm-3} (x \diamond y) \diamond z+x \diamond (y \diamond z) &=& (x \diamond z) \diamond y+x \diamond (z \diamond y),
+\end{eqnarray}
+for all $x,y,z \in A$.
+\end{defi}
+
+Denote by $\antiperm$ the operad encoding anti-dupli-com algebras.
+
+\begin{pro}\label{pro:antiperm}
+The operad $\antiperm$  is the anti-duplicator of the operad $\com$.
+\end{pro}
+
+\begin{proof}
+Let $\omega$ be the generating operation of the operad $\com$. Set $\diamond:=\begin{pmatrix}
+  \omega\\
+  \vdash
+  \end{pmatrix}$. Since $\begin{pmatrix}
+  \omega\\
+  \dashv
+  \end{pmatrix}^{(12)}=\begin{pmatrix}
+  \omega^{(12)}\\
+  \vdash
+  \end{pmatrix}=\begin{pmatrix}
+  \omega\\
+  \vdash
+  \end{pmatrix}=\diamond$, we have $\begin{pmatrix}
+  \omega\\
+  \dashv
+  \end{pmatrix}=\diamond^{(12)}.$ The space of relations of $\com$ is generated as an $\mathbb{S}_3$-module by
+$$ v_1-v_9= \omega \circ_{\rmi} \omega-\omega \circ_{\rmii} \omega. $$
+Then we have
+\begin{eqnarray*}
+\ADup_{x}(v_1-v_9)&=& \{ z \diamond (y \diamond x)+(y \diamond z) \diamond x,z \diamond (y \diamond x)+(z \diamond y) \diamond x \};\\
+\ADup_{y}(v_1-v_9)&=& \{ z \diamond (x \diamond y)-x \diamond (z \diamond y)\};\\
+\ADup_{z}(v_1-v_9)&=& \{(x \diamond y) \diamond z-(y \diamond x) \diamond z, (x \diamond y) \diamond z+x \diamond (y \diamond z)\},
+\end{eqnarray*}
+and
+\begin{eqnarray*}
+&&\comp(v_1-v_9)= \{(x \diamond y) \diamond z-z \diamond (x \diamond y), (x \diamond y) \diamond z-(y \diamond x) \diamond z, (x \diamond y) \diamond z-z \diamond (y \diamond x),\\
+&& (x \diamond y) \diamond z-(y \diamond z) \diamond x,(x \diamond y) \diamond z-x \diamond (y \diamond z),(x \diamond y) \diamond z-(z \diamond y) \diamond x,(x \diamond y) \diamond z-x \diamond (z \diamond y)\}.
+\end{eqnarray*}
+By a direct and extensive calculation, we can obtain bases for the relation spaces $\ADup(\com)$ and $\comp(\com)$, respectively, as follows:
+\begin{eqnarray*}
+\ADup(\com)&=&\langle (x\diamond y)\diamond z- (y\diamond x)\diamond z,~(x\diamond y)\diamond z+x \diamond (y \diamond z) \rangle;\\
+\comp(\com)&=&\langle (x\diamond y)\diamond z- (y\diamond x)\diamond z,~ (x\diamond y)\diamond z-x \diamond (y \diamond z),~ (x\diamond y)\diamond z- (x\diamond z)\diamond y \rangle,
+\end{eqnarray*}
+for all $x,y,z \in A$.
+
+Now we compute the intersection of subspaces $\ADup(\com)$ and $\comp(\com)$. It is easy to see that $(x\diamond y)\diamond z- (y\diamond x)\diamond z$ belongs to the intersection of $\ADup(\com)$ and $\comp(\com)$, which corresponds to the Eq. \eqref{anti-perm-1}. Then we consider the following equation
+\begin{eqnarray*}
+&&a_1 ((x\diamond y)\diamond z+x \diamond (y \diamond z))+a_2 ((x\diamond z)\diamond y+x \diamond (z \diamond y))+ a_3 (y \diamond (x \diamond z)+(y \diamond x)\diamond z)\\
+&&+a_4 (y \diamond (z \diamond x)+(y \diamond z)\diamond x)+a_5 ((z \diamond x)\diamond y+ z \diamond (x \diamond y))+a_6 ((z \diamond y)\diamond x+z \diamond (y \diamond x))\\
+&=& b_1 ((x \diamond y)\diamond z-(y \diamond x)\diamond z)+b_2  ((x \diamond z)\diamond y-(z \diamond x)\diamond y)+ b_3 ((y \diamond z)\diamond x-(z \diamond y)\diamond x)\\
+&&+ b_4 ((x \diamond y)\diamond z-x \diamond (y \diamond z))+b_5 ((x \diamond z)\diamond y-x \diamond (z \diamond y))+b_6 ((y \diamond x)\diamond z-y \diamond (x \diamond z))\\
+&&+b_7 ((y \diamond z)\diamond x-y \diamond (z \diamond x))+b_8 ((z \diamond x)\diamond y-z \diamond (x \diamond y))+ b_9 ((z \diamond y)\diamond x-z \diamond (y \diamond x))\\
+&&+b_{10} ((x \diamond y)\diamond z-(x \diamond z) \diamond y)+b_{11} ((y \diamond z)\diamond x-(y \diamond x)\diamond z)+b_{12} ((z \diamond x)\diamond y-(z \diamond y) \diamond x).
+\end{eqnarray*}
+Since $\huaT(V)(3)$ is generated by the twelve elements $v_i~(1\leq i \leq 12)$ in the table \eqref{eq:table}, we obtain the following system of linear equations in the variables $a_m, b_n$, where $1 \leq m \leq 6$ and $1 \leq n \leq 12$.
+$$ \begin{array}{c@{\quad}c@{\quad}c}
+\left\{
+\begin{aligned}
+a_1 &= -b_4, \\
+a_2 &= -b_5, \\
+a_3 &= -b_6, \\
+a_4 &= -b_7, \\
+a_5 &= -b_8, \\
+a_6 &= -b_9,
+\end{aligned}
+\right.
+&
+\text{and}
+&
+\left\{
+\begin{aligned}
+2a_1-b_1-b_{10} &= 0, \\
+2a_5+b_2-b_{12} &= 0, \\
+2a_4-b_3-b_{11} &= 0, \\
+2a_2-b_2+b_{10} &= 0, \\
+2a_6+b_3+b_{12} &= 0, \\
+2a_3+b_1+b_{11} &= 0.
+\end{aligned}
+\right.
+\end{array} $$
+Since there are $18$ variables and $12$ equations, the final general solution is $6$-dimensional. Thus the general solution of the above system of linear equations can be expressed as
+$$
+(a_1,\dots,a_6,b_1,\dots,b_{12})^{\mathrm{T}}
+=
+t_1\eta_1+t_2\eta_2+t_3\eta_3+t_4\eta_4+t_5\eta_5+t_6\eta_6,
+$$
+where $t_1,\dots,t_6\in \mathbf{k}$ are arbitrary constants, not all zero.
+
+A fundamental system of solutions is given by $(\eta_1,\dots,\eta_6)$, where
+\begin{eqnarray*}
+\begin{aligned}
+\eta_1&=(1,0,-1,0,0,0;\ 2,0,0,-1,0,1,0,0,0,0,0,0);\\
+\eta_2&=(0,1,0,0,-1,0;\ 0,2,0,0,-1,0,0,1,0,0,0,0);\\
+\eta_3&=(0,0,0,1,0,-1;\ 0,0,2,0,0,0,-1,0,1,0,0,0);\\
+\eta_4&=(1,-1,0,0,0,0;\ 0,0,0,-1,1,0,0,0,0,2,0,0);\\
+\eta_5&=(-1,0,0,1,0,0;\ -2,0,0,1,0,0,-1,0,0,0,2,0);\\
+\eta_6&=(0,1,0,-1,0,0;\ 0,2,-2,0,-1,0,1,0,0,0,0,2).
+\end{aligned}
+\end{eqnarray*}
+Here the coordinate order is
+$ (a_1,a_2,a_3,a_4,a_5,a_6;b_1,b_2,b_3,b_4,b_5,b_6,b_7,b_8,b_9,b_{10},b_{11},b_{12}). $
+The six vectors $\eta_1,\dots,\eta_6$ are linearly independent and hence form a basis of the solution space of the above system.
+
+When we consider the solution $\eta_1$, we obtain the relation $(x \diamond y)\diamond z-(y \diamond x)\diamond z+x \diamond (y \diamond z)-y \diamond (x \diamond z).$ Since $(x\diamond y)\diamond z- (y\diamond x)\diamond z$ belongs to the intersection of $\ADup(\com)$ and $\comp(\com)$, we deduce that the relation
+$x\diamond (y \diamond z)-y \diamond (x \diamond z)$ belongs to the intersection of $\ADup(\com)$ and $\comp(\com)$, which corresponds to Eq. \eqref{anti-perm-2}. If we consider the solutions $\eta_2$ and $\eta_3$, we obtain analogous relations, with the difference being only up to a permutation.
+
+Considering the solution $\eta_4$, we have the relation $(x \diamond y)\diamond z-(x \diamond z)\diamond y+x\diamond (y \diamond z)-x\diamond (z \diamond y)$, which corresponds to Eq. \eqref{anti-perm-3}. When the solutions $\eta_5$ and $\eta_6$ are considered, relations similar to the above one are obtained, which differ only by a permutation. Therefore, the operad $\antiperm$ is the anti-duplicator of the operad $\com$.
+\end{proof}
+
+\delete{
+In the proof of the above proposition, it is worth noting
+that the relations encoded by $\comp(\com)$ coincide with
+those defining the Koszul dual of the Lie-admissible operad.
+This dual operad was previously studied by Remm
+\cite{Remm2002} and Goze-Remm \cite{GozeRemm2004}.
+In particular, Remm characterized algebras over this dual
+operad as {\bf associative algebras that are abelian of order three}.
+Motivated by this characterization, we introduce the notion
+of a dual Lie-admissible algebra, which coincides with the
+class of algebras described by Remm.
+The following proposition recovers this known dual operad
+through our construction, thereby providing a concrete
+application of the anti-replicator framework and illustrating
+its connection with classical operadic duality.
+
+\begin{defi}
+A {\bf dual Lie admissible algebra} $(A,\diamond)$ is a vector space $A$ equipped with a bilinear operation $\diamond:A \otimes A \to A$ satisfying the following equations
+\begin{eqnarray}
+\label{dual-Lie-ad-1} (x\diamond y)\diamond z&=&(y\diamond x)\diamond z;\\
+\label{dual-Lie-ad-2} (x\diamond y)\diamond z&=&x \diamond (y \diamond z);\\
+\label{dual-Lie-ad-3} (x\diamond y)\diamond z&=&(x\diamond z)\diamond y,
+\end{eqnarray}
+for all $x,y,z\in A$.
+\end{defi}
+
+\begin{rmk}
+By Eqs. \eqref{dual-Lie-ad-1} and \eqref{dual-Lie-ad-2}, we deduce that dual Lie admissible algebras are special  left perm algebras.
+\end{rmk}
+
+\begin{pro}
+The dual Lie admissible algebras are precisely the Koszul dual of the Lie admissible algebras.
+\end{pro}
+
+\begin{proof}
+The operad encoding Lie admissible algebras $\liead$ is given as follows
+$$
+\liead=\mathcal{T}(V)\Big/ (R)=\mathcal{T}(V) \Big/ \Big(v_1-v_2+v_3-v_4+v_5-v_6+v_7-v_8+v_9-v_{10}+v_{11}-v_{12} \Big),
+$$
+where $V$ is generated by one binary operation $\mu$ and the relation space $(R)$ is generated as an $\mathbb{S}_3$-module by $v_1-v_2+v_3-v_4+v_5-v_6+v_7-v_8+v_9-v_{10}+v_{11}-v_{12}$ in the table \eqref{eq:table}. We define its Czech dual $V^{\vee}=V^{\ast} \otimes \sgn_2$, where $V^{\vee}$ is actually generated by one element $\mu^*$. There is a natural pairing with respect to the duality given as follows:
+\begin{eqnarray*}
+&&\langle\cdot,\cdot\rangle: \mathcal{T}(\gensp^{\vee})(3) \otimes  \mathcal{T}(\gensp)(3) \to \K,\\
+&& \langle \mu^* \circ_{u} \mu^*, \mu \circ_{v} \mu \rangle=\delta_{(u,v)} \in \K.
+\end{eqnarray*}
+We use $x_i$ to denote the equation obtained from $v_i~(1\leq i\leq 12)$ in the table~\eqref{eq:table}, by replacing every occurrence of $\mu$ with $\mu^*$. For example, $x_2$ stands for $(\mu^*)'\circ_{\rmii} \mu^*$. Here $x_i$ is understood as the dual tree of $v_i$, so that $\langle x_i, v_j \rangle = \delta_{ij}$ for all $1 \le i,j \le 12$. Denote by $R^{\perp}$ the annihilator of $R$ with respect to the above natural pairing. That means,
+$$ R^{\perp}:=\Biggl\{ x \in \mathcal{T}(\gensp^{\vee})(3)~|~\langle x,u\rangle=0,~\forall u\in (R)\Biggr\}. $$
+Let $ \sum_{j=1}^{12} k_j x_j $ be an arbitrary element of $R^{\perp}$. Then we have
+$$ \langle   v_1-v_2+v_3-v_4+v_5-v_6+v_7-v_8+v_9-v_{10}+v_{11}-v_{12}, \sum_{j=1}^{12} k_j x_j \rangle=0. $$
+Since $\langle x_i,v_i\rangle=1$ for all $1\leq i\leq 12$, we deduce that
+$$k_1-k_2+k_3-k_4+k_5-k_6+k_7-k_8+k_9-k_{10}+k_{11}-k_{12}=0,$$
+Thus, we have
+\begin{eqnarray*}
+\sum\limits_{j=1}^{12} k_j x_j&=&k_2 (x_1+x_2)+k_3 (-x_1+x_3)+k_4 (x_1+x_4)+k_5 (-x_1+x_5)+k_6 (x_1+x_6)+k_7 (-x_1+x_7)\\
+&&+k_8 (x_1+x_8)+k_9 (-x_1+x_9)+k_{10} (x_1+x_{10})+k_{11} (-x_1+x_{11})+k_{12} (x_1+x_{12}) \in R^{\perp}.
+\end{eqnarray*}
+Since $k_j \in \K$ is arbitrary for all $2\leq j\leq 12$, we deduce that
+$$  x_1=-x_2=x_3=-x_4=x_5=-x_6=x_7=-x_8=x_9=-x_{10}=x_{11}=-x_{12},$$
+which implies that the following equations are contained in the Koszul dual algebras of Lie admissible algebras:
+\begin{eqnarray*}
+&&(x \diamond y)\diamond z=x \diamond (y \diamond z), \quad (x \diamond y)\diamond z=(x \diamond z) \diamond y,\quad (x \diamond y)\diamond z=z \diamond (x \diamond y),\\
+&&(x \diamond y)\diamond z=x \diamond (z \diamond y), \quad (x \diamond y)\diamond z=(z \diamond y) \diamond x,\quad (x \diamond y)\diamond z=y \diamond (z \diamond x),\\
+&&(x \diamond y)\diamond z=z \diamond (y \diamond x), \quad (x \diamond y)\diamond z=(y \diamond x) \diamond z,\quad (x \diamond y)\diamond z=y \diamond (x \diamond z),\\
+&&(x \diamond y)\diamond z=(z \diamond x)\diamond y, \quad (x \diamond y)\diamond z=(y \diamond z)\diamond x,\quad \forall x,y,z\in A.
+\end{eqnarray*}
+It is straightforward to check that the above equations can be obtained from the following three equalities:
+$$(x\diamond y)\diamond z=(y\diamond x)\diamond z,\quad (x\diamond y)\diamond z=x \diamond (y \diamond z),\quad (x\diamond y)\diamond z=(x\diamond z)\diamond y, $$
+which corresponds to the Eqs. \eqref{dual-Lie-ad-1}-\eqref{dual-Lie-ad-3}.
+Therefore, we have proved that the dual Lie admissible algebras are precisely the Koszul dual of the Lie admissible algebras.
+\end{proof}
+}
+
+\begin{defi}
+An {\bf anti-dupli-Lie algebra} $(A,\circ)$ is a vector space $A$ equipped with a bilinear operation $\circ:A \otimes A \to A$ satisfying the following equations
+\begin{eqnarray}
+\label{anti-leibniz-1} \sum_{\text{cyclic}} (x \circ y+y \circ x)\circ z&=&0;\\
+\label{anti-leibniz-2} \sum_{\text{cyclic}} (x \circ (z \circ y)+(x \circ z)\circ y-z \circ (x \circ y))&=&0, \quad \forall x,y,z \in A,
+\end{eqnarray}
+where the sum is taken over cyclic permutations of $x,y,z \in A$.
+\end{defi}
+
+%\begin{rmk}
+%Braiek, Chtioui and Mabrouk~\cite{BCM} introduced anti-Leibniz algebras via the duplicator of the mock-Lie operad. However, their notion differs from the notion of anti-Leibniz algebras considered here. Similarly, the anti-perm algebras considered in this paper differ from the one studied by Chtioui~\cite{Chtioui}.
+%\end{rmk}
+
+Denote by $\antileibniz$ the operad encoding anti-dupli-Lie algebras.
+
+\begin{pro}\label{pro:antileibniz}
+The operad $\antileibniz$  is the anti-duplicator of the operad $\lie$.
+\end{pro}
+
+\begin{proof}
+Let $\mu$ be the generating operation of the operad $\lie$. Set $\circ:=\begin{pmatrix}
+  \mu\\
+  \vdash
+  \end{pmatrix}$. Since $\begin{pmatrix}
+  \mu\\
+  \dashv
+  \end{pmatrix}^{(12)}=\begin{pmatrix}
+  \mu^{(12)}\\
+  \vdash
+  \end{pmatrix}=-\begin{pmatrix}
+  \mu\\
+  \vdash
+  \end{pmatrix}=-~\circ$, we have $\begin{pmatrix}
+  \mu\\
+  \dashv
+  \end{pmatrix}=-\circ^{(12)}.$ The space of the relations of $\lie$ is generated as an $\mathbb{S}_3$-module by
+$$ v_1+v_5+v_9= \mu \circ_{\rmi} \mu+\mu \circ_{\rmii} \mu+\mu \circ_{\rmiii} \mu. $$
+Then we have
+\begin{eqnarray*}
+\ADup_{x}(v_1+v_5+v_9)&=& \{z \circ (y \circ x)-y \circ (z \circ x)-(y \circ z)\circ x,z \circ (y \circ x)-y \circ (z \circ x)+(z \circ y) \circ x\};\\
+\ADup_{y}(v_1+v_5+v_9)&=& \{x \circ (z \circ y)-z \circ (x \circ y)-(z \circ x)\circ y,x \circ (z \circ y)-z \circ (x \circ y)+(x \circ z) \circ y\};\\
+\ADup_{z}(v_1+v_5+v_9)&=& \{y \circ (x \circ z)-x \circ (y \circ z)-(x \circ y)\circ z,y \circ (x \circ z)-x \circ (y \circ z)+(y \circ x) \circ z\}.
+\end{eqnarray*}
+It is straightforward to check that the relation space $\ADup(\lie)$ is spanned by
+\begin{eqnarray}\label{eq:ADup-Lie}
+\ADup(\lie)=\langle x \circ (y \circ z)+(x \circ y)\circ z-y \circ (x \circ z)\rangle, \quad \forall x,y,z \in A.
+\end{eqnarray}
+Moreover, by a direct and extensive calculation, we deduce that the relation space $\comp(\lie)$ is spanned by
+\begin{eqnarray*}
+\comp(\lie)=\langle (x \circ y) \circ z+(z \circ x) \circ y+ (y \circ z) \circ x,
+ ~(x \circ y+y \circ x)\circ z,
+ ~(x \circ y) \circ z+z \circ (x \circ y) \rangle,
+\end{eqnarray*}
+for all $x,y,z \in A$.
+
+Now we compute the intersection of subspaces $\ADup(\lie)$ and $\comp(\lie)$.
+By \eqref{eq:ADup-Lie}, we have
+$$ (x\circ y)\circ z+(y\circ x)\circ z=x \circ (y \circ z)+(x \circ y)\circ z-y \circ (x \circ z)+y \circ (x \circ z)+(y \circ x)\circ z-x \circ (y \circ z),  $$
+which implies that $(x\circ y)\circ z+(y\circ x)\circ z$ belongs to the intersection of $\ADup(\lie)$ and $\comp(\lie)$. Then we consider the following equation
+\begin{eqnarray*}
+&&a_1 ((x\circ y)\circ z+(z\circ x)\circ y+(y\circ z)\circ x)+a_2 ((y\circ x)\circ z+(z \circ y)\circ x+(x \circ z)\circ y)\\
+&&+ a_3 ((x \circ y)\circ z+ z\circ (x \circ y))+a_4 ((y \circ x)\circ z+ z\circ (y \circ x))+a_5 ((z \circ y)\circ x+ x\circ (z \circ y))\\
+&&+a_6 ((x \circ z)\circ y+ y \circ (x \circ z))+a_7 ((y \circ z)\circ x+ x \circ (y \circ z))+a_8 ((z \circ x)\circ y+ y \circ (z \circ x))\\
+&=& b_1 (x \circ (y \circ z)+(x \circ y)\circ z-y \circ (x\circ z))+b_2  (x \circ (z \circ y)+(x \circ z)\circ y-z \circ (x\circ y))\\
+&&+b_3 (y \circ (x \circ z)+(y \circ x)\circ z-x \circ (y\circ z))+b_4  (z \circ (y \circ x)+(z \circ y)\circ x-y \circ (z\circ x))\\
+&&+b_5 (y \circ (z \circ x)+(y \circ z)\circ x-z \circ (y\circ x))+b_6  (z \circ (x \circ y)+(z \circ x)\circ y-x \circ (z\circ y)).
+\end{eqnarray*}
+Since $\huaT(V)(3)$ is generated by the twelve elements $v_i~(1\leq i \leq 12)$ in the table \eqref{eq:table}, we obtain the following system of linear equations in the variables $a_m$ and $b_n$, where $1 \leq m \leq 8$ and $1 \leq n \leq 6$,
+$$ \begin{array}{c@{\quad}c@{\quad}c}
+\left\{
+\begin{aligned}
+a_1+a_3 &= b_1, \\
+a_1+a_8 &= b_6, \\
+a_1+a_7 &= b_5, \\
+a_2+a_6 &= b_2, \\
+a_2+a_5 &= b_4, \\
+a_2+a_4 &= b_3,
+\end{aligned}
+\right.
+&
+\text{and}
+&
+\left\{
+\begin{aligned}
+a_7-b_1+b_3 &= 0, \\
+a_3+b_2-b_6 &= 0, \\
+a_8+b_4-b_5 &= 0, \\
+a_5-b_2+b_6 &= 0, \\
+a_4-b_4+b_5 &= 0, \\
+a_6+b_1-b_3 &= 0.
+\end{aligned}
+\right.
+\end{array} $$
+Since there are $14$ variables and $12$ equations, the final general solution is $2$-dimensional. Thus the general solution of the above system of linear equations can be expressed as
+$$
+(a_1,\dots,a_8,b_1,\dots,b_6)^{\mathrm{T}}
+=
+s_1\delta_1+s_2\delta_2,
+$$
+where $s_1,s_2\in \mathbf{k}$ are arbitrary constants, not all zero.
+
+A fundamental system of solutions is given by $(\delta_1,\delta_2)$, where
+\begin{eqnarray*}
+\begin{aligned}
+\delta_1&=(1,1,0,0,0,0,0,0;\ 1,1,1,1,1,1);\\
+\delta_2&=(1,0,-1,1,1,1,-1,-1;\ 0,1,1,1,0,0).
+\end{aligned}
+\end{eqnarray*}
+Here the coordinate order is
+$ (a_1,a_2,a_3,a_4,a_5,a_6,a_7,a_8;b_1,b_2,b_3,b_4,b_5,b_6). $
+The two vectors $\delta_1,\delta_2$ are linearly independent and hence form a basis of the solution space of the above system.
+
+When we consider the solution $\delta_1$, we obtain the relation
+$\sum\limits_{\text{cyclic}} (x \circ y+y \circ x)\circ z$, which corresponds to Eq. \eqref{anti-leibniz-1}. Considering the solution $\delta_2$, we have the relation $\sum\limits_{\text{cyclic}} (x \circ (z \circ y)+(x \circ z)\circ y-z \circ (x \circ y))$, which corresponds to Eq. \eqref{anti-leibniz-2}. Therefore, the operad $\antileibniz$ is the anti-duplicator of the operad $\lie$.
+\end{proof}
+
+
+
+
+\section{Koszul duality between anti-successors and anti-replicators}
+\label{sec:dual}
+
+In this section, we establish the central duality result relating anti-successors and anti-replicators of the binary quadratic operads. More precisely, we show that taking the anti-successor of a binary operad is in Koszul dual with taking the anti-replicator of the dual operad.
+
+In order to prove it, let us make some preparations.
+
+Let $\opd=\mathcal{T}(\gensp)/ (\relsp)$ be a binary quadratic operad over $\K$, where $\relsp\neq 0$ is the space of quadratic relations. By \cite[Proposition 3.1]{PBGN}, we can choose a basis $\{e_1,\ldots,e_n\}$ of $\gensp$ such that the projection of $\relsp$ onto each coordinate component of $\mathcal{T}(\gensp)(3)$ with respect to the induced basis is nonzero. More precisely, for every $1\leq i,j\leq n$ and $u\in \{\rmi,\rmii,\rmiii\}$, there exists an element of $\relsp$ whose coefficient of $e_i\circ_u e_j$ is nonzero.
+
+Recall that $\mathcal{T}(\gensp)(3)$ is spanned by the basis
+$\{e_i \circ_u e_j~|~1\leq i,j\leq n, u\in \{\rmi,\rmii,\rmiii\} \}$. Thus, if $f\in \mathcal{T}(\gensp)(3)$, we have
+$$ f=\sum_{i,j} a_{i,j}e_i \circ_{\rmi} e_j+ b_{i,j}e_i \circ_{\rmii} e_j+c_{i,j} e_i \circ_{\rmiii} e_j. $$
+Then by \cite[Proposition 3.1]{PBGN}, we can assume that the relation space $(\relsp)\subseteq \mathcal{T}(\gensp)(3)$ is generated by $m$ linearly independent relations
+\begin{eqnarray}\label{eq:R}
+R=\Biggl\{ f_k= \sum_{i,j} a_{i,j}^k  e_i \circ_{\rmi} e_j+ b_{i,j}^k e_i \circ_{\rmii} e_j+c_{i,j}^k e_i \circ_{\rmiii} e_j ~|~ 1 \leq k \leq m \Biggr\}.
+\end{eqnarray}
+Similar to \cite[Lemma 3.3]{PBGN}, we have the following result.
+\begin{lem}\label{lem:koszul-duality}
+Let $\{f_i\}_{1 \leq i \leq m }$ be a basis of $(R)$. Then we have
+\begin{enumerate}
+\item[{\rm(i)}] $\{\ABSu_x(f_i)~|~x \in \lin(f_i),1 \leq i \leq m \}$ is a linear spanning set of $\ABSu(R)$;
+\item[{\rm(ii)}] $\{\st(f_i)~|~1 \leq i \leq m \}$ is a linear spanning set of $\st(R)$;
+\item[{\rm(iii)}] $\{\ADup_x(f_i)~|~x \in \lin(f_i),1 \leq i \leq m \}$ is a linear spanning set of $\ADup(R)$;
+\item[{\rm(iv)}] $\{\comp(f_i)~|~1 \leq i \leq m \}$ is a linear spanning set of $\comp(R)$.
+\end{enumerate}
+\end{lem}
+
+For a finite-dimensional $\mathbb{S}_2$-module $V$, we define its Czech dual $V^{\vee}=V^{\ast} \otimes \sgn_2$. Denote by $\{e_1^{\vee},\cdots,e_n^{\vee}\}$ a basis of $V^{\vee}$. There is a natural pairing with respect to the duality given as follows:
+\begin{eqnarray*}
+&&\langle\cdot,\cdot\rangle: \mathcal{T}(\gensp^{\vee})(3) \otimes  \mathcal{T}(\gensp)(3) \to \K,\\
+&& \langle e_i^{\vee}\circ_{u} e_j^{\vee}, e_k \circ_{v} e_l \rangle=\delta_{(i,k)}\delta_{(j,l)}\delta_{(u,v)} \in \K.
+\end{eqnarray*}
+Denote by $R^{\perp}$ the annihilator of $R$ with respect to the above natural pairing. Assume that a basis of $(R^{\perp})$ is given by
+\begin{eqnarray}\label{eq:R-perp}
+R^{\perp}=\Biggl\{ g_l= \sum_{i,j} \alpha_{i,j}^l  e^{\vee}_i \circ_{\rmi} e^{\vee}_j+ \beta_{i,j}^l e^{\vee}_i \circ_{\rmii} e^{\vee}_j+\gamma_{i,j}^l e^{\vee}_i \circ_{\rmiii} e^{\vee}_j ~|~ 1 \leq l \leq 3n^2-m \Biggr\}.
+\end{eqnarray}
+Then we have
+\begin{eqnarray}\label{eq:annihilator}
+\sum_{i,j}  a_{i,j}^k \alpha_{i,j}^l+b_{i,j}^k \beta_{i,j}^l+c_{i,j}^k \gamma_{i,j}^l=0,
+\end{eqnarray}
+for all $k$ and $l$.
+
+On the other hand, given any $(x_{i,j}, y_{i,j}, z_{i,j}) \in \K^3$ $(1 \leq i,j \leq n)$, if
+$$\sum\limits_{i,j} x_{i,j} e^{\vee}_i \circ_{\rmi} e^{\vee}_j+ y_{i,j} e^{\vee}_i \circ_{\rmii} e^{\vee}_j+z_{i,j} e^{\vee}_i \circ_{\rmiii} e^{\vee}_j \in (R^{\perp}),$$
+then there exists $\{d_l\}_{1 \leq l \leq 3n^2-m}$, such that
+\begin{eqnarray}\label{eq:anni-1}
+(x_{i,j}, y_{i,j}, z_{i,j})=\sum\limits_{l=1}^{3n^2-m} d_l(\alpha_{i,j}^l,\beta_{i,j}^l,\gamma_{i,j}^l).
+\end{eqnarray}
+By Proposition \ref{pro:ABSu}, we have
+{\footnotesize
+\begin{equation}
+\left\{
+\begin{aligned}
+& \ABSu_x(e_i \circ_{\rmi} e_j)=\Biggl\{ \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j \\
+  \prec
+  \end{pmatrix} \Biggr\},~\ABSu_x(e_i \circ_{\rmii} e_j)=\Biggl\{ \begin{pmatrix}
+  e_i \\
+  \succ
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix} \Biggr\},~\ABSu_x(e_i \circ_{\rmiii} e_j)=\Biggl\{ \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j \\
+  \succ
+  \end{pmatrix} \Biggr\},\\
+& \ABSu_y(e_i \circ_{\rmi} e_j)=\Biggl\{ \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j \\
+  \succ
+  \end{pmatrix} \Biggr\},~\ABSu_y(e_i \circ_{\rmii} e_j)=\Biggl\{ \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \prec
+  \end{pmatrix} \Biggr\},~\ABSu_y(e_i \circ_{\rmiii} e_j)=\Biggl\{ \begin{pmatrix}
+  e_i \\
+  \succ
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix} \Biggr\},\\
+& \ABSu_z(e_i \circ_{\rmi} e_j)=\Biggl\{ \begin{pmatrix}
+  e_i \\
+  \succ
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix} \Biggr\},~\ABSu_z(e_i \circ_{\rmii} e_j)=\Biggl\{ \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \succ
+  \end{pmatrix} \Biggr\},~\ABSu_z(e_i \circ_{\rmiii} e_j)=\Biggl\{ \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j \\
+  \prec
+  \end{pmatrix} \Biggr\},
+\end{aligned}
+\right.
+\label{eq:thm-ABSu-eq}
+\end{equation}
+}
+where $\ast=-\prec-\succ$.
+
+Let $\ADup(\opd^!)$ be the anti-duplicator of the dual operad $\opd^!$. Then by Proposition \ref{pro:ADup}, we have
+{\footnotesize
+\begin{equation}
+\left\{
+\begin{aligned}
+& \ADup_x(e_i^{\vee} \circ_{\rmi} e_j^{\vee})=\Biggl\{ \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dashv
+  \end{pmatrix} \Biggr\},\ADup_x(e_i^{\vee} \circ_{\rmii} e_j^{\vee})=\Biggl\{ \begin{pmatrix}
+  e_i^{\vee} \\
+  \vdash
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dagger
+  \end{pmatrix} \Biggr\},\ADup_x(e_i^{\vee} \circ_{\rmiii} e_j^{\vee})=\Biggl\{ \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \vdash
+  \end{pmatrix} \Biggr\},\\
+& \ADup_y(e_i^{\vee} \circ_{\rmi} e_j^{\vee})=\Biggl\{ \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee} \\
+  \vdash
+  \end{pmatrix} \Biggr\},\ADup_y(e_i^{\vee} \circ_{\rmii} e_j^{\vee})=\Biggl\{ \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dashv
+  \end{pmatrix} \Biggr\},\ADup_y(e_i^{\vee} \circ_{\rmiii} e_j^{\vee})=\Biggl\{ \begin{pmatrix}
+  e_i^{\vee} \\
+  \vdash
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dagger
+  \end{pmatrix} \Biggr\},\\
+& \ADup_z(e_i^{\vee} \circ_{\rmi} e_j^{\vee})=\Biggl\{ \begin{pmatrix}
+  e_i^{\vee} \\
+  \vdash
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dagger
+  \end{pmatrix} \Biggr\},\ADup_z(e_i^{\vee} \circ_{\rmii} e_j^{\vee})=\Biggl\{ \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \vdash
+  \end{pmatrix} \Biggr\},\ADup_z(e_i^{\vee} \circ_{\rmiii} e_j^{\vee})=\Biggl\{ \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dashv
+  \end{pmatrix} \Biggr\},
+\end{aligned}
+\right.
+\label{eq:thm-Adup-eq}
+\end{equation}
+}
+where $\begin{pmatrix}
+  e_i^{\vee} \\
+  \vdash
+  \end{pmatrix} \circ_{u} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dagger
+  \end{pmatrix}:=\Biggl\{ \begin{pmatrix}
+  e_i^{\vee} \\
+  \vdash
+  \end{pmatrix} \circ_{u} \begin{pmatrix}
+  e_j^{\vee} \\
+  \vdash
+  \end{pmatrix},\begin{pmatrix}
+  e_i^{\vee} \\
+  \vdash
+  \end{pmatrix} \circ_{u} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dashv
+  \end{pmatrix} \Biggr\}$, for all $u\in \{\rmi,\rmii,\rmiii\}$.
+
+\begin{thm}\label{thm:koszul-dual}
+Let $\opd=\mathcal{T}(\gensp)/ (\relsp)$ be a binary quadratic operad with $\relsp \neq 0$. Then
+$$ \ADup(\opd^!)=\ABSu(\opd)^!.   $$
+\end{thm}
+
+\begin{proof}
+Fix a basis $\{e_1,\cdots,e_n\}$ of $V$ over $\K$. Let $\{f_k\}_{1 \leq k \leq m}$ be the basis of $(\relsp)$ given by \eqref{eq:R}.
+
+By \eqref{eq:thm-ABSu-eq}, we have
+\begin{eqnarray*}
+\ABSu_x(f_k)&=&\Biggl\{\sum_{i,j} a_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j \\
+  \prec
+  \end{pmatrix}+ b_{i,j}^k  \begin{pmatrix}
+  e_i \\
+  \succ
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix}+ c_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j \\
+  \succ
+  \end{pmatrix}\Biggr\},\\
+\ABSu_y(f_k)&=&\Biggl\{\sum_{i,j} a_{i,j}^k  \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j \\
+  \succ
+  \end{pmatrix}+b_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \prec
+  \end{pmatrix}+c_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \succ
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix} \Biggr\},\\
+\ABSu_z(f_k)&=&\Biggl\{\sum_{i,j} a_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \succ
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix}+ b_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \succ
+  \end{pmatrix}+ c_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j \\
+  \prec
+  \end{pmatrix} \Biggr\},\\
+  \st(f_k)&=&\Biggl\{\sum_{i,j} a_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \ast
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix}+ b_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \ast
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix}+ c_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \ast
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix} \Biggr\}.
+\end{eqnarray*}
+By \eqref{eq:thm-Adup-eq}, we similarly obtain
+\begin{eqnarray*}
+\ADup_x(g_l)&=&\Biggl\{ \sum_{i,j} \alpha^l_{i,j} \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dashv
+  \end{pmatrix}+\beta^l_{i,j} \begin{pmatrix}
+  e_i^{\vee} \\
+  \vdash
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dagger
+  \end{pmatrix}+\gamma^l_{i,j} \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \vdash
+  \end{pmatrix}  \Biggr\},\\
+\ADup_y(g_l)&=&\Biggl\{ \sum_{i,j} \alpha^l_{i,j} \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee} \\
+  \vdash
+  \end{pmatrix}+\beta^l_{i,j} \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dashv
+  \end{pmatrix}+ \gamma^l_{i,j} \begin{pmatrix}
+  e_i^{\vee} \\
+  \vdash
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dagger
+  \end{pmatrix} \Biggr\},\\
+\ADup_z(g_l)&=&\Biggl\{ \sum_{i,j} \alpha^l_{i,j} \begin{pmatrix}
+  e_i^{\vee} \\
+  \vdash
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dagger
+  \end{pmatrix}+  \beta^l_{i,j} \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \vdash
+  \end{pmatrix}+ \gamma^l_{i,j} \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dashv
+  \end{pmatrix} \Biggr\}, \\
+\comp(g_l)&=&\Biggl\{ \sum_{i,j} \alpha^l_{i,j} \begin{pmatrix}
+e_i^{\vee} \\
+  \dagger
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dagger
+  \end{pmatrix}+  \beta^l_{i,j} \begin{pmatrix}
+  e_i^{\vee} \\
+  \dagger
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dagger
+  \end{pmatrix}+ \gamma^l_{i,j} \begin{pmatrix}
+  e_i^{\vee} \\
+  \dagger
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee} \\
+  \dagger
+  \end{pmatrix} \Biggr\}.
+\end{eqnarray*}
+By Lemma \ref{lem:koszul-duality}, we have
+\begin{eqnarray*}
+(\ABSu(R))&=& \sum\limits_{k=1}^{m} (\K \ABSu_x(f_k)+\K \ABSu_y(f_k)+\K \ABSu_z(f_k)),\\
+(\st(R))&=& \sum\limits_{k=1}^{m} \K \st(f_k),\\
+(\ADup(R^{\perp})) &=& \sum\limits_{l=1}^{3n^2-m} (\K \ADup_x(g_l)+\K \ADup_y(g_l)+\K \ADup_z(g_l)),\\
+(\comp(R^{\perp})) &=& \sum\limits_{l=1}^{3n^2-m} \K \comp(g_l).
+\end{eqnarray*}
+Since we have
+\begin{eqnarray*}
+\ABSu(\opd)^!&=&\Big(\mathcal{T}(\genbi)/ (\ABSu(\relsp)\cup\st(\relsp))\Big)^!=\mathcal{T}(\genbi^{\perp})/ (\ABSu(\relsp)\cup\st(\relsp))^{\perp}\\
+&=&\mathcal{T}(\genbi^{\perp})/ (\ABSu(\relsp))^{\perp} \cap (\st(\relsp))^{\perp};\\
+\ADup(\opd^!)&=&\mathcal{T}(\overline{\genbas^{\perp}})/
+(\ADup(\relsp^{\perp}))\cap (\comp(\relsp^{\perp})),
+\end{eqnarray*}
+To reach our conclusion, it suffices to show the following equalities under the condition $\relsp\neq 0$:
+\begin{enumerate}
+\item[{\rm(i)}] $\mathcal{T}(\genbi^{\perp})
+    =\mathcal{T}(\overline{\genbas^{\perp}})$;
+\item[{\rm(ii)}] $(\ABSu(\relsp))^{\perp}=(\ADup(\relsp^{\perp}))$;
+\item[{\rm(iii)}] $(\st(\relsp))^{\perp}=(\comp(\relsp^{\perp}))$.
+\end{enumerate}
+
+As for {\rm(i)}, we have
+$$ \begin{pmatrix}
+  e_i\\
+  \prec
+  \end{pmatrix}^{\perp}=\begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix},\quad \begin{pmatrix}
+  e_i\\
+  \succ
+  \end{pmatrix}^{\perp}=\begin{pmatrix}
+  e_i^{\vee} \\
+  \vdash
+  \end{pmatrix},\quad \forall 1 \leq i \leq n.$$
+That means
+$$ \langle \begin{pmatrix}
+  e_i\\
+  \prec
+  \end{pmatrix}, \begin{pmatrix}
+  e_i^{\vee} \\
+  \dashv
+  \end{pmatrix} \rangle=0,\quad \langle \begin{pmatrix}
+  e_i\\
+  \succ
+  \end{pmatrix}, \begin{pmatrix}
+  e_i^{\vee} \\
+  \vdash
+  \end{pmatrix} \rangle=0,   $$
+which implies that $\mathcal{T}_{\hspace*{-0.1cm}ns}(\genbi^{\perp})
+    =\mathcal{T}_{\hspace*{-0.1cm}ns}(\overline{\genbas^{\perp}})$.
+
+As for {\rm(ii)}, by  \eqref{eq:annihilator}, for all $1\leq k \leq m$ and $1\leq l\leq 3n^2-m$, we have
+$$ \langle \ABSu_p(f_k), \ADup_q(g_l) \rangle=0, \quad \forall p,q\in \{x,y,z\}. $$
+Thus, we have $\langle \ABSu(f_k), \ADup(g_l) \rangle=0$, which implies that $(\ABSu(\relsp))^{\perp}\supseteq (\ADup(\relsp^{\perp}))$.
+On the other hand, if
+$$ h=\sum_{i,j,u,v} x_{i,j,u,v} \begin{pmatrix}
+  e_i^{\vee}\\
+  u
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee}\\
+  v
+  \end{pmatrix}+y_{i,j,u,v} \begin{pmatrix}
+  e_i^{\vee}\\
+  u
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  v
+  \end{pmatrix}+z_{i,j,u,v} \begin{pmatrix}
+  e_i^{\vee}\\
+  u
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee}\\
+  v
+  \end{pmatrix}  $$
+is in $(\ABSu(R))^{\perp}$, where $u,v\in \{\dashv,\vdash\}$, then for all $1 \leq k \leq m$, we have
+$$ \langle h,\ABSu_x(f_k)\rangle=0,\quad \langle h,\ABSu_y(f_k)\rangle=0, \quad \langle h,\ABSu_z(f_k)\rangle=0. $$
+Since $R \neq 0$, by \cite[Proposition 3.1]{PBGN}, for any fixed $i_0,j_0\in \{1,2,\cdots,n\},$ there exists $1 \leq k_0 \leq m$, such that $b_{i_0,j_0}^{k_0}\neq 0$. Then for any $k$, we deduce that the following relations
+\begin{eqnarray*}
+F_1&:=& \sum_{i,j}  a_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j \\
+  \prec
+  \end{pmatrix}+b^{k}_{i_0,j_0}\begin{pmatrix}
+  e_i \\
+  \succ
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \prec
+  \end{pmatrix}+\sum_{i\neq i_0,j\neq j_0} b_{i,j}^k  \begin{pmatrix}
+  e_i \\
+  \succ
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \prec
+  \end{pmatrix}+\sum_{i,j} c_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j \\
+  \succ
+  \end{pmatrix},\\
+F_2&:=& \sum_{i,j}   a_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j \\
+  \prec
+  \end{pmatrix}+b^{k}_{i_0,j_0}\begin{pmatrix}
+  e_i \\
+  \succ
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \prec
+  \end{pmatrix}+\sum_{i\neq i_0,j\neq j_0} b_{i,j}^k  \begin{pmatrix}
+  e_i \\
+  \succ
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \succ
+  \end{pmatrix}+\sum_{i,j} c_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \prec
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j \\
+  \succ
+  \end{pmatrix},
+\end{eqnarray*}
+are in $\ABSu_x(f_k)$. Thus for all $1 \leq k \leq m$, we obtain
+\begin{eqnarray*}
+\sum_{i,j} a^k_{i,j} x_{i,j,\dashv,\dashv}+b^k_{i_0,j_0} y_{i_0,j_0,\vdash,\dashv}+\sum_{i\neq i_0,j\neq j_0} b^k_{i,j} y_{i,j,\vdash,\dashv}+\sum_{i,j} c^k_{i,j} z_{i,j,\dashv,\vdash}&=&\langle h,F_1 \rangle=0;\\
+\sum_{i,j} a^k_{i,j} x_{i,j,\dashv,\dashv}+b^k_{i_0,j_0} y_{i_0,j_0,\vdash,\vdash}+\sum_{i\neq i_0,j\neq j_0} b^k_{i,j} y_{i,j,\vdash,\dashv}+\sum_{i,j} c^k_{i,j} z_{i,j,\dashv,\vdash}&=&\langle h,F_2 \rangle=0.
+\end{eqnarray*}
+Since $b^k_{i_0,j_0} \neq 0$, we have $y_{i_0,j_0,\vdash,\dashv}=y_{i_0,j_0,\vdash,\vdash}$
+for all $1\leq i_0,j_0 \leq n$. By \eqref{eq:anni-1}, we also have
+$$ (x_{i,j,\dashv,\dashv}, y_{i,j,\vdash,\dashv}, z_{i,j,\dashv,\vdash})=\sum\limits_{l=1}^{3n^2-m} d_l(\alpha_{i,j}^l,\beta_{i,j}^l,\gamma_{i,j}^l), $$
+for some $d_l \in \K$. Thus we obtain
+\begin{eqnarray*}
+h_x &:=& \sum_{i,j} x_{i,j,\dashv,\dashv} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dashv
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dashv
+  \end{pmatrix}+y_{i,j,\vdash,\dashv} \begin{pmatrix}
+  e_i^{\vee}\\
+  \vdash
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dashv
+  \end{pmatrix}+y_{i,j,\vdash,\vdash} \begin{pmatrix}
+  e_i^{\vee}\\
+  \vdash
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \vdash
+  \end{pmatrix}+z_{i,j,\dashv,\vdash} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dashv
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \vdash
+  \end{pmatrix} \\
+&=& \sum_{i,j} x_{i,j,\dashv,\dashv} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dashv
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dashv
+  \end{pmatrix}+y_{i,j,\vdash,\dashv} \Big(\begin{pmatrix}
+  e_i^{\vee}\\
+  \vdash
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dashv
+  \end{pmatrix}+\begin{pmatrix}
+  e_i^{\vee}\\
+  \vdash
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \vdash
+  \end{pmatrix}\Big)+z_{i,j,\dashv,\vdash} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dashv
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \vdash
+  \end{pmatrix} \\
+&=& \sum_{l=1}^{3n^2-m} d_l \Bigg(\sum_{i,j} \alpha^l_{i,j} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dashv
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dashv
+  \end{pmatrix}+\beta^l_{i,j} \Big(\begin{pmatrix}
+  e_i^{\vee}\\
+  \vdash
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dashv
+  \end{pmatrix}+\begin{pmatrix}
+  e_i^{\vee}\\
+  \vdash
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \vdash
+  \end{pmatrix}\Big)+\gamma^l_{i,j} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dashv
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \vdash
+  \end{pmatrix}\Bigg),
+\end{eqnarray*}
+which is in $\sum_{l=1}^{3n^2-m} \K \ADup_x(g_l)$. Similarly, we also find that
+\begin{eqnarray*}
+h_y := \sum_{i,j} x_{i,j,\dashv,\vdash} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dashv
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee}\\
+  \vdash
+  \end{pmatrix}+y_{i,j,\dashv,\dashv} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dashv
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dashv
+  \end{pmatrix}+z_{i,j,\vdash,\dashv} \begin{pmatrix}
+  e_i^{\vee}\\
+  \vdash
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dashv
+  \end{pmatrix}+z_{i,j,\vdash,\vdash} \begin{pmatrix}
+  e_i^{\vee}\\
+  \vdash
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \vdash
+  \end{pmatrix},
+\end{eqnarray*}
+is in $\sum_{l=1}^{3n^2-m} \K \ADup_y(g_l)$ and
+\begin{eqnarray*}
+h_z := \sum_{i,j} x_{i,j,\vdash,\dashv} \begin{pmatrix}
+  e_i^{\vee}\\
+  \vdash
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dashv
+  \end{pmatrix}+x_{i,j,\vdash,\vdash} \begin{pmatrix}
+  e_i^{\vee}\\
+  \vdash
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \vdash
+  \end{pmatrix}+y_{i,j,\dashv,\vdash} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dashv
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \vdash
+  \end{pmatrix}+z_{i,j,\dashv,\dashv} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dashv
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dashv
+  \end{pmatrix},
+\end{eqnarray*}
+is in $\sum_{l=1}^{3n^2-m} \K \ADup_z(g_l)$. Note that $h=h_x+h_y+h_z$. Thus we deduce that $h$ is in $\sum_l \K \ADup_x(g_l)+\K \ADup_y(g_l)+\K \ADup_z(g_l)$, which implies that $h$ is in the $\mathbb{S}$-module generated by $\ADup(R^{\perp})$. Thus we prove that $(\ABSu(\relsp))^{\perp}= (\ADup(\relsp^{\perp}))$.
+
+As for {\rm(iii)}, by  \eqref{eq:annihilator}, for all $1\leq k \leq m$ and $1\leq l\leq 3n^2-m$, we have
+$ \langle \st(f_k), \comp(g_l) \rangle=0, $
+which implies that $(\st(\relsp))^{\perp}\supseteq (\comp(\relsp^{\perp}))$.
+On the other hand, if
+$$ h'=\sum_{i,j,u,v} x'_{i,j,u,v} \begin{pmatrix}
+  e_i^{\vee}\\
+  u
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee}\\
+  v
+  \end{pmatrix}+y'_{i,j,u,v} \begin{pmatrix}
+  e_i^{\vee}\\
+  u
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  v
+  \end{pmatrix}+z'_{i,j,u,v} \begin{pmatrix}
+  e_i^{\vee}\\
+  u
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee}\\
+  v
+  \end{pmatrix}  $$
+is in $(\st(R))^{\perp}$, where $u,v\in \{\dashv,\vdash\}$, then for all $1 \leq k \leq m$, we have
+$ \langle h',\st(f_k)\rangle=0. $
+For any $k$,
+\begin{eqnarray*}
+G &:=& \sum_{i,j}  a_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \ast
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix}+b_{i,j}^{k}\begin{pmatrix}
+  e_i \\
+  \ast
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix}+c_{i,j}^k \begin{pmatrix}
+  e_i \\
+  \ast
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j \\
+  \ast
+  \end{pmatrix}
+\end{eqnarray*}
+is in $\st(f_k)$. Thus for all $1 \leq k \leq m$, we obtain
+\begin{eqnarray*}
+\sum_{i,j,u,v} a^k_{i,j} x'_{i,j,u,v}+b^k_{i,j} y'_{i,j,u,v}+c^k_{i,j} z'_{i,j,u,v}=\langle h',G \rangle=0.
+\end{eqnarray*}
+By \eqref{eq:anni-1}, we also have
+$$ (\sum_{u,v} x'_{i,j,u,v}, \sum_{u,v} y'_{i,j,u,v}, \sum_{u,v} z'_{i,j,u,v})=\sum\limits_{l=1}^{3n^2-m} d'_l(\alpha_{i,j}^l,\beta_{i,j}^l,\gamma_{i,j}^l), $$
+for some $d'_l \in \K$. Thus we obtain
+\begin{eqnarray*}
+h'= \sum_{l=1}^{3n^2-m} d'_l \Bigg(\sum_{i,j} \alpha^l_{i,j} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dagger
+  \end{pmatrix} \circ_{\rmi} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dagger
+  \end{pmatrix}+\beta^l_{i,j} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dagger
+  \end{pmatrix} \circ_{\rmii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dagger
+  \end{pmatrix}+\gamma^l_{i,j} \begin{pmatrix}
+  e_i^{\vee}\\
+  \dagger
+  \end{pmatrix} \circ_{\rmiii} \begin{pmatrix}
+  e_j^{\vee}\\
+  \dagger
+  \end{pmatrix}\Bigg),
+\end{eqnarray*}
+which implies that $h$ is in the $\mathbb{S}$-module generated by $\comp(\relsp^{\perp})$. Thus we have $(\st(\relsp))^{\perp}= (\comp(\relsp^{\perp}))$. Therefore, we have
+$ \ADup(\opd^!)=\ABSu(\opd)^!.$
+\end{proof}
+
+
+\begin{thm}
+Let $\opd=\mathcal{T}(\gensp)/ (\relsp)$ be a binary quadratic operad with $\relsp \neq 0$. Then
+$$ \ATrip(\opd^!)=\ATSu(\opd)^!.   $$
+\end{thm}
+
+\begin{proof}
+The proof is similar to the proof of Theorem \ref{thm:koszul-dual}.
+\end{proof}
+
+In fact, by Theorem \ref{thm:koszul-dual}, we prove that the following operads are Koszul dual.
+
+\begin{cor}\label{cor:perm-prelie}
+The operad $\antiperm$ is the Koszul dual of the operad $\antiprelie$.
+\end{cor}
+
+\begin{proof}
+By Theorem \ref{thm:koszul-dual} and Proposition \ref{pro:anti-pre-lie}, with $\opd:=\lie$, we have
+$$ \antiperm=\ADup(\com)=\ADup(\lie^!)=\ABSu(\lie)^{!}=\antiprelie^{!}, $$
+which implies that the operad $\antiperm$ is the Koszul dual of the operad $\antiprelie$.
+\end{proof}
+
+\begin{cor}
+The operad $\antileibniz$ is the Koszul dual of the operad $\antizinbiel$.
+\end{cor}
+
+\begin{proof}
+By Theorem \ref{thm:koszul-dual} and Proposition \ref{pro:antizinbiel}, with $\opd:=\com$, we have
+$$ \antileibniz=\ADup(\lie)=\ADup(\com^!)=\ABSu(\com)^{!}=\antizinbiel^{!}, $$
+which implies that the operad $\antileibniz$ is the Koszul dual of the operad $\antizinbiel$.
+\end{proof}
+
+At the end of this section, we apply the above Koszul duality theorem to obtain a new characterization of the Manin white product of the operad $\antiperm$ and an operad $\opd$ in terms of anti-duplicators. More details about Manin white product can be seen in \cite{GK2014,Val2}.
+
+Let $\opd=\mathcal{T}(\gensp)/ (\relsp)$ and $\oqd=\mathcal{T}(W)/ (S)$ be two binary quadratic operads with finite-dimensional generating spaces. Ginzburg and Kapranov defined a morphism of operads $\Phi: \mathcal{T}(\gensp\otimes W) \to \mathcal{T}(\gensp)\otimes \mathcal{T}(W)$ in \cite{Ginzburg}. Consider the composition of morphisms of operads as follows
+$$ \mathcal{T}(\gensp\otimes W) \overset{\Phi}{\longrightarrow}  \mathcal{T}(\gensp)\otimes \mathcal{T}(W)  \overset{\pi_{\opd}\otimes \pi_{\oqd}}{\longrightarrow}
+\opd \otimes \oqd, $$
+where $\pi_{\opd}:\mathcal{T}(\gensp) \to \opd$ and  $\pi_{\oqd}:\mathcal{T}(W) \to \oqd$ are natural projections. Its kernel is $(\Phi^{-1}(R\otimes \mathcal{T}(W)+\mathcal{T}(\gensp)\otimes S))$, which is an ideal generated by $\Phi^{-1}(R\otimes \mathcal{T}(W)+\mathcal{T}(\gensp)\otimes S)$.
+
+\begin{defi}
+Let $\opd=\mathcal{T}(\gensp)/ (\relsp)$ and $\oqd=\mathcal{T}(W)/(S)$ be two binary quadratic operads with finite-dimensional generating spaces. The {\bf Manin white product} of $\opd$ and $\oqd$ is defined by
+$$ \opd \bigcirc  \oqd :=\mathcal{T}(\gensp\otimes W)/ (\Phi^{-1}(R\otimes \mathcal{T}(W)+\mathcal{T}(\gensp)\otimes S)). $$
+\end{defi}
+
+In general, the white Manin product is difficult to compute when the operads are given in terms of generators and relations. The following theorem provides an efficient way to compute the white Manin product of a binary quadratic operad with the operad $\antiperm$ by relating them to the anti-duplicator.
+
+\begin{thm}
+Let $\opd=\mathcal{T}(\gensp)/ (\relsp)$ be a binary quadratic operad with $\relsp\neq 0$. Then we have the isomorphism of operads
+$$  \ADup(\opd)\cong \antiperm  \bigcirc \opd.$$
+\end{thm}
+
+\begin{proof}
+By Theorem \ref{thm:Manin-product}, Theorem \ref{thm:koszul-dual} and Corollary \ref{cor:perm-prelie}, we have
+$$  \ADup(\opd)=\ABSu(\opd^!)^! \cong (\antiprelie \bullet \opd^!)^! \cong \antiprelie^! \bigcirc (\opd^!)^! \cong \antiperm \bigcirc \opd.$$
+Here we use the fact that $(\opd \bullet \oqd)^! \cong \opd^! \bigcirc \oqd^!$ \cite[Theorem 8.8.8]{LV}. The proof is finished.
+\end{proof}
+
+By taking the duplicators of suitable operads $\opd$, we immediately get the following corollary.
+
+\begin{cor}
+The Manin white product of the operad $\antiperm$ and the operad $\lie$ is isomorphic to the operad $\antileibniz$
+$$\antiperm  \bigcirc \lie \cong \antileibniz.$$
+\end{cor}
+
+\noindent{\bf Acknowledgments.} We express our sincerest gratitude to Vladimir Dotsenko for his valuable comments on computing the intersection of the relation spaces of binary operads. This work is supported by NSFC
+ (12271265, 12471060, W2412041, 12671037, 12601051),
+the Central Government-Guided Fund Project for Local Science and Technology Development
+in Tianjin (25ZYZYJC00010), the Fundamental Research Funds for the Central Universities,
+and the Nankai Zhide Foundation.
+
+
+
+\noindent
+{\bf Declaration of interests. } The authors have no conflict of interest to declare.
+% that are relevant to this article.
+
+\noindent
+{\bf Data availability. }
+Data sharing is not applicable % to this article
+as no data were created or analyzed. % in this study.
+
+\vspace{-.2cm}
+
+
+\begin{thebibliography}{a}
+
+\bibitem{AANS}
+K. Abdurasulov, J. Adashev, Z. Normatov and Sh. Solijonova, Classification of three dimensional anti-dendriform algebras, \emph{Comm. Algebra} {\bf 53} (2025), no. 5, 1887-1903.
+
+\bibitem{Aguiar2000}
+M.~Aguiar, Pre-Poisson algebras, \emph{Lett. Math. Phys.} {\bf 54} (2000), 263-277.
+%\href{https://doi.org/10.1023/A:1010818119040}{doi:10.1023/A:1010818119040}.
+
+%\bibitem{Bachiller1} D. Bachiller, Classification of braces of order $p^3$. \emph{J. Pure Appl. Algebra} {\bf 219} (2015), no. 8, 3568-3603.
+
+%\bibitem{Bachiller2} D. Bachiller, Extensions, matched products, and simple braces. \emph{J. Pure Appl. Algebra} {\bf 222} (2018), no. 7, 1670-1691.
+
+\bibitem{BBGN}
+C. Bai, O. Bellier, L. Guo and X. Ni, Splitting of operations, Manin products, and Rota-Baxter operators, \emph{Int. Math. Res. Not.} (2013), no. 3, 485-524.
+
+\bibitem{BGao}
+C. Bai and D. Gao, Graded anti-pre-Lie algebraic structures on Witt and Virasoro algebras, \emph{J. Geom. Phys.} {\bf 214} (2025), Paper No. 105525.
+
+\bibitem{BGN}
+C. Bai, L. Guo and X. Ni, Nonabelian generalized Lax pairs, the classical Yang-Baxter equation and PostLie algebras, \emph{Comm. Math. Phys.} {\bf 297} (2010), 553-596.
+
+\bibitem{BasB}
+K. Basdouri and S. Benabdelhafidh, Generalized anti-dendriform algebras and anti-NS-algebras, \emph{S\~{a}o Paulo J. Math. Sci.} {\bf 19} (2025), Paper No. 36.
+
+\bibitem{BDK2007}
+M. Bershtein, V. Dotsenko and A. Khoroshkin, Quadratic algebras related to the bi-Hamiltonian operad, \emph{Int. Math. Res. Not.}  (2007), no. 24, Art. ID rnm122, 30 pp.
+
+%\bibitem{BCM}
+%S. Braiek, T. Chtioui and S. Mabrouk, Anti-Leibniz algebras: A non-commutative version of mock-Lie algebras, \emph{J. Geom. Phys.} {\bf 209} (2025), Paper No. 105385.
+
+
+%\bibitem{BGST} C. Bai, L. Guo, Y. Sheng and R. Tang, Post-groups, (Lie-)Butcher groups and the Yang-Baxter equation, \emph{Math. Ann.} {\bf 388} (2024), no. 3, 3127-3167.
+
+%\bibitem{BLN} C. Bai, L. Liu and X. Ni, Some results on L-dendriform algebras, \emph{J. Geom. Phys.} {\bf 60} (2010), 940-950.
+
+%\bibitem{BaG} V. G. Bardakov and  V. Gubarev, Rota-Baxter operators on groups, \emph{Proc. Indian Acad. Sci. Math. Sci.} {\bf 133} (2023), No. 4.
+
+%\bibitem{BaG2} V. G. Bardakov and  V. Gubarev, Rota-Baxter groups, skew left braces, and the Yang-Baxter equation,  \emph{J. Algebra} {\bf 596} (2022), 328-351.
+
+%\bibitem{CGO} F. Ced\'o, E. Jespers and J. Okni\'nski, Braces and the Yang-Baxter equation, \emph{Comm. Math. Phys.} {\bf 327} (2014), 101-116.
+
+%\bibitem{CEMM} T. Chtioui, M. Elhamdadi, S. Mabrouk and A. Makhlouf, Rota-Baxter type operators on trusses and derived structures, arXiv:2504.19293.
+
+%\bibitem{ESS} P. Etingof, T. Schedler and A. Soloviev, Set-theoretical solutions to the quantum Yang-Baxter equation, \emph{Duke Math. J.}  {\bf100} (1999),  169-209.
+
+%\bibitem{Baxter} G. Baxter, An analytic problem whose solution follows from a simple algebraic identity, \emph{Pacific J. Math.} {\bf10} (1960) 731-742.
+
+%\bibitem{CK} A. Connes and D. Kreimer, Renormalization in quantum field theory and the Riemann-Hilbert problem. I. The Hopf algebra structure of graphs and the main theorem, \emph{Comm. Math. Phys.} {\bf 210} (2000), 249-273.
+
+\bibitem{ChenZhao}
+Z. Chen, Wells sequences for abelian extensions of anti-pre-Lie algebras by their modules, \emph{J. Geom. Phys.} {\bf 229} (2026), Paper No. 105962.
+
+\bibitem{CL}
+Z. Chen and H. Liu, Geometric structures of anti-pre-Lie algebras, \emph{J. Geom. Phys.} {\bf 225} (2026), Paper No. 105818.
+
+%\bibitem{Chtioui}
+%T. Chtioui, Anti-Leibniz conformal algebras and related structures via splitting and duplication, \emph{J. Geom. Phys.} {\bf 219} (2026), Paper No. 105712.
+
+\bibitem{Dotsenko2009}
+V. Dotsenko, Compatible associative products and trees, \emph{Algebra Number Theory} {\bf 3} (2009), no. 5, 567-586.
+
+\bibitem{Dotsenko2019}
+V. Dotsenko, A Quillen adjunction between algebras and operads, Koszul duality, and the Lagrange inversion formula, \emph{Int. Math. Res. Not.} (2019), no. 14, 4281-4301.
+
+\bibitem{DK}
+V. Dotsenko and A. Khoroshkin, Gr\"{o}bner bases for operads, \emph{Duke Math. J.} {\bf 153} (2010), 363-396.
+
+\bibitem{Fard}
+K. Ebrahimi-Fard, Loday-type algebras and the Rota-Baxter relation, \emph{Lett. Math. Phys.} {\bf 61} (2002), 139-147.
+
+\bibitem{FG}
+K. Ebrahimi-Fard and L. Guo, On products and duality of binary, quadratic, regular operads, \emph{J. Pure Appl. Algebra} {\bf 200} (2005), 293-317.
+
+\bibitem{GLB}
+D. Gao, G. Liu and C. Bai, Anti-dendriform algebras, new splitting of operations and Novikov-type algebras, \emph{J. Algebraic Combin.} {\bf59} (2024), no. 3, 661-696.
+
+\bibitem{Ginzburg}
+V. Ginzburg and M. M. Kapranov, Koszul duality for operads, \emph{Duke Math. J.} {\bf 76} (1995), 203-272.
+
+%\bibitem{GV} L. Guarnieri and L. Vendramin, Skew braces and the Yang-Baxter equation. \emph{Math. Comp.} {\bf 86} (2017), 2519-2534.
+
+%\bibitem{GK1995}
+%V.~Ginzburg and M.~Kapranov, \emph{Koszul duality for operads}, Duke Math. J. 76 (1995), 203--272.
+
+%\bibitem{GozeRemm2004}
+%M. Goze and E. Remm, Lie-admissible algebras and operads, \emph{J. Algebra} {\bf 273} (2004), no. 1, 129-152.
+
+%\bibitem{Guo} L. Guo,  An introduction to Rota-Baxter algebra. Surveys of Modern Mathematics, 4. International Press, Somerville, MA; Higher Education Press, Beijing, (2012). xii+226 pp.
+
+\bibitem{GubarevKolesnikov2013} V.~Yu.~Gubarev and P.~S.~Kolesnikov, Embedding of dendriform algebras into Rota--Baxter algebras, \emph{Cent. Eur. J. Math.} {\bf11} (2013), no.~2, 226-245.
+%\href{https://doi.org/10.2478/s11533-012-0138-z}{doi:10.2478/s11533-012-0138-z}.
+
+\bibitem{GK2014}
+V.~Yu.~Gubarev and P.~S.~Kolesnikov, Operads of decorated trees and their duals, \emph{Comment. Math. Univ. Carolin.} 55 (2014), no.~4, 421-445.
+
+%\bibitem{GK} L. Guo and W. Keigher, Baxter algebras and shuffle products, \emph{Adv. Math.} {\bf 150} (2000), 117-149.
+
+%\bibitem{GLS} L. Guo, H. Lang and Y. Sheng, Integration and geometrization of Rota-Baxter Lie algebras. \emph{Adv. Math.} {\bf 387} (2021), 107834.
+
+%\bibitem{GZ} L. Guo and B. Zhang, Renormalization of multiple zeta values, \emph{J. Algebra} {\bf 319} (2008), 3770-3809.
+
+%\bibitem{JKVV} E. Jespers, L. Kubat, A. Van Antwerpen and L. Vendramin, Factorizations of skew braces. \emph{Math. Ann.} {\bf 375} (2019), 1649-1663.
+
+%\bibitem{JS} J. Jiang and Y. Sheng, Representations and cohomologies of relative Rota-Baxter Lie algebras and applications. \emph{J. Algebra} {\bf 602} (2022), 637-670.
+
+%\bibitem{JSZ} J. Jiang, Y. Sheng and C. Zhu, Lie theory and cohomology of relative Rota-Baxter operators. \emph{J. Lond. Math. Soc. (2)} {\bf 109} (2024), no. 2, Paper No. e12863.
+
+%\bibitem{HH}
+%C. E. Haliya and G. D. Houndedji, A double construction of quadratic anticenter-symmetric Jacobi-Jordan algebras, \emph{Quasigroups and Related Systems} {\bf 31} (2023), 25-52.
+
+\bibitem{Hoffbeck}
+E. Hoffbeck, A Poincar\'{e}-Birkhoff-Witt criterion for Koszul operads, \emph{Manuscripta Math.} {\bf 131} (2010), 87-110.
+
+%\bibitem{Kolesnikov2008} P.~S.~Kolesnikov, \emph{Varieties of dialgebras and conformal algebras}, Siberian Math. J. 49 (2008), no.~2, 257--272.
+%\href{https://doi.org/10.1007/s11202-008-0026-8}{doi:10.1007/s11202-008-0026-8}.
+
+\bibitem{KMS}
+P.~S.~Kolesnikov, F. Mashurov and B. Sartayev, On pre-Novikov algebras and derived Zinbiel variety, \emph{SIGMA} {\bf 20} (2024), no. 017, 15 pp.
+
+\bibitem{KS}
+P.~S.~Kolesnikov and B.~K.~Sartayev, On the Dong Property for a binary quadratic operad, \emph{J. Algebra}  {\bf 691} (2026), 428-452.
+
+\bibitem{KSO}
+P.~S.~Kolesnikov, B.~K.~Sartayev and A. Orazgaliev, Gelfand-Dorfman algebras, derived identities, and the Manin product of operads, \emph{J. Algebra} {\bf 539} (2019), 260-284.
+
+\bibitem{KolesnikovVoronin2013}
+P.~S.~Kolesnikov and V.~Yu.~Voronin, On special identities for dialgebras, \emph{Linear Multilinear Algebra} {\bf 61} (2013), no.~3, 377-391.
+%\href{https://doi.org/10.1080/03081087.2012.686108}{doi:10.1080/03081087.2012.686108}.
+
+%\bibitem{LHB} X. Li, D. Hou and C. Bai, Rota-Baxter operators on pre-Lie algebras. \emph{J. Nonlinear Math. Phys.} {\bf 14} (2007),  269-289.
+
+\bibitem{LB}
+G. Liu and C. Bai, Anti-pre-Lie algebras, Novikov algebras and commutative $2$-cocycles on Lie algebras,  \emph{J. Algebra} {\bf 609} (2022), 337-379.
+
+\bibitem{LB2023}
+G. Liu and C. Bai, New splittings of operations of Poisson algebras and transposed Poisson algebras and related algebraic structures, \emph{Algebra without Borders-Classical and Constructive Nonassociative Algebraic Structures}, Springer, Cham, (2023), 49-96.
+
+\bibitem{LB2}
+G. Liu and C. Bai, A bialgebra theory for transposed Poisson algebras via anti-pre-Lie bialgebras and anti-pre-Lie Poisson bialgebras, \emph{Commun. Contemp. Math.} {\bf 26} (2024), No. 8, Paper No. 2350050.
+
+\bibitem{Loday1}
+J.-L. Loday, Dialgebras, in Dialgebras and related operads, \emph{Lecture Notes in Math.} {\bf 1763} (2002), 7-66.
+
+\bibitem{LR}
+J.-L. Loday and M. Ronco, Trialgebras and families of polytopes, in ``Homotopy Theory: Relations with Algebraic Geometry, Group Cohomology, and Algebraic K-theory'', \emph{Comtep. Math.} {\bf 346} (2004), 369-398.
+
+\bibitem{LV}
+J.-L. Loday and B. Vallette, Algebraic Operads, \emph{Grundlehren Math. Wiss.} {\bf 346}, Springer, Heidelberg, 2012.
+
+%\bibitem{LuHong2026}
+%C.~Lu and Y.~Hong, \emph{On \(q\)-pre-Lie algebras}, arXiv:2607.08389, v2, 2026.
+%\href{https://arxiv.org/abs/2607.08389}{arXiv:2607.08389}.
+
+%\bibitem{LBG} D. Lu, C. Bai and L. Guo, A bialgebra theory of post-Lie algebras via Manin triples and generalized Hessian Lie groups. arXiv:2502.04954.
+
+%\bibitem{LYZ} J. Lu, M. Yan and Y. Zhu, On the set-theoretical Yang-Baxter equation. \emph{Duke Math. J.} {\bf 104} (2000), 1-18.
+
+%\bibitem{MP} D. Manchon and S. Paycha, Nested sums of symbols and renormalized multiple zeta values, \emph{Int. Math. Reas. Not.} (2010), no. 24, 4628-4697.
+
+%\bibitem{NB} X. Ni and C. Bai, Pseudo-Hessian Lie algebras and L-dendriform bialgebras. \emph{J. Algebra} {\bf 400} (2014), 273-289.
+
+\bibitem{Madariaga}
+S. Madariaga, Splitting of operations for alternative and Malcev structures, \emph{Comm. Algebra} {\bf 45} (2017), no. 1, 183-197.
+
+\bibitem{Zafar}
+Z. Normatov, Compatible anti-pre-Lie algebras, \emph{J. Algebra Appl.} {\bf 25} (2026), 2650220.
+
+\bibitem{PBG2017}
+J.~Pei, C.~Bai and L.~Guo,
+Splitting of operads and Rota--Baxter operators on operads,
+\emph{Appl. Categ. Struc.} {\bf 25} (2017), 505-538.
+%\href{https://doi.org/10.1007/s10485-016-9431-5}{doi:10.1007/s10485-016-9431-5}.
+
+
+\bibitem{PBGNSurvey2013}
+J.~Pei, C.~Bai, L.~Guo and X.~Ni,
+\emph{Disuccessors and duplicators of operads, Manin products and operators},
+in \emph{Symmetries and Groups in Contemporary Physics},
+Nankai Series in Pure, Applied Mathematics and Theoretical Physics, Vol.~11,
+World Scientific, 2013, pp.~191--196.
+%\href{https://doi.org/10.1142/9789814518550_0022}{doi:10.1142/9789814518550\_0022}.
+
+\bibitem{PBGN}
+J. Pei, C. Bai, L. Guo and X. Ni, Replicators, Manin white product of binary operads and average operators. \emph{New trends in algebras and combinatorics}. World Scientific Publishing Co. Pte. Ltd., Hackensack, NJ, (2020), 317-353.
+
+%\bibitem{Remm2002}
+%E. Remm, Op\'erades Lie-admissibles, \emph{C. R. Math. Acad. Sci. Paris} {\bf 334} (2002), no. 12, 1047-1050.
+
+%\bibitem{Rota} G.-C. Rota, Baxter algebras and combinatorial identities I, II, \emph{Bull. Amer. Math. Soc.} {\bf 75} (1969), 325-334.
+
+%\bibitem{Rump3} W. Rump, A decomposition theorem for square-free unitary solutions of the quantum Yang-Baxter equation. \emph{Adv. Math.} 193 (2005), no. 1, 40-55.
+
+%\bibitem{Rump} W. Rump, Braces, radical rings, and the quantum Yang-Baxter equation. \emph{J. Algebra} {\bf 307}(2007), 153-170.
+
+%
+%\bibitem{SW}
+%Y. Sheng and Y. Wang, Associative $2$-algebras and nonabelian extensions of associative algebras, \emph{J. Homotopy Relat. Struct.} {\bf 19} (2024), 63-77.
+
+\bibitem{SZ}
+Q. Sun and X. Zeng, Extending structures for anti-dendriform algebras and anti-dendriform bialgebras, \emph{J. Algebra} {\bf 682} (2025), 723-770.
+
+%\bibitem{Soloviev} A. Soloviev. Non-unitary set-theoretical solutions to the quantum Yang-Baxter equation. \emph{Math. Res. Lett.} {\bf 7} (2000), no. 5-6, 577-596.
+
+%\bibitem{Ta} M. Takeuchi, Survey on matched pairs of groups--an elementary approach to the ESS-LYZ theory. \emph{Banach Center Publ.} {\bf61}  (2001), 305-331.
+
+%\bibitem{TBGS} R. Tang,  C. Bai, L. Guo  and Y. Sheng,  Homotopy Rota-Baxter operators and post-Lie algebras. \emph{J. Noncommut. Geom.} {\bf 17} (1) (2023), 1-35.
+
+%\bibitem{Uchino} K. Uchino, Derived bracket construction and Manin products. \emph{Lett. Math. Phys.} {\bf 93} (2010) 37-53.
+
+\bibitem{Val1}
+B. Vallette, Homology of generalized partition posets, \emph{J. Pure Appl. Algebra} {\bf 208} (2007), 699-725.
+
+\bibitem{Val2}
+B. Vallette, Manin products, Koszul duality, Loday algebras and Deligne conjecture, \emph{J. Reine Angew. Math.} {\bf 620} (2008), 105-164.
+
+%\bibitem{Vendramin} L. Vendramin, Skew braces: a brief survey, \emph{Trends Math.} (2024), 153-175.
+
+\end{thebibliography}
+
+\end{document}

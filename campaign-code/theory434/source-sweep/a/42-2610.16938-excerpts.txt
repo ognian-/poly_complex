@@ -1,0 +1,356 @@
+ITEM 42 2610.16938 The Adiabatic b-Calculus and the Global Anomaly Formula on Manifolds with Boundary
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.16938/source/abcalc.tex SHA256 1592c66e9e82ff1a62f47619c663e06f9f913a4ef6fc1b2350007fda4d2f6a14 LINES 58-86
+58: & M \times \R_+
+59: \end{tikzcd}
+60: \end{equation*}
+61: 
+62: \subsection{Adiabatic b-Operators}
+63: \label{sec_abops}
+64: 
+65: \begin{definition}[\textbf{Adiabatic b-Pseudodifferential Operators}]
+66:     For each $j\in\R,$ the space $\Psi^j_{ab}(M)$ is the collection of $^{ab}\Omega$-valued distributions on $M^2_{ab}$ that:
+67:     \begin{enumerate}
+68:         \item[(i)] are classical conormal along $\Delta_{ab}$ of order $j$,
+69:         \item[(ii)] are smooth up to the boundary hypersurfaces $\tf$ and $\ff$,
+70:         \item[(iii)] are rapidly vanishing at all other boundary hypersurfaces of $M^2_{ab}$.
+71:     \end{enumerate}
+72: We will also need the collection of operators defined by $\Psi\ab^{j,k} := t^{-k}\Psi\ab^j$.
+73: \end{definition}
+74: 
+75: Note that for a fixed $t$, the operators are standard $b$-operators in $\Psi_b(M)$. We will now proceed to give a very explicit, coordinate-dependent description of the key objects that have been defined so far. Away from the boundary, operators in $\Psi_{ab}$ are identical to the operators within the adiabatic calculus $\Psi_a$. Near the boundary, let us fix coordinates $(x,y,z)$ where $x\in \R^n$ represents the base coordinates, $y\in\R^{m-1}$ represents the interior coordinates of the fibers, and $z\in\R^+$ is the boundary coordinate. If $A\in\Psi^j_{ab}(M)$ and $u\in C^\infty(M)$, we can think of $A$ as an operator acting on $u$ via
+76: \begin{equation*}
+77:     Au(t,x,y,z) = \frac{1}{t^n}\int K(t,x,y,z,x',y',z') u(x',y',z')\,dx'dy'\frac{dz'}{z'},
+78: \end{equation*}
+79: where the pullback of $K$ by $\beta_{ab}$ is conormal along $\Delta_{ab}$. To find coordinates that are normal along $\Delta_{ab}$, we simply combine what is done in the $b$-calculus case and the adiabatic calculus case. We let
+80: \begin{equation}
+81: \label{eq_zetacoord}
+82:     \zeta = \frac{x-x'}{t}, \qquad u = y-y', \qquad v=  \log\left(\frac{z}{z'}\right).
+83: \end{equation}
+84: Hence,
+85: \begin{equation*}
+86:     \beta_{ab}(t,x,y,z,\zeta,u,v) = (t,x,y,z,x-t\zeta,y-u,z e^{-v}).
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.16938/source/abcalc.tex SHA256 1592c66e9e82ff1a62f47619c663e06f9f913a4ef6fc1b2350007fda4d2f6a14 LINES 113-256
+113: 
+114: For an $ab$-differential operator given by local coordinates as in \eqref{abdiff}, the principal symbol will have the form
+115: \begin{equation}
+116:     \absym(A)(t,x,y,z,\xi,\eta,\lambda) = \sum_{|I|+|J|+k = j}a_{I,J,k}(t,x,y,z)(i\xi)^I(i\eta)^J(i\lambda)^k.
+117:     \label{absymb}
+118: \end{equation}
+119: As one would expect, the $ab$-principal symbol of an operator is globally well-defined as a function on $^{ab}T^*M$. We say an operator is \textit{elliptic} if it is invertible as a function on $^{ab}T^*M\setminus\{0\}$. Also, by following the standard arguments we have the following theorem.
+120: \begin{theorem}
+121: \label{thm_abSES}
+122:     There exists a short exact sequence
+123:     \begin{equation*}
+124:         \begin{tikzcd}
+125: 0 \arrow[r]
+126: & \Psi\ab^{j-1}(M) \arrow[r, hook]
+127: & \Psi\ab^j(M) \arrow[r, "\absym"]
+128: & S^{[j]}(^{ab}T^*M) \arrow[r]
+129: & 0
+130: \end{tikzcd}.
+131:     \end{equation*}  
+132: \end{theorem}
+133: 
+134: \subsection{The Normal Operator}
+135: \label{sec_normalop}
+136: 
+137: Now we will introduce the normal operator of an adiabatic $b$-operator. In fact, there are \textit{two} families of normal operators present, one corresponding to $\tf$ and one corresponding to $\ff$. We will call the operators corresponding to the temporal front face the \textit{normal operators}, and we will call the operators corresponding to the boundary front face the \textit{indicial operators}.
+138: 
+139: \begin{definition}
+140:     Let $\mathcal{K}$ be the distributional kernel on $M\ab^2$ of an operator $A\in\Psi\ab^j(M)$. The \textit{normal operator} of $A$ is given by the Fourier transform of the kernel $\mathcal{K}$ along the temporal front face $\tf$, while keeping all other variables fixed. In other words,
+141:     \[N(A) := \mathcal{F(\mathcal{K
+142:     |_{\tf}}}) = \int_{-\infty}^\infty e^{-i\zeta \cdot \xi} \mathcal{K}(0,x,y,z,\zeta,u,v)\, d\zeta.\]
+143: \end{definition}
+144: This integral is always absolutely convergent since $\mathcal{K}$ is assumed to be smooth on $\tf$ and to vanish rapidly as $|\zeta| \to \infty$.
+145: 
+146: An important example is the normal operator of an $ab$-differential operator $A \in \diff\!\ab^j(M)$. Recall from \eqref{abdiff} that in local coordinates the derivatives in the base directions vanish as $t\to 0$. For simplicity, we will omit the fiber variables and write
+147: \begin{equation*}
+148:     A = \sum_{|I|\leq j}b_I(t,x)(t\D_x)^I,
+149:     \label{abdiff td_x}
+150: \end{equation*}
+151: where the smooth functions $b_I(t,x)$ take values in the space of $b$-differential operators on the fiber $M_x$. It follows that
+152: \begin{equation}
+153:     \begin{split}
+154:     N(A)(x,\xi) &= \sum_{|I| \leq j}b_I(0,x)(i\xi)^I.
+155:                 \label{Normal D_x}
+156:     \end{split}
+157: \end{equation}
+158: The following theorem is clear from the definition of $N$:
+159: \begin{theorem}
+160: \label{thm_normalSES}
+161:     Recall that $\Psi\ab^{j,k}(M) = t^{-k}\Psi\ab^j(M)$. There exists a short exact sequence
+162:     \begin{equation*}
+163:         \begin{tikzcd}
+164:             0 \arrow[r]
+165:             & \Psi\ab^{j,k-1} \arrow[r, hook]
+166:             & \Psi\ab^{j,k} \arrow[r, "N"]
+167:             & S^{j}(T^*B; \Psi_b^j(Y)) \arrow[r]
+168:             & 0
+169:     \end{tikzcd}.
+170:     \end{equation*}
+171: \end{theorem}
+172: It is also a straightforward exercise to show that $N(AB) =  N(A)N(B)$.
+173: 
+174: 
+175: 
+176: 
+177: 
+178: \begin{proposition}
+179: \label{prop_bsymnormal}
+180:     For $A\in \Psi\ab^j(M),$
+181:     \begin{equation*}
+182:         ^b\sigma(N(A)) =\, \absym(A)|_{t=0},
+183:     \end{equation*}
+184:     where the $b$-symbol is taken with the base variables and covariables fixed. 
+185: \end{proposition}
+186: \begin{proof}
+187:     For $ab$-differential operators this is obvious in light of \eqref{absymb} and \eqref{Normal D_x}. For a general $ab$-operator, the kernel restricted to $\tf$ is given by
+188:     \begin{equation*}
+189:         \int e^{\frac{i}{t}(x-x')\cdot\xi} e^{i(y-y')\cdot\eta} \left(\frac{z}{z'}\right)^{i\lambda} a(0,x,y,z,\xi,\eta,\lambda)\,\dbar\xi\dbar\eta\dbar\lambda.
+190:     \end{equation*}
+191:     To find $N(A)$, we take the Fourier transform in $\zeta = \frac{1}{t}(x-x'),$
+192:     \begin{equation*}
+193:         \int e^{i(y-y')\cdot\eta} \left(\frac{z}{z'}\right)^{i\lambda} a(0,x,y,z,\xi,\eta,\lambda)\,\dbar\eta\dbar\lambda.
+194:     \end{equation*}
+195:     For a fixed $(x,\xi)$, $^b\sigma(N(A)) = a_j(0,x,y,z,\xi,\eta,\lambda)$, the top homogeneous term of the classical symbol $a$. But this is precisely $\absym(A)|_{t=0}$.
+196: \end{proof}
+197: 
+198: The normal operator acts like a principal symbol for the kernels at the temporal front face. In our study of the adiabatic limit, we will also need a corresponding \textit{full symbol} at the temporal front face. We denote this symbol by $q$. The idea is to take the Fourier transform of each coefficient function of the Taylor series of the kernel at $\tf$, as opposed to taking the Fourier transform of just the constant term at $\tf$ as we did for $N$.
+199: 
+200: \begin{definition}
+201:     Suppose $B = \S^1$ and suppose $x$ is the standard coordinate function that parametrizes $\S^1$. Let $\xi$ be its dual variable. Recall from equation \eqref{eq_zetacoord} that $\zeta := \frac{1}{t}(x -x').$ Let $A$ be an $ab$-operator given by the kernel
+202:     \begin{equation*}
+203:         \mathcal{K}(t,x,\zeta) = \int e^{i\zeta\cdot\xi}q(t,\zeta,\xi)\,\dbar\xi d\zeta,
+204:     \end{equation*}
+205:     with $q$ being a classical symbol in $\xi$ which takes on values in the space of $b$-operators on the fiber $Y$. By definition, $q$ is smooth at $\tf$ and has expansion
+206:     \begin{equation*}
+207:         q(t,\zeta,\xi) \sim q_0(\zeta,\xi)+ q_1(\zeta,\xi)t + q_2(\zeta,\xi)t^2 \cdots.
+208:     \end{equation*}
+209:     We define the \textit{full temporal symbol} $q(A)$ by the symbol described above. Note that the constant term $q_0(\zeta,\xi)$ is just the normal operator $N(A)$.
+210: \end{definition}
+211: 
+212: The main property of the full symbol that we will use is the following composition formula. This is analogous to \cite[Lemma~15]{MorS04} for the adiabatic case.
+213: \begin{theorem}
+214: \label{thm_fullsymcomp}
+215:     Let $A,B\in \Psi\ab(M)$. Then
+216:     \begin{equation*}
+217:         q(AB) \sim  \sum_{\alpha}\frac{(-i)^{|\alpha|}}{\alpha!}(\partial_\xi)^\alpha q(A) \cdot(t\partial_x)^\alpha q(B).
+218:     \end{equation*}
+219: \end{theorem}
+220: \begin{proof}
+221:     The classical symbol composition theorem is well known and the theorem follows from this and recognizing that $\partial_\zeta = t\partial_x$.
+222: \end{proof}
+223: Now we turn to defining the $b$-trace functional. Following \cite{BMeR93}, we begin by defining an extension of the integral. For all $\phi\in C^\infty(M;\,^b\Omega)$, the following \textit{$b$-integral} is well-defined:
+224: \begin{equation*}
+225:      \bint_M \phi := \lim_{\epsilon \to 0} \left(  \int_{z>\epsilon}\phi + \log{\epsilon} \int_{\partial M} \phi|_{\partial M}    \right).
+226: \end{equation*}
+227: Note that the $b$-integral depends on the boundary defining function chosen. Locally, the $b$-integral of a $b$-density $\phi = a(x,y,z)\,dxdy \frac{dz}{z}$ can be represented by
+228: \begin{equation*}
+229:     \int(a(x,y,z) - a(x,y,0))\,dxdy\frac{dz}{z}.
+230: \end{equation*}
+231: We can now define the \textit{$b$-trace} for an operator $A\in \Psi^{-\infty}_b(M)$ as follows:
+232: \begin{equation*}
+233:     \bTr(A) := \bint_M{(A|_{\Delta_b})}.
+234: \end{equation*}
+235: \begin{theorem}
+236: \label{thmTrace}
+237:     Suppose the base space is the circle $B = \S^1$ and suppose $x$ is the standard coordinate function that parametrizes $\S^1$. Let $\xi$ be its dual variable. Let $A\in \Psi\ab^k$ with $k<-\dim{M}$. Then 
+238:     \begin{equation*}
+239:         \lim_{t\to 0}  t\ \b\Tr(A) = \int_{T^*B} \b\Tr(N(A)).
+240:     \end{equation*}
+241: \end{theorem}
+242: 
+243: \begin{proof}
+244:     The condition $k < -\dim{M}$ is to guarantee that the following integrals are well-defined. Using a partition of unity, it suffices to prove the theorem in local coordinates. Observe that
+245:     \begin{equation*}
+246:         \begin{split}
+247:             \lim_{t\to 0} t \b\Tr(A)                    &= \lim_{t \to 0} \bint_M \int a(t,x,y,z,\xi,\eta,\lambda)\,\dbar\xi\dbar\eta\dbar\lambda dxdy\frac{dz}{z}.
+248:         \end{split}     
+249:     \end{equation*}
+250:     Using the local description of the $b$-integral, this is equivalent to
+251:     \begin{align*}
+252:     \lim_{t\to 0} t \b\Tr(A) &=
+253:         \lim_{t\to 0}   \int a(t,x,y,z,\xi,\eta,\lambda) - a(t,x,y,0,\xi,\eta,\lambda)
+254:         \,\dbar\xi\dbar\eta\dbar\lambda dxdy\frac{dz}{z} \\
+255:         &= \int a(0,x,y,z,\xi,\eta,\lambda) - a(0,x,y,0,\xi,\eta,\lambda)
+256:         \,\dbar\xi\dbar\eta\dbar\lambda dxdy\frac{dz}{z} \\
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.16938/source/witten.tex SHA256 d94ca02d476d0cc69706011e3c5e99051843840740dca14a3f95be2b70b5b9f2 LINES 54-154
+54:         \Dd^+             & it\tnabla_{\D_x}
+55:     \end{pmatrix},
+56:     \label{Dd_t}
+57: \end{equation*}
+58: where the block matrix form is with respect to the grading $E=E^+ \oplus E^-$.  $\Dt$ is a formally self-adjoint, elliptic operator in $\diff_{ab}^1(M,E)$.
+59: 
+60: The basic argument in the following proposition has been adapted from \cite[Proposition~19]{MorS04}.
+61: \begin{proposition}
+62: \label{prop_invert}
+63:     There exists an $\epsilon >0$ such that $\Dd_t: H^1_b(M;E) \to L^2_b(M;E)$ is invertible for all $0 < t< \epsilon$.
+64: \end{proposition}
+65: 
+66: \begin{proof}
+67:     Since  $\Dd^+\Dd^-$ and $\Dd^-\Dd^+$ are self adjoint and positive, the diagonal entries of $N(\Dd_t^2)$ are invertible, hence $N(\Dd^2_t)$ is itself invertible. It follows that $N(\Dd_t)$ is also invertible.
+68: 
+69:     By Theorem~\ref{thm_normalSES}, we can define an operator $B_0$ so that $N(B_0) = N(\Dd_t)^{-1}$. From this and Proposition \ref{prop_bsymnormal} we see that
+70:     \begin{equation*}
+71:         I =\, \b\sigma(N(\Dd_t B_0)) = \, \absym(\Dd_t)|_{t=0}\,\absym(B_0)|_{t=0}.
+72:     \end{equation*}
+73:     By Theorem \ref{thm_abSES} we can take $\absym(B_0)$ to be independent of $t$, and it is clear that $\absym(\Dt)$ is also independent of $t$. It follows that $\absym(B_0) =\, \absym(\Dd_t)^{-1}$. Hence we have that
+74:     \begin{equation*}
+75:         \Dd_t B_0 = I - R_0,
+76:     \end{equation*}
+77:     where $B_0 \in \Psi\ab^{-1,0}(M;E)$ and $R_0 \in \Psi\ab^{-1,-1}(M;E)$. Let
+78:     \begin{equation*}
+79:         B_1 = B_0(I+R_0+R_0^2+R_0^3 + \cdots)
+80:     \end{equation*}
+81:     be defined by asymptotically summing the powers of the remainder term. It follows that
+82:     \begin{equation*}
+83:             \Dd_t B_1  = I - R,
+84:     \end{equation*}
+85:     where $B_1\in \Psi\ab^{-1,0}$ and $R\in\Psi\ab^{-\infty,-\infty}$. Thus for any $k\in\Z$, there exists an $\widetilde{R}\in\Psi\ab^{-\infty}$ such that $R = t^k\widetilde{R}$. Since $\widetilde{R}(t) \in \Psi^{-\infty}_b(M;E)$, it follows that $\widetilde{R}(t)$ is bounded as an operator on $L^2_b(M;E)$. See \cite{BMeR93} for details on the $b$-Sobolev spaces. Since $\|R\| = t^k\|\widetilde{R}(t)\|$, for sufficiently small $t$ we have that $\|R\| <1$. By the standard Neumann series argument, the inverse for $\Dt$ can finally be constructed.
+86: \end{proof}
+87: 
+88: \subsection{Preliminary Propositions}
+89: An important fact about the $b$-trace is that commutators in general \textit{do} \textit{not} vanish under them. The exact behavior of the $b$-trace functional applied to a commutator is described by the following theorem, the \textit{trace defect formula} \cite{BMeR93}. This formula is indispensable in our proof of the global anomaly formula, as well as in the proofs of the following propositions.
+90: \begin{theorem}
+91: \label{thm_tracedefect}
+92:     Suppose $A\in \Psi^m_b(M)$ and $B\in\Psi^{-\infty}_b(M)$. If $\dbar\lambda = \frac{1}{2\pi}\,d\lambda$, then
+93:     \begin{equation*}
+94:         \bTr[A,B] = i \int_{-\infty}^\infty \Tr(\partial_\lambda I(A) \circ I(B))\,\dbar\lambda.
+95:     \end{equation*}
+96: \end{theorem}
+97: Our proof of Theorem $\ref{thm-main}$ will closely follow the proof given by Moroianu in \cite{MorS04} of the closed manifold case. The main difference in the boundary case is that the $b$-trace of a commutator fails to vanish, as described by Theorem \ref{thm_tracedefect}. These failures will result in several remainder terms that will ultimately lead to the last term of Theorem \ref{thm-main}. For the sake of preserving the thread of the main argument, we will present the simplification of these remainder terms here as preliminary lemmas. We also state the variation of the eta function at the boundary and of the $b$-zeta function of $\Dd^-\Dd^+$. A key tool will be the following fact which can be found in \cite{BBeN-GeE-VeM92} as equation (2.6) for an elliptic operator $A$:
+98:     \begin{equation}
+99:     \label{lem_BGVpartialxexp}
+100:         [\tnablax, e^{-\tau A}] = -\int_0^\t e^{-(\tau-r)A} [\tnablax,A] e^{-rA}\,dr.
+101:     \end{equation}
+102: We will also use that \[\partial_x\Tr\left((\Dd^2)^{-\frac{s+1}{2}}\Dd\right) = \Tr[\tnablax,(\Dd^2)^{-\frac{s+1}{2}}\Dd],\] and that \[\partial_x\bTr\left(\left(\Dd^-\Dd^+\right)^{-\frac{s}{2}}\right) = \bTr[\tnablax,\left(\Dd^-\Dd^+\right)^{-\frac{s}{2}}].\]
+103: The first equation follows from the construction of $\tnabla$ in \cite{MorS04}. The second equation is proved in an analogous way, with the only difference being the failure of the $b$-trace to vanish on commutators, particularly with the components of $\tnabla$ that act only along the fiber. However, by a straightforward application of Theorem \ref{thm_tracedefect} along with our choice of a horizontal $b$-connection that is compatible with the boundary defining function, the identity holds nonetheless. Both identities hold initially for $\Re(s)$ sufficiently large and extend meromorphically.
+104: 
+105: 
+106: 
+107: 
+108: 
+109: \begin{proposition}
+110: \label{lem_bEta}
+111: Recall that
+112: $\overline{\eta}(s, \D M) : = \frac{\Gamma\left( \frac{s + 1}{2}
+113: \right)}{\sqrt{\pi}} \Tr \Big( (\Dd^2)^{-
+114: \frac{s + 1}{2}} \Dd \Big)$.
+115:     Then \[\D_x\, \overline{\eta}(s,\D M) = -s\frac{\Gamma(\frac{s+1}{2})}{\sqrt{\pi}}\Tr\left(  (\Dd^2)^{-\frac{s+1}{2}}\dot{\Dd}  \right).
+116:     \]
+117: \end{proposition}
+118: \begin{proof} Since $[\tnablax, \cdot]$ is a derivation, we have that
+119:     \begin{align*}
+120:         \D_x \Tr\left(  (\Dd^2)^{-\frac{s+1}{2}}\Dd  \right) &= \Tr\left[\tnablax,  (\Dd^2)^{-\frac{s+1}{2}}\Dd\right] \\
+121:         & = \frac{1}{\Gamma(\frac{s+1}{2})} \int_0^\infty \t^{\frac{s+1}{2}} \Tr\left( \left[  \tnablax, e^{-\t\Dd^2}  \right] \Dd \right) \, \frac{d\t}{\t} + \Tr\left(   (\Dd^2)^{-\frac{s+1}{2}}\dot{\Dd}    \right).
+122:     \end{align*}
+123:     By $\eqref{lem_BGVpartialxexp}$ the first term becomes
+124:     \begin{align*}
+125:        & \frac{-1}{\Gamma(\frac{s+1}{2})}\int_0^\infty \int_0^\t \t^{\frac{s+1}{2}} \Tr\left( e^{-(\t-r)\Dd^2}[\tnablax,\Dd^2] e^{-r\Dd^2} \Dd \right)\, dr\frac{d\t}{\t} \\
+126:        =&  \frac{-1}{\Gamma(\frac{s+1}{2})}\int_0^\infty \int_0^\t \t^{\frac{s+1}{2}} \Tr\left( e^{-\t\Dd^2}[\tnablax,\Dd^2] \Dd \right)\, dr\frac{d\t}{\t} \\
+127:        =& -\frac{s+1}{2}\Tr \left( (\Dd^2)^{-\frac{s+3}{2}}[\tnablax,\Dd^2]\Dd \right) \\
+128:        =& -(s+1) \Tr\left( (\Dd^2)^{-\frac{s+1}{2}} \dot{\Dd}\right),
+129:     \end{align*}
+130:     from which the proposition follows.
+131: \end{proof}
+132: 
+133: \begin{proposition}
+134: \label{lem_bzeta}
+135:     Define the normalized $b$-zeta function of $\Dd^-\Dd^+$ by
+136:     
+137: \[^b\overline{\zeta}(s,\Dd^-\Dd^+) = \Gamma\left(\frac{s}{2}\right) \bTr\left(\left(\Dd^-\Dd^+\right)^{-\frac{s}{2}}\right).\]
+138:     Then
+139:     $
+140:         \D_x\, ^b\overline{\zeta}(s,\Dd^-\Dd^+) = -\Gamma\left(\frac{s}{2}+1\right) \bTr\left(\left(\Dd^-\Dd^+\right)^{-\frac{s}{2}-1}[\tnablax,\Dd^-\Dd^+]\right)
+141:     $.
+142: \end{proposition}
+143: \begin{proof}
+144:     By \eqref{lem_BGVpartialxexp}, we have
+145:     \begin{equation*}
+146:         \partial_x\, \b\overline{\zeta}(s,\Dd^-\Dd^+)
+147:         = -\int_0^\infty \int_0^\t \t^\frac{s}{2} \bTr\left( e^{-(\t-r)\Dd^-\Dd^+}[\tnablax,\Dd^-\Dd^+]e^{-r\Dd^-\Dd^+} \right)\,dr\frac{d\t}{\t}.
+148:     \end{equation*}
+149:     We will commute the rightmost heat operator over to the front of the $b$-trace, but unfortunately we will pick up a remainder term since the $b$-trace of a commutator does not necessarily vanish. So the above becomes
+150:     \begin{equation}
+151:         -\int_0^\infty \int_0^\t \t^\frac{s}{2} \bTr\left( e^{-\t\Dd^-\Dd^+}[\tnablax,\Dd^-\Dd^+] \right)\,dr\frac{d\t}{\t} +R_0,
+152:         \label{eq_bzetavariation}
+153:     \end{equation}
+154:     where
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.16938/source/witten.tex SHA256 d94ca02d476d0cc69706011e3c5e99051843840740dca14a3f95be2b70b5b9f2 LINES 481-528
+481: %It's easy to check that if $\sigma := a\, \det (\Dd^+)$ is a parallel section of $\mathcal{L}$, then %$a(\infty) = \mathrm{PT}(\mathcal{L})\, a(-\infty)$, which is why $\mathrm{PT}(\mathcal{L})$ is referred to as %parallel transport.
+482: 
+483: Parallel transport in $\mathcal{L}$ along $B$ is defined as
+484: \[
+485: \mathrm{PT}(\mathcal{L}) = e^{- \int_B \b \omega}.
+486: \]
+487: Since $B = \S^1$ represents a closed curve, the holonomy of $\mathcal{L}$ is defined as $\mathrm{hol} (\mathcal{L}) := \mathrm{PT}(\mathcal{L})$. For the sake of simplicity we chose to focus our attention on the case where $B=\S^1$. However, if we are interested in the parallel transport in $\mathcal{L}$ along a curve in the base, we can take $B$ to be diffeomorphic to $\overline{\R}$, the exponential compactification of $\R$ to a closed interval. The curve may be closed if the end points of $\overline{\R}$ represent the same point in the base, in which case parallel transport measures the holonomy and the problem reduces to the case with $B=\S$. Very few adjustments are needed to adapt the contents of this paper to this setting, and the extra terms in the subsequent theorem arise from the Fundamental Theorem of Calculus. We now state the analogous main result:
+488: \begin{theorem}
+489: The normalized $b$-eta function $\beb(s,\Dd_t)$ extends smoothly to
+490: $t = 0$ and in the convergence of meromorphic functions of $s \in \C$,
+491: \begin{multline*}
+492: \notag \lim_{t \to 0} i \pi\, \beb(s,\Dd_t) - \int_B \b \omega (s) = \\
+493:  \frac12
+494: \Big\{{}^b \overline{\zeta}(s,\Dd^-_{\infty} \Dd^+_{\infty}) - {}^b \overline{\zeta}(s,\Dd^-_{-\infty} \Dd^+_{-\infty}) \Big\} 
+495:   +\frac{1}{4 s} \Big\{ \overline{\eta}(s,\D M_\infty) - \overline{\eta}(s,\D
+496: M_{-\infty}) \Big\} \\
+497:  -\frac{\Gamma \left( \frac{s + 1}{2} \right)}{4 \sqrt{\pi}}
+498: \int_{B} \Tr \Big( (\Dd^2)^{- \frac{s
+499: + 1}{2}} \, \Dd \, G^{*} \, \dot{G}  \Big) .
+500: \end{multline*}
+501: \end{theorem}
+502: More details on this result will be presented in \cite{Corners}. The subscripts $\infty$ and $-\infty$ denote the right and left end points, respectively, in $\overline{\R}$. Thus, the operators $\Dd^\pm_\infty$ (respectively $\Dd^\pm_{-\infty}$) are the restrictions of $\Dd^\pm$ to the right (respectively left) end point of $\overline{\R}$ corresponding to $+\infty$ (respectively $-\infty$) in $\R$. The functions ${}^b \overline{\zeta}(s,\Dd^\mp_{\infty} \Dd^\pm_{\infty})$ denote normalized $b$-zeta functions. The terms $\overline{\eta}(s,\D M_{\pm\infty})$ represent the eta function restricted to the right and left end points of $\overline{\R}$. When the curve is closed so that $\Dd^\pm_\infty = \Dd^\pm_{-\infty}$, the first and second terms on the right cancel and we are left with the original result.
+503: 
+504: By taking the regular of $s = 0$ in Theorem \ref{thm-main} we recover, for free, a generalization of the Bismut-Freed theorem. The second theorem below is for the case where $\dot{G}=0$.
+505: 
+506: \begin{theorem}  $\be(\Dd_t) := \beb(0,\Dd_t)$, the $b$-eta invariant, extends smoothly to $t = 0$
+507: and
+508: \begin{multline*}
+509: \lim_{t \to 0} i \pi\, \be(\Dd_t) + \log \mathrm{PT}(\mathcal{L})  = \\ -\frac{1}{4} \,
+510: \int_{\S^1} \Tr_{[0]} \Big( (\Dd^2)^{-
+511: \frac{1}{2}} \, \Dd \, G^{-1}
+512: \, \dot{G}  \Big)
+513:  + \frac{1}{8} (\gamma + \log 4) \, 
+514: \int_{\S^1} \Tr_{[-1]} \Big( (\Dd^2)^{- \frac{1}{2}} \, \Dd\,  G^{-1}
+515: \, \dot{G} \Big),
+516: \end{multline*}
+517: where $\Tr_{[k]} \Big( (\Dd^2)^{-
+518: \frac{1}{2}} \, \Dd \, G^{-1}
+519: \, \dot{G}  \Big)$ denotes the coefficient of $s^{k}$ in the Laurent expansion of $\Tr \Big( (\Dd^2)^{- \frac{s + 1}{2}} \, \Dd\, G^{-1} \, \dot{G}
+520: \Big)$ at $s = 0$.
+521: \end{theorem}
+522: 
+523: 
+524: \begin{theorem} \label{thm-main3} If the unitary map $G$ is parallel at the boundary, then as meromorphic functions of $s \in \C$,
+525: \begin{equation*}
+526: \notag \lim_{t \to 0} i \pi\, \beb(s,\Dd_t) = \int_{\S^1} \b \omega (s).
+527: \end{equation*}
+528: \end{theorem}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.16938/source/intro.tex SHA256 a5f6b51ae3ab103dc5ca6f4227af6a6768e70e698dbedd89e03a856df8ab8219 LINES 117-144
+117: \[
+118: \bnabla^{\det} \det (\Dd^+) = \b \omega \otimes \det (\Dd^+),
+119: \]
+120: where $\bnabla^{\det}$ denotes the $b$-Bismut-Freed connection on $\mathcal{L}$ and $\b \omega$ is the $b$-Bismut-Freed connection one form, which equals the regular value of $\b \omega(s)$ at $s = 0$. 
+121: 
+122: We are now ready to state the main result.
+123: 
+124: \begin{theorem}[Global Anomaly Formula]
+125: \label{thm_GlobalAnomaly}
+126: \label{thm-main}
+127: The
+128: normalized $b$-eta function $\beb(s,\Dd_t)$ extends smoothly to
+129: $t = 0$ and in the convergence of meromorphic functions of $s \in \C$,
+130:     \begin{equation*}
+131:         \lim_{t\to0} i\pi\,^b\overline{\eta}(s,\Dt) = \int_{\S^1} \b \omega (s)  - \frac{\Gamma(\frac{s+1}{2})}{4\sqrt{\pi}}\int_{\S^1} \Tr((\Dd^2)^{-\frac{s+1}{2}}\Dd G^* \dot{G}).
+132:     \end{equation*}
+133: \end{theorem}
+134: Within the integral of the last term, there is a modified eta function \eqref{bebintro} with an extra factor $G^{*} \dot{G}$. If $\Dd^+$ is a family of generalized Dirac operators, this term will vanish. Thus one can think of the last term as measuring the `non-Clifford' nature of the connection $\nabla$.
+135: \\
+136: 
+137: 
+138: 
+139: 
+140: 
+141: 
+142: 
+143: 
+144: 

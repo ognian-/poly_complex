@@ -1,0 +1,333 @@
+In this section, we analyse the convergence speed of \nameRegmethode ~approaches given source conditions. Assume in the following that $F$ and $G$ are compact and simultaneously diagonalisable, i.e.
+let
+\begin{equation}\label{eqn:SVD_FG}
+	Fx = \sum _n \lambda _n \SP{x}{x_n}y_n, \quad Gy = \sum_n \mu_n \SP{y}{y_n}z_n.
+\end{equation}
+
+It is not necessary to assume both operators to be compact but this simplifies the analysis. As a result of \eqref{eqn:SVD_FG}, the composed operator can be represented as 
+$Ax = \sum _n \lambda_n \mu_n \SP{x}{x_n}z_n$ and its pseudo-inverse is given by $A^\dagger = F^\dagger G^\dagger$.
+
+As outlined in the preceding discussion
+, it is impossible to achieve a constructive result concerning convergence speed. However, restricting
+the true solution  $x^\dagger \in X_\nu^A \subset X$ to subspaces of $X$, 
+it is possible to derive convergence speed results and even to achieve 
+ optimal convergence speed.
+For a given operator $A:X \to Z$, we define the space 
+\[
+X_\nu^A = \left\{ x \in \text{dom}(A) \mid \exists \tilde x \in \mathcal N(A)^\perp: x = \abs{A}^\nu \tilde x \right\}, \quad \nu > 0\,.
+\]
+To analyse this type of spaces, we use the Picard-condition, see Theorem~\ref{thm:Picard} in the appendix.
+
+Consider  the case $x \in X_\nu ^A$, $\nu>0$. Further assume that $\lambda_i, \mu_i \leq 1$ for all $i \in \N$. We then know that 
+\[\infty > \sum_n \frac{\abs{\SP{x}{x_n}}^2}{\lambda_n^{2\nu}\mu_n^{2\nu}}\geq \sum_n \frac{\abs{\SP{x}{x_n}}^2}{\lambda_n^{2\nu}}\]
+and thus $x\in X_\nu^F$.
+Moreover, we have $Fx \in X_\nu^G$ as
+\[
+\infty > \sum_n \frac{\abs{\SP{x}{x_n}}^2}{\lambda_n^{2\nu}\mu_n^{2\nu}} \geq \sum_n \frac{\lambda_n^2\abs{\SP{x}{x_n}}^2}{\mu_n^{2\nu}} = \sum_n \frac{\abs{\SP{Fx}{y_n}}^2}{\mu_n^{2\nu}}.
+\]
+
+In this case, it is possible to show the following lower limit for the reconstruction error.
+
+\begin{thm}[\text{\cite[p. 55-59]{EHN_1996}}]
+	For any compact A and a regularisation $(R_\alpha, \alpha)$, there exists a sequence $\delta_n \to 0$ such that
+	\begin{equation}\label{eqn:OrderOptBound}
+		\inf_\alpha \sup \set{ \norm{R_\alpha z^\delta - x^\dagger} }{ x^\dagger = \abs A ^\nu w, \, \norm{w}\leq \rho, \, \norm{Ax^\dagger - z^\delta}\leq \delta_n} \geq \delta_n^\frac{\nu}{\nu+1} \rho 	^\frac{1}{\nu+1}.
+	\end{equation}
+\end{thm}
+Any regularisation fulfilling \eqref{eqn:OrderOptBound} with equality is called an optimal method. If  the left hand side can be bounded with $c\delta^\frac{\nu}{\nu+1} \rho 	^\frac{1}{\nu+1}$ it is called  order optimal.
+\subsubsection{Trivial Cases}
+We start the convergence analysis with the cases where one of the operators $F$ and $G$ is well-posed.
+\subsubsection*{Case 1: F well-posed}
+Consider the case where $F$ is well-posed, i.e. the pseudo-inverse of $F$ is continuous. Consequently,  we can choose $R^F_\alpha = F^\dagger$. Given the source condition $x^\dagger \in X_\nu^A$, we  have $Fx^\dagger = y^\dagger \in X_\nu^G$.  
+An order optimal regularisation $(R^G_\alpha, \alpha)$ for $G^\dagger$ with parameter choice rule $\alpha=\alpha \left(\delta, z^{\delta}  \right)$ 
+implies 
+\begin{equation}\label{eqn:F_well_posed}
+	\norm{x^\dagger - F^\dagger R^G_\alpha z^\delta} \leq \norm{x^\dagger - F^\dagger y^\dagger} + \norm{F^\dagger}\norm{y^\dagger - R^G_\alpha z^\delta}= \mathcal O\left(\delta^\frac{\nu}{\nu + 1}\right)
+\end{equation}
+and the regularisation is order optimal, too. In this case, each parameter choice rule of a regularisation fulfils the conditions stated in Theorem~\ref{thm:compRegIsReg}. Moreover, given $F = \mathrm{id}$ and an optimal regularisation $(R^G_\alpha, \alpha)$, the method is optimal, too.
+
+
+The pseudo-inverse is not always available for use. Consider therefore any regularisation $(R^F_\gamma, \gamma)$ for $F^\dagger$ with an a-priori parameter choice rule $\gamma$ and the arbitrary but fixed sequences $\delta_n \to 0$ and $z^\delta_n$ such that $\norm{z-z^\delta_n} \leq \delta_n$. By the regularisation property, we have for each $y\in Y$ that $R^F_{\gamma(\delta_n)} y \longrightarrow F^\dagger y$ as $\gamma(\delta_n) \to 0$. For each $y \in Y$, we can bound the sequence
+\begin{align*}
+\norm{R^F_{\gamma(\delta_n)}y} \leq \norm{R^F_{\gamma(\delta_n)}y - F^\dagger y} + \norm{F^\dagger}\norm{y} \to \norm{F^\dagger}\norm{y}.
+\end{align*}
+Therefore, by the Banach-Steinhaus theorem, it follows that $\sup_n \norm{R^F_{\gamma(\delta_n)}} < \infty$. This yields with the same computation as in \eqref{eqn:F_well_posed} that
+\[\norm{x^\dagger - R^F_{\gamma} R^G_\alpha z^\delta_n} = \mathcal O\left(\delta^{\frac \nu {\nu +1}}\right).\]
+
+\subsubsection*{Case 2: G well-posed}
+
+In the case, where $G$ is well-posed, $G^\dagger$ is continuous. Choosing $R^G_\alpha = G^\dagger$ and an order optimal regularisation $(R^F_\gamma, \gamma)$ for $F^\dagger$ with a-priori parameter choice rule 
+$\gamma \equiv \gamma\left(\norm{G^\dagger}\delta\right)$, 
+we obtain 
+\begin{align*}
+	\norm{x^\dagger - R^F_{\gamma} G^\dagger z^\delta} &\leq \norm{x^\dagger - R^F_\gamma y^\dagger} + \norm{R^F_\gamma\left(y^\dagger - G^\dagger z^\delta\right)}\\
+	&\leq C\left(\norm{G^\dagger}\delta\right)^\frac{\nu}{\nu+1} = \mathcal O\left(\delta^\frac{\nu}{\nu+1}\right).
+\end{align*}
+As $\gamma$ is independent of $z^\delta$, we have $\norm{R^F_\gamma}\delta \to 0$ for $\delta \to 0$ and the condition~\eqref{eqn:CondcompReg} is fulfilled for the given choices of regularisations. Overall, we achieve an order optimal regularisation.
+
+\subsubsection{Non-trival Case: both F and G ill-posed}
+Assuming that $F$ and $G$ are ill-posed, we derive  a-priori and an a-posteriori rule.
+\subsubsection*{A-Priori Parameter Choice Rule}
+To do our analysis
+, we need to take assumptions on the regularisation $R^G_\alpha$ and on the behaviour of the operator norm $\norm{R^F_\gamma}$ with regards to $\gamma$.
+In the following, we assume $R_\alpha ^G$ to be an order-optimal regularisation, i.e. 
+\[\norm{y^\dagger - R^G_\alpha z^\delta} = \mathcal O\left(\delta^\frac{\nu}{\nu + 1}\right).\]
+
+We apply an a-priori parameter choice rule $\gamma \equiv \gamma(\delta)$ for the regularisation  $R^F_\gamma$ and suppose that the approximation error fulfil
+\begin{equation}
+	\norm{x^\dagger - R^F_\gamma y^\dagger} = \mathcal O\left(\gamma(\delta)^\frac \nu 2 \right) \label{eq:approxE}	
+\end{equation}
+and the asymptotic behaviour of the operator norm satisfies 
+\begin{equation}
+\norm{R_\gamma^F} = \mathcal O\left(\gamma(\delta)^{-\frac{1}{2}}\right).\label{eq:Opnorm}
+\end{equation}
+
+\begin{bem}
+	The estimates for the approximation error \eqref{eq:approxE}	 and the operator norm \eqref{eq:Opnorm} are not arbitrary; they are met by regularisation methods defined via spectral filtering \cite[Section 3.3]{Rieder_2003}. Examples for such methods are the Tikhonov regularisation or the truncated singular value decomposition (TSVD).
+\end{bem}
+
+Using the parameter choice rule $\gamma(\delta) \sim \delta^C$ for some constant $C>0$, we arrive at the (for this choice) optimal parameter $C = \frac{2 \nu}{(\nu +1 )^2}$. Coincidentally, this is also the expected choice as $\delta^\frac{2\nu}{(\nu +1)^2} = \left(\delta^\frac{\nu}{\nu+1}\right)^\frac{2}{\nu+1}$. This parameter choice  implies the error estimate
+\begin{align*}
+	\norm{x^\dagger - R^F_\gamma R^G_\alpha z^\delta} &\leq \norm{x^\dagger - R_\gamma^Fy^\dagger} + \norm{R_\gamma^F}\norm{y^\dagger -R_\alpha^Gz^\delta}\\
+	&= \mathcal O\left( \gamma(\delta)^\frac \nu 2 + \gamma(\delta)^{-\frac 1 2 }\delta^\frac \nu{\nu +1} \right) = \mathcal O\left( \delta^{\left(\frac{\nu}{\nu+1}\right)^2}\right).
+\end{align*}
+This is, as a regularisation for $A^{\dagger}$ with source condition $x^\dagger \in X_\nu^A$, suboptimal. However, as we split the regularisation into two steps, we expect to amplify the given noise $\delta$ (without regarding constants) to $\delta^\frac \nu {\nu +1}$ when applying the first regularisation. The second regularisation  solves an inverse problem with noise level $\delta^\frac \nu {\nu +1}$ and this is amplified to $\left(\delta^\frac \nu {\nu +1}\right)^\frac \nu {\nu +1} = \delta^{\left(\frac{\nu}{\nu+1}\right)^2}$, the derived estimate.
+
+
+
+
+
+\subsubsection*{A-Posteriori Parameter Choice Rule}
+
+In the case where the smoothness-parameter $\nu$ is unknown, we propose a modified discrepancy principle as a parameter choice rule. Remind that 
+in the classical Morozov discrepancy principle,  a  monotonically decreasing sequence $\alpha_k$ is used  
+	and  the parameter  $\alpha = \alpha_k$ is chosen with help of the inequality
+	\begin{equation}\label{eqn:ClassMor}
+		\norm{AR_{\alpha_k}z^\delta - z^\delta} \leq \tau \delta < \norm{AR_{\alpha_i}z^\delta - z^\delta},
+	\end{equation}
+	for $i = 1,..., k-1$, where  $\tau >1$ is fixed.  
+It is possible to show order optimality for the discrepancy principle for some $\nu$. More concretely, let the regularisation  be given as an (appropriate) filter method $R_\alpha = f_\alpha(A^*A)A^*$ and set $r_\alpha (\lambda) := 1 - \lambda f_\alpha(\lambda)$. We  state the result for the  Morozov principle \cite{Morozov_1968}.
+\begin{thm}[\text{\cite[Satz 3.4.1]{Rieder_2003}}]
+	Suppose the filter $f_\alpha$ is a regularising filter with qualification $\nu_0$, i.e.
+	\begin{equation}
+		\lambda ^\frac \nu 2 \abs{r_\alpha(\lambda)} \leq w_\nu(\alpha) \sim \alpha^\frac \nu 2, \text{ for } \alpha \to 0 \label{eqn:ClassMorQual}
+	\end{equation}
+	for all $0 < \nu \leq \nu_0, \, \nu_0 > 1$ and let
+	\begin{align}
+		\sup\left\{ \abs{f_\alpha(\lambda)}\mid \lambda \in [0, \norm{A}^2]\right\}\leq \frac C \alpha\label{eqn:ClassMorLim}.
+	\end{align}
+	Further assume
+	\begin{equation}
+		\tau > \sup \left\{ \abs{r_\alpha(\lambda)} \mid \alpha >0, \, \lambda \in [0, \norm{A}^2]\right\}.
+	\end{equation}
+	Moreover, let the sequence of parameters $\alpha_k$ fulfil $\alpha_k = \alpha_{k-1} \theta_{k-1}$
+		with $0 < \theta < \theta_k <1$ for all $k \geq 2$. Then the regularisation $(R_\alpha, \alpha)$, with $\alpha$ selected  by the discrepancy principle  \eqref{eqn:ClassMor} is order optimal with regards to $X^A_\nu$ for all $\nu \leq \nu_0 -1$.
+	
+\end{thm}
+We cannot apply the discrepancy principle of Morozov  for the problem with composite operator~\eqref{eqn:OpSplitting}. To see this, we bring to mind that we split the inverse problem into two inverse problems, where we need to select a parameter for each regularisation. 
+First, we solve the problem
+\[Gy = z\,,\]
+where  only the noisy version $z^\delta$ is available with $\norm{z-z^\delta}\leq \delta$. 
+Assuming $y = G^\dagger z \in X^G_\nu$ and applying an order optimal regularisation, 
+we achieve a reconstruction $y^\varepsilon$ with the error estimate $\norm{y - y^\varepsilon}\leq \varepsilon : = \delta^\frac \nu {\nu +1}$. In this step, we may apply the discrepancy principle. This noise estimate is not available without knowing $\nu$, thus, we  are not able to regularise the second inverse problem
+\[Fx = y\]
+with help of the Morozov discrepancy principle without knowing $\nu$ in the first place. 
+
+
+In the following, we assume both $F^\dagger$ and $G^\dagger$ to be regularised with filter methods. Therefore, let $f^G_\alpha : [0, \norm{G}^2] \to \R_{\geq 0}$ and $f^F_\gamma : [0, \norm{F}^2] \to \R_{\geq 0}$ be piecewise continuous functions with jump discontinuities. We define\[R^G_\alpha z := f^G_\alpha(G^*G)G^*z = \sum_{n}f^G_\alpha(\mu_n^2)\mu_n \SP{z}{z_n}y_n\]
+and
+\[R^F_\gamma y := f^F_\gamma(F^*F)F^*y = \sum_{n}f^F_\gamma(\lambda_n^2)\lambda_n \SP{y}{y_n}x_n.\]
+
+
+Moreover, for the rest of this section, we assume the following on the filters to ensure that $R^G_\alpha$ and $R^F_\gamma$ are regularisations with the desired properties.
+\begin{ass} \label{ass_filter}
+	\begin{enumerate}
+		\item The families $\left\{f^G_\alpha\right\}_\alpha$ and $\left\{f^F_\gamma\right\}_\gamma$ are regularising filters, i.e. 
+		\begin{enumerate}
+			\item for small regularisation parameter, the regularisations tend to the generalised inverse as
+			\begin{align*}
+				\lim_{\alpha\to 0}f^G_\alpha(\mu) = \frac 1 \mu, \quad 
+				\lim_{\gamma\to 0}f^F_\gamma(\lambda) = \frac 1 \lambda
+			\end{align*}
+			for all $\mu \in (0, \norm{G}^2]$ and $\lambda \in (0, \norm F^2]$.
+			\item the operators $FR^F_\gamma$ and $GR^G_\alpha$ are bounded, i.e. there exist $C_g, C_F > 0$ such that
+			\begin{align*}
+				\mu \abs{f^G_\alpha(\mu)}\leq C_G, \quad
+				\lambda \abs{f^F_\gamma(\lambda)}\leq C_F
+			\end{align*}
+			for all $\gamma, \alpha >0$, $\mu \in (0, \norm{G}^2]$ and $\lambda \in (0, \norm F^2]$.
+		\end{enumerate}
+		
+		\item Both families of filter functions are, up to a constant, asymptotically limited by $\alpha^{-1}$. This means there exist constants $M_g, M_F>0$  such that 
+		\begin{align*}
+			\sup_{\mu \in (0, \norm{G}^2]}\abs{f^G_\alpha(\mu)}\leq M_G \alpha^{-1},\,\sup_{\lambda \in (0, \norm{F}^2]}\abs{f^F_\gamma(\lambda)}\leq M_F \gamma^{-1}
+		\end{align*}
+		for $\gamma, \alpha \to 0$.
+		\item The filters $\left\{f^G_\alpha\right\}_\alpha$ and $\left\{f^F_\gamma\right\}_\gamma$ have qualification $\nu_0$, i.e. for all $\nu \leq \nu_0$, $\nu_0 > 1$ 
+		\begin{align*}
+			\sup_{\mu \in (0, \norm{G}^2]} \mu^\frac{\nu}{2}\abs{p^G_\alpha(\mu)} \leq D_G(\nu)\alpha^\frac\nu 2, \; \alpha \to 0,\\
+			\sup_{\lambda \in (0, \norm{F}^2]} \lambda^\frac{\nu}{2}\abs{p^F_\gamma(\lambda)} \leq D_F(\nu)\gamma^\frac\nu 2, \; \gamma\to 0.
+		\end{align*}
+In particular, we assumed the qualification of $R^F_\gamma$ and $R^G_\alpha$ to be the same to simplify the following discussion. However, the principle can be studied and applied with regularisations with different qualifications. Here, we denote $p_\alpha^G(\mu) = 1 - \mu f^G_\alpha(\mu)$ and $p_\gamma^F(\lambda) = 1 - \lambda f^F_\gamma(\lambda).$
+		
+	\end{enumerate}
+	
+\end{ass}
+
+With these assumptions, we achieve the following result.
+\begin{thm}\label{thm:RegMorozov}
+	Let the Assumptions \ref{ass_filter} hold and  $\tau^G > \sup_{\alpha >0, \, \mu \in [0, \norm{G}^2]}\left\{ p_\alpha^G(\mu)\right\} \geq 1$. Moreover,  we  assume
+	\[\tau^F > \sup_{\gamma >0, \, \lambda \in [0, \norm{F}^2]}\left\{ p_\gamma^F(\lambda)\right\}C_G =: S_F C_G.\]
+	Further, set $\alpha_{k+1} = \vartheta ^G _k \alpha_k$ and $\gamma_{n+1} = \vartheta ^F _n \gamma_n$, with $0 < \theta \leq  \vartheta_k ^G, \vartheta_n ^F <1$. 
+	Choose the regularisation parameter $\alpha = \alpha_{k^*}$  for $R^G_\alpha$ such that
+	\begin{equation}\label{eqn:ownMor1}
+		\norm{GR^G_{\alpha_{k^*}}z^\delta - z^\delta}\leq \tau^G\delta < \norm{GR^G_{\alpha_{i}}z^\delta - z^\delta}, \; i = 1, ..., k^*-1
+	\end{equation}
+	and the parameter $\gamma = \gamma_ {n^*}$ for $R^F_\gamma$ such that
+	\begin{equation}\label{eqn:ownMor2}\norm{GFR^F_{\gamma_{n^*}}R^G_{\alpha_{k^*}}z^\delta - GR^G_{\alpha_{k^*}}z^\delta} \leq \tau^F \delta < \norm{GFR^F_{\gamma_{i}}R^G_{\alpha_{k^*}}z^\delta - GR^G_{\alpha_{k^*}}z^\delta}, 
+	\end{equation}
+	$i = 1, ..., n^*-1$. Then the resulting regularisation $R^F_\gamma R^G_\alpha$ fulfils
+	\[\norm{x^\dagger - R^F_\gamma R^G_\alpha z^\delta} = \mathcal O\left( \delta^\frac{\nu-1}{\nu+1} \rho^\frac{1}{(\nu +1)^2}\right)\]
+	for all $z = \abs{A}^\nu w \in X^A_\nu$, $\norm{z - z^\delta}\leq \delta$, $\norm{w} \leq \rho$ and $\nu \in (1, \nu_0-1]$.
+\end{thm}
+We call the parameter choice rule \eqref{eqn:ownMor1} - \eqref{eqn:ownMor2}  \textbf{\nameMethode}. We will prove the rate of convergence with help of some lemmata.
+
+
+
+\begin{lem}\label{lem:calcDataErr}
+	Define $q(z) := \left(GFR^F_\gamma R^G_\alpha - GR^G_\alpha\right)z$. Then we have 
+	
+	\begin{equation}\label{eqn:lem:DataErr1}
+		q(z) = -\sum_n  p^F_\gamma(\lambda_n^2)\left(f^G_\alpha(\mu_n^2)\mu_n^2\right)\SP{z}{z_n}z_n,
+	\end{equation}
+	$\norm{q(z) }\leq \sup_{\gamma, \lambda} p^F_\gamma(\lambda) C_G \norm{z}$,
+	\begin{equation}\label{eqn:lem:DataErr2}
+		q(A \abs{A}^\nu w) = -\sum_n  \lambda_n^{\nu +1}\mu_n^{\nu +1}p^F_\gamma(\lambda_n^2)\left(f^G_\alpha(\mu_n^2)\mu_n^2\right)\SP{w}{x_n}z_n,
+	\end{equation}
+	and $\norm{q(A \abs{A}^\nu w)} \leq D_F(\nu +1) s^\frac{\nu +1}{2}C_G \norm G^{\nu +1}\norm w$ for $s \to 0$.
+\end{lem}
+\begin{proof}
+	We can rewrite the operator $q$ with help of the singular value decompositions \eqref{eqn:SVD_FG} of $F$ and $G$. We expand both parts of $q$ separately and obtain
+	\[GR^G_\alpha(z) = Gf^G_\alpha(G^*G)G^*z = \sum_nf^G_\alpha(\mu^2_n)\mu_n^2\SP{z}{z_n}z_n\]
+	and
+	\begin{align*}
+		GFR^F_\gamma R^G_\alpha z &= GFf^F_\gamma (F^*F)F^*f^G_\alpha (G^*G)G^*z \\
+		&=\sum_n f^F_\gamma (\lambda_n^2)\lambda_n^2 f^G_\alpha (\mu_n^2)\mu_n^2 \SP{z}{z_n}z_n.
+	\end{align*}
+	Both results combined give
+	\begin{align*}
+		q(z) &= \sum_n \left( f^F_\gamma (\lambda_n^2)\lambda_n^2 f^G_\alpha(\mu_n^2)\mu_n^2 - f^G_\alpha(\mu^2_n)\mu_n^2\right)\SP{z}{z_n}z_n\\
+		&= \sum_n \left( f^F_\gamma (\lambda_n^2)\lambda_n^2 - 1\right) f^G_\alpha (\mu_n^2)\mu_n^2 \SP{z}{z_n}z_n\,,
+	\end{align*}
+	which proves \eqref{eqn:lem:DataErr1}. This representation results in an upper bound for the squared norm
+	\[
+		\norm{q(z)}^2 = \sum_n \underbrace{\left( f^F_\gamma(\lambda_n^2)\lambda_n^2 - 1\right)^2}_{\leq\left(\sup_{\gamma, \lambda} p^F_\gamma(\lambda)\right)^2} \underbrace{\left(f^G_\alpha(\mu_n^2)\mu_n^2\right)^2}_{\leq C_G^2} \abs{\SP{z}{z_n}}^2\leq \left(\sup_{\gamma, \lambda} p^F_\gamma(\lambda) C_G \norm z \right)^2.
+	\]
+	The second representation \eqref{eqn:lem:DataErr2} follows directly from
+	\[A\abs{A}^\nu w = \sum_k \lambda_n^{\nu +1} \mu_n^{\nu +1} \SP{w}{x_n}z_n\,.\]
+	We conclude that
+	\begin{align*}
+		\norm{q(A\abs{A}^\nu w)}^2 &= \sum_n \underbrace{\left(\lambda_n^{\nu +1} p_\gamma^F(\lambda_n^2)\right)^2}_{\leq\left(D_F(\nu+1)\gamma^\frac{\nu +1}{2}\right)^2} \underbrace{\left(f^G_\alpha(\mu_n^2)\mu_n^2\right)^2}_{\leq C_G^2} (\underbrace{\mu_n^{\nu+1}}_{\leq\norm{G}^{\nu+1}})^2 \abs {\SP{w}{x_n}}^2\\
+		&\leq \left(D_F(\nu+1)\gamma^\frac{\nu +1}{2} C_G \norm{G}^{\nu+1} \norm{w}\right)^2
+	\end{align*}
+	for $\gamma \to 0$.
+\end{proof}
+
+
+
+
+
+
+\begin{lem}\label{lem:calcApproxErr}
+	Define $p(x) = (\mathrm{id} - R^F_\gamma R^G_\alpha GF)x$. Then it holds
+	\[p\left(\abs{A}^\nu w\right) = \abs{A^\nu}p(w).\]
+\end{lem}
+\begin{proof}
+	Using
+	\[p(x) = \sum_n \left( 1 - f^F_\gamma (\lambda_n^2)\lambda_n^2 f^G_\alpha(\mu_n^2)\mu_n^2 \right) \SP{x}{x_n}x_n\]
+	and inserting $x = \abs{A}^\nu w = \sum_n \lambda_n^\nu \mu_n^\nu \SP{w}{x_n}x_n$, we arrive at
+	\[
+		p(\abs{A}^\nu w ) = \sum_n \lambda_n^\nu \mu_n^\nu\left( 1 - f^F_\gamma(\lambda_n^2)\lambda_n^2 f^G_\alpha(\mu_n^2)\mu_n^2 \right) \SP{w}{x_n}x_n = \abs{A}^\nu p(w).
+	\]	
+
+\end{proof}
+For the proof of Theorem \ref{thm:RegMorozov} we need the interpolation equality and the Picard condition, see Appendix~\ref{subsec:RegThBasics}.
+
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:RegMorozov}]
+	Let $z \in \mathcal R(A)$ and denote $x^\dagger = A^\dagger z$. We assume $x^\dagger = \abs{A}^\nu w \in X_\nu^A$ for some $\nu \leq \nu_0-1$ and $\norm{w} \leq \rho$. Let $\alpha_{k^*} =:\alpha$ 
+	 and $\gamma_{n^*} =: \gamma$ be the parameter chosen 
+	 by the double discrepancy principle \eqref{eqn:ownMor1} and \eqref{eqn:ownMor2}. We define $y^\dagger = G^\dagger z$ and have therefore $x^\dagger = F^\dagger y^\dagger$.
+		The assumptions of this section ensure that $R^G_\alpha$ is an order-optimal regularisation, as the parameter choice rule \eqref{eqn:ownMor1} coincides with the Morozov discrepancy principle \eqref{eqn:ClassMor}. Thus, using $\lesssim$ as an abbreviation for "less or equal up to a constant not dependent on $\delta$ and $\rho$", we have $\norm{y^\dagger - R^G_\alpha z^\delta}\lesssim \delta^\frac{\nu}{\nu+1}\rho ^\frac 1 {\nu +1}$. 
+	
+	
+	Next, we apply the triangle inequality
+	\begin{equation}\label{eqn:TriangProofMor}
+		\norm{x^\dagger - R^F_\gamma y^\dagger}\leq \norm{x^\dagger - R^F_\gamma R^G_\alpha z} + \norm{R^F_\gamma}\norm{R^G_\alpha z - y^\dagger}
+	\end{equation} and analyse both parts separately. We start with the first term. Lemma~\ref{lem:calcApproxErr} and the interpolation inequality \eqref{eqn:IntEq} imply
+	\begin{align}\label{eqn:xdag-xdel}
+		\norm{x^\dagger - R^F_\gamma R^G_\alpha z} &= \norm{x^\dagger - R^F_\gamma R^G_\alpha GFx^\dagger}=\norm{\abs{A}^\nu (1-R^F_\gamma R^G_\alpha GF)w}\notag\\
+		&\leq \norm{\abs{A}^{\nu+1} (1-R^F_\gamma R^G_\alpha GF)w}^\frac{\nu}{\nu+1}\norm{(1-R^F_\gamma R^G_\alpha GF)w}^\frac{1}{\nu+1}
+	\end{align}
+	and hence
+	\begin{align}\label{eqn:xdag-xdel2}
+		&\hspace{-1em}\norm{\abs{A}^{\nu+1} (1-R^F_\gamma R^G_\alpha GF)w} = \norm{A (1-R^F_\gamma R^G_\alpha GF)x^\dagger} = \norm{z - AR^F_\gamma R^G_\alpha z}\notag\\
+		&\leq\norm{ AR^F_\gamma R^G_\alpha z^\delta - GR^G_\alpha z^\delta} + \norm{GR^G_\alpha z^\delta - z^\delta} + \norm{AR^F_\gamma R^G_\alpha (z-z^\delta) - (z-z^\delta)}\notag\\
+		&\leq \tau^F\delta  + \tau^G\delta+ \norm{(1- GFR^F_\gamma R^G_\alpha)(z-z^\delta)}\notag\\
+		&\leq (\tau^F + \tau^G + 1 + C_G C_F)\delta.
+	\end{align}
+	Here, we used the defining inequalities of the double discrepancy principle \eqref{eqn:ownMor1} and \eqref{eqn:ownMor2}.
+	Plugging \eqref{eqn:xdag-xdel2} in \eqref{eqn:xdag-xdel}, we have bound the first term of \eqref{eqn:TriangProofMor} by $\mathcal O(\delta^\frac{\nu}{\nu+1}\rho^\frac{1}{\nu})$.
+	
+	
+	We can limit the second term of \eqref{eqn:TriangProofMor} by $\norm{R^F_\gamma}\norm{y^\dagger - R^G_\alpha z}\lesssim \norm{R^F_\gamma} \rho ^\frac 1 {\nu +1} \delta^\frac\nu {\nu +1}.$
+	We now investigate the operator norm of $R^F_\gamma$ in two cases. 
+	
+	In the first case, we  assume that $n^* \geq 2$. Writing $\sigma := \gamma_{n^* -1} = \frac \gamma {\vartheta^F_{n^*-1}}$, the right inequality of the discrepancy principle \eqref{eqn:ownMor2} together with Lemma~\ref{lem:calcDataErr} yields
+	
+	\begin{align*}
+		\tau^F\delta &< \norm{GFR^F_{\sigma}R^G_\alpha z^\delta - GR^G_\alpha z^\delta}\\
+		&\leq\norm{\left(GFR^F_{\sigma}R^G_\alpha - GR^G_\alpha\right)z} + \norm{\left(GFR^F_{\sigma}R^G_\alpha - GR^G_\alpha\right)(z^\delta -z)}\\
+		&\leq D_F(\nu +1) \sigma^\frac{\nu +1}{2}C_G \norm G \rho + \sup_{\gamma, \lambda} p^F_\gamma(\lambda) C_G \delta\\
+		&= D_F(\nu+1) \sigma^\frac{\nu +1}{2}C_G \norm G \rho + S_F C_G \delta\,.
+	\end{align*}
+	%
+	This leads to 
+	\[\left(\tau^F - S_F C_G\right)\delta \leq D_F(\nu+1) \theta ^{-\frac{\nu +1}{2}}s^\frac{\nu +1}{2}C_G \norm G \rho\]
+	and
+	\[s^{-\frac 1 2} \leq \left(\frac{D_F(\nu+1) C_G \norm{G}}{\tau^F - S_F C_G}\right)^\frac{1}{\nu+1}\theta^{-\frac 1 2} \rho^\frac 1 {\nu +1} \delta ^{-  \frac 1 {\nu +1}}.\]
+	
+	In the case of $\gamma = \gamma_1$ we assume that $z \neq 0$, and for sufficiently small $\delta$ it holds
+	\[\delta \leq \norm{z} = \norm{\abs{A}^\nu w} \leq \norm A^\nu \rho,\]
+	and therefore
+	\[\gamma^{-\frac 1 2} = \gamma_1^{-\frac 1 2} \leq \gamma_1^{-\frac 1 2} \norm{A} \rho ^\frac 1 {\nu +1} \delta^{-\frac 1 {\nu +1}}.\]
+	
+	In both cases Lemma~\ref{lem:OpNormRF} implies
+	\begin{equation}\label{eqn:NormRF}
+		\norm{R^F_\gamma} \leq \sqrt{C_F M_F}\gamma^{-\frac 1 2} \lesssim\rho ^\frac 1 {\nu +1} \delta^{-\frac 1 {\nu +1}}.
+	\end{equation}
+	
+	We conclude with \eqref{eqn:xdag-xdel}, \eqref{eqn:xdag-xdel2}, \eqref{eqn:NormRF} and the bound of the order-optimal regularisation $R^G$ that
+	\begin{align*}
+		\norm{x^\dagger - R^F_\gamma R^G_\alpha z^\delta} &\leq \norm{x^\dagger - R^F_\gamma R^G_\alpha z} + \norm{R^F_\gamma}\left(\norm{R^G_\alpha z - y^\dagger}  + \norm{y^\dagger - R^G_\alpha z^\delta}\right)\\
+		&\lesssim \delta^\frac{\nu}{\nu +1} \rho^\frac 1 {\nu +1} + \delta^{-\frac{1}{\nu +1}}\rho^\frac 1 {\nu +1}\left(\delta^\frac{\nu}{\nu+1}\rho^\frac{1}{\nu +1}\right)\\
+		&= \mathcal O \left( \delta^\frac{\nu-1}{\nu +1}\rho^\frac{1}{(\nu +1)^2}\right).
+	\end{align*}
+\end{proof}
+
+
+Up to now, it is unclear if the parameter choice rules \eqref{eqn:ownMor1} and \eqref{eqn:ownMor2} always lead to admissible parameters. We have $FR^F_\gamma y - y \to \mathrm P_{\mathcal R(F)^\perp}x$ and similar $GR^G_\alpha z - z\to \mathrm P_{\mathcal R(G)^\perp}z$ for $\gamma,\,\alpha \to 0$. Thus, for $z \in \mathcal R(A)^\perp$ this shows $\norm{GR^G_\alpha z^\delta - z^\delta} \to \norm{\mathrm P_{\mathcal R(A)^\perp}(z-z^\delta)} \leq \delta$ and the choice of the Morozov discrepancy principle and  also the rule \eqref{eqn:ownMor1} are always possible. Regarding \eqref{eqn:ownMor2}, we obtain
+\begin{align*}
+	GFR^F_{\gamma}R^G_{\alpha_{k^*}}z^\delta - GR^G_{\alpha_{k^*}}z^\delta &= G \left( \left(FR^F_{\gamma} - \mathrm{id}\right) \left(\sum_n \SP{y_n}{R^G_{\alpha_{k^*}}z^\delta}y_n\right)\right)\\
+	&\to G  \left(\sum_n \SP{y_n}{R^G_{\alpha_{k^*}}z^\delta}\underbrace{\mathrm{P}_{\mathcal R(F)^\perp}(y_n)}_{= 0}\right)= 0
+\end{align*}
+for $\gamma \to 0$. This shows that the parameter choice rule \eqref{eqn:ownMor2} is well-defined, too. Moreover, even the choice of $\tau^F <1$ results in a finite iteration.
+Similar to the Morozov discrepancy principle, we have a suboptimal result for finite qualification. 
+
+
+
+
+
+
+

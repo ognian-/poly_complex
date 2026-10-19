@@ -1,0 +1,63 @@
+\section{An explicit family for the Gold classes}\label{app:gold}
+
+This appendix is not used in the proof of the Main Theorem. It gives closed-form optimal representatives in every
+Gold class, with no estimate and no search, by an input shear.
+
+For $R:F\to F$ write $H_R(x)=R(x+1)+R(x)+R(1)+R(0)$ and $s_R=R(1)+R(0)$; for quadratic $R$ the map
+$H_R$ is additive. For $t\in F$ put $A_t(x)=x+\Tr(tx)$; if $\Tr(t)=0$ then $A_t$ is an additive involution,
+and $T_t=\sum_{i<n}t^{2^i}X^{2^i}$ represents $x\mapsto\Tr(tx)$. For quadratic $f$ every exponent of
+$\red(f)$ has binary weight at most $2$.
+
+\subsection{The square-shear criterion}
+\begin{theorem}[square shear]\label{thm:ss}
+Let $n\ge2$ and let $R$ be quadratic with $\red(H_R)$ supported on $\{X^{2^k}:1\le k\le n-1\}$; let $h$ be
+its coefficient of $X^{2^{n-1}}$. Then
+$\red(R\circ A_t)=\red(R)+\bigl(\red(H_R)+s_R\bigr)T_t-h\,t^{q/2}\,(X^q-X)$. If moreover $\red(R)'=0$, then
+$\red(R\circ A_t)'=(\red(H_R)+s_R)\,t+h\,t^{q/2}$.
+\end{theorem}
+\begin{proof}
+$R(A_t(x))=R(x)+\Tr(tx)(H_R(x)+s_R)$: if $\Tr(tx)=0$ both sides are $R(x)$, otherwise
+$R(x+1)=R(x)+H_R(x)+s_R$. So the right-hand side represents $R\circ A_t$, since $X^q-X$ vanishes on $F$.
+The product $(\red(H_R)+s_R)T_t$ has degree at most $q$ and coefficient $h\,t^{2^{n-1}}$ at $X^q$, which
+the correction removes; so the right-hand side has degree $<q$. $\red(H_R)$ has only even exponents,
+$T_t'=t$ and $(X^q-X)'=-1$.
+\end{proof}
+
+\begin{theorem}[trace form]\label{thm:sstrace}
+Let $R$ be a quadratic APN permutation with $\red(R)'=0$ and $\red(H_R)$ supported on $X^{2^k}$,
+$1\le k\le n-1$, with coefficient $h$ at $X^{2^{n-1}}$. There is $\pi\ne0$ with
+$\{R(x+1)+R(x):x\in F\}=\{y:\Tr(\pi y)=1\}$. For $t\ne0$ with $\Tr(t)=0$, $R\circ A_t$ is an APN
+permutation, $\red(R\circ A_t)'(x)=t\,(R(x+1)+R(x))+h\,t^{q/2}$ is exactly two-to-one with fibres
+$\{x,x+1\}$, and it has no zero on $F$ iff $\Tr(\pi^2h^2/t)=0$.
+\end{theorem}
+\begin{proof}
+$H_R$ is $\F_2$-linear with kernel $\{0,1\}$ (APN), so its image $V$ is a hyperplane $\{\Tr(\pi y)=0\}$;
+since $R$ is injective, $s_R\notin V$ and $\{H_R(x)+s_R\}=V+s_R$. $R\circ A_t$ is a quadratic bijection whose
+polar kernels are images of those of $R$, so it is APN. By Theorem~\ref{thm:ss} the derivative is
+$t(R(x+1)+R(x))+ht^{q/2}$; two values coincide iff $x+y\in\ker H_R=\{0,1\}$. A zero exists iff
+$ht^{q/2}/t$ lies in $V+s_R$, i.e.\ iff $\Tr(\pi ht^{q/2-1})=1$; and $(\pi ht^{q/2-1})^2=\pi^2h^2/t$.
+\end{proof}
+
+\begin{theorem}\label{thm:gold}
+Let $n\ge5$ be odd, $1\le r<n$ with $\gcd(r,n)=1$, $e=\min(r,n-r)$, and $t\in F^\times$ with $\Tr(t)=0$.
+Put $T_t(X)=\sum_{i<n}t^{2^i}X^{2^i}$ and $P_{e,t}=X^{2^{e+1}+2}+(X^{2^{e+1}}+X^2+1)\,T_t$. Then $P_{e,t}$
+is an optimal APN permutation, linearly equivalent to $x^{2^r+1}$, and $P_{e,t}'=t(X^{2^{e+1}}+X^2+1)$. The
+$q/2-1$ maps $P_{e,t}$ are distinct.
+\end{theorem}
+
+\begin{proof}
+Since $x^{2^{n-r}+1}=(x^{2^r+1})^{2^{n-r}}$, the classes of $r$ and $n-r$ coincide, so take
+$r=e\le(n-1)/2$. Let $R(x)=x^{2^{e+1}+2}$, an output Frobenius twist of the Gold function; it is a quadratic
+APN permutation with $\red(R)'=0$. Then $H_R(x)=x^{2^{e+1}}+x^2$, $s_R=1$, and $h=0$ since $2\le e+1\le n-2$.
+Theorem~\ref{thm:ss} gives $\red(R\circ A_t)=P_{e,t}$ and $P_{e,t}'=t(X^{2^{e+1}}+X^2+1)$. The value
+$x^{2^{e+1}}+x^2+1$ vanishes iff $R(x+1)=R(x)$, which is impossible. Fibres are as in
+Theorem~\ref{thm:sstrace}. $P_{e,t}$ determines $T_t$ and hence $t$, so the $q/2-1$ maps are distinct.
+\end{proof}
+For $r=e$ the assertions of Theorem~\ref{thm:gold} (bijectivity, the APN property, the reduced polynomial and its
+derivative, absence of zeros, the fibres, distinctness in $t$) are formalized in the development of
+Section~\ref{sec:lean}; so is the identity that reduces $r>n/2$ to $r=e$. The linear equivalence is the construction
+$x\mapsto\bigl(A_t(x)^{2^e+1}\bigr)^2$ itself and is not a separate formal statement (Supplement~S1). The theorem was
+also checked numerically for $1009$ parameter sets (Supplement~S4). The explicit counterexamples
+of~\cite{Stone-cx} are of the same kind, a Gold power map composed with an $\F_2$-linear input change (for instance
+$(x+x^8+x^{16})^3$ on $\F_{2^5}$); Theorem~\ref{thm:gold} gives such maps in closed form for every odd $n\ge5$ and
+every Gold exponent.

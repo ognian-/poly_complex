@@ -1,0 +1,154 @@
+ITEM 80 2610.20376 \Huge \textbf{Discrete Morse Theory for Computing Filtered Cosheaf Homology}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20376/source/main.tex SHA256 79fb8d5bc60b9c6e2042720f20d12b8fccb615e26ed6af66880e05e5754caaeb LINES 120-218
+120: 
+121: 5. Let $\omega\approx 2.8$ be the matrix multiplication exponent.
+122: 
+123: 6. Let $n$ be the number of filtration steps.
+124: 
+125: Notice that variables 1, 2, 3 and 6 are input parameters, 4 is an output parameter (depending on the efficiency of the Morse field pairing), and 5 is an algebraic property of operations on matrices. Our central result gathers the costs of scanning and Schur complement operations.
+126: 
+127: \begin{theorem} \label{thm:complexity}
+128: Let $\mathcal{F}_{\bullet}$ be a filtration of length $n$ of cosheaves over a fixed cell complex $K$, and let $N, p, D, M, \tilde{m}$, and $\omega$ be the parameters defined above. Under the queuing rules specified below and constant-time adjacency lookup, the time complexity to build the reduced complex $K^{\Sigma}$ and its dynamically updated matrices under the \texttt{Filtered\_Scythe} algorithm is bounded by $O((n+1)NpMD^\omega+N\tilde m)$. The space complexity required to store the complex and its matrices across all filtration steps is bounded by $O((n+1)N(p+M)D^2)$.
+129: \end{theorem}
+130: 
+131: While finding the absolute minimum number of critical cells is computationally prohibitive, the efficiency of our approach stems from the fact that even a near-optimal matching drastically lowers $\tilde{m}$. Since the time complexity in Theorem \ref{thm:complexity} scales linearly with this density measure, reducing the size of the critical complex is the primary engine for accelerating the homology computation across the filtration steps.
+132: 
+133: \textbf{The structure and design of the article, as well as the theoretical framework and methods, draw heavily upon the work presented in the groundbreaking articles \cite{mischaikow2013morse,curry2015discretemorsetheorycomputing}.
+134: }
+135: 
+136: 
+137: Chapter 2 includes the necessary background on sheaves, cosheaves, cosheaf filtration, and discrete Morse theory suitable for our needs.In Chapter 3 we will prove that a reduction of a chain complex using the critical elements is a chain itself and that it is chain-homotopy equivalent to the original chain. In the fourth chapter, we will provide an algorithm to perform the computation, prove its correctness, and calculate the memory and runtime complexity it requires, and thus prove the above Theorem \ref{thm:complexity}; the last chapter will deal with possible directions for future research. 
+138: \section{Background}
+139: 
+140: In this part, we will review the required material regarding cellular sheaves and cosheaves \cite{curry2014sheavescosheavesapplications,curry2015discretemorsetheorycomputing,ghrist2014elementary,nanda2022tda}, persistence modules \cite{fersztand2024harder,zomorodian2005computing,ghrist2014elementary,dey2024efficientalgorithmscomplexespersistence,nanda2012discrete} and the algebraic version of discrete Morse theory \cite{forman1998morse,skoldberg2006morse,mischaikow2013morse,nanda2012discrete,nanda2022tda,chen2025algebraicmorsetheoryhomological,jollenbeck2009minimal}, and we will adapt it to our needs.
+141: 
+142: \subsection{(Co)sheaf Theory}
+143: 
+144: \begin{definition} \label{def:cellular_sheaf}
+145: (Cellular sheaf) A cellular complex $K$ with the partial order $\leq$ "face of" defines a poset for us. A cellular sheaf $\mathcal{F}$ on it is a covariant functor $\mathcal{F}:\left(K,\leq\right)\rightarrow\text{Vect}_{\kaliField}$. That is, the following hold:
+146: 
+147: (1). For every simplex $\tau\in K$, $\mathcal{F}\left(\tau\right)$ is a vector space.
+148: 
+149: (2) For every $\tau\leq\tau'$ in $K$ there is a linear map $\mathcal{F}\left(\tau\leq\tau'\right):\mathcal{F}\left(\tau\right)\rightarrow\mathcal{F}\left(\tau'\right)$.
+150: 
+151: And the category axioms are preserved -
+152: 
+153: (1) For every $\tau\in K$, $\mathcal{F}\left(\tau\leq\tau\right)$ is the identity map on $\mathcal{F}\left(\tau\right)$
+154: 
+155: (2) For every triplet $\tau\leq\tau'\leq\tau''\in K$ it holds - 
+156: \[
+157: \mathcal{F}\left(\tau\leq\tau'\right)\circ\mathcal{F}\left(\tau'\leq\tau''\right)=\mathcal{F}\left(\tau\leq\tau''\right)
+158: \]
+159: \end{definition}
+160: 
+161: \begin{definition} \label{def:cosheaf}
+162: \textbf{Cosheaf} is the corresponding contravariant functor, which we will denote $\mathcal{F}\left(\tau\geq\tau'\right):\mathcal{F}\left(\tau\right)\rightarrow\mathcal{F}\left(\tau'\right)$ ('extension map'). So that it also assigns a vector space to every simplex, and the composition holds in it in the following way - 
+163: \[
+164: \mathcal{F}\left(\tau\geq\tau'\right)\circ\mathcal{F}\left(\tau'\geq\tau''\right)=\mathcal{F}\left(\tau\geq\tau''\right)
+165: \]
+166: \end{definition}
+167: 
+168: Since sheaves and cosheaves are functors, the collection of all (co)sheaves over any complex $K$ creates functor categories - $\text{\textbf{Fun}}\left(K^{op},\text{Vect}_{\kaliField}\right),\text{\textbf{Fun}}\left(K,\text{Vect}_{\kaliField}\right)$. In such categories, the morphisms are defined as natural transformations \cite{maclane1998categories,riehl2016category}.
+169: 
+170: When we restrict ourselves to finite vector spaces these categories are equivalent (linearly dual). This is because we can define a dual functor between vector spaces, which reverses the directions of the morphisms. Thus, for every sheaf $\mathcal{F}$ there exists a cosheaf $\mathcal{F}^{\ast}$ obtained by point-wise taking of the dual space on each cell, and transposing the map. For every cell $\tau\in K$, we define $\mathcal{F}^{\ast}\left(\tau\right)=\left(\mathcal{F}\left(\tau\right)\right)^{\ast}$ and $\mathcal{F^{\ast}}\left(\tau\geq\sigma\right)=\left(\mathcal{F}\left(\sigma\leq\tau\right)^{\ast}\right)$ \cite{curry2014sheavescosheavesapplications}.
+171: 
+172: Since our target category is $\text{Vect}_{\kaliField}$, from the definition of a natural transformation it follows that every point-wise component must be a morphism in the target category - a linear map.
+173: 
+174: \begin{definition} \label{def:morphism}
+175: (Morphism in the category $\text{\textbf{Fun}}\left(K^{op},\text{Vect}_{\kaliField}\right)$) In our case, for every $\mathcal{F},\mathcal{F}'\in\text{\textbf{Fun}}\left(K^{op},\text{Vect}_{\kaliField}\right)$, a morphism $\psi:\mathcal{F}\rightarrow\mathcal{F}'$ is a family of linear maps defined for every $\tau\in K$, $\psi_{\tau}:\mathcal{F}\left(\tau\right)\rightarrow\mathcal{F}'\left(\tau\right)$ such that for every $\tau\geq\sigma$ it holds - $\psi_{\sigma}\circ\mathcal{F}_{\tau\geq\sigma}=\mathcal{F}'_{\tau\geq\sigma}\circ\psi_{\tau}$.
+176: \end{definition}
+177: 
+178: In category theory we use a monomorphism to generalize the concept of injective. A morphism $\phi:\mathcal{F}\rightarrow\mathcal{F}'$ will be called a monomorphism, if for every cosheaf $\mathcal{G}$ and for every pair of morphisms $\psi_{1},\psi_{2}:\mathcal{G}\rightarrow\mathcal{F}$ it holds that if $\phi\circ\psi_{1}=\phi\circ\psi_{2}$ then $\psi_{1}=\psi_{2}$ \cite{riehl2016category,maclane1998categories}. Since $\text{Vect}_{\kaliField}$ is an abelian category, the functor category into it, $\text{\textbf{Fun}}\left(K^{op},\text{Vect}_{\kaliField}\right)$, is also abelian. In an abelian category a morphism $\psi:\mathcal{G}\rightarrow\mathcal{F}$ is a monomorphism iff it is a monomorphism in every component, meaning iff it is point-wise injective \cite{weibel1994introduction}. We will note now that the fact that the category is abelian is what allows us, formally, to define homology later on.
+179: 
+180: \begin{definition} \label{def:monomorphism}
+181: Monomorphism / Injective morphism ('embedding') in the category $\text{\textbf{Fun}}\left(K^{op},\text{Vect}_{\kaliField}\right)$ is a morphism where each of its components is a monomorphism. Since the morphisms in the category are families of linear maps, this is equivalent to the fact that for every cell $\tau\in K$, $\text{ker}\left(\phi_{\tau}\right)=\left\{ 0\right\} $.
+182: \end{definition}
+183: 
+184: Armed with the basic concepts we can transfer the concept of filtration from complexes to the cosheaves themselves. Thus, we can compute persistent homology based on evolving data of a fixed structure. We will define a filtration and build chain complexes, based on \cite{nanda2022tda,curry2014sheavescosheavesapplications}.
+185: 
+186: \begin{definition} \label{def:filtration}
+187: (Filtration of a cosheaf) A filtration of $\mathcal{F}$ is a sequence of cosheaves $\left\{ \mathcal{F}_{i}\right\} ^{n}_{i=0}$ where $\mathcal{F}_{n}=\mathcal{F}$ equipped with an injective morphism between any two consecutive indices, meaning for every $0\leq i\leq n-1$, there exists a morphism $\psi^{i}:\mathcal{F}_{i}\hookrightarrow\mathcal{F}_{i+1}$, such that we get - 
+188: \[
+189: \mathcal{F}_{0}\hookrightarrow\mathcal{F}_{1}\dots\hookrightarrow\mathcal{F}_{n-1}\hookrightarrow\mathcal{F}_{n}=\mathcal{F}
+190: \]
+191: \end{definition}
+192: 
+193: Meaning for every $\tau\in K$ and for every $i$ in the appropriate indices, $\psi^{i}_{\tau}:\mathcal{F}_{i}\left(\tau\right)\rightarrow\mathcal{F}_{i+1}\left(\tau\right)$ is an injective linear map; that is, $\mathcal{F}_{i}\left(\tau\right)$ is isomorphic to a subspace of $\mathcal{F}_{i+1}\left(\tau\right)$.
+194: 
+195: We will define a chain complex, similarly to our definition for regular sheaves.
+196: 
+197: \begin{definition} \label{def:chains}
+198: (Chains over $K$ with $\mathcal{F}$-coefficients) For every dimension $m\geq 0$, the vector space of $m$-chains of $K$ with $\mathcal{F}$-coefficients is the product -
+199: \[
+200: \boldsymbol{\text{C}}_{m}\left(K;\mathcal{F}\right)=\bigoplus_{\text{dim}\left(\tau\right)=m}\mathcal{F}\left(\tau\right)
+201: \]
+202: \end{definition}
+203: 
+204: Meaning the direct sum of all the costalks attached to the cells of dimension $m$ \cite{curry2015discretemorsetheorycomputing}.
+205: 
+206: It is convenient to think of an element in $\boldsymbol{\text{C}}_{m}\left(K;\mathcal{F}\right)$ as a block-column vector. Each block corresponds to a specific cell of dimension $m$, and the content of the block is a vector in the space corresponding to the specific cell.
+207: 
+208: Recall the incidence coefficients of the complex $K$ \cite{nanda2022tda,ghrist2014elementary,kozlov2008combinatorial}: we assume that the cells in $K$ are ordered such that for every $m$-simplex $\tau$ there are $\tau_{-i}$ faces (?) for every $i\in\left\{ 0,\dots,m\right\} $. Then, for every pair of cells $\tau,\tau'$ we write - 
+209: \[
+210: \left[\tau':\tau\right]:=\begin{cases}
+211: 1 & \tau=\tau'_{-i}\ \text{for}\ i\ \text{even}\\
+212: -1 & \tau=\tau'_{-i}\ \text{for}\ i\ \text{odd}\\
+213: 0 & else
+214: \end{cases}
+215: \]
+216: 
+217: Now we are able to define map operators between our chains:
+218: \[
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20376/source/main.tex SHA256 79fb8d5bc60b9c6e2042720f20d12b8fccb615e26ed6af66880e05e5754caaeb LINES 232-283
+232: \[
+233: 0\leftarrow\boldsymbol{\text{C}}_{0}\left(K;\mathcal{F}\right)\overset{\partial^{\mathcal{F}}_{1}}{\leftarrow}\boldsymbol{\text{C}}_{1}\left(K;\mathcal{F}\right)\overset{\partial^{\mathcal{F}}_{2}}{\leftarrow}\boldsymbol{\text{C}}_{2}\left(K;\mathcal{F}\right)...
+234: \]
+235: creates a chain complex over $\kaliField$.
+236: 
+237: Now, we can fully define a 'chain complex associated with the filtration'.
+238: 
+239: \begin{definition} \label{def:filtered_chain_complex}
+240: (Filtered chain complex) For a filtration $\left\{ \mathcal{F}_{i}\right\} ^{n}_{i=0}$ of a cosheaf $\mathcal{F}$ over a complex $K$, we denote - 
+241: \[
+242: \boldsymbol{C}_{\bullet}\left(K,\mathcal{F}_{\bullet}\right)=\left\{ \boldsymbol{C}_{\bullet}\left(K,\mathcal{F}_{i}\right)\right\} ^{n}_{i=0}
+243: \]
+244: equipped with the family of injective morphisms $f^{i}_{\bullet}=\left\{ f^{i}_{j}:\boldsymbol{C}_{j}\left(K,\mathcal{F}_{i}\right)\hookrightarrow\boldsymbol{C}_{j}\left(K,\mathcal{F}_{i+1}\right)\right\} ^{n}_{j=0}$ where every $f^{i}_{j}$ is an injective linear map. Each such map is defined point-wise as a morphism of the cosheaf, meaning for every cell $\tau\in K$, $f^{i}_{j}|_{\tau}=\psi^{i}_{\tau}$ where $\psi^{i}$ is a morphism $\psi^{i}:\mathcal{F}_{i}\rightarrow\mathcal{F}_{i+1}$. Thus, we obtain an embedding - 
+245: \[
+246: f^{i}_{\bullet}:\boldsymbol{C}_{\bullet}\left(K,\mathcal{F}_{i}\right)\hookrightarrow\boldsymbol{C}_{\bullet}\left(K,\mathcal{F}_{i+1}\right)
+247: \]
+248: \end{definition}
+249: 
+250: Since the maps $f^{i}_{j}$ are induced from the cosheaf morphism $\psi^{i}$, and these are natural transformations commuting with the extension maps for every cell and face. Since the boundary operator is defined by the same extension maps, multiplied by scalar coefficients, the commutativity property is preserved and for every dimension $j$ it holds 
+251: \[
+252: \partial^{\mathcal{F}_{i+1}}_{j}\circ f^{i}_{j}=f^{i}_{j-1}\circ\partial^{\mathcal{F}_{i}}_{j}
+253: \]
+254: 
+255: Meaning, if we look at two concrete cells - cell $\tau$ of dimension $j$ and a face of it $\sigma$ of dimension $j-1$, it holds:
+256: \[
+257: [\tau:\sigma]\mathcal{F}_{i+1}(\tau\geq\sigma)\circ\psi^{i}_{\tau}=[\tau:\sigma]\psi^{i}_{\sigma}\circ\mathcal{F}_{i}(\tau\geq\sigma)
+258: \]
+259: 
+260: And we get this immediately from the fact that the morphism $\psi^{i}$ is a natural transformation. Therefore the definition is proper and this is indeed a chain complex morphism.
+261: 
+262: \begin{definition} \label{def:homology_group}
+263: For every filtration level $0\leq i\leq n$ and for every dimension $k$, we define the $k$-th homology group of the complex as the quotient of the cycle space by the boundary space: 
+264: $H_{k}(K;\mathcal{F}_{i})=\frac{\ker\left(\partial^{\mathcal{F}_{i}}_{k}\right)}{\kaliIm\left(\partial^{\mathcal{F}_{i}}_{k+1}\right)}$
+265: \end{definition}
+266: 
+267: \subsection{Persistence Modules}
+268: 
+269: Now, we will turn to persistence modules. Recall that persistence modules are quite a simple object - $\left(V_{\bullet},a_{\bullet}\right)$ of vector spaces $V_{m}$ and linear maps $a_{m}$, where for every $i\leq j$ we define the transition map $a_{i\rightarrow j}$ as the composition of the maps between them \cite{nanda2022tda,zomorodian2005computing,ghrist2014elementary}. In categorical language, this is a functor from the poset category of the natural numbers with the natural order relation to the category of vector spaces.
+270: 
+271: The vector space of the persistence from $i$ to $j$ is the image of the transition map:
+272: \[
+273: \text{\textbf{PH}}_{i\rightarrow j}\left(V_{\bullet},a_{\bullet}\right)=\text{img}\left(a_{i\rightarrow j}\right)
+274: \]
+275: 
+276: When we take our persistence module to be the homology groups (meaning, spaces) of the chain complex we built, we will get the persistence module of the cellular cosheaf: The inclusion maps we defined induce a sequence of homomorphisms between the corresponding homology groups. Since our filtration morphisms are chain morphisms, they map cycles to cycles and boundaries to boundaries, and therefore induce a linear map on the quotient spaces - 
+277: \[
+278: \eta_{i}:H_{k}(K;\mathcal{F}_{i})\rightarrow H_{k}(K;\mathcal{F}_{i+1})
+279: \]
+280: 
+281: Now we will chain the spaces and the maps and we will obtain a homology persistence module for every dimension $k$ - 
+282: \[
+283: H_{k}(K;\mathcal{F}_{0})\overset{\eta_{0}}{\rightarrow}H_{k}(K;\mathcal{F}_{1})\overset{\eta_{1}}{\rightarrow}\dots\overset{\eta_{n-1}}{\rightarrow}H_{k}(K;\mathcal{F}_{n})

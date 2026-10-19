@@ -1,0 +1,109 @@
+
+We state a simple model of the MPI forward operator. As already mentioned in the introduction, the aim is the reconstruction of  the spatial distribution of a magnetisable tracer inside the patients body. Applying an external magnetic field, the change of the particle magnetisation induces a voltage which is measured with help of receive coils. More explicitly, the Biot-Savard law implicates that the particle concentration is linked to the measured voltage of the receive coils via
+\[u(t) = - \mu_0 \int_\Omega c(\mathbf r) \partial_t \bar {\mathbf m}(\mathbf r, t) \cdot \mathbf p \, \mathrm d \mathbf r\,,\]
+see  \cite{KnoppBuzug_2012} for details. 
+Here, $\mu_0$ denotes the magnetic permeability on free space, $\Omega$ the area enclosed by the respective receive coil, $\bar{\mathbf m}$ the mean magnetic moment and $\mathbf p$ the coil sensitivity. The mean magnetic moment can be modelled in multiple ways, for example as the solution of the Fokker-Plank equation \cite{Kluth_etal_2019} or the Landau-Lifshitz-Gilbert equation \cite{Kaltenbacher_etal_2019}. In the following we will use the much simpler Langevin model of paramagnetism, where 
+the mean magnetic moment is described using the Langevin function 
+\begin{align*}
+\mathcal L: \R \to \R\,,\quad
+\lambda \mapsto \begin{cases}
+\coth(\lambda) - \frac 1 \lambda & \lambda \neq 0\\
+0 & \text{otherwise.}
+\end{cases}
+\end{align*}
+However, this model ignores relaxation effects of the particles.
+The derivative of the Langevin function resembles a bell-curve, i.e. the change of magnetisation is biggest where the magnetic field vanishes. 
+	Thus, the particles in that area contribute most to the signal and particles in magnetic saturation the least, see also Figure~\ref{fig:LangevinDer}. 
+
+\begin{figure}
+	\centering
+	\includegraphics[]{Images/LangevinFunction.png}
+	\caption{The Langevin function $\mathcal L$ links the modulus of the mean particle magnetisation given an external magnetic field. Its derivative $\mathcal L'$ is the principal component of the convolution kernel in the MPI application.}
+	\label{fig:LangevinDer}
+\end{figure}
+
+The scanner and its setting is encoded in the magnetisation. Thus, a change in the scanning environment results in a different forward operator. In the following, we will assume that the area, where the magnetisation vanishes, resembles a line which is rotated and translated during the measuring process. This set-up is called field-free line (FFL) MPI instead of a point-shaped volume called field-free point (FFP). 
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}{0.45\linewidth}
+	\centering
+	\includegraphics[scale = 0.1875]{./Images/FFL_discr.pdf}
+	\subcaption{Sequential line rotation}
+\end{subfigure}\begin{subfigure}{0.45\linewidth}
+	\centering
+	\includegraphics[scale = 0.1875]{./Images/ContLineRot.pdf}
+	\subcaption{Simultaneous line rotation}
+\end{subfigure}
+	\caption{\cite{Blanke_2022}: Movement of the field-free line through 2D space for different set-ups. (a) The angle of the line is piecewise constant, (b) angle changes uniformly during the measuring process.}
+	\label{fig:FFL}
+\end{figure}
+
+In \cite{Knopp_2011}, FFL MPI with sequential line rotation was connected to the Radon transform. This was later expanded to simultaneous line rotation \cite{BlankeBrandt_2023}. See also Figure~\ref{fig:FFL} for an illustration. In preparation to restate these results, we define the Radon transform and related operators. In the following, we use the Schwartz space
+\[\mathscr S(\R^2) := \set{ f : \R^2 \to \R }{ \lim_{\abs{x} \to \infty} x^\alpha D^\beta f (x) = 0 \; \forall \alpha, \beta \in \N_0^2}.\]
+We adjust the definition to different spaces accordingly. We use the two-dimensional Fourier transform $\mathcal F_2$ on functions $f:\R^2 \to \R$ and the one-dimensional Fourier transform $\mathcal F_1$ on functions $f:\R\times [0,\pi)$ on the first dimension. Further, we need the Radon transform,
+\begin{align*}
+		\mathcal R: \mathscr S(\R^2) &\to \mathscr S(\R\times [0,\pi))\\
+		\mathcal R f (s, \varphi) &= \int_\R f(s \cos \varphi + t \sin \varphi, s \sin \varphi + t \cos \varphi) \,\mathrm d t,
+	\end{align*}
+	the backprojection,
+	\begin{equation}\label{eqn:DefBP}\begin{split}
+		\mathcal B: \mathscr S ( \R \times [0, \pi)) &\to \mathscr S(\R^2)\\
+		\mathcal Bg(x,y) &= \frac 1 \pi \int_0^\pi g(x\cos \varphi + y \sin \varphi, \varphi)\,\mathrm d \varphi,
+	\end{split}\end{equation}
+	and the weighted Radon transform
+	\begin{align*}
+		\tilde{\mathcal R}: \mathscr S(\R^2) &\to \mathscr S(\R\times [0,\pi))\\ \tilde {\mathcal R}f(s, \varphi) &= \int_\R f(s \cos \varphi - t \sin \varphi, s \sin \varphi + t \cos \varphi) t \,\mathrm d t.
+	\end{align*}
+
+
+Using the well-known Fourier-Slice theorem, see Theorem \ref{thm:FourierSlice} in the appendix, we can obtain reconstruction formulas.
+In comparison to the classical formulation, see for example  Theorem II.2.1 in \cite[]{Natterer1986}, we add a function $k \in \mathscr S(\R)$ in the following theorem, which is used  later to modify the formula of the filtered backprojection to the MPI setting.
+\begin{thm}\label{thm:MPI_FBPConv}
+	For $\alpha < 2$ and $f \in \mathscr S(\R^2)$ and $k \in \mathscr S(\R)$, we have 
+	\begin{align*}
+		k\left(\norm{\xi}\right)\norm{\xi}^{-\alpha} \mathcal F_2 f(\xi) = \frac 1 2 \mathcal F_2( \mathcal B(S))(\xi) ,
+	\end{align*}
+	where $\mathcal F_1 S (\xi, \varphi)= k(\abs{\xi})\abs{\xi}^{1-\alpha}\mathcal F_1 \mathcal Rf(\xi, \varphi)$.
+\end{thm}
+\begin{proof}
+	With help of the Fourier Slice theorem, we see directly that 
+	\begin{align*}
+	\frac 1 2 \mathcal B (S)(x, y)	& =\frac 1 {2\pi} \int_0^\pi S(x \cos \varphi + y \sin\varphi)\, \mathrm d \varphi  \\
+		&= \frac 1 {(2\pi)^2} \int_0^\pi \int_\R e^{i(x\cos\varphi + y \sin \varphi)r} k(\abs r)\abs{r} \abs{r}^{-\alpha}\underbrace{\mathcal F_1\mathcal Rf(r, \varphi)}_{=\mathcal F_2 f(r\cos \varphi, r \sin \varphi)} \mathrm d r \mathrm d \varphi \\
+		&= \frac 1 {(2\pi)^2} \int_{\R^2} e^{i(x\xi_1 + y \xi_2)}k(\norm{\xi})\norm{\xi}^{-\alpha}\mathcal F_2 f(\xi)\,\mathrm d(x,y)\\
+		& = \mathcal F_2^{-1} \left( \xi \mapsto k\left(\norm{\xi}\right)\norm{\xi}^{-\alpha} \mathcal F_2 f(\xi)\right),
+	\end{align*}
+	showing the claim.
+\end{proof}
+This also holds for $L^p$ spaces of appropriate order. In particular in the $L^p$ setting, fixing $\alpha = 0$ and $k \equiv 1$, we receive 
+\begin{equation}
+	f(\xi) = \frac 1 2 \mathcal B \left(\mathcal F_1^{-1}\left[ \abs s \mathcal F_1\mathcal Rf(s, \varphi) \right]\right)(\xi).
+\end{equation} This formula is numerically unstable as 
+the spectrum of the measurement $\mathcal Rf$ is filtered with the absolute value function.
+Thus, the noise is amplified arbitrarily much
+such that  a low-pass filter is needed in order to avoid the amplification of  high-frequency noise components. Using a low-pass filter $F_L \in \mathscr S(\R)$ with  $\mathrm{supp}(F_L) \subset [-L, L]$ instead of the absolute value, we arrive at
+\begin{align}
+	f(\xi) &= \frac 1 2 \mathcal B \left(\mathcal F_1^{-1}\left[ F_L(s) \mathcal F_1\mathcal Rf(s, \varphi) \right]\right)(\xi) = \frac 1 2 \mathcal B \left(\mathcal F_1^{-1} F_L(s) *_1 \mathcal Rf(s, \varphi) \right)(\xi),
+\end{align}
+which, discretised appropriately, is the 
+formula of the filtered backprojection. Note that typically $F_L \in L^\infty(\R)$. We can similarly use $k$ in the above theorem to stabilise the reconstruction. For arbitrary $k\in \mathscr S(\R)$, we obtain for $\alpha = 0$ the  formula
+\begin{equation}\label{eqn:FBPandKonv}
+	\mathcal F_2^{-1} k(\norm \xi) *_2 f(\xi) = \frac 1 2 \mathcal B \left(\mathcal F_1^{-1} F_L(s) *_1 \mathcal F^{-1}k(\abs s) *_1 \mathcal Rf(s, \varphi) \right)(\xi).
+\end{equation}
+Now we can cite the desired result for the MPI operator \cite{BlankeBrandt_2023}. Under idealised settings, the signal $u(t)$ can be represented via
+	\begin{equation}
+		u(t) = \left[K_1 \circ \mathcal R + K_2 \circ \tilde {\mathcal R} + K_3 \circ \mathcal R\right] c(t), \label{eq:MPI_forwardmodel}
+	\end{equation}
+	where $K_i$ are convolution operators. This means that $K_i: \mathscr S(\R \times [0, \pi)) \to \mathscr S(\R)$ is given with help of appropriate functions $k_i \in \mathscr S(\R)$ as
+	\[K_i \circ f (t) = \left[k_i( \cdot) * f(\cdot, \varphi(t))\right] (s(t)).\]
+The function $s(t)$ denotes the displacement of the FFL from the origin and $\varphi(t)$ its angle to the $y$-axis.
+See again Figure~\ref{fig:FFL} for a sketch of the movement of the FFL. 
+The preceding result \cite[Theorem 1]{Knopp_2011} assumes sequential line rotation. In this case and in the above notation we have 
+\[u(t) = K_1\circ \mathcal R (c(t)).\]
+
+Reading $k$ as a convolution kernel, Theorem~\ref{thm:MPI_FBPConv} allows us to change the order of operations reconstructing MPI data. Equation~\eqref{eqn:FBPandKonv} tells us that the filtered backprojection of MPI data, i.e. the right-hand side, is equal to the convoluted reconstruction. This means we can first invert the Radon transform and afterwards deconvolve which is counter-intuitive to the order of regularisation coming from the order of operations given in~\eqref{eq:MPI_forwardmodel}. However, this allows us to deconvolve in image space instead of the sinogram space which is computationally beneficial.
+
+
+
+

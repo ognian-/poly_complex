@@ -1,0 +1,231 @@
+FILE campaign-code/theory434/source-sweep/c/sources/2610.06459/drdNote.tex LINE 1
+\documentclass{article}
+\setlength{\parskip}{1ex}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\textheight}{.18in}
+\setlength{\oddsidemargin}{.2in}
+
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb,wrapfig,color,amsfonts}
+\usepackage{caption}
+\captionsetup[figure]{justification=raggedright, singlelinecheck=false}
+\captionsetup[table]{justification=centering, singlelinecheck=true}
+\usepackage{graphicx}
+
+\begin{document}
+\date{}
+\title{Delta Redistribution: a variation of State Redistribution for steady-state embedded boundary computations}
+\author{Marsha Berger\footnote{Center for Computational Mathematics, Flatiron Institute, Simons Foundation}  \hspace{1in} Andrew Giuliani $^*$}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+State redistribution (SRD) \cite{origSRD} is a recent  method 
+to stabilize the evolution of
+cut cells on an embedded boundary Cartesian grid. 
+Among its nice features is ease
+of implementation, high-order extensions, GKS stability for a 1D model
+linear advection problem,  and a monotonicity-preserving
+variation \cite{stableSRD}. SRD has been used in finite
+volume and discontinuous Galerkin codes, and has been implemented in
+AMReX \cite{GAetal}
+for a variety of physical applications and pdes. 
+
+One drawback of SRD is that if applied to a pde for steady-state
+computation, it does not preserve the exact steady-state of the underlying
+discretization method. It modifies it in the same way that a splitting
+method does -- the final answer  will differ by truncation error. One could use a higher
+order SRD to reduce this error, but it won't be zero.
+At steady state the base scheme residual is nonzero, and one has to instead
+examine  the magnitude of  $\max \, \lvert \mathbf{q}^{n+1}-\mathbf{q}^n\rvert $.
+
+There may be cases where the base scheme has some properties that should be preserved,
+e.g. well-balancing,
+without the modifications of SRD.
+For such cases this note proposes
+another approach to solve the small cell problem. It is a variation
+of SRD that we call Delta Redistribution (DRD) and  
+that converges exactly to the underlying scheme.
+DRD is also GKS stable for the 1D model problem (not shown here).
+What it loses is the monotonicity property of weighted SRD
+mentioned above. 
+DRD is similar to flux
+redistribution (FRD) \cite{chern:colella,PBCCW95} in its steady-state behavior and conservation
+properties, but is more accurate. We point out that the original 
+SRD weights are also not monotone but are well-behaved in practice, as are the 
+weights used in AMReX.
+
+In the next section we briefly present the DRD
+algorithm and its finite-volume implementation, which is almost identical to that of SRD.
+This is followed by 2D examples for both smooth and shocked steady-state
+flow.  For a smooth flow we show a 
+convergence plot so that DRD and SRD can be compared. 
+We show several examples of shocked flow, steady and unsteady.
+This short note assumes the reader is already familiar with 
+finite volume schemes and the small cell problem.
+
+\section{The DRD Algorithm}\label{sec:drd}
+
+Both DRD and SRD start with a {\em provisional} finite volume update that is accurate but
+unstable on the cut cells. The update should be as accurate on the cut cells as it is on the full
+volume cells in order for redistribution to preserve the accuracy. We describe the first
+order accurate version of normal merging in two space 
+dimensions
+in which each cut cell $C_{i,j}$  with volume
+fraction less than the threshold temporarily combines with a neighboring cell $C_{i',j'}$
+in its most normal direction away from the embedded
+boundary.\footnote{This is the most common case; for examples of other
+configurations see the references.} 
+This cell is in $(i,j)$'s merging neighborhood, $M_{i,j}$.  In words first,
+SRD forms a convex combination
+of the provisional states, whereas DRD forms a convex combination of the {\em updates}.
+The same weights are used in both SRD and DRD. They can be the original weights 
+\cite{origSRD}, or the monotone weights \cite{stableSRD}.
+
+To be precise, write the provisional cut cell update as
+\begin{equation}
+\hat{U}_{i,j} = U_{i,j}^n - \frac{\Delta t}{V_{i,j}} \sum_{k \in {nbrs}}
+\, {\mathbf F_k
+\cdot \mathbf n_k} \,  A_k = U_{i,j}^n - D_{i,j}  ,
+\end{equation}
+where $D_{i,j}$ incorporates the entire update, $V_{i,j}$ is the cut cell volume, and $A_k$
+is the face length between cell $(i,j)$ and its neighbor in the update stencil.
+In the most common, simplest case there is only one neighbor in the merging neighborhood,
+but there may be several until a volume threshold of cells in $M_{i,j}$ is reached.
+Typically the threshold is half the full cell volume. The formulas are:
+\begin{table}[H]
+\centering
+\caption{\textbf{Merging Formulas for SRD and DRD\\
+                  (original weights)}}
+\label{eqn:combo}
+\begin{tabular}{c c}
+\toprule
+method  &  merging formula  \\[.08in]
+SRD & $\displaystyle Q^{srd}_{i,j} = \frac{1}{\hat{V}_{i,j}}  \sum_{(r,s)\in M_{i,j}} \;
+\frac{V_{r,s}}{N_{r,s}} \, \hat{U}_{r,s}$ \\[.17in]
+DRD & $\displaystyle Q^{drd}_{i,j} = \frac{1}{\hat{V}_{i,j}}  \sum_{(r,s)\in M_{i,j}} \; 
+\frac{V_{r,s}}{N_{r,s}} \, {D_{r,s}} $\\[.08in]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Here, $\hat{V}_{i,j} = \sum_{(r,s)\in M_{i,j}} \; \frac{V_{r,s}}{N_{r,s}}$
+is the same convex combination as in Table \ref{eqn:combo}.
+
+As is evident, the formulas are the same but applied to either the provisional state
+$\hat{U}$ or update $D$.
+In these formulas  $N_{r,s}$ = number of merging neighborhoods  that cell ${r,s}$ 
+is {\em contained in}.
+Call this set $W_{i,j}$, so $N_{ij} = \lvert W_{i,j} \rvert $ is its size.
+We call this the overlap count.\footnote{These counts can
+be determined in a preprocessing step if the geometry is stationary. Only one of sets M or
+W needs to be formed for implementation.}
+There is a reciprocal relationship between M and W. 
+If my cell is in your
+merging neighborhood, then you are counted in my overlap count.
+Formally, if $(r,s) \in M_{i,j}$, then $(i,j) \in W_{r,s}$. 
+
+To get to the next time step, the merging neighborhoods are distributed back to the
+Cartesian grid in
+Table \ref{eqn:back}:
+\begin{table}[H]
+\centering
+\caption{\textbf{Redistribution Formulas}}
+\label{eqn:back}
+\begin{tabular}{c c}
+\toprule
+method  &  redistribution formula \\[.08in]
+SRD & $\displaystyle U_{i,j}^{n+1} = \frac{1}{N_{i,j}}  \sum_{(r,s)\in W_{i,j}} \,
+{Q}^{srd}_{r,s} \qquad\quad $ \\[.17in]
+DRD & $\displaystyle U_{i,j}^{n+1} = U_{i,j}^n -  \frac{1}{N_{i,j}}  \sum_{(r,s)\in W_{i,j}} \,
+Q^{drd}_{r,s} $\\[.08in]
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both the merging and redistribution formulas show only the original weights.
+The monotone weights of \cite{stableSRD} may be used in their place; DRD is
+not monotone with either set, although the monotone weights reduce the overshoot.
+For the second order version (shown in the examples), we reconstruct a linear function
+through weighted centroids, and evaluate it at the centroid of the Cartesian
+grid. For details see  \cite{stableSRD}. For
+shocked flow, the gradient reconstruction step in both the base and 
+redistribution  schemes are limited. The only
+difference in the limiting step between SRD and DRD is a negative density and pressure test
+that is omitted for DRD. Both SRD and DRD call the same procedure, with an
+argument that is either $\hat{U}$ or $D$ on the Cartesian grid, and perform the final
+update algebra that either includes $U_{i,j}^n$ or not.
+
+\section{Smooth Flows}
+We first show two examples of smooth flows so we can compute convergence rates.
+The finite volume scheme uses central differences for gradients on full
+cells with regular stencils. On the cut and irregular cells,
+we do a first order linear reconstruction of
+the gradients using a least squares fit of the neighbors in
+a 3-by-3 neighborhood that are in the fluid. No limiters are applied for
+these smooth cases. 
+
+\subsection{Steady-state supersonic vortex}
+This first example uses the well-known test case of a supersonic vortex in a quarter
+circle, originally found in \cite{aftosmis:acc}. We initialize the domain
+with the exact solution. We
+also use the exact solution at the inflow and outflow boundaries at each stage.
+We compare the accuracy of  a linearly exact base scheme, stabilized with
+DRD at each timestep, and SRD with linear redistribution. The base
+scheme gradient reconstruction is first order accurate and uses 
+flow cell neighbors in a 3-by-3
+box centered on each cut cell. Regular cells with a regular stencil use
+central differences. 
+For the redistribution the gradient also uses a 3-by-3 box, extended by
+one if necessary if there is a direction without enough cells for a
+stable reconstruction. In the steady state case, since DRD converges to the base scheme 
+there is no point in
+using linear redistribution instead of piecewise constant, which saves
+over half the cost.
+(For time-dependent simulations linear redistribution is needed to maintain accuracy.)
+\footnote{Experimentally, linear and piecewise constant DRD converge to steady state 
+at the same rate.} In any case since redistribution is only applied at the
+cut cells it is not expensive.
+Figure \ref{fig:ssv} shows the convergence rate of the density error in the volume, and
+separately the boundary cells.
+The L1 norm of the error in the volume is $\sum \lvert (q_{i,j} - exact(x_i,y_j)) \rvert
+A_{i,j} $. 
+The L1 boundary norm is the density error at cut cell centroids, weighted by the
+length of the embedded boundary segment in that cell.
+ 
+\begin{figure}[h!]
+\centering
+\includegraphics[height=2.0in]{ssvconv.png}
+\hspace*{.5in}
+\includegraphics[height=2.05in]{ssvIllustration.png}
+\caption{Density convergence plot (left) for supersonic vortex test
+problem, with density profile shown on the right. 
+The convergence rates are second order in L1 for the volume, and 1.5 for
+the boundary. The lines showing this are in gray.
+\label{fig:ssv}}
+\end{figure}
+
+\subsection{Linear advection}
+DRD is designed for steady-state calculations, but for completeness
+we show a time-dependent case of 
+linear advection $u_t + a\,u_x + b\,u_y = 0$ along a $39^\circ$ ramp with 
+$(a,b) = (\cos(39^\circ),\sin(39^\circ))$. We compare DRD
+with and without gradient reconstruction as well as SRD with gradient
+for the redistribution.
+Since a linear function has a constant update, and DRD is applied to the update,
+the piecewise constant
+version in the tables above maintains second order accuracy.
+However the piecewise linear version has a smaller error constant, which this
+test also shows. (The table in the Appendix presents the linear redistribution
+step).
+
+The initial conditions are a cosine that travels parallel to the boundary and is
+constant normal to the boundary, 
+shown in Figure \ref{fig:advfig}(left) on an 81-by-81 mesh.
+The computations use a 2 stage Runge-Kutta method to integrate to time 2.0.
+Figure \ref{fig:advfig} right shows convergence plots for 
+DRD with piecewise constant (DRD-1) and linear
+(DRD-2) redistribution, and linear SRD (SRD-2). 
+The $L_1$ error in the volume for  DRD-2 and SRD-2 are

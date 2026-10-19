@@ -1,0 +1,156 @@
+
+We want to test the reconstruction scheme stated above on simulated MPI data. 
+
+	Neglecting two summands in \eqref{eq:MPI_forwardmodel}, the simplified forward  model is given by  the composed operator 
+	\[A = K \circ \mathcal R\,.\]
+	 In \cite{Blanke_2022} it was shown that the different addends are of different magnitude under reasonable assumptions  which allows for this simplification. The convolution operator has the form 
+	\begin{align*}
+		Kf(t) &= s(t) \left[\bar{\mathbf m}(G \cdot) * f(\cdot, \varphi(t))\right](s(t)) 
+	\end{align*}
+	with convolution kernel  $\bar{\mathbf m} = C \mathcal L'( C \cdot)$ for an appropriate constant $C$. 
+	A further regularisation step is necessary to treat the factor $s(t)$. 
+We apply Tikhonov regularisation to address this factor. A visualisation of the kernel $\mathbf{\bar m}$ is depicted in Figure~\ref{fig:LangevinDer} for different constants $C$.
+	
+	It is computationally costly to apply the regularisation as suggested above, i.e. first deconvolve and afterwards use a regularisation for the Radon transform, as the measurement is sampled along a curve in sinogram space which does not correspond to a regular grid. In terms of Theorem~\ref{thm:MPI_FBPConv} we may change this order of operation, when we set the function $k$ as the inverse Fourier transform of the convolution kernel of operator $K$ leading to
+	\begin{equation}\label{eqn:MPI_kernelformula}
+		Af(t) = \left[ \mathcal F^{-1}_1 k * \mathcal R f( \cdot, \varphi(t) \right](s(t)). 
+	\end{equation}
+One possibility is to use the backproject-filter method (BPF) as a regularisation for the Radon transform. Here, we first backproject the measurement and afterwards filter it. The occurring regularisation parameter is the inverse of the band width of the filter. This saves on the computational cost in the same way, as the result of the backprojection is given on a regular grid and both the filtering step as well as the deconvolution step afterwards are computationally cheap.
+We sketch the BPF algorithm in Algorithm~\ref{alg:BFP}. We want to remind the reader of both the formula of the backprojection~\eqref{eqn:DefBP}
+and the way the signal $u(t)$ is given on a curve in sinogram space
+\[u(t) = h\left( s(t), \varphi(t)\right),\]
+where $h:\R \times [0, \pi) \to \R$ is an appropriate function and  $\Gamma(t) = (s(t), \varphi(t))$ is the excitation function of the MPI scanner composed of the distance $s$ of the FFL to the origin and the angle of the FFL $\varphi$ to the $y$-axis.
+
+
+\begin{algorithm}
+	\caption{Backproject-Filter Method}\label{alg:BFP}
+	\begin{algorithmic}[1]
+		\Require MPI excitation function $\Gamma(t) = (s(t), \varphi(t))$, Grid $(x_i, y_i)_i$ for evaluation, low-pass filter $F_L$
+		\For{i = 1,...}
+		\State Compute $\tilde T_i$ such that for all $t\in \tilde T_i$ we have
+		\[s(t) = x_i \cos \varphi(t) + y_i \sin \varphi (t).\]
+		\State Approximate the backprojection with data $\left\{h(\Gamma(t))\right\}_{t \in \tilde T_i}$, for example via trapezoid rule
+		\[\mathcal B h(x_i,y_i) \approx \frac 1 {\pi \abs{\tilde T_i}}\sum_{t\in \tilde T_i}h(\Gamma(t)),\]
+		interpolating when necessary.
+		\EndFor
+		\State Filter the backprojected data
+		\[\left\{f(x_i,y_i)\right\}_i \approx \left\{\mathcal F^{-1}F_L(\norm{(x_i,y_i)})\right\}_i * \left\{\mathcal B h(x_i,y_i)\right\}_i\]
+		\Return $\left\{f(x_i,y_i)\right\}_i$
+	\end{algorithmic}
+\end{algorithm}
+
+On the other hand, it is possible to apply a TSVD using the singular value decomposition of the Radon transform, see Theorem~\ref{thm:SVDRadon}. 
+We approximate the inner product of the measurement with the corresponding eigenfunctions by the discrete sum of point-evaluations on the grid-points,
+\begin{align*}
+&\int_{[-10, 10] \times \mathbb S^1} w^{-1}(s, \varphi) f(s, \varphi) \overline{g(s, \varphi)}\uprd(s, \varphi) \\
+&\quad\approx \sum_t w^{-1}(s(t), \varphi(t))\abs{s'(t)} f(s(t), \varphi(t)) \overline{g(s(t), \varphi(t))}.
+\end{align*}
+The correction $\abs{s'(t)}$ is needed to compensate that the samples lie not on a uniform grid.
+
+For testing purposes, we use a spiral shaped phantom simulated in the MFS5 software \cite{SoftwareVogel}. More precisely, this phantom is spread over 500 points along a spiral of minimal radius 1 with 2 loops and a maximal radius of 7. To this simulated data, we added Gaussian noise with zero mean and standard deviation of $10\%$ of the amplitude of the signal.
+
+As a benchmark method, we use a reconstruction from a system matrix approach. Here, we regularise the operator $A^\dagger$. The reconstruction is computed with help of the regularised normal equation with regularisation parameter $\lambda >0$,
+\[(A^*A + \lambda I)x = A^*z^\delta,\] solved via the Kaczmarz algorithm \cite{Kaczmarz_1937} implemented in Julia \cite{RegularizedLeastSquares.jl, julia}. In MPI reconstruction, the Kaczmarz algorithm is a standard procedure, as typically, system matrices are 
+close to orthogonal and the algorithm converges quickly. Moreover, using early stopping as an additional regularisation is possible, and thus the procedure is computationally very cheap. To save on memory and reduce the computational load, the columns of the matrix are Fourier-transformed and we only use the $330$ frequencies which contribute most to the signal.
+
+In total, we conduct 5 tests for the MPI example, see Figure \ref{fig:recosMPI}. First, we do the benchmark reconstruction (a) with the Kaczmarz algorithm iterating 200 times to ensure convergence. 
+Applying the Fourier transformation and the frequency selection  amplified the noise level. 
+The regularisation parameter was chosen with the discrepancy principle of Morozov using the hyperparameters of Table~\ref{table:Hyper_parameters_MPI} and the exact noise level of the Fourier-transformed data. The selected parameter was $\lambda = 1.3411\mathrm{e}{-4}$. 
+
+{\renewcommand{\arraystretch}{1.2}
+\begin{table}
+\centering
+\begin{tabular}{|l|c|c|c||c|c|c|c|c|c|}
+	\hline 
+	& \multicolumn{3}{l||}{Morozov principle} & \multicolumn{6}{c|}{Double discrepancy principle}\tabularnewline
+	\hline 
+	Parameter & $\tau$ & $\vartheta$ & $\lambda_{0}$ & $\tau^{G}$ & $\tau^{F}\vphantom{\sum_{k}^{L}}$ & $\vartheta^{G}$ & $\vartheta^{F}$ & $\alpha_{0}$ & $\gamma_{0}$\tabularnewline
+	\hline 
+	Value & $1.05$ & $0.7$ & $1$ & $1.05$ & $0.2$ & $0.7$ & $0.7$ & $1$ & $10^{7}$\tabularnewline
+	\hline 
+\end{tabular}
+\caption{Hyperparameters for the parameter selection in the MPI experiment.}
+\label{table:Hyper_parameters_MPI}
+\end{table}
+}
+
+{\renewcommand{\arraystretch}{1.2}
+\begin{table}
+	\centering
+	\begin{tabular}{|c|c||c|c|c|c|c|}
+		\hline 
+		\multicolumn{2}{|c||}{Tikhonov} &  & \multicolumn{2}{c|}{TSVD} & \multicolumn{2}{c|}{BPF method (Alg. 1)}\tabularnewline
+		\hline 
+		& (a) & kernel & (b) analytical & (c) approximated & (d) analytical & (e) approximated\tabularnewline
+		\hline 
+		$\lambda^{*}$ & $1.34\textup{e}-4$ & $\alpha^{*}$ & $0.12$ & $0.12$ & $0.24$ & $0.24$\tabularnewline
+		\hline 
+		&  & $\gamma^{*}$ & $33232$ & $3.81\textup{e}-10$ & $23263$ & $3.81\textup{e}-10$\tabularnewline
+		\hline 
+	\end{tabular}
+
+	\caption{Regularisation parameters selected by Morozov's principle in case of the Tikhonov regularisation  and the double discrepancy principle for the double  regularisation for inverting the Radon transform and convolution.}
+	\label{table:params_morozov_MPI}
+
+\end{table}
+}
+
+
+For the next tests, we use a TSVD on the Radon transform and once deconvolve with a kernel derived analytically in \cite{BlankeBrandt_2023} (b) and once with the kernel obtained  by simulating a phantom consisting of a single voxel (c). In the last tests we regularise the Radon transform with the BPF-method sketched in Algorithm~\ref{alg:BFP} and regularise the convolution in the same way as described above, respectively (d) and (e). In Tests (b) to (e), we used the double discrepancy principle to determine the regularisation parameters. The hyperparameters for the double discrepancy principle can be found in Table~\ref{table:Hyper_parameters_MPI} and the selected regularisation parameters  can be found in Table~\ref{table:params_morozov_MPI}.
+
+
+To get rid of the time-dependant factor $s(t)$, we applied Tikhonov regularisation with fixed regularisation parameter $0.05$ to the data for  tests (b)-(e), which amplified the Gaussian noise on the signal. With this amplified noise-level, we tested the double discrepancy principle with the respective regularisation methods. 
+
+All reconstructions are visualised in Figure~\ref{fig:recosMPI}. For all images, only the positive part was plotted.
+
+	
+	
+
+	\begin{figure}[h!]
+\centering
+\begin{subfigure}{\linewidth}
+	\centering
+	\includegraphics[]{Images/RecoSM+Morozov.png}
+	\subcaption{Reference reconstruction using 
+		Kaczmarz algorithm and Morozov-discrepancy principle}
+\end{subfigure}
+\begin{subfigure}{0.45\linewidth}
+	\centering
+	\includegraphics[]{Images/RecoDDPMPIx_TSVD+fitted.png}
+	\subcaption{TSVD and analytical kernel}
+\end{subfigure}\begin{subfigure}{0.45\linewidth}
+	\centering
+	\includegraphics[]{Images/RecoDDPMPIx_TSVD+approx.png}
+	\subcaption{TSVD and approximated kernel}
+\end{subfigure}
+\begin{subfigure}{0.45\linewidth}
+	\centering
+	\includegraphics[]{Images/RecoDDPMPIx_FBP+fitted.png}
+	\subcaption{Alg~\ref{alg:BFP} and analytical kernel}
+\end{subfigure}\begin{subfigure}{0.45\linewidth}
+	\centering
+	\includegraphics[]{Images/RecoDDPMPIx_FBP+approx.png}
+	\subcaption{Alg~\ref{alg:BFP} and approximated kernel}
+\end{subfigure}
+\caption{Reconstructions of the spiral phantom. Reconstructions (b) to (e) are obtained by reconstruction from Radon data and deconvolution afterwards with the indicated kernel. The regularisation parameters are determined with help of  the double discrepancy principle, see Table~\ref{table:Hyper_parameters_MPI} and Table~\ref{table:params_morozov_MPI}.}
+\label{fig:recosMPI}
+\end{figure}
+
+
+
+
+
+In all reconstructions, the general shape of the phantom is recognisable. In the reference reconstruction, there is a spot at the inner start of the spiral depicted with higher intensity which does not correspond to the desired phantom. In the other four reconstructions, the spiral is also not of uniform intensity, but there is no singular spot with higher intensity. Especially the reconstructions based on Algorithm~\ref{alg:BFP}, i.e. tests (d) and (e), show a more uniform intensity.
+
+In the reference reconstruction, there are noise artefacts visible. In the reconstructions with the TSVD of the Radon transform, i.e. subfigures (b) and (c), there is almost no noise visible in the background. The background of the reconstructions (d) and (e) is less noisy than the background of the reference reconstruction, too. It seems as if the regularisation method for the Radon transform heavily influences the noise level of the background of the reconstruction.
+
+The order of magnitude of the voxel intensities varies across the reconstructions. The different order of magnitudes in the reconstructions (b) and (d) to reconstructions (c) and (e) are caused by the different kernels. They also vary in order of magnitude but are very similar apart from this, which explains the different order of magnitude but rather similar images.
+
+The difference in the order of magnitude of the reconstruction kernels cause a different order of magnitude in the selected regularisation parameters, too. Nevertheless, the regularisation parameters $\gamma^*$ are similar when using the same regularisation scheme even if they are used after different regularisations for operator $G^\dagger$.
+
+All in all, the reconstructions with the double discrepancy principle show remarkable prowess, giving much better visual results than the benchmark method, both in the depiction of the shape of the phantom as well as the amount of background noise. This happens in a stable way, such that the parameter of the subsequent regularisation $R^F_\gamma$ apparently is not influenced much by the choice of regularisation $R^G_\alpha$.
+
+The performance of the double discrepancy principle is especially notable in the context that the BPF-method is no regularisation via spectral filtering and thus does not fulfil the Assumptions~\ref{ass_filter}. This may indicate that the regularisation property can be shown with more general assumptions.
+
+
+

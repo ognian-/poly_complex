@@ -1,0 +1,261 @@
+ITEM 6 2610.07602 A Neural JKO Scheme for Hellinger–Kantorovich Gradient Flows via Monge-Growth Pairs
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07602/source/main.tex SHA256 985556fd0716f8b5629b3a4f912c198fa92b8f9d5680c24150c3838fd7129045 LINES 382-410
+382: The one-step descent criterion for the pair endpoint relies on the primal upper bound and comparison with the identity pair.}
+383: \label{tab:design-choices}
+384: \end{table}
+385: 
+386: 
+387: 
+388: 
+389: \subsection{Main results and contributions}\label{sec:main-results}
+390: We first establish the exact JKO step that the neural update is meant to approximate, then examine the effect of parametric restriction and the accuracy of a computed candidate.
+391: 
+392: \paragraph{Contributions and analytical ingredients.}
+393: First, Theorem~A establishes existence and mass control, with positivity under an additional entropy condition. Theorem~B identifies the structure of this exact step. For fully implicit interactions, it adapts the comparison argument of \cite[Sec.~4]{LM26} by establishing monotonicity of the self-consistent chemical potential $\Phi_1$. This yields oscillation-dependent density bounds. The metric--dissipation identity follows by combining the discrete Euler equation with the $\HK$ potential identity of \cite{LMS23}, using the manifold Monge formula of \cite{GGV25} for the torus case. Appendix~\ref{sec:full-density-estimates} details the modified comparison argument.
+394: 
+395: Second, we determine when the pair formulation retains this variational target. The Monge representation of \cite{LMS23,GGV25} gives exact equivalence before parametric restriction. A neural restriction may introduce both a density error and a cone-action overestimate. Under an additional regular-pair approximation hypothesis, Theorem~C transfers pair approximation to convergence of the endpoint density and objective values, and shows that the metric overestimate vanishes.
+396: 
+397: Third, we assess an individual computed pair. Comparison with the identity gives the energy-descent criterion of Proposition~\ref{prop:one-step-certificate}, but descent alone does not quantify accuracy. Under positive-semidefinite interactions and global dual feasibility, Theorem~D combines a primal upper bound with a dual lower bound for the JKO minimum, using $\HK$ duality \cite{CPSV2018,LMS18} and convexity. Their gap controls objective suboptimality and, for Boltzmann entropy, the $L^1$ density error, without a parametric approximation hypothesis.
+398: 
+399: \begin{introresult}[Theorem~\ref{thm:main-fully-implicit-HK-JKO-step}]\label{intro:existence}
+400: Let $U$ be convex, lower semicontinuous, finite at $0$, and superlinear; let $V$ be continuous; let $W$ be continuous and symmetric; and assume that the scalar function $\Gamma_{\tau,\bar m}$ in \eqref{eq:scalar-full-coercivity} is coercive.  Then the exact step exists and every minimizer satisfies a quantitative mass bound.  If $U'(0+)=-\infty$, its density is strictly positive and has full support.
+401: \end{introresult}
+402: 
+403: \begin{introresult}[Theorem~\ref{thm:full-step-regularity}]\label{intro:regularity}
+404: Under the standing entropy assumptions and two-sided bounds on the source density, the self-consistent chemical potential is nonincreasing along an optimal Monge map.  The new density has explicit two-sided bounds, satisfies the exact discrete Euler--Lagrange equation, and obeys $\HK^2(\mu_1,\bar\mu)=\tau^2I_g(\rho_1)$.  If, in addition, $V$ and $W$ are Lipschitz, then the new density is Lipschitz.  The result covers bounded convex domains and flat tori, including $W=0$.
+405: \end{introresult}
+406: 
+407: \begin{introresult}[Theorem~\ref{thm:surrogate-one-step-consistency}]\label{intro:representability}
+408: If a regular optimal Monge-growth pair is approximable in the chosen admissible class, there are parametric pairs whose endpoint densities, JKO objective values, and pair-objective values converge to those of the exact step. Their cone actions converge to the squared $\HK$ distance. At fixed $\tau$, this conclusion extends to any fixed number of steps under the corresponding approximation hypothesis at each step; no rate uniform in the number of steps is proved.
+409: \end{introresult}
+410: 
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07602/source/main.tex SHA256 985556fd0716f8b5629b3a4f912c198fa92b8f9d5680c24150c3838fd7129045 LINES 475-523
+475: 
+476: For later use, denote the scalar interaction-energy functional separately by
+477: \begin{equation*}
+478: \mathcal W(\mu):=\frac12\iint_{\Omega\times\Omega}W(x,y)\,d\mu(x)d\mu(y).
+479: \end{equation*}
+480: Thus $W$ denotes the two-point kernel, $W[\mu]$ its induced one-point potential, and $\mathcal W(\mu)$ the scalar interaction energy.
+481: 
+482: \begin{assumption}[Interaction kernel]\label{ass:interaction}
+483: We use the following regularity levels:
+484: \[
+485: \textbf{\emph{(W0)}}\quad
+486: W\in C_{\mathrm{sym}}(\Omega\times\Omega),
+487: \qquad
+488: \textbf{\emph{(W1)}}\quad
+489: W\in W^{1,\infty}_{\mathrm{sym}}(\Omega\times\Omega),
+490: \]
+491: where
+492: \(
+493: C_{\mathrm{sym}}(\Omega\times\Omega)
+494: :=
+495: \{F\in C(\Omega\times\Omega):F(x,y)=F(y,x)\},
+496: \)
+497: and similarly for $W^{1,\infty}_{\mathrm{sym}}(\Omega\times\Omega)$.
+498: \end{assumption}
+499: 
+500: {\noindent The internal energy is subject to the following standing assumption.}
+501: 
+502: \begin{assumption}[Standing assumptions on the internal energy]\label{ass:standing-entropy}
+503: Whenever the pointwise regularity theorem is invoked,
+504: \[
+505: U\in C([0,\infty))\cap C^2((0,\infty)),\qquad U''>0,
+506: \qquad U'(0+)=-\infty,\qquad U'(+\infty)=+\infty.
+507: \]
+508: \end{assumption}
+509: 
+510: Thus $U':(0,\infty)\to\mathbb R$ is a strictly increasing bijection.  Assumptions on $V,W$ and coercivity of the full JKO objective are stated in each theorem.
+511: 
+512: 
+513: 
+514: {
+515: The principal example is the Boltzmann entropy $U(r)=r\log r-r$; a negative contribution from the quadratic interaction energy requires the separate coercivity hypothesis in Theorem~\ref{thm:main-fully-implicit-HK-JKO-step}.
+516: \par}
+517: 
+518: For a positive density $\rho$, set
+519: \begin{equation*}
+520: P[\rho\,dx]=V+W[\rho],
+521: \qquad g_\rho=U'(\rho)+P[\rho\,dx].
+522: \end{equation*}
+523: On a bounded domain the formal no-flux condition, with $\sf n$ the outward unit normal, is
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07602/source/main.tex SHA256 985556fd0716f8b5629b3a4f912c198fa92b8f9d5680c24150c3838fd7129045 LINES 628-656
+628: \subsection{\texorpdfstring{{Theorem~A: existence, mass control, positivity}}{Theorem A: existence, mass control, positivity}}\label{sec:exact-existence}
+629: For $\bar m=\bar\mu(\Omega)$, $\underline V:=\min_{\Omega}V$, and $\underline W:=\min_{(x,y)\in\Omega\times\Omega}W(x,y)$, we define
+630: \begin{equation}\label{eq:scalar-full-coercivity}
+631: \Gamma_{\tau,\bar m}(m)=|\Omega|U\!\left(\frac m{|\Omega|}\right)+\underline V m+\frac{\underline W}{2}m^2
+632: +\frac1{2\tau}(\sqrt m-\sqrt{\bar m})^2.
+633: \end{equation}
+634: 
+635: \begin{theorem}[Existence, mass control, and positivity]\label{thm:main-fully-implicit-HK-JKO-step}
+636: Let $\Omega$ be either a compact convex subset of $\mathbb R^d$ with nonempty interior or the flat torus $\mathbb T^d$.
+637: Assume that $U:[0,\infty)\to\mathbb R$ is convex, lower semicontinuous, finite at $0$, and superlinear. Let $V\in C(\Omega)$ and suppose that \textbf{\emph{(W0)}} holds. Assume also that $\Gamma_{\tau,\bar m}(m)\to+\infty$ as $m\to\infty$.
+638: Then $\mathcal J_\tau(\cdot\mid\bar\mu)$ has a minimizer $\mu_1=\rho_1dx$.  Every minimizer satisfies
+639: \begin{equation}\label{eq:full-mass-sublevel-bound}
+640: \mu_1(\Omega)\le M_{\tau,\bar\mu}:=
+641: \sup\left\{m\ge0:\Gamma_{\tau,\bar m}(m)\le|\Omega|U(0)+\frac{\bar m}{2\tau}\right\}<\infty.
+642: \end{equation}
+643: If $U'(0+)=-\infty$, then $\rho_1>0$ almost everywhere and $\operatorname{supp}\mu_1=\Omega$.
+644: Here $U'(0+)$ denotes the right derivative of the convex function $U$ at $0$, which exists in $[-\infty,+\infty)$; no differentiability of $U$ is assumed in this theorem.
+645: \end{theorem}
+646: \noindent
+647: \textit{Idea of the proof (Appendix \ref{sec:proof-first-theorem}).}
+648: The proof uses the direct method, with a scalar coercivity estimate to control the total mass.  Testing against
+649: $\sigma=0$ bounds the infimum by $|\Omega|U(0)+\bar m/(2\tau)$, because
+650: $\HK^2(0,\bar\mu)=\bar\mu(\Omega)$; this is where the unbalanced geometry helps, since the
+651: zero measure is an admissible competitor at finite cost.  Jensen's inequality, the elementary
+652: bounds $V\ge\underline V$ and $W\ge\underline W$, and the mass estimate
+653: \eqref{eq:HK-mass-difference} then bound $\mathcal J_\tau(\sigma\mid\bar\mu)$ from below by
+654: the scalar function $\Gamma_{\tau,\bar m}$ of the total mass \emph{alone}.  This reduction
+655: is the only place where the negative contribution of the quadratic interaction energy must be controlled, and it is why
+656: the coercivity hypothesis is stated as a condition on one scalar function rather than as a
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07602/source/main.tex SHA256 985556fd0716f8b5629b3a4f912c198fa92b8f9d5680c24150c3838fd7129045 LINES 675-703
+675: \begin{equation}\label{eq:explicit-full-mass-bound}
+676: \mu_1(\Omega)\le\frac{C_a|\Omega|+|\Omega|U(0)+\bar m/(2\tau)}{a-\|V_-\|_\infty}.
+677: \end{equation}
+678: \end{corollary}
+679: 
+680: \subsection{\texorpdfstring{Monge representation on domains and tori}{Monge representation on domains and tori}}\label{sec:monge-input}
+681: The next proposition supplies the optimal Monge-growth pairs used in both Theorem~B and the exact pair reformulation in Section~\ref{sec:incremental-monge-growth}. Its proof depends on whether the domain is Euclidean or a flat torus. The subsequent arguments use the representation \eqref{eq:injective-growth-representation}, positivity of $q$, and essential injectivity of $T$.
+682: \begin{proposition}[Monge representation and essential injectivity]\label{prop:HK-Monge-representation}
+683: Let $\Omega$ be either a compact convex subset of $\mathbb R^d$ with nonempty interior or the flat torus $\mathbb T^d$, and let $\mu_i=\rho_i dx$ with $\rho_i>0$ almost everywhere.  There is an optimal Monge-growth pair $(T,q)$ from $\mu_0$ to $\mu_1$ satisfying
+684: \begin{equation}\label{eq:injective-growth-representation}
+685: T_\#(q^2\mu_0)=\mu_1,
+686: \qquad
+687: \HK^2(\mu_0,\mu_1)=\int_\Omega(1+q^2-2q\cos({\sf d}_\Omega(x,T(x))\wedge\tfrac\pi2))\,d\mu_0.
+688: \end{equation}
+689: Moreover, $q>0$ $\mu_0$-almost everywhere and $T$ may be chosen essentially injective. The same statement holds with $\mu_0$ and $\mu_1$ interchanged.
+690: \end{proposition}
+691: \noindent
+692: \textit{Idea of the proof (Appendix~\ref{sec:proof-monge-representation}).}
+693: The Euclidean case is Theorem~3.3(4)--(5) and Corollary~3.5 of \cite{LMS23}.  Since both
+694: densities are positive, their supports both equal $\Omega$, so each support lies in the
+695: $\pi/2$-neighborhood of the other; this is precisely the strong-reduction condition of
+696: \cite[Definition~2.6]{LMS23}.  The torus case follows by combining the Lipschitz-potential and
+697: Monge results of \cite{GGV25}, with essential
+698: injectivity obtained from uniqueness of the entropy--transport optimizer for the reversed
+699: pair.  Appendix~\ref{sec:proof-monge-representation} also records the explicit form of
+700: $(T,q)$ in terms of the logarithmic dual potential.
+701: 
+702: 
+703: 
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07602/source/main.tex SHA256 985556fd0716f8b5629b3a4f912c198fa92b8f9d5680c24150c3838fd7129045 LINES 710-738
+710: 
+711: \subsection[Theorem B: density bounds and discrete identities]{\texorpdfstring{{Theorem~B: density bounds, the discrete Euler equation, and the metric--dissipation identity}}{Theorem B: density bounds, the discrete Euler equation, and the metric--dissipation identity}}\label{sec:exact-regularity}
+712: Let us define
+713: \begin{equation*}
+714: I_g(\rho)=\int_\Omega(|\nabla g_\rho|^2+4|g_\rho|^2)\rho\,dx.
+715: \end{equation*}
+716: 
+717: \begin{theorem}[Density bounds and the exact discrete Euler equation]\label{thm:full-step-regularity}
+718: Under the assumptions of Theorem~\ref{thm:main-fully-implicit-HK-JKO-step}, we further assume Assumption~\ref{ass:standing-entropy}.  Let $\bar\mu=\bar\rho\,dx$ with $\bar\rho\in L^\infty(\Omega)$ and $0<c_0\le\bar\rho\le C_0$ almost everywhere.  For a minimizer $\mu_1=\rho_1dx$, set $M_1=M_{\tau,\bar\mu}$ and
+719: \begin{equation*}
+720: B_1=\|V\|_\infty+M_1\|W\|_\infty,
+721: \qquad \omega_1=\essosc_\Omega V+2M_1\|W\|_\infty,
+722: \qquad c_*=(U')^{-1}(-B_1-1),
+723: \end{equation*}
+724: where $\essosc_\Omega f:=\esssup_\Omega f-\essinf_\Omega f$ denotes the essential oscillation.
+725: Then:
+726: \begin{enumerate}[(i)]
+727: \item there exists an essentially injective optimal pair $(T,q)$ from $\bar\mu$ to $\mu_1$ such that
+728: \begin{equation}\label{eq:chemical-potential-monotonicity-main}
+729: \Phi_1(Tx)\le\Phi_1(x),\qquad \Phi_1:=U'(\rho_1)+V+W[\mu_1],
+730: \end{equation}
+731: for $\bar\mu$-almost every $x$;
+732: \item the density satisfies
+733: \begin{equation}\label{eq:canonical-two-sided-density-bound}
+734: \begin{aligned}
+735: 0<\underline\rho_1&:=(U')^{-1}(U'(\min\{c_0,c_*\})-\omega_1)\le\rho_1,\\
+736: \rho_1&\le(U')^{-1}(\max\{B_1,U'(C_0)\}+\omega_1)=:\overline\rho_1<\infty;
+737: \end{aligned}
+738: \end{equation}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07602/source/main.tex SHA256 985556fd0716f8b5629b3a4f912c198fa92b8f9d5680c24150c3838fd7129045 LINES 794-822
+794: \medskip
+795: 
+796: \section{\texorpdfstring{{The Monge-growth formulation}}{The restarted Monge-growth formulation}}\label{sec:restarted-formulation}
+797: 
+798: \subsection{\texorpdfstring{{Exact reparametrization and pair stability}}{Exact reparametrization and pair stability}}\label{sec:incremental-monge-growth}
+799: The first point is variational: before any finite-dimensional restriction, the restarted pair variables reproduce the exact JKO problem.
+800: 
+801: \begin{proposition}[{One-step} $\HK$-JKO reparametrization]\label{prop:incremental-HK-JKO-reparam}
+802: Let $\mu$ have a positive density and assume that
+803: $\mathcal J_\tau(\cdot\mid\mu)$ admits a positive-density minimizer.  Then
+804: \begin{equation}\label{eq:incremental-HK-JKO-reparam}
+805: \min_{\sigma\in\mathcal M_+(\Omega)}
+806: \mathcal J_\tau(\sigma\mid\mu)
+807: =
+808: \inf_{T,\,q\ge0}
+809: \mathcal I_\tau(T,q\mid\mu).
+810: \end{equation}
+811: If $\mu_+$ is a positive-density minimizer and $(T_*,q_*)$ is an optimal Monge-growth pair from $\mu$ to $\mu_+$, then
+812: \begin{equation}\label{eq:incremental-optimal-pair}
+813: (T_*)_\#(q_*^2\mu)=\mu_+,
+814: \qquad
+815: \mathcal A_\mu(T_*,q_*)=\HK^2(\mu,\mu_+),
+816: \end{equation}
+817: and $(T_*,q_*)$ attains the right-hand side of \eqref{eq:incremental-HK-JKO-reparam}.
+818: \end{proposition}
+819: \begin{proof}
+820: For every pair $(T,q)$, \eqref{eq:incremental-HK-upper-bound} gives
+821: \[
+822: \mathcal J_\tau\bigl(T_\#(q^2\mu)\mid\mu\bigr)
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07602/source/main.tex SHA256 985556fd0716f8b5629b3a4f912c198fa92b8f9d5680c24150c3838fd7129045 LINES 901-929
+901: \qquad
+902: \mathcal I_\tau(\mathrm{id},1\mid\mu)=\mathcal F(\mu).
+903: \end{equation}
+904: 
+905: \paragraph{An acceptance certificate for a computed state.}
+906: A useful consequence of the one-sided formulation is a certificate for an arbitrary admissible pair, independently of how that pair was obtained.  Combining \eqref{eq:intro-primal-majorization} with the identity competitor gives the following criterion.
+907: 
+908: \begin{proposition}[One-step descent criterion with slack]\label{prop:one-step-certificate}
+909: Let $\mu\in\mathcal M_+(\Omega)$ satisfy $\mathcal F(\mu)<\infty$, let $(T,q)$ be admissible for $\mu$, let $\delta\ge0$, and set $\mu_+:=T_\#(q^2\mu)$.  If
+910: \begin{equation}\label{eq:descent-guard}
+911: \mathcal I_\tau(T,q\mid\mu)
+912: \le
+913: \mathcal I_\tau(\mathrm{id},1\mid\mu)-\delta
+914: =\mathcal F(\mu)-\delta,
+915: \end{equation}
+916: then
+917: \begin{equation}\label{eq:unconditional-one-step-dissipation}
+918: \mathcal F(\mu_+)+\frac1{2\tau}\HK^2(\mu_+,\mu)
+919: \le\mathcal F(\mu)-\delta.
+920: \end{equation}
+921: \end{proposition}
+922: Indeed, \eqref{eq:incremental-HK-upper-bound} gives
+923: \[
+924: \mathcal F(\mu_+)+\frac1{2\tau}\HK^2(\mu_+,\mu)
+925: \le
+926: \mathcal F(\mu_+)+\frac1{2\tau}\mathcal A_\mu(T,q)
+927: =\mathcal I_\tau(T,q\mid\mu),
+928: \]
+929: and \eqref{eq:descent-guard} completes the argument.  The case $\delta=0$ is the acceptance criterion in Algorithm~\ref{alg:composite-HK-JKO}; summing the inequalities over steps accumulates the verified slacks in the dissipation bound. A strictly positive slack excludes the identity step.  In numerical use the criterion is exact only when the relevant functional values have controlled quadrature error.  Moreover, energy decay alone does not exclude a nontrivial pure-reaction update, which is why the transport and reaction shares are monitored in Remark~\ref{rem:fisher-rao-degeneration} and Section~\ref{sec:experiments}.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07602/source/main.tex SHA256 985556fd0716f8b5629b3a4f912c198fa92b8f9d5680c24150c3838fd7129045 LINES 1194-1222
+1194: 
+1195: This section gives two complementary guarantees. Theorem~C is an a priori approximation result: if a regular optimal pair is approximable, there exist admissible parametric pairs whose endpoint densities and objective values converge to the exact ones. Theorem~D gives an a posteriori error bound for an admissible computed measure under additional convexity and dual-feasibility assumptions. It does not require convergence of the optimizer or an approximation assumption on the parametric class.
+1196: 
+1197: \subsection{\texorpdfstring{{Theorem~C: one-step representability}}{Theorem C: one-step representability}}\label{sec:one-step-representability}
+1198: 
+1199: 
+1200: 
+1201: \begin{assumption}[Approximation of a regular Monge-growth pair]\label{ass:incremental-neural-recovery}
+1202: Let $(T,q)$ be a Monge-growth pair that is regular in the following sense:
+1203: $T$ is an
+1204: orientation-preserving $C^1$ diffeomorphism \emph{of $\Omega$ onto itself} with
+1205: $\inf_\Omega J_T>0$, and $q\in C(\Omega)$ satisfies
+1206: $0<\inf q\le\sup q<\infty$.
+1207: The chosen network classes admit parameters $\theta_n$ such that
+1208: each $T_{\theta_n}$ is an orientation-preserving
+1209: $C^1$ diffeomorphism of $\Omega$ onto itself with $\inf_\Omega J_{T_{\theta_n}}>0$, and
+1210: \begin{equation}\label{eq:incremental-network-recovery}
+1211: \|T_{\theta_n}-T\|_{C^1(\Omega)}
+1212: +\|q_{\theta_n}-q\|_{L^\infty(\Omega)}\longrightarrow0.
+1213: \end{equation}
+1214: \end{assumption}
+1215: 
+1216: Surjectivity onto $\Omega$ is included because Appendix~\ref{sec:proof-third-theorem}
+1217: compares induced densities through globally defined inverses $T_{\theta_n}^{-1}$.
+1218: The constrained residual map \eqref{eq:residual-map}, its finite compositions, and the
+1219: neural ODE flow \eqref{eq:neural-ode-map} are onto under the respective conditions in
+1220: Section~\ref{sec:incremental-neural-param}.
+1221: 
+1222: 

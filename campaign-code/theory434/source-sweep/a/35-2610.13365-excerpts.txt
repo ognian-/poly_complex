@@ -1,0 +1,271 @@
+ITEM 35 2610.13365 Short Recurrences and Straight-Line Programs for Primes
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13365/source/main.tex SHA256 f886d4a8c2469506f460576095973089e7d2df80908b1978310e49f3a0eb152b LINES 129-157
+129: but their $2$-adic valuations follow a familiar pattern:
+130: \[
+131: \nu_2(T_0),\nu_2(T_1),\nu_2(T_2),\ldots
+132: =3,5,7,11,13,17,19,23,29,31,\ldots.
+133: \]
+134: The recurrence generates every odd prime, in order.
+135: 
+136: \begin{theorem}[One integer, successive primes]
+137: \label{thm:main}
+138: The recurrence \eqref{eq:integer} is well defined for every
+139: $k\geq0$, and all divisions are exact. If $p_n$ denotes the
+140: $n$-th prime, with $p_1=2$, then
+141: \begin{equation}
+142: \label{eq:valuation}
+143: \nu_2(T_k)=p_{k+2}.
+144: \end{equation}
+145: \end{theorem}
+146: 
+147: No external prime list or separate counter is needed to advance
+148: the recurrence. The state is \emph{self-describing}: its lowest
+149: set bit identifies the next prime, while its highest set bit
+150: determines the scale of the next update. It also reveals the
+151: following prime gap. For $k\geq1$, the two lowest set bits occur
+152: at consecutive prime positions, giving
+153: \[
+154: p_{k+3}-p_{k+2}
+155: =\nu_2\!\left(\frac{T_k}{2^{\nu_2(T_k)}}-1\right).
+156: \]
+157: Thus dividing out the largest power of $2$ and subtracting $1$
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13365/source/main.tex SHA256 f886d4a8c2469506f460576095973089e7d2df80908b1978310e49f3a0eb152b LINES 544-572
+544: Let $\Phi(T)$ denote one application of the update in
+545: \eqref{eq:parameters} and \eqref{eq:parameters_integer}:
+546: the quantities $L,M,U,V$ are computed from $T$, and
+547: $\Phi(T)=U-(U\bitand V)$. On the states of \cref{thm:main},
+548: $\Phi(T_k)=T_{k+1}$. We use $\pi(x)$ for the number of primes
+549: not exceeding $x$.
+550: 
+551: \begin{theorem}[Prime counting as a valuation]
+552: \label{thm:pi-recurrence}
+553: Set $Z_2=34$. For each integer $x\geq2$, recover
+554: \begin{equation}
+555: \label{eq:pi-recurrence-decode}
+556: c_x=\nu_2(Z_x),
+557: \qquad
+558: W_x=\frac{Z_x/2^{c_x}-1}{2},
+559: \end{equation}
+560: and define
+561: \begin{equation}
+562: \label{eq:pi-recurrence-indicator}
+563: \varepsilon_x
+564: =\floor{\frac{1}{(\nu_2(W_x)-x-1)^2+1}}.
+565: \end{equation}
+566: Put
+567: \begin{equation}
+568: \label{eq:pi-recurrence-wheel}
+569: W_x^+=W_x+\varepsilon_x\bigl(\Phi(W_x)-W_x\bigr)
+570: \end{equation}
+571: and
+572: \begin{equation}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13365/source/main.tex SHA256 f886d4a8c2469506f460576095973089e7d2df80908b1978310e49f3a0eb152b LINES 652-680
+652: \begin{equation}
+653: \label{eq:twin-state-invariant}
+654: T_k=\sum_{\substack{2\leq m\leq L_k+1\\\gcd(m,L_k)=1}}2^m.
+655: \end{equation}
+656: As elsewhere, $L_k$ and $q_k$ are auxiliary descriptions of the state,
+657: not additional inputs to the recurrence.
+658: 
+659: \begin{proposition}[A residue test for a twin-prime output]
+660: \label{prop:twin-output}
+661: For every $k\geq1$,
+662: \begin{equation}
+663: \label{eq:twin-output}
+664: p_{k+3}-p_{k+2}=2
+665: \quad\Longleftrightarrow\quad
+666: \frac{T_k}{2^{\nu_2(T_k)}}\equiv5\pmod8.
+667: \end{equation}
+668: \end{proposition}
+669: 
+670: \begin{proof}
+671: By \cref{cor:state-gap},
+672: \[
+673: p_{k+3}-p_{k+2}
+674: =\nu_2\!\left(\frac{T_k}{2^{\nu_2(T_k)}}-1\right).
+675: \]
+676: The positive integer inside the valuation has valuation $2$ precisely
+677: when it is congruent to $4$ modulo $8$. This is equivalent to the
+678: congruence in \eqref{eq:twin-output}.
+679: \end{proof}
+680: 
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13365/source/main.tex SHA256 f886d4a8c2469506f460576095973089e7d2df80908b1978310e49f3a0eb152b LINES 686-714
+686: Division by $4$, followed by the floor, shifts the binary expansion
+687: two positions to the right. Consequently, the bit in position $m$
+688: of $A_k$ is set exactly when positions $m$ and $m+2$ are both set
+689: in $T_k$. We call such a pair a \emph{twin candidate} at stage $k$.
+690: Let $\HW(a)$ denote the number of set bits in the binary expansion
+691: of a nonnegative integer $a$.
+692: 
+693: \begin{theorem}[Exact enumeration of twin candidates]
+694: \label{thm:twin-candidates}
+695: For every $k\geq1$,
+696: \begin{equation}
+697: \label{eq:twin-mask-invariant}
+698: A_k=
+699: \sum_{\substack{2\leq m\leq L_k-1\\
+700: \gcd(m(m+2),L_k)=1}}2^m.
+701: \end{equation}
+702: In particular, $A_k>0$, and
+703: \begin{equation}
+704: \label{eq:twin-candidate-count}
+705: \HW(A_k)=\prod_{j=2}^{k+1}(p_j-2).
+706: \end{equation}
+707: The counts therefore satisfy
+708: \begin{equation}
+709: \label{eq:twin-candidate-growth}
+710: \HW(A_{k+1})
+711: =\bigl(\nu_2(T_k)-2\bigr)\HW(A_k).
+712: \end{equation}
+713: \end{theorem}
+714: 
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13365/source/main.tex SHA256 f886d4a8c2469506f460576095973089e7d2df80908b1978310e49f3a0eb152b LINES 750-778
+750: A_2=2^{11}+2^{17}+2^{29}.
+751: \]
+752: These record the pairs $(5,7)$ and
+753: $(11,13),(17,19),(29,31)$, respectively. Later states may also
+754: contain candidates with composite members: $A_3$ contains the
+755: pair $(209,211)$, although $209=11\cdot19$.
+756: 
+757: \begin{proposition}[Certification below the square threshold]
+758: \label{prop:twin-square}
+759: Let $k\geq1$. If the bit in position $m$ of $A_k$ is set and
+760: $m+2<q_k^2$, then $m$ and $m+2$ are twin primes. In particular,
+761: \begin{equation}
+762: \label{eq:twin-square-criterion}
+763: \nu_2(A_k)+2<\nu_2(T_k)^2
+764: \end{equation}
+765: implies that $\nu_2(A_k)$ and $\nu_2(A_k)+2$ are twin primes.
+766: \end{proposition}
+767: 
+768: \begin{proof}
+769: Every integer greater than $1$ and coprime to $L_k$ has all its
+770: prime factors at least $q_k$. If such an integer is composite,
+771: it is therefore at least $q_k^2$. By
+772: \eqref{eq:twin-mask-invariant}, both $m$ and $m+2$ are coprime
+773: to $L_k$ and greater than $1$. The stated upper bound makes
+774: both prime. The final assertion follows by taking
+775: $m=\nu_2(A_k)$, which is defined because $A_k>0$.
+776: \end{proof}
+777: 
+778: The next corollary restates the twin-prime conjecture in terms of the
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13365/source/main.tex SHA256 f886d4a8c2469506f460576095973089e7d2df80908b1978310e49f3a0eb152b LINES 909-937
+909: \widehat{p}_n
+910: =C_n+1-
+911: \nu_2\!\binom{
+912: \mathcal S_n+(2H_n-n)\mathcal U_n
+913: }{H_n\mathcal U_n}.
+914: \end{equation}
+915: 
+916: \begin{theorem}[A packed straight-line construction for $p_n$]
+917: \label{thm:nth-packed}
+918: For every $n\geq 1$, all quantities in
+919: \eqref{eq:nth-parameters-a}--\eqref{eq:nth-answer} are defined, every
+920: displayed quotient outside a floor is exact, and
+921: \[
+922: \widehat{p}_n=p_n.
+923: \]
+924: The packed construction uses two bitwise $\AND$ operations, one factorial, and
+925: one $2$-adic valuation of a binomial coefficient. It takes neither a
+926: preceding prime nor a search, variable-length sum, or variable-length
+927: product as an input operation.
+928: \end{theorem}
+929: 
+930: The program in Appendix~\ref{sec:packed-slp} evaluates these formulas
+931: with shared intermediate values. Its fully arithmetic implementation uses
+932: $166$ operations for $p_n$; the specializations for $\pi(n)$ and
+933: $\pi_2(n)$ use $132$ and $167$, respectively. We first explain why the
+934: packed integers encode the required sieve and rank information.
+935: 
+936: The proof is split into three elementary pieces: parameter bounds, reciprocal packing, and the packed divisor sieve. The only external estimate
+937: on primes is the elementary bound of Ruiz and Sondow \cite{RuizSondow}.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13365/source/main.tex SHA256 f886d4a8c2469506f460576095973089e7d2df80908b1978310e49f3a0eb152b LINES 1162-1190
+1162: $n$-th base-$B_n$ digit of $\mathcal S_n$.
+1163: \end{proof}
+1164: 
+1165: The preceding corollary already gives $\pi(n)$ from the construction for
+1166: $p_n$, but it carries an unnecessarily long candidate range.  For the
+1167: prime-counting function alone, the sieve may stop at $n$.
+1168: 
+1169: \begin{theorem}[A dedicated packed program for $\pi(n)$]
+1170: \label{thm:pi-packed}
+1171: Keep $F_n,D_n,H_n,$ and $B_n$ from
+1172: \eqref{eq:nth-parameters-a}--\eqref{eq:nth-parameters-b}, but replace the
+1173: candidate cutoff $C_n=n(n+1)$ by
+1174: \begin{equation}
+1175: \label{eq:pi-cutoff}
+1176: C_n^{(\pi)}=n.
+1177: \end{equation}
+1178: Define
+1179: \begin{equation}
+1180: \label{eq:pi-packed-parameters}
+1181: A_n^{(\pi)}=B_n^{n+1},
+1182: \qquad
+1183: E_n^{(\pi)}=(A_n^{(\pi)})^{n+1},
+1184: \qquad
+1185: \mathcal U_n^{(\pi)}=G_0(B_n,n+1),
+1186: \end{equation}
+1187: and let
+1188: \[
+1189: \mathcal R_n^{(\pi)},\ \mathcal Q_n^{(\pi)},\
+1190: \mathcal W_n^{(\pi)},\ \Delta_n^{(\pi)},\
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13365/source/main.tex SHA256 f886d4a8c2469506f460576095973089e7d2df80908b1978310e49f3a0eb152b LINES 1287-1315
+1287: \[
+1288: \pi_2(n)=\#\{p\geq2:p\text{ and }p+2\text{ are prime},\ p+2\leq n\},
+1289: \]
+1290: so both members of each pair must lie at most $n$.
+1291: The construction below takes only $n$ as input and uses the explicit
+1292: formulas of \cref{thm:pi-packed}.
+1293: 
+1294: \begin{theorem}[A fixed program for twin-prime counting]
+1295: \label{thm:twin-packed}
+1296: For $n\geq1$, let $\mathcal P_n^{(\pi)}$ be the integer defined by
+1297: the fixed formulas in \cref{thm:pi-packed}, and retain
+1298: \[
+1299: B_n=D_nH_n=2^{(n+2)^2+n+1}.
+1300: \]
+1301: Define
+1302: \begin{equation}
+1303: \label{eq:twin-packed-answer}
+1304: \widehat\pi_2(n)
+1305: =
+1306: \left(
+1307: \mathcal P_n^{(\pi)}
+1308: \bitand
+1309: \floor{\frac{\mathcal P_n^{(\pi)}}{B_n^2}}
+1310: \right)\bmod(B_n-1).
+1311: \end{equation}
+1312: Then
+1313: \[
+1314: \widehat\pi_2(n)=\pi_2(n).
+1315: \]
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13365/source/main.tex SHA256 f886d4a8c2469506f460576095973089e7d2df80908b1978310e49f3a0eb152b LINES 1693-1721
+1693: \subsection{An arithmetic term for bitwise AND}
+1694: \label{sec:and-term}
+1695: 
+1696: The binary bitwise conjunction $a \, \& \, b$ is a convenient notation for the clearing step in
+1697: \eqref{eq:parameters_integer} and in the packed sieve, but it is not an essential primitive. Since bitwise AND is Kalm\'ar elementary, Mazzanti's theorem~\cite{Mazzanti} guarantees that some arithmetic term represents it. Here we construct an explicit and comparatively short one. We use $x\bmod y$ for the least nonnegative remainder of $x$ upon
+1698: division by the positive integer $y$. We observe that $x \bmod y = x - y \cdot \lfloor x / y \rfloor$ is an arithmetic term.
+1699: 
+1700: \begin{theorem}[An arithmetic term for binary bitwise conjunction]
+1701: \label{thm:and-term}
+1702: For integers $a,b\geq 0$, define
+1703: \begin{equation}
+1704: \label{eq:and-parameters}
+1705: r=1+\floor{\log_2(a+b+1)},\qquad
+1706: \ell=2^r-1,\qquad
+1707: m=2^a,
+1708: \end{equation}
+1709: \begin{equation}
+1710: \label{eq:and-XY}
+1711: X=2^{\ell m+a+2},\qquad
+1712: Y=(X+1)^\ell+1,
+1713: \end{equation}
+1714: and
+1715: \begin{equation}
+1716: \label{eq:and-J}
+1717: J=
+1718: \left(
+1719: \floor{\frac{(1+XY)^a(1+Y)^{\ell-a}}{Y^b}}
+1720: \bmod Y
+1721: \right).

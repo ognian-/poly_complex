@@ -1,0 +1,67 @@
+FILE campaign-code/theory434/source-sweep/c/sources/2610.21077/main.tex LINE 414
+\begin{theorem}[Residual reduction identity for the block incremental least-squares update]
+    \label{thm:rbe_residual_decrease}
+    Assume that the current and augmented coefficient vectors are obtained by exact unregularized least-squares projection in the retained spaces. In exact arithmetic, let \(Q_L^\top Q_L=I\), \(Q_L^\top U=0\), \(U^\top U=I\), and \(\bm r_L=(I-Q_LQ_L^\top)\bm y\neq\bm 0\). Let \(\operatorname{Range}(U)\) denote the retained nonredundant residual-response subspace of the SVD-truncated candidate block. For the accepted block \(C\), define \(s_C^{(0)}=\|U^\top\bm r_L\|_2^2/\|\bm r_L\|_2^2\). After augmenting the current response space by \(\operatorname{Range}(U)\), the block incremental least-squares residual satisfies
+    \begin{equation}\label{eq:rbe_residual_update_theory}
+        \bm r_{L+1} = \bm r_L-UU^\top\bm r_L,
+    \end{equation}
+    and
+    \begin{equation}\label{eq:rbe_residual_identity_theory}
+        \begin{aligned}
+            \|\bm r_{L+1}\|_2^2 &= \|\bm r_L\|_2^2 - \|U^\top\bm r_L\|_2^2 &= \left(1-s_C^{(0)}\right) \|\bm r_L\|_2^2.
+        \end{aligned}
+    \end{equation}
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.21077/main.tex LINE 480
+\begin{theorem}[Conditional solution-error estimate for RBE]
+    \label{thm:rbe_conditional_error}
+
+    Suppose that the graph-norm stability condition \eqref{eq:graph_norm_theory} holds and that the two consecutive approximations are exact unregularized least-squares projections for the same fixed linear residual operator and empirical residual rule. Let \(s_C^{(0)}\) denote the unregularized capture score of the accepted SVD-truncated block. Then the main one-step estimate is
+    \begin{equation}\label{eq:rbe_error_bound_theory}
+        \begin{aligned}
+            \|u_{L+1}-u^\ast\|_V^2 \le\;& \frac{(1-s_C^{(0)})C_{\rm c}}{C_{\rm s}} \|u_L-u^\ast\|_V^2 + \frac{2-s_C^{(0)}}{C_{\rm s}} \Delta_{N,L}.
+        \end{aligned}
+    \end{equation}
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.21077/main.tex LINE 515
+\begin{theorem}[Finite-horizon RBE capture and safeguarded SFRBE error]
+    \label{thm:finite_horizon_sfrbe}
+    Fix $L\ge1$ and consider the same fixed affine residual map \emph{(including its right-hand side)}, weighted collocation rule, and exact unregularized projection onto retained response spaces throughout SFR and the $L$ accepted RBE updates. Assume the graph-norm equivalence \eqref{eq:graph_norm_theory} and the SFR safeguard \eqref{eq:sfr_accept}. Suppose, for this realized final state, that the \emph{two-point} empirical-consistency estimates hold:
+    \begin{equation}\label{eq:finite_horizon_consistency}
+        \begin{aligned}
+            \big|\mathscr L(v_{\rm base}^\star)- \widehat{\mathscr L}_N(v_{\rm base}^\star)\big| \le\varepsilon_{\rm base},\qquad \big|\mathscr L(u_L)-\widehat{\mathscr L}_N(u_L)\big| \le\varepsilon_L,
+        \end{aligned}
+    \end{equation}
+    where $\varepsilon_{\rm base},\varepsilon_L\ge0$. Then every such successful trajectory satisfies
+    \begin{equation}\label{eq:finite_horizon_bound}
+        \displaystyle \|u_L-u^\ast\|_V^2\le \frac{C_{\rm c}}{C_{\rm s}}\Pi_L A_{\rm base} +\frac{\Pi_L\varepsilon_{\rm base}+\varepsilon_L}{C_{\rm s}}.
+    \end{equation}
+    In particular, if the implementation score of every accepted block is at least $\tau_{\rm stop}\in(0,1)$, then $\Pi_L\le(1-\tau_{\rm stop})^L$.
+
+    For the random-search statement, let $G_\ell$ be the event that the \emph{complete} random candidate-generation, SVD truncation, conditioning, and prefix-selection procedure at stage $\ell$ finds an admissible block passing the stopping threshold. If, conditional on every preceding successful history $\mathcal F_\ell$,
+    \begin{equation}\label{eq:finite_horizon_success}
+        \mathbb P(G_\ell\mid\mathcal F_\ell)\ge p_0>0, \qquad \ell=0,\ldots,L-1,
+    \end{equation}
+    then $\mathbb P(G_0\cap\cdots\cap G_{L-1})\ge p_0^L$. If \eqref{eq:finite_horizon_consistency} holds with $\varepsilon_{\rm base},\varepsilon_L\le\varepsilon_N$ on every such successful history, then, with probability at least $p_0^L$,
+    \begin{equation}\label{eq:finite_horizon_geometric}
+        \|u_L-u^\ast\|_V^2\le \frac{C_{\rm c}}{C_{\rm s}}(1-\tau_{\rm stop})^L A_{\rm base} +\frac{2\varepsilon_N}{C_{\rm s}}.
+    \end{equation}
+    More gener
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.21077/main.tex LINE 558
+\begin{lemma}[One-step estimate for a frozen nonlinear operator]
+    \label{lem:nonlinear_safeguard}
+    Let $\mathcal F,\mathcal F_k:X\to Y$ act between normed spaces and satisfy $\mathcal F_k(u_k)=\mathcal F(u_k)$. Suppose the trial state $\widetilde u_{k+1}$ satisfies
+    \[ \|\mathcal F_k(\widetilde u_{k+1})\|_Y \le\alpha_k\|\mathcal F(u_k)\|_Y,\quad 0\le\alpha_k<1, \]
+    and $\|\mathcal F(\widetilde u_{k+1})-\mathcal F_k(\widetilde u_{k+1})\|_Y \le\omega_k\|\widetilde u_{k+1}-u_k\|_X$. Then
+    \begin{equation}\label{eq:nonlinear_one_step_bound}
+        \|\mathcal F(\widetilde u_{k+1})\|_Y \le\alpha_k\|\mathcal F(u_k)\|_Y +\omega_k\|\widetilde u_{k+1}-u_k\|_X.
+    \end{equation}
+    In particular, a non-increase of the true residual follows if
+    \begin{equation}\label{eq:nonlinear_one_step_accept}
+        \alpha_k\|\mathcal F(u_k)\|_Y +\omega_k\|\widetilde u_{k+1}-u_k\|_X \le\|\mathcal F(u_k)\|_Y.
+    \end{equation}
+    For the Newton model $\mathcal F_k(v)=\mathcal F(u_k) +\mathcal F'(u_k)(v-u_k)$, a Jacobian with Lipschitz constant $L_J$ on the trial segment yields $\|\mathcal F(\widetilde u_{k+1})-\mathcal F_k(\widetilde u_{k+1})\|_Y \le\tfrac12L_J\|\widetilde u_{k+1}-u_k\|_X^2$.
+\end{lemma}

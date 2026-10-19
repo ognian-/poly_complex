@@ -1,0 +1,120 @@
+ITEM 83 2610.21981 Deep Learning of Topological Equivalence Classes
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.21981/source/draft.tex SHA256 68274f7f9b04a4cd71e33ceaf81e41f0387832ca254f9caaa59f1d246cc9c35d LINES 53-110
+53: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+54: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+55: \section{Introduction}
+56: 
+57: A fundamental problem in the study of Riemann surfaces is an understanding of their moduli, and one key approach to this is via describing the possible holomorphic actions of a finite group $G$ on a smooth compact connected Riemann surface $S$, defined as monomorphisms $\epsilon : G \to \Aut(S)$. A foundational result in this direction is the theorem of Hurwitz showing that when $S$ has genus $g \geq 2$, $\abs{\Aut(S)} \leq 84(g-1)$ \cite{Hurwitz1892}.
+58: 
+59: Associated to the image of a group action $\mathcal{G} = \epsilon(G) \leq \Aut(S)$ one has the quotient map $\pi : S \to S/\mathcal{G}$. 
+60: \begin{definition}[\cite{Lange2022}]
+61:     Given an action of $G$ on $S$, define the \textbf{quotient genus} to be $g_0 = g(S/\mathcal{G}) \geq 0$. Moreover, letting $Q_i$, $i=1, \dots, r$, denote the branch points of $\pi$, for any $P_i \in \pi^{-1}(Q_i)$ denote with $c_i = \abs{\mathcal{G}_{P_i}} >1$ the order of the stabiliser of $P_i$ in $\mathcal{G}$. We call the integer tuple $(g_0; c_1, \dots, c_r)$ the \textbf{signature} of the action. 
+62: 
+63:     Moreover, given any finite group $G$ and signature $(g_0; c_1, \dots, c_r)$, define a \textbf{generating vector} associated to the signature to be $\pbrace{\alpha_1, \beta_1, \dots, \alpha_{g_0}, \beta_{g_0}, \gamma_1, \dots, \gamma_r} \subset G$ such that 
+64:     \begin{itemize}
+65:         \item $\lbrace\alpha_1, \beta_1, \dots, \alpha_{g_0}, \beta_{g_0}, \gamma_1, \dots, \gamma_r\rbrace$ generates $G$,
+66:         \item $\gamma_i$ has order $c_i$, and 
+67:         \item $\prod_{i=1}^{g_0} (\alpha_i \beta_i \alpha_i^{-1} \beta_i^{-1}) \prod_{j=1}^r \gamma_j = 1$. 
+68:     \end{itemize}
+69: \end{definition}
+70: The Riemann existence theorem states that, given a finite group $G$, a signature $(g_0; c_1, \dots, c_r)$, and a generating vector in $G$ associated to this signature, then there exists an action of $G$ on a surface $S$ of genus $g$ if and only if the Riemann-Hurwitz equation
+71: \[
+72: 2g - 2 = \abs{G} \psquare{(2g_0 - 2) + \sum_{i=1}^r \pround{1- \frac{1}{c_i}}}
+73: \]
+74: holds \cite{Broughton1990}. In this work we shall restrict ourselves to investigating group actions where $g_0=0$ (and hence $r \geq 3$), but this is not a theoretical barrier to the application of our methods. 
+75: 
+76: \begin{remark}
+77: 	Given the data of the character table of $G$ one may use character theory to estimate the difficulty of finding all generating vectors of $G$ for a particular signature, and the expected number. Denote with $C_i$ a conjugacy class in $G$, let $x_i \in C_i$, and denote with $\lbrace \chi_i \rbrace$ the irreducible characters of $G$. It is then known the size of the conjugacy classes may be determined by the orthogonality relation 
+78: 	$$
+79: 	\frac{1}{|G|}\sum_i \chi_i(x_r) \chi_i(x_s) = \frac{\delta_{rs}}{|C_r|}.
+80: 	$$
+81: 	Fixing conjugacy classes $C_1, \dots, C_r$ one may imagine an algorithm which searches for generating vectors with $\gamma_i \in C_i$ by looping over the cartesian product $C_1 \times \dots \times C_{r-1}$ and checking whether the inverse of the product is in $C_r$. This is a search over a space of size $|C_1|\times \dots \times |C_{r-1}|$ which may be determined, and the number of solutions is given by Frobenius' formula \cite[Theorem 14.1]{Breuer2000}
+82: 	\[
+83: 	|\lbrace (\gamma_1, \dots, \gamma_r) \, | \, \gamma_i \in C_i, \, \prod_{i=1}^r \gamma_i = 1 \rbrace | = \frac{\prod_{i=1}^r |C_i|}{|G|} \sum_i \frac{\prod_{j=1}^r \chi_i(x_j)}{\chi_i(1)^{r-2}} .
+84: 	\]
+85: \end{remark}
+86: 
+87: As is natural in mathematics one wants to describe all such group actions up to a concept of equivalence; many such concepts of equivalence have been considered \cite{Broughton2022}, but in this paper we shall focus on perhaps the most well studied, namely \textit{topological equivalence}.
+88: 
+89: \begin{definition}[\cite{Kuribayashi1987}, \cite{Broughton2022}]
+90:     Actions $\epsilon_i$ of $G$ on Riemann surfaces $S_i$ ($i=1,2$) of the same genus are said to be \textbf{topologically equivalent} if there exists $h : S_1 \to S_2$ an orientation preserving homeomorphism and $\sigma \in \Aut(G)$ such that $\forall g \in G$, $\epsilon_2(g) = h \circ \epsilon_1(\sigma(g)) \circ h^{-1}$. 
+91: \end{definition}
+92: 
+93: This definition of equivalence is particularly important because topological equivalence classes biject with conjugacy classes of finite subgroups of the mapping class group, a fundamental object in many areas of mathematics \cite{Broughton1990}. It is clear that the signature of a group action is an invariant of its topological equivalence class up to permutation of the $c_i$. Through the theory of surface kernel epimorphisms one can show that topological equivalence classes correspond to orbits of generating vectors under the action \cite{Broughton1990, Behn2023} of
+94: \begin{itemize}
+95:     \item $\Aut(G)$, with $\sigma \in \Aut(G)$ acting on $(\gamma_1, \dots, \gamma_r)$ as 
+96:     \[
+97:     \sigma \cdot (\gamma_1, \dots, \gamma_r) = (\sigma(\gamma_1), \dots, \sigma(\gamma_r)),
+98:     \]
+99:     and 
+100:     \item the subgroup of the braid group $\mathbb{B}_r$ generated by $\Phi_i$, $i=1, \dots, r-1$, acting as 
+101:     \[
+102:     \Phi_i \cdot (\gamma_1, \dots, \gamma_r) = (\gamma_1, \dots, \gamma_{i-1}, \gamma_i \gamma_{i+1} \gamma_i^{-1}, \gamma_i, \dots, \gamma_r).
+103:     \]
+104: \end{itemize}
+105: We shall further fix the ordering of the signature $(c_1, \dots, c_r)$, and consider only the subgroup of $\mathbb{B}_r$ which does not permute the signature. 
+106: 
+107: \begin{example}\label{ex: cyclic gvs}
+108: Consider the example of $G = \langle \gamma \, | \, \gamma^4=1 \rangle \cong C_4$ acting with signature $(0; 4, 4, 4, 4)$ in genus $g=3$. Any generating vector must be of the form 
+109: \[
+110: v = (\gamma^{a_1}, \gamma^{a_2}, \gamma^{a_3}, \gamma^{a_4}), 
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.21981/source/draft.tex SHA256 68274f7f9b04a4cd71e33ceaf81e41f0387832ca254f9caaa59f1d246cc9c35d LINES 138-166
+138: 
+139: The final best-performing model successfully compared generating vectors in the test dataset with an accuracy of $85.8\%$. % cm_u_r98_random | full-census
+140: This paper provides further evidence of how modern computational developments can be leveraged to gain insight into mathematical problems. We also hope it will serve as an impetus to further explore the interplay between such fields. \S2 provides specific details of the model architecture employed, the training data used, how results were analysed, and other key technical information, while \S3 provides the results of investigations. Finally, \S4 discusses the interpretation of these results, as well as directions of future inquiry. 
+141: 
+142: 
+143: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+144: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+145: \section{Methods}
+146: 
+147: 
+148: %% --- Training intro + why?
+149: We approach the problem as one of supervised binary classification: given a pair of generating vectors sharing a signature, predict whether they lie in
+150: the same topological equivalence class. This approach, in contrast to one which assigns a generating vector to an entry in a list of known equivalence classes, was used because a fixed-class classifier cannot by construction generalise to equivalence classes absent from its training data.
+151: \begin{remark}
+152:     An early proof-of-concept design as described above, one which assigned a generating vector to a fixed list of equivalence classes, performed well within its class list but was still ultimately abandoned for generalisability reasons.
+153: \end{remark}
+154: All models were implemented in PyTorch \cite{Paszke2019}, adapting the existing open-source implementation of the RE2 text-matching architecture \cite{Yang2019}; our final model architecture is visualised in Figure \ref{fig:twin}. Our modifications are
+155: confined to the input side of the network (tokenisation and embedding), so
+156: nothing hand-engineered about the group theory enters the model except
+157: through the tokens themselves; this affords us the benefit of being able to compare the model accuracy on our task of learning equivalence classes against its accuracy on the task of sentiment analysis for which it was designed. While we shall not repeat the description of the architecture provided in \cite{Yang2019}, we will provide comments where appropriate. 
+158: 
+159: \begin{figure}
+160:     \centering  \input{twin_network_tikz_paper_v2}
+161:     \caption{The twin network architecture. The model has two identical halves, each half processing one generating vector. A tokenised element of a generating vector is passed through three identical processing blocks (with distinct weights) in series: the output of a convolutional encoder is concatenated with the block input, an alignment layer relates the encodings to those of the corresponding generating vector in the opposite half, and the outputs are fused and pooled over blocks. Each element of the generating vector is processed in parallel through this multiblock structure (aligning with its corresponding element in the opposite generating vector). These vectors are augmented by adding residuals constructed by passing them through a 1d convolution and GeLU activation, and the maximum over elements gives a feature vector for each generating vector as input for a prediction layer, answering the question whether two generating vectors lie in the same topological equivalence class. 
+162:     }
+163:     \label{fig:twin}
+164: \end{figure}
+165: 
+166: %% --- Parameters + infrastructure
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.21981/source/draft.tex SHA256 68274f7f9b04a4cd71e33ceaf81e41f0387832ca254f9caaa59f1d246cc9c35d LINES 245-273
+245:     \item same-group $p$-group, where the generating vectors generate the same $p$-group.
+246: \end{itemize}
+247: Moreover, to investigate patterns in the feature vectors found by the model we performed dimensional reduction using t-distributed Stochastic Neighbour Embedding (t-SNE) plots of each pair's feature vectors, in particular using the absolute elementwise difference and product  (Figures \ref{fig:tSNE_diff} and \ref{fig:tSNE_prod}), as these are the symmetric combinations of the features for each generating vector which enter the prediction layer. 
+248: 
+249: 
+250: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+251: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+252: \section{Results}
+253: 
+254: 
+255: \subsection{Classification accuracy}
+256: 
+257: Table ~\ref{tab:results-embedding} reports the test accuracy of each training configuration when not limiting $\abs{G}$ under the aforementioned train-validation-test split, organised by padding method, maximum $r$ and embedding choice. The best performance reported was an accuracy of $85.8\%$.
+258: We see that the choice of embedding initialisation only made a meaningful difference ({$\sim 2\%$}) when using identity padding or for larger $r$ where the padding mask was used, but that uniformly the random embedding gave better performance.
+259: We were unable to test the accuracy of the model with identity padding for larger maximum values of $r$ due to memory constraints.
+260: Comparing $r \leq 16 $ and $r \leq 98 $ with the padding mask we saw that there was no significant difference in accuracy. 
+261: 
+262: 
+263: \begin{table}
+264: \centering
+265: \begin{tabular}{lcc}
+266: \hline
+267: Signature Length & \multicolumn{2}{c}{Accuracy} \\
+268: \hline & \underline{Random Embedding} & \underline{Matrix Embedding} \\
+269: 
+270: $r \leq 4^\ast$
+271: & $0.702$  % cm_u_r4i_random | full-census
+272: & $0.681$ \\% cm_u_r4i_matrix | full-census
+273: $r \leq 4$

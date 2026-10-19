@@ -1,0 +1,298 @@
+
+This supplementary part gives the numerical specifications, additional experiments, and data organization for the main article. All mathematical statements of the article, including their proofs, remain in the main text. The reported errors and profile diagnostics are numerical evaluations or searches, not interval-arithmetic certifications. References to equations and theorems in the main article are given by their displayed numbers; this supplement's own equations, tables, and figures are numbered with the SM prefix.
+
+For readability, we repeat the basic numerical notation used throughout the supplement.  The singularity exponent satisfies $0<\alpha<1$, $m$ is the fixed nonnegative logarithmic power, $0\le\Theta<\pi$ is the sector half-angle, $N$ is the number of prescribed core poles, $\sigma>0$ is their taper parameter, and $0<\delta<1$ is the interior grid shift.  Write
+\[
+ \begin{aligned}
+ \sigma_*&=2\sqrt{\frac{\pi(\pi-\Theta)}{\alpha}},
+ \qquad h=\alpha^2\sigma^2,
+ \qquad T=\sqrt{Nh}=\alpha\sigma\sqrt N,\\
+ \lambda_\sigma&=\min\{1,(\sigma_*/\sigma)^2\},
+ \qquad c_\Theta(\sigma)=\min\left\{\alpha\sigma,
+ \frac{4\pi(\pi-\Theta)}{\sigma}\right\}.
+ \end{aligned}
+\]
+Thus $\sigma=\sigma_*$ is balanced spacing and then $\lambda_\sigma=1$.  We use $E_N$ for the searched boundary error of the construction under discussion.  Whenever a representation has $K$ retained rational functions and a polynomial of degree $n$, its counted LP dimension is $L=K+n+1$.
+
+\section{Boundary-search specification and resolution}\label{sec:search}
+\subsection{Arithmetic, construction, and search grids}
+The recorded environment for the reported experiments is Python 3.13.5 with mpmath 1.3.0, NumPy 2.3.5, SciPy 1.17.0, and Matplotlib 3.10.8. Rational parameter strings are converted directly to multiprecision numbers. Explicit LP coefficients and objective values use 70 decimal digits; the overresolved exact-asymptotic tests in Section~\ref{sec:profiles} use 80. The least-squares solves use binary64 arithmetic, followed by 70-digit evaluation of their fixed coefficients. Search coordinates and the scalar optimizer use binary64 arithmetic. Increasing the evaluation precision does not change the precision of a preceding least-squares solve.
+
+For the direct construction, $h$ and $T$ are as above, $M$ is the right-tail cutoff, $b_k$ is the $k$th quadrature weight, and $n_N$ is the polynomial degree; their precise formulas are (3.1), (3.2), and (3.7) in the main article. The ordinary hybrid construction uses (3.10) at the optimized threshold (3.12). In particular, with $\lambda=\lambda_\sigma$,
+\begin{equation}\label{eq:counts}
+ K=\left\lfloor N+\sqrt{2\alpha\lambda N}+\frac{\alpha\lambda}{2}+\delta\right\rfloor,
+ \qquad n=\left\lceil\sqrt{2\alpha\lambda N}\right\rceil.
+\end{equation}
+Exact rational arithmetic is used for these floor and ceiling operations when the square root is rational, avoiding off-by-one errors at integer boundaries. For the overresolved constructions, (3.26) gives the right cutoff and the core-only polynomial degree; (3.28) gives the hybrid polynomial degree.
+
+On the upper radial side write $z=r\e^{\ii\Theta}$, set $t=-\log r$, and hence $X=T-\alpha t$. For each case the radial search ends at
+\begin{equation}\label{eq:tmax}
+ t_{\max}=\sigma\sqrt N+
+ \max\left\{32,\frac{28+m\log(2+\sigma\sqrt N)}{\alpha}\right\}.
+\end{equation}
+The radial grid is the union of a uniform $t$ grid, the endpoint $t_{\max}$, the 200 linear-radius points $r=j/200$ ($1\le j\le200$), and the phase-resolving points
+\[
+ t=\frac{T-\sqrt{vh}}{\alpha},\qquad
+ v=\frac{j}{s},\quad 0\le j\le sN.
+\]
+Here $v=X^2/h$ is dimensionless, so this additional grid covers $X\ge0$; $s$ is the phase subdivision count in Table~\ref{tab:search-levels}. The upper arc is sampled uniformly in angle, and the vertex is evaluated separately. Conjugation symmetry supplies the lower boundary.
+\begin{table}[!htbp]
+ \centering\small
+ \caption{Three search levels. The arc count is $J=\max\{J_0,\lceil q\max(\Theta,0.1)(d+1)/\pi\rceil+1\}$, where $J_0$ is the minimum arc count, $q$ is the degree-dependent oversampling factor, and $d$ is the prototype polynomial degree (before multiplication by the analytic-multiplier polynomial introduced in Section~\ref{sec:multiplier}). For the same-dimension comparison, both spaces use the same larger degree $d=L-N-1$.}
+ \label{tab:search-levels}
+ \begin{tabular}{@{}ccccc@{}}\toprule
+ Level & Logarithmic step & $s$ & $J_0$ & $q$\\\midrule
+ Coarse & $1/2$ & 4 & 81 & 2\\
+ Production & $1/4$ & 8 & 161 & 4\\
+ Fine & $1/8$ & 16 & 321 & 8\\\bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+Every sampled local maximum exceeding $0.6$ times the largest sampled error, including the vertex in this screening value, is refined within its two neighboring sample locations. The implementation uses SciPy's bounded scalar minimizer, with \texttt{xatol}$=10^{-10}$ and at most 80 iterations, on the negative error divided by the sampled peak value. Endpoint values remain candidates. This procedure is a numerical search even when successive resolutions agree to many digits.
+
+\subsection{A bound for the omitted small-radius disk}\label{sec:disk-bound}
+The unsampled disk is not simply discarded. Put $\varepsilon=\e^{-t_{\max}}$; for all recorded cases it is smaller than every retained positive pole modulus. Since $t_{\max}>m/\alpha$,
+\[
+ \sup_{|z|\le\varepsilon,\ |\arg z|\le\Theta}
+ |z^\alpha(\log z)^m|
+ \le F_\varepsilon:=\e^{-\alpha t_{\max}}(t_{\max}+\Theta)^m.
+\]
+To state the bound independently of the particular representation, write the computed approximation as
+\[
+ R(z)=\sum_k\eta_k\phi_k(z)+p(z),
+\]
+where each $\phi_k$ is either $z/(z+a_k)$ or $a_k/(z+a_k)$ and all retained $a_k$ are positive.  For either rational basis function, the variation from its value at zero is at most $\varepsilon/(a_k-\varepsilon)$. Thus the rational contribution is bounded by
+\[
+ V_{\rm rat}=\sum_k |\eta_k|\frac{\varepsilon}{a_k-\varepsilon}.
+\]
+For $p(z)=\sum_j c_jz^j$, set $V_{\rm pol}=\sum_{j\ge1}|c_j|\varepsilon^j$. For the direct Taylor representation $p(z)=\sum_j c_j(z-1)^j$, use instead
+\[
+ V_{\rm pol}=\sum_{j\ge1}j|c_j|(1+\varepsilon)^{j-1}\varepsilon.
+\]
+Consequently the unsearched error is bounded by
+\begin{equation}\label{eq:disk-bound}
+ F_\varepsilon+|R(0)|+V_{\rm rat}+V_{\rm pol}.
+\end{equation}
+For the multiplier experiment, write $R=q_N R^0$, where $R^0$ denotes the already constructed singular-prototype approximation and $q_N$ is the Taylor polynomial of $\e^z$ specified in Section~\ref{sec:multiplier}. Here $V_{\rm rat}$ and $V_{\rm pol}$ are computed for $R^0$. Since $|q_N(z)|\le\e^\varepsilon$ and $|q_N(z)-1|\le\varepsilon\e^\varepsilon$, the corresponding bound is
+\[
+ \e^\varepsilon F_\varepsilon+|R^0(0)|+
+ \e^\varepsilon(V_{\rm rat}+V_{\rm pol})+
+ |R^0(0)|\varepsilon\e^\varepsilon.
+\]
+These inequalities control only the omitted disk. The numerical values of the bounds are evaluated in multiprecision arithmetic, without outward rounding; neither they nor the searches on the remaining boundary constitute an interval-certified supremum.
+
+\subsection{Resolution check with all parameters specified}
+The six resolution cases are listed in Table~\ref{tab:mesh-cases}; there are no implicit defaults. All use direct Taylor compression, $g=1$, and balanced spacing. Table~\ref{tab:mesh} reports their searches. The largest relative production-to-fine change is $\MeshMaxChange$.
+\begin{table}[!htbp]
+ \centering\small
+ \caption{Parameters for the resolution study.}\label{tab:mesh-cases}
+ \begin{tabular}{@{}ccccccc@{}}\toprule
+ Case & $\alpha$ & $m$ & $\Theta/\pi$ & $\delta$ & $N$ & $\sigma/\sigma_*$\\\midrule
+ 1 & $1/2$ & 0 & $1/3$ & $3/4$ & 100 & 1\\
+ 2 & $1/2$ & 0 & 0 & $1/2$ & 100 & 1\\
+ 3 & $1/2$ & 0 & $3/5$ & $1/2$ & 100 & 1\\
+ 4 & $1/2$ & 0 & $3/4$ & $1/2$ & 100 & 1\\
+ 5 & $1/2$ & 0 & $5/6$ & $1/2$ & 100 & 1\\
+ 6 & $2/5$ & 3 & $1/3$ & $1/2$ & 196 & 1\\\bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+\begin{table}[!htbp]
+ \centering\small
+ \caption{Refined boundary maxima at three resolutions. The last column is $|E^{(1)}/E^{(2)}-1|$.}\label{tab:mesh}
+ \begin{tabular}{@{}cllll@{}}\toprule
+ Case & Coarse $E^{(0)}$ & Production $E^{(1)}$ & Fine $E^{(2)}$ & Change\\
+ \midrule\MeshTableRows\bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Spacing and angle diagnostics}\label{sec:rate-diagnostics}
+The main article keeps the tabulated angle experiment because it also records the polynomial degree and total dimension.  For completeness, Figure~\ref{fig:rates-supp} collects the corresponding rate-only diagnostics.  These fits verify the expected branch behavior over the tested finite values of $N$; they are not used to prove the convergence theorem or the exact profile constant.
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=.47\linewidth]{fig_spacing.pdf}\hfill
+ \includegraphics[width=.47\linewidth]{fig_angle.pdf}
+ \caption{Root-exponential rate diagnostics. Left: fitted rates versus the two-branch guarantee for $\alpha=1/2$, $\Theta=\pi/3$. Right: the balanced angular law, including three reentrant sectors.}
+ \label{fig:rates-supp}
+\end{figure}
+\FloatBarrier
+
+\section{Dimension-control curves}\label{sec:curves}
+For $\alpha=1/2$, $\delta=1/2$, balanced spacing, and the reentrant sectors $\Theta=3\pi/5,3\pi/4,5\pi/6$, Figure~\ref{fig:dimension} compares direct Taylor compression with the transition-pole construction at $N=36,64,100,144$. The paired methods have the same first $N$ tapered poles and nearly equal searched errors, but different representation dimensions. This is a comparison of two explicit realizations, not of best fits; the latter question is addressed separately in Section~\ref{sec:space-comparison}.
+\begin{figure}[!htbp]
+ \centering\includegraphics[width=.86\linewidth]{fig_dimension_control.pdf}
+ \caption{Wide-sector errors versus total LP dimension for direct Taylor compression and the optimized hybrid split. Parameters are $\alpha=1/2$, $\delta=1/2$, $\sigma=\sigma_*$, and $N=36,64,100,144$. The legend is outside the data region.}\label{fig:dimension}
+\end{figure}
+\FloatBarrier
+
+\section{Fixed logarithmic powers and an analytic multiplier}\label{sec:logs}
+For $\alpha=2/5$, $\Theta=\pi/3$, $\delta=1/2$, and $m=0,1,2,3$, Figure~\ref{fig:logpowers} shows all four core counts $N=64,100,144,196$. The main article reports the endpoint values at $N=196$. The balanced normalization includes $(1+T)^m$; the sparse normalization deliberately does not, in accordance with the branch-specific upper bounds.
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=.47\linewidth]{fig_prefactor_balanced.pdf}\hfill
+ \includegraphics[width=.47\linewidth]{fig_prefactor_sparse.pdf}
+ \caption{Logarithmic-power diagnostics for $\alpha=2/5$, $\Theta=\pi/3$, $\delta=1/2$, and $m=0,1,2,3$. Left: $E_N\e^T/(1+T)^m$ at balance. Right: $E_N\e^{c_\Theta(\sigma)\sqrt N}$ at $\sigma=3\sigma_*/2$. Each curve uses $N=64,100,144,196$.}\label{fig:logpowers}
+\end{figure}
+\FloatBarrier
+
+\subsection{An exponential multiplier}\label{sec:multiplier}
+Here $\alpha=2/5$, $m=2$, $\Theta=3\pi/5$, $\delta=1/2$, and $\sigma=\sigma_*$. We first form the direct singular-prototype LP $r^0_{N,\delta}$ in (3.16), and then multiply it by
+\[
+ q_N(z)=\sum_{j=0}^{d_N}\frac{z^j}{j!},\qquad
+ d_N=\min\left\{d\ge0:\frac{\e}{(d+1)!}\le\e^{-T-20}\right\}.
+\]
+The displayed bound follows from the exponential-series remainder on $|z|\le1$. It makes multiplier approximation smaller than the target LP scale. The error searched in Table~\ref{tab:multiplier} is that of $q_Nr^0_{N,\delta}$ against $\e^zz^{2/5}(\log z)^2$, not that of an independently fitted product. By (3.18), the product has the same $N$ core poles and polynomial degree at most $n_N+d_N$. We count the prescribed representation as $L=N+n_N+d_N+1$.
+\begin{table}[!htbp]
+ \centering\small
+ \caption{Analytic-multiplier experiment. The columns separate the prototype's direct Taylor degree $n_N$ from the multiplier degree $d_N$.}\label{tab:multiplier}
+ \begin{tabular}{@{}crrrl@{}}\toprule
+ $N$ & $n_N$ & $d_N$ & $L$ & Searched error\\\midrule
+ \MultiplierTableRows\bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Least-squares diagnostics and matched-space comparison}\label{sec:fitting}
+\subsection{Training nodes and coefficient conventions}
+For a space with $K$ rational functions, polynomial degree $n$, and total dimension $L=K+n+1$, let $P_{\rm tr}$ denote the total number of complex training nodes. The training set consists of upper-ray logarithmic samples with step $0.15$ up to $\sigma\sqrt N+24$ (including the first grid point past this value), 161 equally spaced upper-ray radii including zero and one, and $\max\{241,8L\}$ uniformly spaced upper-arc angles including both endpoints. Repeated nodes are retained, so these choices also specify the relative sampling weights. Both spaces in every matched pair use exactly the same nodes, in the same order.
+
+The rational columns are $a_k/(z+a_k)$, where $-a_k<0$ is the $k$th retained pole and $a_k>0$ is its modulus. For the legacy fitted-space diagnostic they are followed by $1,z,\ldots,z^n$. Real and imaginary equations are stacked, and each column of the resulting real matrix is scaled to sampled Euclidean norm one. SciPy's \texttt{gelsd} least-squares driver uses a relative singular-value cutoff $10^{-13}$. Rational pole moduli are rounded to binary64 for matrix assembly; the computed coefficients are then held fixed and evaluated against the prescribed 70-digit pole moduli. This convention is the same for both spaces. The accompanying verification records store both sets of pole moduli and also check evaluation with the frozen assembly poles. The small-radius bound in Section~\ref{sec:disk-bound} also applies to these fixed fitted functions.
+
+A coefficient norm below always means the Euclidean norm \emph{after undoing column normalization}, in the explicitly stated basis. The authors retain the column scales, or the corresponding scaled-coordinate norm where reported, as part of the underlying computational records. Norms in a monomial basis must not be compared directly with those in the Arnoldi basis introduced below.
+
+\subsection{Re-fitting in the same hybrid space}
+This reproduces the original cross-check, with $\alpha=1/2$, $m=0$, $\delta=1/2$, $N=64$, $\sigma=\sigma_*$, and $(K,n,L)=(72,8,81)$. Table~\ref{tab:hybrid-fit} shows modest improvements over the explicit coefficients. Its norms use the basis $\{a_k/(z+a_k)\}_{k=1}^{72}\cup\{z^j\}_{j=0}^{8}$, before column normalization. The large norms at the widest angles are therefore basis-dependent diagnostics, not invariant condition numbers or a stability theorem.
+\begin{table}[!htbp]
+ \centering\small
+ \caption{Constructive and fitted errors in the same hybrid space. $P_{\rm tr}$ is the number of complex training nodes; the real system has $2P_{\rm tr}$ rows.}\label{tab:hybrid-fit}
+ \begin{tabular}{@{}cllrlr@{}}\toprule
+ $\Theta/\pi$ & Constructive error & Fitted error & Rank & $\norm{c}_2$ & $P_{\rm tr}$\\\midrule
+ \HybridDiagnosticsRows\bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{A same-dimension comparison of two allocations}\label{sec:space-comparison}
+The preceding experiment changes coefficients but not the space. We now compare two spaces at the same total dimension. In both, $\alpha=1/2$, $m=0$, $\delta=1/2$, and $\sigma=\sigma_*$. The conventional space keeps the first $N$ tapered poles and uses degree $L-N-1$. The hybrid space keeps $K>N$ poles and uses the smaller degree $n$ in \eqref{eq:counts}. For $N=64$ the two allocations are $(K,n)=(64,16)$ and $(72,8)$, both with $L=81$; for $N=100$ they are $(100,20)$ and $(110,10)$, both with $L=121$.
+
+To avoid handicapping the conventional space through its larger monomial block, both polynomial blocks are generated by two-pass Arnoldi orthogonalization, following the principle of Vandermonde with Arnoldi~\cite{BNT21s}. On the complex upper-boundary samples, we use the real inner product
+\[
+ \langle u,v\rangle_{\mathbb R}=\operatorname{Re}\sum_{j=1}^{P_{\rm tr}}\overline{u_j}v_j.
+\]
+Starting with $\varphi_0=1/\sqrt{P_{\rm tr}}$, apply multiplication by the sample coordinates and two passes of modified Gram--Schmidt to generate $\varphi_1,\varphi_2,\ldots$. This produces real recurrence coefficients, hence real-coefficient polynomials. After the same column normalization and truncated SVD as above, the frozen recurrence is converted to monomial coefficients at 70 digits solely for evaluation. No additional fitting is performed in that conversion. The authors retain the recurrence, native fitted coefficients, singular values, and all training nodes as part of the underlying computational records.
+
+Both members of a pair use identical production and fine search grids, including the common larger polynomial degree $d=L-N-1$ when choosing the arc grid. The largest production-to-fine relative change is $\SpaceBenchmarkMeshChange$. Re-evaluating the same fixed functions at 90 rather than 70 digits changes the error at the selected maximum by at most \BenchmarkEvaluationCheck\ relatively. These checks concern sampling and evaluation, not the accuracy of the original binary64 solves.
+\begin{table}[!htbp]
+ \centering\small
+ \caption{Matched-space comparison. $E_{\rm core}$ and $E_{\rm hyb}$ use fitted coefficients in both spaces. The last column gives the two retained numerical ranks, in the same order.}\label{tab:benchmark}
+ {\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}ccclllc@{}}\toprule
+ $\Theta/\pi$ & $N$ & $L$ & $E_{\rm core}$ & $E_{\rm hyb}$ & Ratio & Ranks\\\midrule
+ \CompactBenchmarkRows\bottomrule
+ \end{tabular}}
+\end{table}
+\FloatBarrier
+\begin{table}[!htbp]
+ \centering\small
+ \caption{Diagnostics for Table~\ref{tab:benchmark}. The coefficient norm is in the native rational--Arnoldi basis, after undoing column scaling. The singular-value ratio uses the smallest \emph{retained} value and the largest value of the column-normalized real matrix.}\label{tab:benchmark-diagnostics}
+ \begin{tabular}{@{}cccrll@{}}\toprule
+ $\Theta/\pi$ & $N$ & Space & $P_{\rm tr}$ & $\norm{c}_2$ & $s_{\min,\rm ret}/s_{\max}$\\\midrule
+ \BenchmarkDiagnosticRows\bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+The core systems retain all $L$ singular directions; their error is not a consequence of truncating an ill-conditioned monomial block. The hybrid spaces have smaller searched errors in these four matched tests, despite some redundant directions being removed. This provides an allocation comparison beyond the conservative direct-Taylor construction. It does not establish a minimax dimension law, uniform superiority at other parameters, or a floating-point stability result.
+
+\section{Stationary profiles beyond the midpoint square root}\label{sec:profiles}
+We use two parameter families:
+\[
+ \mathrm A:\ (\alpha,\Theta,\delta)=(1/2,\pi/3,1/2),\qquad
+ \mathrm B:\ (\alpha,\Theta,\delta)=(2/5,3\pi/5,3/4).
+\]
+Each is tested at $\sigma/\sigma_*=3/4$ and $1$, with $N=36,64,100$. Family A reproduces the main table; family B combines a nonsquare-root exponent, a nonmidpoint shift, and a reentrant sector. The finite functions use the overresolved hybrid realization of Theorem~1.2, including both $2\log(1+T)$ margins. Their errors are evaluated at 80 digits, independently of the profile searches.
+
+\subsection{Profile search and the scope of its tail bound}
+For each family and spacing, the two-dimensional profile is searched on $[-10,10]\times[0,\Theta]$ and on $[-20,20]\times[0,\Theta]$. The exploratory search uses SciPy's differential evolution with seed 7, population multiplier 10, at most 300 iterations, relative tolerance $10^{-9}$, and polishing. Each angular side is also sampled at 321 uniformly spaced $X$ values. Side-local peaks reaching $0.8$ of that side's sampled maximum are refined with bounded scalar minimization (\texttt{xatol}$=10^{-12}$, at most 100 iterations). Window endpoints and the two-dimensional candidate are retained. The six largest candidate values from this exploratory stage are re-evaluated at 80 digits. All selected maxima in these four experiments lie on $\theta=\Theta$; this is an observed feature, not an assumption imposed on the two-dimensional search.
+
+Set $c_\alpha=\sin(\pi\alpha)/(\pi\alpha)$. The profile series is truncated at $J_{\rm prof}=\lceil 100^2/h+\delta\rceil$. Let $\mathcal H^{(J_{\rm prof})}_{h,\delta}$ denote the function obtained from the profile (1.7) by retaining only the terms $1\le k\le J_{\rm prof}$ in its $k$-series. Put $\kappa=\alpha/(1-\alpha)$ and $w_{J_{\rm prof}+1}=\sqrt{(J_{\rm prof}+1-\delta)h}$. Sector separation and a decreasing sum--integral comparison give the explicit bound
+\begin{equation}\label{eq:profile-tail}
+ \left|\mathcal H_{h,\delta}(X,\theta)-\mathcal H^{(J_{\rm prof})}_{h,\delta}(X,\theta)\right|
+ \le \frac{|c_\alpha|\e^{X/\alpha-w_{J_{\rm prof}+1}/\kappa}}{\cos(|\theta|/2)}
+ \left(\frac{h}{2w_{J_{\rm prof}+1}}+\kappa\right).
+\end{equation}
+The selected candidates are also evaluated at 90 digits with cutoffs 100 and 120. This checks series truncation and arithmetic at fixed points only. In particular, \eqref{eq:profile-tail} does not control the part of the $X$ axis outside either search window. No decay of the balanced profile as $X\to+\infty$ is assumed.
+\begin{table}[!htbp]
+ \centering\small
+ \caption{Profile search results. $\widehat C$ is a numerical finite-window maximum and $\widehat X$ its selected coordinate. The last two columns are the relative change between windows and the bound \eqref{eq:profile-tail} at the selected point for cutoff 100. Neither is a global-supremum certificate.}\label{tab:profile-summary}
+ \begin{tabular}{@{}cccccl@{}}\toprule
+ Family & $\sigma/\sigma_*$ & $\widehat C$ & $\widehat X$ & Window change & Series-tail bound\\\midrule
+ \ProfileSummaryRows\bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Finite-sequence dimensions and scaled locations}
+Table~\ref{tab:profile-finite} lists the actual counts and the coordinate $X_N=T-\alpha t_N$ of the selected boundary maximum, where $z_N$ denotes that boundary maximizer and $t_N=-\log|z_N|$. The order-one values of $X_N$ explain why the stationary profile can already be visible for modest $N$: the exact identity (3.21) has removed $T$, and the searched peak is already inside $X\le T$. This observation does not establish that the global profile supremum is attained at a finite $X$.
+\begin{table}[!htbp]
+ \centering\small
+ \caption{Overresolved finite hybrid sequences. Counts include all prescribed basis functions: $L=K+n+1$. The normalized error is $\e^T E_N$, not $\e^{\alpha\sigma\sqrt L}E_N$.}\label{tab:profile-finite}
+ {\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}cccccccr@{}}\toprule
+ Family & $\sigma/\sigma_*$ & $N$ & $K$ & $n$ & $L$ & $\e^T E_N$ & $X_N$\\\midrule
+ \ProfileFiniteRows\bottomrule
+ \end{tabular}}
+\end{table}
+\FloatBarrier
+For family B at $N=36$, both spacings are also checked on the fine boundary grid; the individual changes are retained in the underlying computational records.  The profile series and the finite LP are evaluated by different formulas in the verification implementation: the first evaluates the $T$-free series directly, whereas the second constructs the finite hybrid LP before evaluating its boundary error.  They share the same mathematical parameters and are therefore a consistency cross-check rather than two unrelated software stacks.
+
+The finite-realization discrepancy can be checked at a fixed profile point.
+For each family and spacing, use the selected profile coordinate
+$(\widehat X,\widehat\theta)$, with $\widehat\theta=\Theta$ in these four cases, and set
+\[
+ \widehat z_N=\exp\!\left((\widehat X-T)/\alpha+\ii\widehat\theta\right),
+ \qquad
+ E_N^{\rm pt}=\left|\widehat z_N^\alpha-
+ \widetilde r^{\rm hyb}_{N,\delta}(\widehat z_N)\right|.
+\]
+Here $T=\alpha\sigma\sqrt N$ and $\widetilde r^{\rm hyb}_{N,\delta}$ is the
+finite overresolved hybrid from Theorem~1.2. Write
+$\widehat C=|\mathcal H_{h,\delta}(\widehat X,\widehat\theta)|$ for the
+profile value at that same point. Table~\ref{tab:profile-discrepancy} reports
+$|\e^T E_N^{\rm pt}-\widehat C|/\widehat C$ from the saved 80-digit values.
+The coordinate $(\widehat X,\widehat\theta)$ is held fixed as $N$ varies.
+Thus this table checks finite realization at a common profile point; it does
+not compare independently searched maxima or quantify the error in the global
+profile supremum. The searched errors $E_N$ in Table~\ref{tab:profile-finite}
+retain their separate meaning.
+\begin{table}[!htbp]
+ \centering\small
+ \caption{Fixed-point relative discrepancy $|\e^T E_N^{\rm pt}-\widehat C|/\widehat C$ from the saved 80-digit records. Both values use the same selected profile coordinate; these are pointwise finite-realization checks, not discrepancies between searched maxima.}\label{tab:profile-discrepancy}
+ \begin{tabular}{@{}ccccc@{}}\toprule
+ Family & $\sigma/\sigma_*$ & $N=36$ & $N=64$ & $N=100$\\\midrule
+ A & $3/4$ & $4.92\times10^{-17}$ & $5.42\times10^{-22}$ & $6.82\times10^{-27}$\\
+ A & $1$   & $7.10\times10^{-22}$ & $1.86\times10^{-28}$ & $6.21\times10^{-35}$\\
+ B & $3/4$ & $6.48\times10^{-15}$ & $3.18\times10^{-19}$ & $1.63\times10^{-23}$\\
+ B & $1$   & $5.27\times10^{-19}$ & $1.06\times10^{-24}$ & $2.40\times10^{-30}$\\\bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+These pointwise checks support the finite-realization step; they neither
+replace Theorem~1.2 nor certify its global constant.
+
+\section{Numerical provenance and scope}\label{sec:archive}
+The numerical macros and figures accompanying the article preserve the reported
+experiments. Their construction and search specifications are given above. The
+verification uses 80-digit decimal arithmetic for selected profile and
+finite-construction values. The matched-space checks use binary64 solves and
+extended-precision evaluation; they also compare SVD cutoffs and the two
+pole-evaluation conventions. These checks support the displayed results within
+their documented scope, without certifying continuous suprema or replacing the
+proofs.\smallskip
+
+\textit{Declarations.} The AI-use declaration in the main article applies equally to this supplementary material. The authors assume responsibility for all content.
+
+\begin{thebibliography}{1}
+\bibitem[SM1]{BNT21s}
+P.~D.~Brubeck, Y.~Nakatsukasa, and L.~N.~Trefethen,
+\emph{Vandermonde with Arnoldi}, SIAM Rev. \textbf{63} (2021), 405--415,
+\doiurl{10.1137/19M130100X}.
+\end{thebibliography}

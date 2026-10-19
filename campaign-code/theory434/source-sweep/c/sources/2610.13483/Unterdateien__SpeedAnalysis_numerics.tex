@@ -1,0 +1,78 @@
+
+In this section, the objective is the evaluation of the properties of the double discrepancy principle presented in Section ~\ref{sec:convSpeed} given source conditions. In the context of the previously used MPI example, source conditions are unknown and consequently, the related problem of convolution is used as test problem. 
+With help of the generalised functional calculus, see Appendix~\ref{sec:App:functCalc}, we derive source conditions for a test example. For this, we employ the multiplication operator $M_hf = t \mapsto h(t)f(t)$.
+\begin{example}\label{exp:TextProbConv}
+Consider now the two functions 
+\begin{align*}
+h_G(t) &= \frac{1}{1 + t^2},\\
+h_F(t) &= \exp(-\abs{t}).
+\end{align*}
+
+and set $Ax = x * h_G * h_F$. Then 
+$x = \abs{A}^\nu z$ if and only if
+\[\mathcal F x = M_{\abs{\mathcal F h_G \mathcal F h_F}^\nu} \mathcal F z.\]
+Therefore  
+$x \in \mathcal R(\abs{A}^\nu)$ if and only if 
+\[ M_{\abs{\mathcal F h_G \mathcal F h_F}^{-\nu}}\mathcal F x\in \mathrm L^2(\R).\]
+
+
+With the true solution $x^\dagger(t) = \exp(-\frac{t^2}2)$, we obtain 
+$$(\mathcal Fh_G \mathcal Fh_F)^{-\nu } \mathcal F x^\dagger (\xi)= \sqrt{2\pi}(2\pi)^\nu(1 + \xi^2)^\nu \exp\left(-\frac{\xi^2}2 + \nu \abs \xi\right) \in \mathrm L^2(\R)$$ for all $\nu \geq 0$, i.e. $x^\dagger \in X^A_\nu$ for all $\nu >0$.
+\end{example}
+
+We set the operators $A = G\circ F$ with $Gx = x * h_G$ and $Fx = x * h_F$.
+For numerical tests, we discretise the operator using the fast Fourier transform and $N = 2^{14}$ uniformly spaced sampling points on the interval $(-100, 100)$ and added component-wise i.i.d. normally distributed noise.
+
+For the convolution experiment, we conduct two tests. In a first test, we used two Tikhonov regularisations 
+for $F^\dagger$ and $G^\dagger$.  
+In the second test, we applied TSVD as regularisation each. 
+The parameters for the \nameMethode ~were chosen according to Table~\ref{table:params_morozov}. 
+
+In Figure~\ref{fig:ConvSpeedPlots} 
+the behaviour of the error $\norm{x^\dagger - x^\delta}$ for $\delta \to 0$ 
+is plotted for both experiments.
+An exemplary reconstruction using TSVD regularisations and error $z^\dagger - z^\delta \sim \mathcal N(0, 0.0001 I)$, i.e. with standard deviation $\sigma = 0.01$, can be found in Figure~\ref{fig:recoConv}. This corresponds to an error level of around $\delta \approx 1.27$. The exact value of $\delta$ was subsequently used in the regularisation.
+
+\begin{figure}
+	\begin{subfigure}{0.45\linewidth}
+	\centering
+	\includegraphics[]{Images/Conv.png}
+	\caption{Convergence analysis of the \nameMethode}	\label{fig:ConvSpeedPlots}
+\end{subfigure}\hfill\begin{subfigure}{0.45\linewidth}
+\centering
+	\includegraphics[]{Images/exmplReco.png}
+	\caption{Exemplary reconstruction using the \nameMethode.}
+	\label{fig:recoConv}
+\end{subfigure}
+\caption{Analysis of the DDP for the convolution experiment.}
+\end{figure}
+
+The reconstruction of $y$ from $z^\delta$ was successful, with the capture of the peak at $t=0$ and only minor oscillation occurring outside the peak. 
+Nevertheless, the reconstruction from $y^\delta$ amplifies\ these oscillations along the flat portion of $x$. This observation may indicate that the regularisation parameter has been selected at a suboptimal level. 
+However, the peak of $x^\delta$ is less than the peak of $x^\dagger$. Therefore, it can be deduced that the  the regularisation already dampens the details of $x^\dagger$, i.e. the regularisation parameter is chosen to be too high.
+
+
+As illustrated in Figure~\ref{fig:ConvSpeedPlots}, the parameter choice rule results in convergence with both regularisations. In accordance with the established theoretical framework, the TSVD regularisation method, characterised by its infinite qualification of the filter, exhibited superior convergence properties in comparison to the Tikhonov regularisation approach, which does not possess this property. 
+The numerical results indicate a convergence speed of $\mathcal O (\delta^{0.4})$ for Tikhonov regularisation and an order of $\mathcal O(\delta^{0.8})$ for the TSVD regularisation. According to the established result in Theorem~\ref{thm:RegMorozov}, the order is predicted to be $\delta^\frac{\nu_0 -1}{\nu_0 +1}$. In case of  the Tikhonov regularisation with $\nu_0 = 2$, we  thus expect a rate $\delta^\frac{1}{3}$ and in case of the TSVD an order of $\delta$. We indicated these theoretical results in Figure~\ref{fig:ConvSpeedPlots}, too.
+
+In total, the DDP performs better than expected on the Tikhonov example and worse than expected on the TSVD example.
+
+
+\begin{table}
+	\centering
+
+	{\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{|l|c|c|c|}
+		\hline 
+		Parameter & $\tau^{G}=\tau^{F}$ & $\vartheta^{G}=\vartheta^{F}$ & $\alpha_{0}=\gamma_{0}$\tabularnewline
+		\hline 
+		Value & $1.5$ & $0.9$ & $1000$\tabularnewline
+		\hline 
+	\end{tabular}}
+
+
+	\caption{Used hyperparameters of the \nameMethode~ for the convolution experiment.}
+	\label{table:params_morozov}
+\end{table}
+
+

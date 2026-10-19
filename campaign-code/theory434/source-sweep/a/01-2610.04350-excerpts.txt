@@ -1,0 +1,302 @@
+ITEM 1 2610.04350 Inference of Hamiltonian and Lie-Poisson structures from vector field samples
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.04350/source/FrGo26.tex
+1: %%
+2: %
+3: %
+4: %       This is now a wrapper. The contents of the manuscript are
+5: %       in:
+6: %           header.tex  (packages and macros)
+7: %           abstract.tex  (the abstract)
+8: %           body.tex  (the rest)
+9: %           
+10: %%
+11: 
+12: \documentclass[11pt, twoside]{article}   	% use "amsart" instead of "article" for AMSLaTeX 
+13: \usepackage{geometry}                		% See geometry.pdf to learn the layout options. 
+14: \geometry{a4paper}                   		% letterpaper or a4paper or a5paper or ... 
+15: %\geometry{landscape}                		% Activate for rotated page geometry
+16: \usepackage[parfill]{parskip}
+17: \usepackage{graphicx}
+18: \usepackage{amsmath,amsfonts,amssymb}
+19: %\usepackage{url}
+20: %\usepackage[bookmarks=true]{hyperref}
+21: %\usepackage{epstopdf}
+22: %\DeclareGraphicsRule{.tif}{png}{.png}{`convert #1 `dirname #1`/`basename #1 .tif`.png}
+23: \usepackage[english]{babel}
+24: 
+25: \usepackage{algorithm}
+26: \usepackage{algpseudocode}
+27: \usepackage{hyperref}
+28: 
+29: \newcommand{\D}{\mathcal{D}}
+30: \newcommand{\R}{\mathbb{R}}
+31: \newcommand{\Lag}{\mathcal{L}}
+32: \DeclareMathOperator{\sech}{sech}
+33: \DeclareMathOperator{\diag}{diag}
+34: \DeclareMathOperator{\tr}{tr}
+35: \newcommand{\drt}[2]{\frac{d{#1}}{d{#2}}}
+36: \newcommand{\prt}[2]{\frac{\partial{#1}}{\partial{#2}}}
+37: 
+38: \DeclareMathOperator*{\argmin}{arg\,min}
+39: 
+40: %% Variables
+41: \newcommand{\X}{{X}}
+42: \newcommand{\F}{{F}}
+43: \newcommand{\Ftil}{{\tilde{F}}}
+44: \newcommand{\W}{{W}}
+45: \newcommand{\w}{{w}}
+46: \newcommand{\z}{{z}}
+47: \newcommand{\h}{{h}}
+48: \newcommand{\htil}{{\tilde{h}}}
+49: \newcommand{\Win}{{W}_{\rm in}}
+50: \newcommand{\bin}{{b}_{\rm in}}
+51: \newcommand{\HB}{{H}}
+52: \newcommand{\I}{{I}}
+53: \newcommand{\J}{{J}}
+54: \newcommand{\Lmat}{{L}}
+55: \newcommand{\DB}{{D}}
+56: \newcommand{\SB}{{S}}
+57: \newcommand{\U}{{U}}
+58: \newcommand{\V}{{V}}
+59: \newcommand{\G}{{G}}
+60: \newcommand{\Gtil}{{\tilde{G}}}
+61: \newcommand{\BB}{{B}}
+62: \newcommand{\psiB}{{\psi}}
+63: \newcommand{\PsiB}{{\Psi}}
+64: \newcommand{\thB}{{\theta}}
+65: \newcommand{\vthB}{{\vartheta}}
+66: \newcommand{\PhiB}{{\Phi}}
+67: \newcommand{\alphaB}{{\alpha}}
+68: \newcommand{\betaB}{{\beta}}
+69: \newcommand{\GammaB}{{\Gamma}}
+70: \newcommand{\gammaB}{{\gamma}}
+71: \newcommand{\SigmaB}{{\Sigma}}
+72: \newcommand{\e}{{e}}
+73: \newcommand{\Atil}{\tilde{{A}}}
+74: \newcommand{\FI}{Z}
+75: \newcommand{\Bhat}{{\hat{B}}}
+76: \newcommand{\JBhat}{{\hat{J}}}
+77: \newcommand{\GammaBhat}{{\hat{\Gamma}}}
+78: \newcommand{\fhat}{\hat{f}}
+79: \newcommand{\Hhat}{\hat{H}}
+80: \newcommand{\Chat}{\hat{C}}
+81: \newcommand{\Jhat}{\hat{J}}
+82: \newcommand{\FIhat}{\hat{Z}}
+83: 
+84: 
+85: \title{Inference of Hamiltonian and Lie-Poisson structures from vector field samples}
+86: \author{Jason E.~Frank\footnote{Mathematical Institute, Utrecht University, Budapestlaan 6, 3584CD Utrecht, the Netherlands, e-mail:\href{mailto:j.e.frank@uu.nl}{j.e.frank@uu.nl}} 
+87: \and Georg A.~Gottwald\footnote{School of Mathematics and Statistics, The University of Sydney, Carslaw Building, Sydney, NSW 2006, Australia, email:\href{mailto:georg.gottwald@sydney.edu.au}{georg.gottwald@sydney.edu.au}\\GAG acknowledges funding from the Australian Research Council, grant DP220100931.}}
+88: \date{\today}							
+89: 
+90: \begin{document}
+91: \maketitle
+92: 
+93: \begin{abstract}
+94: We present a method for the data-driven inference of Hamiltonian and Lie-Poisson dynamical systems from vector-field samples, in which both the Hamiltonian and the underlying Poisson tensor are estimated jointly, rather than assuming the structure is known in advance. The Hamiltonian is represented as a linear combination of random feature maps with fixed, randomly drawn internal weights, which renders its estimation a linear regression problem for any given Poisson structure. We treat three cases of increasing generality: a known Poisson tensor, an unknown constant invertible (symplectic) structure matrix, and the case of Lie-Poisson and affine Poisson structures, in which the structure matrix is linear in the state. For the constant case, the Hamiltonian and structure matrix are recovered jointly as the solution of an eigenvalue problem that avoids the trivial zero solution induced by the scaling symmetry of Hamiltonian systems. For Lie-Poisson and affine Poisson systems we use an alternating scheme: an initial Hamiltonian estimate is obtained from a generalized eigenvalue problem for an approximate first integral, and the structure constants are then fit by constrained nonlinear least squares, enforcing the Jacobi identity and, for affine structures, the associated cocycle condition, via continuation in a penalty parameter. Orthogonal matching pursuit selects a compact, well-conditioned subset of random features. Because the learned Hamiltonian decomposes into single-feature terms, the resulting model admits an explicit Poisson/symplectic splitting integrator, which we use to validate the learned systems over long-time integrations via Poincaré sections. We demonstrate the approach on the five-component Lorenz-86 model and a Kirchhoff-type rigid-body system, recovering Hamiltonians, structure constants, and Casimir invariants to high accuracy, and showing convergence of the inferred Poincaré sections to the correct topology of invariant tori as the number of random features increases.
+95: \end{abstract}
+96: 
+97: %%%%%%%%%%%%%%%%%%
+98: 
+99: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+100: 
+101: \section{Introduction}
+102:                       
+103: Recent years have seen a surge in interest in developing methods to perform data-driven modelling of dynamical systems \cite{LeSchraEtAl23,NoWiSchl23,PiArEtAl2025,PrGe26}. These attempts can broadly be split into two categories, each coming with their own set of applications and aims. One class of methods is concerned with learning surrogate models of a dynamical system that propagate an initial condition to the state at later time. The quest for such surrogate models is driven by computational factors: executing a trained surrogate model offers significant computational advantages over numerically integrating the full high-dimensional often stiff complex dynamical system. A prominent example is weather forecasting where significant advances have recently been achieved by exploiting machine learning \cite{BiEtAl23,LamEtAl23,PriceEtAl24}. 
+104: Recent years have seen advancement in finding surrogate maps for Hamiltonian systems using neural networks, including Lie-Poisson neural networks,  \cite{Eldred24,Putkaradze26} who learn a Poisson map to advance the system, given known Poisson bracket structure, and recent work by Hansen et al.~\cite{HaCeTa25}, who learn a discrete Lagrangian model which they extend to a discrete Lagrangian construction on Lie groups in \cite{HaGhCeMaOw26}.
+105: The second strand of data-driven modelling is concerned with system identification where, given data, one aims to estimate the vector field of the dynamical system.  We are concerned here with the latter class of system identification. Whereas system identification has been successfully achieved for large classes of dissipative dynamics, remarkably even with computationally relatively simple regression methods such as SINDy~\cite{BrPrKu16}, the class of Hamiltonian dynamical systems have proved to be resistant to an efficient estimation. Methods that enjoy success for dissipative systems, including reservoir computers, are unable to preserve the geometric structure innate in Hamiltonian dynamics~\cite{RaMa21,ZhShKa22}. The failure to encode the innate geometrical structure of a Hamiltonian system prevents the trained vector fields being used for long term integration, and typically implies nonphysical energy drain. A promising strategy to overcome these limitations is to approximate the Hamiltonian function rather than the full vector field~\cite{GrDzYo19,HaGlHaMuLa21,DaMe23,BerDiMeKe25,HuOrYi25a,HuOrYi25}. This, however, requires the knowledge of the symplectic structure matrix and excludes the important case of Poisson systems with a state-dependent structure matrix. 
+106: For the particular classes of metriplectic systems or systems with the GENERIC structure neural networks were shown to be successful~\cite{LeTrSt21,ZhShKa22}. Such systems are driven by two integral quantities, a Hamiltonian representing total energy and a single Casimir that is conserved in the dissipation-free limit but grows monotonically in general. 
+107: In \cite{LeTrSt21} fixed structure for the symmetric and antisymmetric tensors is assumed, whereas in \cite{ZhShKa22} the bracket structures may be learned. However, neither article enforces the Jacobi identity, so the skew-symmetric brackets are generally not Poisson. Using Gaussian process kernel regression \cite{HuOrYi25} approximate the Hamiltonians for Poisson systems, given known Poisson structure.
+108: 
+109: How to estimate simultaneously the Hamiltonian and the Poisson structure remains an open problem. Here we show that this can be achieved for a particular class of Poisson systems, namely, Lie-Poisson and affine Poisson systems for which the structure matrix is linear in the state variables. Hamiltonian system with Lie-Poisson structure \eqref{LPstruct} admit a representation as a dynamical system on the dual to a Lie algebra, and consequently have a rich mathematical theory. They cover a large range of Hamiltonian systems including the free rigid body, ideal incompressible fluids, magnetohydrodynamics, and Vlasov-type kinetic equations \cite{MarsdenRatiu,HolmSchmahStoica}. 
+110: 
+111: A particularly attractive data-driven modelling framework are random features~\cite{RahimiRecht08}. Random feature maps~\cite{RahimiRecht08} have recently been shown to perform very well for learning surrogate maps for dynamical systems \cite{GottwaldReich21a,NelsenStuart21,LevineStuart22,MaGo25,MaGoNi26}. They are particularly attractive as they render the estimation problem as a regression problem, avoiding costly optimization procedures typical for deep neural networks. Such simple network architectures often outperform more complex machine learning approaches achieving better forecast skill with less hyperparameter tuning and orders of magnitude smaller networks \cite{MaGo25,SchoeWhEtAl26}. Here we use random features to perform system identification. We show that random feature models allow for an effective bilevel regression to estimate both the Hamiltonian and the structure matrix. 
+112: 
+113: We represent the Hamiltonian as a linear combination of random feature maps. We solve the joint regression for the Hamiltonian and structure constants for symplectic, Lie-Poisson and affine Poisson structures given vector field sample data. 
+114: Ensuring the structure constants adhere to the Jacobi identity places strong constraints on the minimization problem, which we address using a continuation strategy within a nonlinear least squares solver. To test the quality of the learned systems we compute Poincare sections, requiring long numerical integrations. 
+115: Our main conclusions are (1) that representation of the Hamiltonian as a random feature map, in combination with hit-and-run feature selection and optimal matchin pursuit admits a computationally efficient least-squares regression, and (2) combining this approach with constrained regression for the structure constants allows us to infer all of the necessary Hamiltonian structure for accurate system identification and long-term prediction.
+116: 
+117: The paper is organized as follows. Section~\ref{sec:Ham} recalls the dynamical setting of Hamiltonian systems and in particular of Lie-Poisson systems. In Section~\ref{sec:RFM} we provide a brief overview of random feature maps and develop the random feature map representation  for Hamiltonian systems. In particular, we cover the case when the Poisson structure is known, the case when the Hamiltonian is learned together with a constant symplectic structure, and finally the case of learning both the Hamiltonian and structure constants for the cases of Lie-Poisson and affine Poisson structures. In Section~\ref{sec:splitting} we show that random feature map Hamiltonians admit Poisson splitting methods for their numerical integration. Applying these geometric integrators, we show in Section~\ref{sec:numexp} that our trained random feature models preserve the underlying geometrical structure and are capable of accurately reproducing the dynamics of the four and five-dimensional Lorenz-86 model and a six-dimensional Kirchhoff rigid body model. We conclude in Section~\ref{sec:disc} with a discussion and an outlook.
+118: 
+119: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+120: 
+121: \section{Hamiltonian dynamical systems and Lie-Poisson systems}
+122: \label{sec:Ham}
+123: 
+124: System identification is concerned with estimating the vector field $f(x):\R^d \to \R^d$ of a dynamical system 
+125: \begin{equation}\label{ODE}
+126: 	\dot{x} = f(x), \qquad x(t) \in \R^d.
+127: \end{equation}
+128: We are concerned here with Hamiltonian systems~\cite{MarsdenRatiu,HolmSchmahStoica}. 
+129: A Hamiltonian system of differential equations on $\R^d$ is defined by a differentiable function $H: \R^d\to\R$ and a symplectic operator $J$, i.e.~a nondegenerate, skew-symmetric operator $J \in \R^{d\times d}: J^\top = -J$:
+130: \begin{equation}\label{HamODE}
+131: 	\dot{x} = J \nabla H(x).
+132: \end{equation}
+133: The Poincar\'e theorem establishes that Hamiltonian systems are endowed with the geometric property of symplecticity.  
+134: 
+135: Symplectic structure places a strong constraint on the dynamics, implying volume preservation, conservation of the Hamiltonian, as well as robustness of integrable structures under small perturbations (KAM theory). Furthermore, excellent symplectic numerical methods are available for simulating Hamiltonian systems, which provide long-time preservation of the above properties~\cite{HaLuWa06,LeRe04,SSCa94}. Any data-driven method estimating the vector field of a Hamiltonian dynamical system hence should preserve the underlying geometric structure and needs to explicitly infer the Hamiltonian structure from sample data. 
+136: 
+137: Nondegeneracy and skew-symmetry of $J$ together imply that $d$ must be even. In the canonical case that arises naturally in Newtonian mechanics, the structure matrix has the specific form
+138: \begin{equation}\label{Jcanon}
+139: 	J = \begin{bmatrix} 0 & I_{d/2} \\ -I_{d/2} & 0 \end{bmatrix},
+140: \end{equation}
+141: where $I_{d/2}$ is the identity matrix of dimension $d/2$.
+142: The phase space coordinate $x$ is partitioned $x = (q,p)$, where $q, p \in \R^{d/2}$ are the conjugate coordinates and momenta, respectively.  On the other hand, if $L \in \R^{d\times d}$ is an invertible matrix, we may define $\tilde{x} = Lx$, $\tilde{H}(\tilde x) = H(L^{-1} \tilde{x})$ and $\tilde{J} = LJL^\top$, and the system \eqref{HamODE} transforms to
+143: \[
+144: 	\dot{\tilde{x}} = \tilde{J} \nabla \tilde{H} (\tilde{x}),
+145: \]
+146: where in general $\tilde J$ is a full, skew-symmetric matrix, that typically is not canonical. 
+147: 
+148: More general Hamiltonian systems may have a Poisson structure, defined by a Poisson bracket, for which the matrix representation yields a system of the form
+149: \begin{equation}\label{PoissonODE}
+150: 	\dot{x} = B(x) \nabla H(x),
+151: \end{equation}
+152: where $d$ may be even or odd, and $B(x)$ is a Poisson tensor: a local matrix function of $x$ that must satisfy both the skew-symmetry requirement $B^\top(x) = -B(x)$ and the Jacobi identity:
+153: \begin{equation}\label{jacobiB}
+154: 	\sum_\ell \prt{B_{ij}}{x_\ell} B_{\ell k} + \prt{B_{jk}}{x_\ell} B_{\ell i} + \prt{B_{ki}}{x_\ell} B_{\ell j} = 0, \quad \forall x \in \R^d, \forall i,j,k \in \{ 1, \dots, d \}.
+155: \end{equation}
+156: When $B(x)$ is degenerate (if $d$ is odd, for instance), then there may be one or more Casimir functions $Z_i(x)$ satisfying $B(x) \nabla Z_i(x) = 0$. Such functions are first integrals of \eqref{PoissonODE} for any Hamiltonian $H(x)$. 
+157: 
+158: The Poisson tensor $B(x)$ is characterized by the Darboux theorem, which states that if $B(x)$ has rank $2r\le d$ at $x$, there exists a local change of variables $\tilde{x} = S(x)$ under which $B(x)$ takes the degenerate canonical form
+159: \[
+160: 	J = \begin{bmatrix} 0 & I_r & 0 \\ -I_r & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}.
+161: \] 
+162: 
+163: A Lie-Poisson structure is defined by a Poisson tensor that is linear in $x$,
+164: \begin{equation}\label{LPstruct}
+165: 	B(x)_{ij} = \sum_{k=1}^d C_{ij}^k x_k.
+166: \end{equation}
+167: The skew-symmetry of $B(x)$ translates to the conditions $C_{ij}^k = -C_{ji}^k$ for all $i,j\in \R^d$.
+168: The Jacobi identity \eqref{jacobiB} leads to the conditions
+169: \begin{equation}\label{jacobiIdentity}
+170:  	\sum_{\ell=1}^d C_{ij}^\ell C_{\ell k}^m + C_{jk}^\ell C_{\ell i}^m + C_{ki}^\ell C_{\ell j}^m = 0, \qquad
+171: 	i,j,k,m = 1,\dots,d.
+172: \end{equation}
+173: Under a homogeneous linear transformation $\tilde{x} = S(x) = Lx$, with $L$ an invertible matrix, the Lie-Poisson structure constants transform as 
+174: \[
+175:     \tilde{C}_{ij}^k = L_{ii'} L_{jj'} L^{-1}_{k'k} C_{i'j'}^{k'},
+176: \]
+177: which again satisfy \eqref{jacobiIdentity}.
+178: 
+179: An affine Poisson system is one of the form \eqref{PoissonODE} with a Poisson tensor that is the sum of a Lie-Poisson tensor and a constant skew-symmetric tensor
+180: \begin{equation}\label{affineB}
+181: 	B(x)_{ij} = \sum_k C_{ij}^k x_k + J_{ij}.
+182: \end{equation}
+183: In this case, the structure constants $C$ must be skew-symmetric and satisfy \eqref{jacobiIdentity}, and in addition $J$ must be skew-symmetric and satisfy the cocycle condition
+184: \begin{equation}\label{cocycle}
+185: 	\sum_{\ell=1}^d C_{ij}^\ell J_{\ell k} + C_{jk}^\ell J_{\ell i} + C_{ki}^\ell J_{\ell j} = 0,
+186: 	\qquad \forall i,j,k = 1,\dots,d.
+187: \end{equation}
+188: Affine Poisson structure is again robust under affine linear transformations, i.e.~under $\tilde{x} = S(x) = L x + y$ for invertible $L$.
+189: 
+190: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+191: 
+192: \section{Random feature maps}
+193: \label{sec:RFM}
+194: 
+195: Random feature maps can be viewed as a single layer feedforward network in which the internal weights are fixed. Rather than being learned as done in typical feedforward neural networks, in random feature maps the internal weights are drawn from some prescribed random distribution and held fixed. This allows for the estimation of the outer weights by simple least square regression with an explicit analytical expression rather than having to learn them via computationally costly back propagation.
+196: 
+197: Consider a bounded subset $\mathcal{D}\subset\R^d$ upon which we wish to approximate an unknown function $f: x \mapsto \R^d$ for $x\in\mathcal{D}$; this includes our case of interest where $f(x)$ denotes a vector field $f:\R^d \to \R^d$. We remark that it is easily generalized to functions $f:\R^{n} \to \R^{m}$. Given internal weights $\Win\in\R ^{K\times d}$ and biases $\bin\in\R^K$ of the internal layer drawn from some user-defined distribution, random features $\phi(x)\in \R^K$ are generated by an affine linear transformation of $x\in\R^d$ followed by a nonlinear activation function $\sigma$, that acts component-wise on vectors, as
+198: \begin{align}
+199: \phi(x) = \sigma (\Win x + \bin).
+200: \label{eq:rfm}
+201: \end{align}
+202: We shall use, as often done, $\sigma(z) = \tanh(z)$. The random feature map $\fhat(x)$ approximating a general function $f(x)$ is provided by a linear combination of the $K$ features as
+203: \begin{align}\label{eq:rfmmap}
+204: \fhat:x \mapsto \W\tanh{(\Win x  + \bin)},
+205: \end{align}
+206: where the external layer weights $\W \in\mathbb{R}^{d\times K}$ are to be learned to minimize the data mismatch $||\fhat(x)-f(x)||^2$ over the training data. In particular, we assume we are given $M$ sample data in the sample space $\mathcal{D}$
+207: \[
+208:     X^{(\mu)}\in\mathcal{D}, F^{(\mu)}:\mathcal{D}\to\R^d, \quad \mu=1,\dots,M,
+209: \]
+210: where $F^{(\mu)} = f(X^{(\mu)})$. Introducing the design matrices $\PhiB \in\R^{K \times M}$ and $\F\in \R^{d \times M}$, where the $\mu$th column consists of $\phi(X^{(\mu)})$ and $F^{(\mu)}$, respectively, the estimation of the external weights is given as the minimizer of the following regularized loss function,
+211: \begin{align}
+212:      \underset{\W} {\argmin}\;\|\W\PhiB(\X)-\F\|_F^2 + \beta\|\W\|_F^2
+213: \label{eq:cost},
+214: \end{align}
+215: where $\|\cdot \|_F$ denotes the Frobenius norm. The regularization parameter $\beta$ is a hyperparameter which requires tuning. The solution to the ridge regression problem \eqref{eq:cost} is explicitly given by 
+216: \begin{align}
+217: \W = \F \PhiB^\top \left(\PhiB \PhiB^\top + \beta \I \right)^{-1}.
+218: \label{eq:lsq}
+219: \end{align}
+220: Random feature maps enjoy the universal approximation property, stating that in the limit $K\to\infty$ there exist internal weights $\Win$ and $\bin$ such that they approximate a continuous function arbitrarily well \cite{Cybenko89,ParkSandberg91,Barron93,RahimiRecht08b}. The degree of approximation sensitively depends on the internal weights. If the internal weights are, for example, chosen for the $\tanh$-activation function such that they evaluate to either $\pm 1$ for all $x\in\mathcal{D}$, then the approximation capability is clearly significantly reduced compared to more expressive functions. Recently there has been interest in finding approximate methods to choose the internal parameters to increase the approximation quality of random feature maps given a fixed feature dimension $K$ \cite{LevineStuart22,DunbarEtAl24,MaGoNi26}. We adopt here the strategy proposed in \cite{MaGoNi26} and employ a hit-and-run algorithm to draw the internal parameters such that for given training data the weights do not project the data into either the saturated region of the $\tanh$-function, i.e. evaluating to either $\pm 1$, or into the approximately linear region of the $\tanh$-function. In the former case, the random features cannot differentiate between different data inputs whereas in the latter case they would reduce to a linear model which is incapable of encoding a nonlinear dynamical system. 
+221: 
+222: In practice the number of random features can be reduced using orthogonal matching pursuit (OMP) as described in \cite{RuZiEl08}. Batch-OMP recursively constructs a subset of features upon which the orthogonal projection of the residual is maximal. OMP terminates when the next best candidate feature is contained in the span of selected features to within a chosen relative tolerance $(10^{-10})$, signalling numerical linear dependence of remaining features.  
+223: 
+224: In the case when $X$ are samples of state space variables $x$ and $F$ are samples of the associated vector field of a dynamical system $\dot x = f(x)$, one may be tempted to directly apply \eqref{eq:lsq} to obtain an approximation of the vector field $\fhat(x) = \W \tanh(\Win x + \bin)$ with $\W\in\R^{d\times K}$. This strategy, however, would fail for an underlying Hamiltonian system where $f(x) = \BB(x)\nabla H(x)$ in the sense that the particular geometric structure will not be preserved. Rather than expressing the vector field by random features, we follow \cite{HuOrYi25a} and instead express the Hamiltonian $H(x)$ by random features as
+225: \begin{align}
+226: \label{Ham}
+227: 	\Hhat(x) = \alphaB^\top \tanh (\Win x + \bin) 
+228: \end{align}
+229: with learnable weights $\alphaB \in \R^K$ and internal weights weights $\Win\in\R ^{K\times d}$ and biases $\bin\in\R^K$. Comparing with the notation of \eqref{eq:rfmmap} we remark that $\W = \alphaB^\top$, i.e.~a row vector for the case of a scalar valued function. 
+230: 
+231: By expressing the Hamiltonian as a random feature map~\eqref{Ham}, the vector field can be expressed as a linear function of the external weights $\alpha_\kappa$. 
+232: Define 
+233: \begin{align}
+234: \psi_\kappa(x) = \sech^2 (\w_\kappa^\top x + b_\kappa), \qquad \kappa=1,\dots,K,
+235: \label{eq:psik}
+236: \end{align}
+237: where $\w_\kappa^\top \in \R^d$ denotes the $\kappa$th row of $\Win\in\R ^{K\times d}$ and $b_\kappa$ is the $\kappa$th component of the biases $\bin\in\R^K$. 
+238: 
+239: Introduce the associated design matrix $\PsiB \in\R^{K\times M}$ with components $\psi_\kappa^{(\mu)} = \psi_\kappa (X^{(\mu)})$, $k=1,\dots,K$, $\mu=1,\dots,M$.
+240: Let $\psiB^{(\mu)}=\psiB(X^{(\mu)})\in\R^K$ denote the $\mu$th column of $\PsiB$. The gradient of the Hamiltonian expressed as a random feature map with $\phi_\kappa(x)$~\eqref{eq:rfm} with $\sigma=\tanh$, is then given by
+241: \begin{align}
+242: \nabla \Hhat (X^{(\mu)}) 
+243: = \sum_{\kappa=1}^K \alpha_\kappa \psi_\kappa^{(\mu)} \w_\kappa 
+244: = \Win^\top {\rm{diag}}(\alphaB) \psiB^{(\mu)}.
+245: \end{align}
+246: 
+247: In the following we describe how to use random feature maps to learn three different classes of Hamiltonian dynamical systems of increasing complexity: (i) a generic Hamiltonian system with a given Poisson tensor $\BB(x)$, for which we only need to estimate the Hamiltonian, (ii) an unknown symplectic (i.e.~constant, nondegenerate, and skew-symmetric) structure matrix for which we need to estimate the Hamiltonian and the structure matrix, and (iii) an unknown general affine or Lie-Poisson system for which we estimate the Hamiltonian and structure constants.
+248: 
+249: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+250: 
+251: \subsection{Learning a Hamiltonian system with known Poisson structure}
+252: \label{sec:Honly}
+253: 
+254: For a Hamiltonian system with a known Poisson tensor $B(x)$ the loss function~\eqref{eq:cost} is given as a quadratic equation for the unknown coefficients $\alphaB \in \R^K$ determining the unknown Hamiltonian~\eqref{Ham}. Introducing the Poisson tensor evaluated at sample points $\BB^{(\mu)} = \BB( X^{(\mu)})$ we solve the following minimization problem 
+255: \begin{align}
+256:      \underset{\alphaB}{\argmin}\;
+257:      \sum_{\mu=1}^M \|\BB^{(\mu)} \Win^\top {\rm{diag}}(\alphaB) \psi^{(\mu)} - \F^{(\mu)}\|_F^2 + \beta\|\alphaB\|_2^2
+258: \label{eq:cost_canonHam}.
+259: \end{align}
+260: The regularization term penalizing large norms of $\alphaB$ serves two related purposes: first it renders a potentially ill-conditioned problem solvable, and second it prevents the occurrence of large values of entries $\alpha_\kappa$ which would cause the approximate Hamiltonian vector field to be stiff, requiring undesirable small time steps for its integration. 
+261: 
+262: Introducing the ridge-regularized Gram matrix
+263: \begin{align}
+264: \G = \sum_{\mu =1}^M  ( \Win {\BB^{(\mu)}}^\top \BB^{(\mu)} \Win^\top) \odot (\psiB^{(\mu)} {\psiB^{(\mu)}}^\top) + \beta \I_{K}\in \R^{K\times K},
+265: \label{eq:G}
+266: \end{align}
+267: where $\odot$ denotes the Hadamard product, and
+268: \begin{align}
+269: \h = \sum_{\mu=1}^M (\Win{\BB^{(\mu)}}^\top \F^{(\mu)} )\odot \psiB^{(\mu)} \in \R^K,
+270: \label{eq:h}
+271: \end{align}
+272: the normal equation with respect to $\alphaB$ of the minimization problem~\eqref{eq:cost_canonHam} is given by
+273: \begin{align}
+274:     \G\alphaB = \h,
+275:     \label{eq:normEq_alpha}
+276: \end{align}
+277: with solution given by 
+278: \begin{align}\label{alphaSol}
+279:     \alphaB = \G^\dagger \h,
+280: \end{align}
+281: where $\G^\dagger$ denotes the pseudoinverse of $\G$. 
+282: 
+283: In the case when $\BB(x)=\J$ is constant, we obtain
+284: \begin{align}
+285: \G = ( \Win\J^\top\J\Win^\top) \odot (\PsiB \PsiB^\top) + \beta \I_{K}\in \R^{K\times K},
+286: \label{eq:G_Bconst}
+287: \end{align}
+288: where we used that $\sum_{\mu=1}^M\psiB^{(\mu)}{\psiB^{(\mu)}}^\top=\Psi\Psi^\top$, and
+289: \begin{align}
+290: \h = {\rm{diag}}(\Win\J^\top \F \PsiB^\top) \in \R^K.
+291: \label{eq:h_Bconst}
+292: \end{align}
+293: This includes the case of a canonical Hamiltonian system, $\J$ given by \eqref{Jcanon}.
+294: 
+295: 
+296: 
+297: In our numerical implementation we do not compute the normal equation \eqref{eq:normEq_alpha}, but instead work directly with the overconstrained equation for $\alphaB$, computing the singular value decomposition of the associated design matrix $\PsiB$ and including the ridge parameter in the pseudoinverse. The solution is mathematically equivalent to \eqref{alphaSol}.
+298: 
+299: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+300: 

@@ -1,0 +1,257 @@
+ITEM 40 2610.14310 Eigenspaces of Preserved Graph Laplacian Eigenvalues under Positive Edge-Weight Addition
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.14310/source/LMA_manuscript.tex SHA256 3afbff35132b42f7a7ff787dae79f5b8503c945db7873e948b9c0b45c5a0c36a LINES 511-539
+511: For $y\in\mathbb R^n$, define its \emph{weighted edge-difference vector} by 
+512: \begin{equation} \label{eq:weighted-edge-difference-vector}  X_\Omega^Ty = \Omega^{1/2}B^Ty. \end{equation}
+513: 
+514:  Its $\ell$th entry is $\sqrt{\omega_{i_\ell j_\ell}} (y_{i_\ell}-y_{j_\ell})$. Since every update weight is positive, \(X_{\Omega}^Ty=0\) if and only
+515: if \(B^Ty=0\); equivalently, the entries of \(y\) agree at the endpoints
+516: of every updated edge.
+517: 
+518:  \begin{theorem}[Inheritance--emergence dichotomy] \label{thm:inheritance-emergence-dichotomy} Let $\lambda\in\sigma(L_G)$ and suppose that  $0\neq y\in E_\lambda(L_{G+H})$. Then \(y\) is inherited if and only if \(X_\Omega^Ty=0\), or,
+519: equivalently, \(B^Ty=0\). Hence, \(y\) is emergent if and only if
+520: \(X_\Omega^Ty\neq0\), or, equivalently, \(B^Ty\neq0\).
+521:  \end{theorem} 
+522:  
+523:  \begin{proof} Suppose first that $X_\Omega^T y=0$. Since $L_{G+H}=L_G+X_\Omega X_\Omega^T$ and $L_{G+H} y=\lambda y$, we obtain \[ (L_G-\lambda I_n)y = (L_{G+H}-\lambda I_n)y-X_\Omega (X_\Omega^Ty)  = 0. \] Thus, $y\in E_\lambda(L_G)$, and hence $y$ is inherited.
+524:  
+525:  Conversely, suppose that $y$ is inherited. Then $L_Gy=L_{G+H} y=\lambda y$, so $X_\Omega X_\Omega^Ty=(L_{G+H}-L_G)y=0$. Since $\ker(X_{\Omega}X_{\Omega}^T)= \ker (X_{\Omega}^T)$, we have $X_{\Omega}^Ty=0$.  Finally, since $X_\Omega^T=\Omega^{1/2}B^T$ and $\Omega^{1/2}$ is invertible, we have $X_\Omega^Ty=0$ if and only if $B^Ty=0$. This completes the proof of the characterization of inherited eigenvectors.
+526:  
+527:  The characterization of emergent eigenvectors is the negation of the inherited condition for a nonzero vector in $E_\lambda(L_{G+H})$. \end{proof} 
+528: 
+529: \section{The inherited eigenspace}
+530: \label{sec:inherited-eigenspace}
+531: 
+532: Theorem~\ref{thm:inheritance-emergence-dichotomy} shows that $X_\Omega^Ty$ distinguishes inherited from emergent eigenvectors $y$.
+533: This motivates the use of the following linear map:
+534: \begin{equation}
+535: \label{eq:inheritance-edge-difference-map}
+536: T_{\lambda,\Omega}
+537: :
+538: E_\lambda(L_{G+H})\longrightarrow\mathbb R^p, \qquad T_{\lambda, \Omega}(y)=X_{\Omega}^Ty.
+539: \end{equation}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.14310/source/LMA_manuscript.tex SHA256 3afbff35132b42f7a7ff787dae79f5b8503c945db7873e948b9c0b45c5a0c36a LINES 545-600
+545: 
+546:  Next, we give some equivalent characterizations of  $\mathcal U_\lambda$, which
+547:  tell exactly which original $\lambda$-eigenvectors remain
+548: $\lambda$-eigenvectors after the update.
+549: We study this inheritance mechanism before turning to emergent eigenvectors.
+550: Our result extends the eigenvector-preservation mechanism in Merris's Edge Principle~\cite{Merris1998} to multiple positively weighted edge updates.
+551: 
+552: \begin{proposition}[Inherited eigenvectors]\label{lem:inherited-eigenvectors}
+553: Let \(\lambda\in\sigma(L_{G})\). For \(0\neq y\in E_\lambda(L_{G+H})\), the following
+554: statements are equivalent:
+555: \begin{enumerate}
+556: \item[\rm(i)]  \(y\) is inherited.
+557: 
+558: \item[\rm(ii)] 
+559: \(y\in\ker(B^T)\); that is, \(y_i=y_j\) for every update edge
+560: \(\{i,j\}\in F\).
+561: 
+562: \item[\rm(iii)] The entries of \(y\) are constant on each connected
+563: component of \(H\).
+564: \end{enumerate}
+565: \end{proposition}
+566: 
+567: \begin{proof}
+568: Since $X_{\Omega}^Ty=0$ if and only if $B^Ty=0$, the equivalence of (i) and (ii) follows from Theorem~\ref{thm:inheritance-emergence-dichotomy}.
+569: 
+570: The entries of \(y\) agree at the endpoints of every update edge if and only if 
+571: they agree along every path in the update graph (that is,  \(y\) is constant
+572: on each connected component of \(H\)). 
+573: This proves the equivalence of \emph{(ii)} and
+574: \emph{(iii)}.
+575: \end{proof}
+576: 
+577: We now use the preceding characterization to describe the entire inherited eigenspace and compute its dimension.
+578: 
+579: \begin{theorem}[The inherited eigenspace]
+580: \label{thm:inherited-eigenspace}
+581:   Let \(\lambda\in\sigma(L_G)\), let \(m=m_\lambda(L_G)\), and let
+582: \(Q_\lambda\in\mathbb R^{n\times m}\) have orthonormal columns spanning
+583: \(E_\lambda(L_G)\). Then the following equalities hold:
+584: \begin{equation}
+585: \label{eq:inherited-space-characterizations}
+586: \mathcal U_\lambda
+587: =
+588: \ker(T_{\lambda,\Omega})
+589: =
+590: E_\lambda(L_G)\cap\ker(B^T)
+591: =
+592: \{Q_\lambda a:a\in\ker(B^TQ_\lambda)\}.
+593: \end{equation}
+594: In particular, the following are equivalent:
+595: \begin{enumerate}
+596: \item[(i)] $\mathcal{U}_{\lambda} \neq \{0\}$, that is, $\lambda$  is preserved through inheritance;
+597: \item[(ii)] $B^TQ_{\lambda}$ does not have full column rank;
+598: \item[(iii)] $Q_{\lambda}^TB\Omega B^T Q_{\lambda}$ is singular. 
+599: \end{enumerate}
+600: \end{theorem}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.14310/source/LMA_manuscript.tex SHA256 3afbff35132b42f7a7ff787dae79f5b8503c945db7873e948b9c0b45c5a0c36a LINES 782-810
+782: \medskip
+783: 
+784: \medskip
+785: 
+786: The following result gives a sufficient condition under which a preserved
+787: eigenvalue has no emergent directions.
+788: 
+789: \begin{theorem}
+790: \label{th1}
+791: Let $L_G$ and $L_{G+H}=L_G+X_{\Omega}X_{\Omega}^{T}$ be the Laplacian matrices of $G$ and of an
+792: updated graph of $G$, respectively. 
+793: Let
+794: \(\lambda\in\sigma(L_G)\cap\sigma(L_{G+H})\). Suppose that
+795: \(
+796: E_\mu(L_G)\subseteq E_\mu(L_{G+H})
+797: \)
+798: for every \(\mu\in\sigma(L_G)\) with \(\mu<\lambda\). Then 
+799: \(
+800: E_\lambda(L_{G+H})=\mathcal U_\lambda.
+801: \)
+802: \end{theorem}
+803: 
+804: \begin{proof}
+805: Recall that $0$ is the smallest eigenvalue of $L_G$ and $L_{G+H}$. 
+806: If $\lambda=0$,  we set $S=S'=\emptyset$. We use the convention that any vector is orthogonal to the empty set. 
+807: For $\lambda >0$, define
+808: \[
+809: S:=\bigoplus_{\substack{\mu\in\sigma(L_{G})\\\mu<\lambda}}E_{\mu}(L_{G})\qquad\text{and}\qquad S^{\prime}:=\bigoplus_{\substack{\nu\in\sigma
+810: (L_{G+H})\\\nu<\lambda}}E_{\nu}(L_{G+H}).
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.14310/source/LMA_manuscript.tex SHA256 3afbff35132b42f7a7ff787dae79f5b8503c945db7873e948b9c0b45c5a0c36a LINES 921-949
+921: \end{equation}
+922: 
+923: Thus, for every $w\in\mathcal S_{\lambda,\Omega}$, $\Phi_{\lambda,\Omega}(w)$ is the unique vector  $y\in \mathcal C_{\lambda,\Omega}$ whose edge-difference vector $X_{\Omega}^Ty$ is $w$.
+924: 
+925: \medskip
+926: Since \(\mathcal U_\lambda\) is a subspace of \(E_\lambda(L_{G+H})\), its orthogonal complement within this eigenspace is \(\mathcal C_{\lambda,\Omega}\). Together with \(\mathcal C_{\lambda,\Omega}=\Phi_{\lambda,\Omega}(\mathcal S_{\lambda,\Omega})\), this gives the following orthogonal decomposition.
+927: 
+928: \begin{theorem}[Orthogonal inherited--emergent decomposition]
+929: \label{thm:updated-eigenspace-decomposition}
+930: Let \(\lambda\in\sigma(L_G)\). Then
+931: \begin{equation}
+932: \label{eq:inherited-emergent-decomposition}
+933: E_\lambda(L_{G+H})
+934: =
+935: \mathcal U_\lambda
+936: \mathbin{\oplus^\perp}
+937: \Phi_{\lambda,\Omega}
+938: \bigl(\mathcal S_{\lambda,\Omega}\bigr).
+939: \end{equation}
+940: \end{theorem}
+941: 
+942: The orthogonal decomposition itself is a standard fact about subspaces of a finite-dimensional inner-product space. The useful point here is that the map $\Phi_{\lambda, \Omega}$  parametrizes $\mathcal{C}_{\lambda, \Omega}$ by the edge-difference vectors in
+943: \(\mathcal S_{\lambda,\Omega}\). 
+944: More precisely, every
+945: \(y\in E_\lambda(L_{G+H})\) has a unique representation
+946: \[
+947: y
+948: =
+949: u+\Phi_{\lambda,\Omega}(w),
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.14310/source/LMA_manuscript.tex SHA256 3afbff35132b42f7a7ff787dae79f5b8503c945db7873e948b9c0b45c5a0c36a LINES 1088-1116
+1088: \end{remark}
+1089: 
+1090: \medskip
+1091:  The next theorem gives two different   characterizations of $\mathcal{Z}_{\lambda, \Omega}$. One of them is written in terms of 
+1092: the nullspace of $F_\lambda(\Omega)$. 
+1093: Since $F_\lambda(\Omega)$ has size $d\times d$, where $d\leq p$, it reduces the problem of computing $\mathcal{C}_{\lambda, \Omega}$ to computing the kernel of a matrix of size  at most the number $p$ of updated edges.
+1094: 
+1095: \begin{theorem}[Characterization of the rescaled edge-difference space] \label{prop:edge-difference-space} With the notation above, \begin{equation} \label{eq:rescaled-edge-space-characterization} \mathcal Z_{\lambda,\Omega} = \left\{ z\in\mathcal K_\lambda: \bigl(\Omega^{-1}+\Gamma_\lambda\bigr)z \in\operatorname{range}(B^TQ_\lambda) \right\} = \left\{ Zc:c\in\ker F_\lambda(\Omega) \right\}. \end{equation} \end{theorem} 
+1096: 
+1097: \begin{proof}
+1098: Let \(z\in\mathcal Z_{\lambda,\Omega}\). By definition \eqref{def:ZlambdaOmega}, there exists
+1099: \(y\in E_\lambda(L_{G+H})\) such that \(z=\Omega B^Ty\). The eigenvalue
+1100: equation $L_{G+H}y= \lambda y$ can therefore be written as
+1101: \(
+1102: (L_G-\lambda I_n)y+Bz=0.
+1103: \)
+1104: Multiplying by \(Q_\lambda^T\) on the left gives \(Q_\lambda^TBz=0\), so
+1105: \(z\in\mathcal K_\lambda\).
+1106: 
+1107: Write \(y=Q_\lambda a+r\), where $a=Q_{\lambda}^Ty$ and
+1108: \(r\in E_\lambda(L_G)^\perp\). Then
+1109: \((L_G-\lambda I_n)r=-Bz\). Since \(z\in\mathcal K_\lambda=\ker(Q_{\lambda}^TB)\), the vector
+1110: \(Bz\) belongs to \(E_\lambda(L_G)^\perp\), and hence
+1111: \(
+1112: r=-G_\lambda Bz.
+1113: \)
+1114: Thus,
+1115: \begin{equation}
+1116: \label{eq:reduced-reconstruction-relations}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.14310/source/LMA_manuscript.tex SHA256 3afbff35132b42f7a7ff787dae79f5b8503c945db7873e948b9c0b45c5a0c36a LINES 1237-1265
+1237: =
+1238: z_c.
+1239: \label{eq:yc-zc}
+1240: \end{align}
+1241: Thus, $y_c$ has the rescaled edge-difference vector $z_c$. 
+1242: The next theorem shows that these vectors $y_c$ are precisely the vectors in the canonical emergent subspace.
+1243: 
+1244: \begin{theorem}[Reconstruction of the canonical emergent subspace]
+1245: \label{thm:explicit-reconstruction}
+1246: With the notation above,
+1247: \begin{equation}
+1248: \label{eq:canonical-emergent-reconstruction}
+1249: \mathcal C_{\lambda,\Omega}
+1250: =
+1251: \left\{
+1252: y_c:c\in\ker F_\lambda(\Omega)
+1253: \right\}.
+1254: \end{equation}
+1255: \end{theorem}
+1256: 
+1257: \begin{proof}
+1258: ($\supseteq$) Let \(c\in\ker F_\lambda(\Omega)\). We  show that
+1259: \(y_c\in\mathcal C_{\lambda,\Omega}\).
+1260: By \eqref{eq:yc-zc}, $\Omega B^Ty_c=z_c$.  By definition of $Z$, $z_c:=Zc\in \mathcal{K}_{\lambda}$, and hence \(Q_\lambda^TBz_c=0\).
+1261: Therefore,
+1262: \[
+1263: \begin{aligned}
+1264: (L_{G+H}-\lambda I_n)y_c
+1265: &=
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.14310/source/LMA_manuscript.tex SHA256 3afbff35132b42f7a7ff787dae79f5b8503c945db7873e948b9c0b45c5a0c36a LINES 1442-1489
+1442: M_\lambda:=Z^T\Gamma_\lambda Z.
+1443: \end{equation}
+1444: The matrix $M_\lambda\in\mathbb R^{d\times d}$ is symmetric and depends on $L_G$, $\lambda$, and the update edges, but not on their weights.
+1445: 
+1446: To refer concisely to the weights that produce emergence, we introduce the following terminology. 
+1447: The reason for the term ``exceptional'' will become clear later, when we show that such weights form a set of measure zero in the positive weight space.
+1448: 
+1449: \begin{definition}
+1450: \label{def:exceptional-weight}
+1451: A positive diagonal matrix \(\Omega\) is called \emph{exceptional for
+1452: \(\lambda\)} if
+1453: $
+1454: \mathcal C_{\lambda,\Omega}\neq\{0\}.
+1455: $
+1456: The diagonal of an exceptional \(\Omega\) is called a \emph{vector of  exceptional weights}, or \emph{exceptional weights} when the context is clear.
+1457: \end{definition}
+1458: 
+1459: Thus, \(\Omega\) is exceptional if and only if $\ker F_\lambda(\Omega)\neq\{0\}$.
+1460: 
+1461: Throughout the section, we assume that \(d:=\dim\mathcal K_\lambda=\dim\ker(Q_\lambda^TB)>0\).
+1462: If \(d=0\), then \(F_\lambda(\Omega)\) is empty, so no emergence is possible by Theorem \ref{thm:explicit-reconstruction}, and hence no exceptional \(\Omega\) exists.
+1463: 
+1464: \subsection{Existence of exceptional weights}
+1465: We begin by determining when some positive choice of weights can produce emergence. 
+1466: The next theorem gives a complete characterization in terms of $M_\lambda$. Moreover, if emergence is possible, then it is already possible with equal update weights.
+1467: 
+1468: \begin{theorem}[Existence of exceptional weights] \label{prop:existence-exceptional-weights}  Fix $L_G$, $\lambda \in \sigma(L_G)$ and $B$. Suppose that \(d>0\). Then  the following statements are equivalent: \begin{enumerate} \item[\rm(i)] There is a positive diagonal matrix $\Omega$ exceptional for $\lambda.$
+1469: \item[\rm(ii)] The symmetric matrix \(M_\lambda\) has a negative eigenvalue. \item[\rm(iii)] There exists \(\omega>0\) such that \(\omega I_p\) is exceptional for \(\lambda\). \end{enumerate} Moreover, for every \(\omega>0\), \begin{equation} \label{eq:equal-weight-emergent-dimension} \dim\mathcal C_{\lambda,\omega I_p} = \dim E_{-1/\omega}(M_\lambda). \end{equation} Consequently, $\omega I_p$ is exceptional if and only if $-1/\omega$ is a negative eigenvalue of $M_\lambda$. 
+1470: In particular, there are at most $d$ exceptional equal weights.
+1471: \end{theorem} 
+1472: 
+1473: \begin{proof} We first show that (i) implies (ii). Assume that \(\Omega\) is exceptional. Then, by Theorem \ref{thm:explicit-reconstruction}, there exists a nonzero vector \(c\) such that \( F_\lambda(\Omega)c=0\). By \eqref{eq:F-weight-decomposition}, \[ c^TM_\lambda c = -c^TZ^T\Omega^{-1}Zc <0. \] 
+1474: The inequality is strict because \(\Omega^{-1}\) is positive definite and \(Zc\neq0\). Hence, since $M_{\lambda}$ is symmetric,  it follows that this matrix has a negative eigenvalue. 
+1475: 
+1476: We next show that (ii) implies (iii).  Suppose that \(M_\lambda c=\rho c\) for some \(c\neq0\) and \(\rho<0\). Set \(\omega=-1/\rho\). Since \(Z^TZ=I_d\), we have \(F_\lambda(\omega I_p)=\omega^{-1}I_d+M_\lambda\), and therefore \(F_\lambda(\omega I_p)c=0\). Thus, \(\omega I_p\) is exceptional,  by Theorem \ref{thm:explicit-reconstruction}. 
+1477: 
+1478: The implication from (iii) to (i) is immediate. 
+1479: 
+1480: Finally, let \(\omega>0\). By Theorem~\ref{thm:explicit-reconstruction},
+1481: \(
+1482: \dim \mathcal C_{\lambda,\omega I_p}
+1483: =
+1484: \dim\ker F_\lambda(\omega I_p).
+1485: \)
+1486: Since
+1487: \(
+1488: F_\lambda(\omega I_p)
+1489: =

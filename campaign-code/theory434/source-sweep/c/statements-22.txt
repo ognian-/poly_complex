@@ -1,0 +1,231 @@
+FILE campaign-code/theory434/source-sweep/c/sources/2610.10930/main.tex LINE 1
+\documentclass{article}
+
+\usepackage{cttools}
+\usepackage{imakeidx}
+\usepackage{endnotes}
+\pgfplotsset{compat=1.18}
+
+\addbibresource{My_Library.bib}
+
+\author{Alexander Prähauser}
+\date{\today}
+\title{Inter-Categorical Subobject Analysis}
+
+\makeindex
+
+\begin{document}
+\emergencystretch 3em
+
+\maketitle
+
+\begin{abstract}
+  We introduce a systematic way to use the subobject functor on any category to set up a framework for generalized topological and measure-theoretic notions and inferences.
+  Concretely, we develop two connected calculi:
+
+  \vspace{1 mm}
+  \begin{itemize}
+  \item a fourfold calculus derived from notions of smallness and density that generalizes, among other things, topological density and measure-theoretic negligibility,
+
+  \item a twofold calculus that generalizes topological and measure-theoretic inference procedures.
+  \end{itemize}
+  \vspace{1.4 mm}
+
+  The resulting theory is distinguished in that it is \emph{inter-categorical} in character: its definitions can be applied not just to describe smallness and density of subobjects
+  in any category and classify morphisms by how they handle them, but also functors and natural transformations by how they transform them, somewhat like the theory of limits but
+  with a simple and intuitive conceptual meaning that applies to each incarnation. We provide examples of these notions from many areas of mathematics and outline their unfolding
+  throughout category theory as we add assumptions that bring them closer to classical settings, which we complete by generalizing the topological duality of open and closed subsets and
+  outlining a possible framework for a categorical measure theory.
+
+  Central to this interaction is the subobject 2-functor and the 2-category of upward-bounded preorders, so in the last part of the text we provide a study of their function.
+  Concretely we derive representation theorems for this 2-functor and 2-category and a conjecture about how to generalize these theorems to \(n\)-categories.
+\end{abstract}
+
+\tableofcontents
+
+\pagebreak
+
+\section{Introduction}
+\label{sec:introduction}
+
+We ask the reader to picture a simple shape, say, a cone \(C\). ``The same'' cone is an object in quite a lot of categories: it is a combinatorial structure, a continuous one, a
+topological one, an algebro-geometric one, and many more, but it also is a subobject of \(ℝ^{3}\), which can have, say, a linear structure that casts its own shadows onto its subsets.
+Picture the subobjects of \(C\) in each kind of category, or the equivalences of \(C\) in its topological, smooth, and combinatorial incarnations, or how the different embeddings of \(C\)
+cast shadows through outside shapes, such as the sections of \(C\) by planes in \(ℝ^{3}\), or perhaps even how \(C\) degenerates into itself, like a film passing by, illuminating \(C\)
+in a different color and shade at each moment.
+
+\begin{quote}
+  \label{qo_:2}
+  [Reason] is often taken ... [as] something separate from positive understanding. But in truth reason is spirit... It is the negative which characterizes the quality of both dialectical reason and
+  understanding: it negates the simple, and thus sets the difference of understanding, but resolves it just as much, thus it is dialectic. It does however not remain in the
+  nothingness of this result but restores the first simple through it, but as something general, which is in itself concrete; under this is not something
+  particular subsumed, but in this determination and its resolution has the particular already determined itself.
+\end{quote}
+- G. W. F. Hegel, \cite{WissenschaftLogikLehre}, personally shortened and translated.\endnote{The unshortened quote is:
+
+  \begin{quote}
+    \label{qo_:3}
+    Der Verstand bestimmt und hält die Bestimmungen fest; die Vernunft ist negativ und dialektisch, weil sie die Bestimmungen des Verstands in nichts auflöst; sie ist positiv, weil sie das
+    Allgemeine erzeugt und das Besondere darin begreift. Wie der Verstand als etwas Getrenntes von der Vernunft überhaupt, so pflegt auch die dialektische Vernunft als etwas
+    Getrenntes von der positiven Vernunft genommen zu werden. Aber in ihrer Wahrheit ist die Vernunft Geist, der höher als beides, verständige Vernunft oder vernünftiger Verstand ist. Er ist
+    das Negative, dasjenige, welches die Qualität sowohl der dialektischen Vernunft als des Verstandes ausmacht; — er negiert das Einfache, so setzt er den bestimmten Unterschied des
+    Verstandes; er löst ihn ebensosehr auf, so ist er dialektisch. Er hält sich aber nicht im Nichts dieses Resultates, sondern ist darin ebenso positiv und hat so das erste Einfache damit
+    hergestellt, aber als Allgemeines, das in sich konkret ist; unter dieses wird nicht ein gegebenes Besonderes subsumiert, sondern in jenem Bestimmen und in der Auflösung desselben hat
+    sich das Besondere schon mit bestimmt.
+  \end{quote}}
+
+So what we are after is a kind of re-connection of what appears to be very separate, and a kind of abstraction that is different from that which is more commonplace in category
+theory; where we put the focus onto the object again and how it externalizes itself in different categories. For this, we proceed from an elementary but fundamental observation:
+the subobjects of each object in each category form a preorder, and not just any preorder but one with an upper bound. That already means that even though all these objects live in
+different categories and are thus of different types, they have something in common, which is a subobject preorder. In other words, each \(X{:} \mathcal{C}\) is a \emph{composite} in the
+loosest possible sense, consisting of a \emph{whole} \(\top = \mathbf{id}_{X}\) and \emph{parts}, i.e. subobjects of \(X\). So when we consider, say, the subobjects of a cone, these
+may live in very different categories depending on the kind of subobject, but they \emph{also} all live in the same 2-category \(\mathbf{UBP}\) of upward-bounded preorders (but
+with not necessarily top-preserving order-morphisms). Thus, if we define our notions in \(\mathbf{UBP}\), they are \emph{inter-categorical}: they work in any category, similar to
+limits and colimits but on a purely monic level.
+
+What can we do with this? Surprisingly much. In particular, we introduce two synergistic calculi that are formulated in \(\mathbf{UBP}\), ``under'' all categories, which is the
+source of their wide applicability.
+
+
+\subsection{The Calculus of Smallness \& Density, Reducedness \& Satedness}
+\label{sec:calculus-smallness-}
+
+This calculus consists of a square of notions:
+
+\begin{center}
+  \begin{tabular}[H]{cc}
+  Small & Dense \\
+  Reduced & Sated
+\end{tabular}
+\end{center}
+
+These are the four basic notions whose incarnations we study throughout mathematics.
+
+\begin{itemize}
+\item The notions in a row are abstractly dual, though this duality breaks when the interaction with category theory is considered, as we will see in \cref{sec:dual-break-point}.
+
+\item The notions in the second row are derived from and in a sense orthogonal to those in the first row.
+
+\item the notions in the first column are applicable in any category while those in the second column are applicable in any category with a strict initial object.
+\end{itemize}
+
+We call this overall system the \emph{calculus of smallness \& density, reducedness \& satedness} or the \emph{fourfold calculus} for short.
+
+
+\paragraph{Smallness}
+
+Consider the most elementary notion that drove this investigation, that of \emph{smallness}. What does it mean for a part to be small? The
+answer we provide is simple enough to be stated with barely any conceptual baggage:
+
+\begin{quote}
+  \label{qo_:6}
+  A part is \emph{small} if it cannot be made whole by a proper part.
+\end{quote}
+
+or, in more succinct mathematical language:
+
+\[  a \text{ small} {:}\Leftrightarrow ∀b{:} (a ∨ b = \top \Rightarrow b = \top).\]
+
+In the lattice of closeds of a topological space this is the case if and only if \(a\) is a nowhere dense subset, but our definition can be applied in any preorder with a top
+element \(\top\) — an upward-bounded preorder.\footnote{Note that \cref{qo_:6} is definitional whether or not all joins exist, so that it can indeed be applied to the subobjects of
+  any object in any category.} In particular, each object of each category features such a structure. The resulting system of smallness, among other things,
+generalizes:
+
+\begin{enumerate}
+\item \label{item:23} the topological notion of nowhere density (see \cref{xmp:7}),
+
+\item\label{item:24} lower-dimensionality of manifolds with boundary (see \cref{xmp:63}),
+
+\item\label{item:144} a variant of Frattini theory (see \cref{sec:algebraic}),
+
+\item\label{item:27} and provides a sensible notion of smallness for schemes and semialgebraic varieties (see \cref{xmp:18} and \cref{xmp:14}).
+\end{enumerate}
+ 
+If we extend the definition in a natural way, it also generalizes finitude (see \cref{sec:monoidal-smallness}).
+A further result of ours that will be is that smallness induces a stratification on (the subobjects of) each object of any category (see \cref{■pn_:strat-welldef}). To visualize smallness, it makes sense to think of the
+two-dimensional topological case, where for instance a line is lower-dimensional and thus small as a manifold with boundary (see \cref{xmp:60}):
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+  \draw[black] (0, 0) -- (5, 0);
+\end{tikzpicture}
+  % \caption{\label{fi♭_:19}}
+\end{figure}
+
+
+\paragraph{Density}
+
+What happens when we dualize smallness? We call this \emph{density}:
+
+\[a \text{ dense} {:}\Leftrightarrow ∀b{:} (a ∧ b = \bot \Rightarrow b = \bot).\]
+
+But this dualization changes the relation of the notion to categories and with that the intuitive interpretation slightly but fundamentally:
+
+\begin{quote}
+  A part is \emph{dense} if part of it is contained in any other non-trivial part.
+\end{quote}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \pgfmathsetseed{42}%
+    \foreach \x in {-30,...,30}{% Two indices running over each
+      \foreach \y in {-30,...,30}{% node on the grid we have drawn
+        \fill (rand,rand) circle[radius=0.6pt];
+              } }
+  \end{tikzpicture}
+\end{figure}
+
+This imposes some rather strong restrictions on dense subobjects. In particular, \cref{■pn_:8} tells us that if each subobject contains some atom, then a subobject is dense
+if and only if it contains all atoms. So if each subobject is made of atoms (i.e. if the subobject preorder is atomistic), then density is trivial.
+But if a preorder generally does not have atoms, such as the order \(\mathbf{O}(X)\) of opens of a topological space, then density can be non-trivial, and indeed specializes to the
+topological notion of density. On the other hand, if the subobjects have structure outside of atoms, then there often exists a smallest dense subobject, given by the union of all
+atoms, such as the dual of the Jacobson radical in an affine scheme (\cref{xmp:18}) or the subcategory of some category \(C\) on all objects and no non-trivial morphisms, i.e. the smallest wide
+subcategory (\cref{xmp:4}) of \(C\).
+
+Something that has to be heeded in the following is that the most illustrative example, that of topological spaces, is so well-behaved that it can be misleading: each dense open
+subset of a topological space is dual to a small (i.e. nowhere dense) closed one, so we might think a similar correspondence holds
+in general or is common. But this is far from the truth: generally, the concrete behavior of small and dense subobjects is highly non-dual, even though they are abstractly dual.
+Moreover, smallness and density are not exclusionary, so the same ``part'', i.e. subobject can be both small and dense, such as a gas (as in \cref{xmp_:1}). Their contrast is more
+conceptual, and nicely illustrated by the fact that dense subobjects form a coverage in any regular category with a strict initial object (see \cref{crl:4}) — smallness stratifies
+into an ever-descending sequence, density remains globally stable. The sheaves for such dense covers contain in particular rational maps of varieties (see \cref{xmp_:7}).
+
+
+\paragraph{Reducedness}
+
+Reducedness is orthogonal to smallness in that a small subobject is to a reduced subobject as it is to the whole \(\top\). So we might say:
+
+\begin{quote}
+  \label{qo_:4}
+  A part is \emph{reduced} if it cannot be divided into a small and a proper part.
+\end{quote}
+
+E.g. this figure should not be reduced (as a subobject of the topological plane):
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+  \node[fill,circle,minimum size=2cm] at (-1, 0) {};
+  \draw[black] (0, 0) -- (2, 0);
+  \end{tikzpicture}
+  % \caption{\label{fi♭_:21}}
+\end{figure}
+
+because it has a small line sticking out, whereas the left disk itself would be reduced. In this way, reduced subobjects generalize regular closed subsets. But \cref{qo_:4} is actually not
+precisely the right definition for reducedness. The issue is that for the top element \(\top\) it is equivalent to say that ``it cannot be divided into a small part and a proper part''
+and that ``it is not \emph{in} a small part and a proper part'', but for elements other than \(\top\) these conditions are different and it is actually the laxer covering condition that
+is the correct one. So the correct defining condition for reducedness is
+
+\[c \text{ reduced} {:}\Leftrightarrow ∀a \text{ small}, b{:} (a ∨ b \geq c \Rightarrow b \geq c).\]
+
+In a distributive setting we can reduce each such \(a, b\) to a pair \(c = (a ∨ b) ∧ c = (a ∧ c) ∨ (b ∧ c)\) such that \(a ∧ c\) is small, so that \(c = b\) and both definitions
+align. Moreover, in a co-Heyting algebra each subobject decomposes into a reduced part \(¬¬ a\) and a small part \(a ∖ ¬¬ a\). But even for a general subobject \(ι\) in any category it
+holds that \(ι\) is reduced if and only if it reflects smallness, which is the way the two are ``orthogonal''. 
+
+
+\paragraph{Satedness}
+
+Density itself has a notion analogous to reducedness called \emph{satedness}, which is again an abstract dual of reducedness:
+
+\[c \text{ sated} {:}\Leftrightarrow ∀a \text{ dense}, b{:} (a ∧ b \leq c \Rightarrow b \leq c).\]

@@ -1,0 +1,101 @@
+FILE campaign-code/theory434/source-sweep/c/sources/2610.09797/main_arxiv.tex LINE 451
+\begin{lemma}[Local conservation]
+\label{lem:conservativity}
+Let $(\v_h,\u_h, \rho_h,s_h)$ be a solution of \eqref{eq:DG_scheme}. Then on each element $K \in \mathcal{T}_h$, the quantities $\v_h\cdot\e_i$ and $\rho_h$ satisfy local conservation laws. More precisely,
+        \begin{align*}
+            \int_K \partial_t (\v_h\cdot \e_i)\dx + \int_{\partial K}(\widehat{s}_h \e_i)\cdot \nvec\dS &= 0 \qquad \forall i = 1, \dots, d\\
+            \int_K\partial_t \rho_h\dx + \int_{\partial K}\widehat{\u_h\cdot \nvec}\dS &= 0.
+        \end{align*}
+Here $\{\e_1,\ldots,\e_d\}$ denotes the canonical orthonormal basis of $\mathbb{R}^d$.\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.09797/main_arxiv.tex LINE 462
+\begin{theorem}[Local energy conservation/dissipation]\label{thm:energy_loc} 
+Let $(\v_h,\u_h, \rho_h,s_h)$ be a solution of \eqref{eq:DG_scheme}. Then on each element $K \in \mathcal{T}_h$, the following energy balance holds:
+    \begin{equation}
+        \partial_t \int_K\E\dx + \int_{\partial K}  (\widehat{\F}_h + \widehat{\G}_h )\cdot \nvec \dS = -\Pi_{K, h} \leq 0,
+        \label{eq:energy_balance_loc}
+    \end{equation}
+    where 
+    \begin{align}
+        \widehat{\F}_h &= \av{\u_h ,s_h}_{\times}, \label{eq:Fhat} \\
+        \widehat{\G}_h &= \beta_h\widetilde{\mathbf{H}(\rho_h)}\jump{s_h} \av{s_h} \nvec + \beta_h\widetilde{H(\v_h)}\left( \jump{\u_h }\cdot \nvec\right) \av{\u_h}, \label{eq:Ghat} \\
+        \Pi_{K,h} &= (\alpha_h \varepsilon H(\v_h)\Div \u_h, \Div \u_h)_K + (\alpha_h \varepsilon \mathbf{H}(\rho_h)\Grad s_h, \Grad s_h)_K \nonumber \\
+        &\quad + \frac{1}{2}\int_{\partial K}\beta_h\Big(\widetilde{\mathbf{H}(\rho_h)}\jump{s_h}^2 + \widetilde{H(\v_h)}\big(\jump{\u_h}\cdot \nvec\big)^2\Big)\dS. \label{eq:Pi_loc}
+    \end{align}
+Here $\widehat{\F}_h+\widehat{\G}_h$ is the consistent and single-valued numerical energy/entropy flux, composed of the energy-conservative part $\widehat{\F}_h$ and the dissipative part $\widehat{\G}_h$, and $\Pi_{K,h}\geq 0$ is the local energy/entropy dissipation on $K$, consisting of the viscous contribution in the interior of $K$ and of the contribution of the jump terms on $\partial K$. On wall facets, we set $\widehat{\F}_h\cdot\nvec\coloneqq 0$.
+In particular, when $\varepsilon = \beta_h = 0$, the local energy conservation holds:
+\begin{equation*}
+    \partial_t \int_K \E \dx +  \int_{\partial K} \widehat{\F}_h \cdot \nvec \dS = 0.
+\end{equation*}    
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.09797/main_arxiv.tex LINE 517
+\begin{corollary}[Global energy conservation/dissipation] 
+\label{cor:energy_glob}
+Let $(\v_h,\u_h, \rho_h,s_h)$ be a solution of \eqref{eq:DG_scheme}. Then the total energy satisfies the balance
+\begin{equation*}
+    \partial_t \int_{\Omega} \E\dx = -\sum_{K\in\mathcal{T}_h} \Pi_{K, h}\leq 0, 
+\end{equation*}
+and the dissipation vanishes when $\varepsilon = \beta_h = 0$.
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.09797/main_arxiv.tex LINE 533
+\begin{lemma}[Involution property]
+\label{lem:involution}
+Let $(\v_h,\u_h, \rho_h,s_h)$ be a solution of \eqref{eq:DG_scheme}. Then $\v_h$ satisfies
+\begin{equation*}
+    (\partial_t \v_h, \Curl \q)_{\mathcal{T}_h} = 0 \qquad \forall \q \in \mathbf{Q}_h \coloneqq \{ \q \in \mathbf{H}_0(\operatorname{curl}, \Omega) \mid \Curl \q \in \mathbf{P}_{k}(\mathcal{T}_h)\}.
+\end{equation*}
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.09797/main_arxiv.tex LINE 689
+\begin{theorem}[Properties of the fully discrete method]
+\label{thm:cons_fully_discrete}
+Let $(\v_{\hst},\allowbreak\rho_{\hst},\allowbreak\u_{\hst},\allowbreak s_{\hst})$ be a solution of the fully discrete space--time scheme \eqref{eq:spacetime}. Then the following properties hold.
+\begin{enumerate}
+\item \textbf{Local conservation.}
+For every element $K\in\mathcal{T}_{\hs}$,
+\begin{align*}
+\int_K \v_{\hs}^{n+1}\cdot \e_i\dx-\int_K \v_{\hs}^{n}\cdot \e_i\dx
++ \int_{t^n}^{t^{n+1}}\int_{\partial K}
+\widehat{s}_{\hst}\,\e_i\cdot\nvec\dS\dt &= 0,\\
+\int_K \rho_{\hs}^{n+1}\dx-\int_K \rho_{\hs}^{n}\dx
++ \int_{t^n}^{t^{n+1}}\int_{\partial K}
+\widehat{\u_{\hst}\cdot\nvec}\dS\dt &= 0.
+\end{align*}
+\item \textbf{Local energy/entropy balance.}
+For every element $K\in\mathcal{T}_{\hs}$,
+\begin{equation*}
+\begin{aligned}
+&\int_K \E(\v_{\hs}^{n+1},\rho_{\hs}^{{n+1}}
+)\dx
+- \int_K \E(\v_{\hs}^{n},\rho_{\hs}^{n})\dx \\
+  &\qquad
+{+} 
+\int_{t^n}^{t^{n+1}}\int_{\partial K}
+  (\widehat{\F}_{\hst}+\widehat{\G}_{\hst})\cdot\nvec \dS\dt
+  = - \int_{t^n}^{t^{n+1}} \Pi_{K,\hst}\dt
+  \le 0,
+  \end{aligned}
+  \end{equation*}
+  and the dissipation $\Pi_{K,\hst}$ vanishes if $\varepsilon=\beta_{\hs}=0$. Here $\widehat{\F}_{\hst}$, $\widehat{\G}_{\hst}$ and $\Pi_{K,\hst}$ are defined as in \eqref{eq:Fhat}, \eqref{eq:Ghat} and \eqref{eq:Pi_loc}, with the dual variables evaluated at the space--time solution and all coefficients of the stabilization ($\varepsilon$, $H$, $\mathbf{H}$, $\beta_h$ and the harmonic averages) evaluated as in \eqref{eq:spacetime}.
+\item \textbf{Global energy/entropy balance.}
+\begin{equation*}
+\begin{aligned}
+&\int_{\Omega}\E(\v_{\hs}^{n+1},\rho_{\hs}^{n+1})\dx
+-\int_{\Omega}\E(\v_{\hs}^{n},\rho_{\hs}^{n})\dx \\
+&\qquad =
+-\int_{t^n}^{t^{n+1}}
+\sum_{K\in\mathcal{T}_{\hs}}
+\Pi_{K,\hst}
+\dt
+\le 0 .
+\end{aligned}
+\end{equation*}
+\item \textbf{Involution.}
+For every $\q\in\mathbf{Q}_{\hs}$,
+\begin{equation*}
+(\v_{\hs}^{n+1}-\v_{\hs}^{n},\Curl\q)_{\mathcal{T}_{\hs}}=0.
+\end{equation*}
+\end{enumerate}
+\end{theorem}

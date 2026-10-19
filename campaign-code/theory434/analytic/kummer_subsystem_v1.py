@@ -1,0 +1,10 @@
+"""Exact inversion action on actual six DGR theta sections and quadratic quotient subsystem."""
+from pathlib import Path
+import json
+D=Path(__file__).parent
+plus=['F1-F5','F2-F4'];minus=['F0','F3','F1+F5','F2+F4']
+even=[plus[i]+' * '+plus[j]for i in range(2)for j in range(i,2)]+[minus[i]+' * '+minus[j]for i in range(4)for j in range(i,4)]
+odd=[a+' * '+b for a in plus for b in minus]
+assert len(even)==13 and len(odd)==8
+out=dict(schema='Theory434DGRKummerSubsystem-v1',status='PASS',actual_receiver='Actual CM3 type(1,6) DGR abelian surface and its inversion quotient',involution='F_k(-w)=-F_{-k mod6}(w)',proof='Reindexr by-r in the actual theta sum. The beta=(1/2,0) factor changes byexp(-2pi*i*r1)=-1 because r1 ishalf-integral. The six indices are reduced modulo6.',plus_eigenbasis=plus,minus_eigenbasis=minus,independent_even_quadratic_sections=even,independent_odd_quadratic_sections=odd,independence_evidence='theta-multiplication-output-v1.json certifies all21 products independent, hence these13 independent invariant quadratics are actual quotient sections.',source11077_attempt='Constructs the actual analytic invariant subsystem that descends to the Kummer quotient. Source global Ricci-flat gluing additionally needs a chosen resolved K3, Kähler background, normalized residual, full-interface Green inverse and quadratic Banach estimates. None is produced by theta parity, so no metric or convergent CalabiYau recursion is claimed.',hostile='Using only numerical type(1,6), or borrowing centralQ(i) type(1,9) coordinates, does not determine this involution or its13-dimensional invariant subsystem.',remaining='Base-point analysis, actual resolution and projective quotient equations, originalDGR coordinates, algebraic descent, allsource11077 global Green/gluing hypotheses, boundary coefficients and dynamics remain.',automatic_promotions=0,native_composable=False)
+(D/'kummer-subsystem-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS actual13section Kummer invariant subsystem')

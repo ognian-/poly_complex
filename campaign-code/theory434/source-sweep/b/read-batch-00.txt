@@ -1,0 +1,468 @@
+
+PAPER 0 wave46-triage-2610-02564 Learning Closure of Dynamical Systems with Kernel Ridge Regression
+/home/ogi-agent/github/poly-assist/sources/arxiv/2610.02564/source/02_sections.tex SHA 20b43aca463f36d67e6da06af22fac678ad5c2d1c6ad3645527a134d57e7ff07
+287-305: \begin{theorem}
+    \label{thm1}
+
+Let the time series data $\{\bfx_n,\bfy_n\}_{n=1}^N$ be samples of the solution to \eqref{eq:ode} at $t_n = n\Delta t$, for some fixed $\Delta t>0$.
+Let $\Phi_{\bfx}$ denote the one-step map induced by a globally order-$q$ numerical time stepping method for the $\bfx$-component of \eqref{eq:ode}.
+Assume that the KRR predictor $\widetilde{\Phi}_y$, as defined in \eqref{eq:KRRPredictor}, satisfies \eqref{approxerror}.
+Define the degree-$p$ stable interpolation operator, $\mathcal{I}_n: \bbR^{(p+1)\times d_y}\to C\big([t_n,t_{n+1}];\bbR^{d_y}\big)$.
+For fixed $T = N_T \Delta t >0$,
+    \[
+\max_{0\leq n \leq N_T}
+\|\bfx_n - \widehat{\bfx}_n\|
+  \leq
+    C_T
+    [\delta(\varepsilon,N)+ (\Delta t)^{p+1} + (\Delta t)^q]
+,
+    \]
+where $\widehat{\bfx}_n$ is defined by \eqref{eq:estimator} with initial conditions $\widehat{\bfx}_0=\bfx_0, \widehat{\bfy}_0=\bfy_0$.
+
+    \end{theorem}
+
+PAPER 1 wave46-triage-2610-04574 Quasi-Optimal Randomized Recovery of \texorpdfstring{$\mathcal{H}^2$}{H2} Matrices
+/home/ogi-agent/github/poly-assist/sources/arxiv/2610.04574/source/main_flat.tex SHA 55d67ec750951abfce2237dcf90d6170800abc5fb883725779727797ccbeaadc
+1067-1094: \begin{lemma}[One-level recovery estimate]
+\label{lem:one-level-recovery}
+Suppose
+\(
+    s\geq\max_\tau (n_\tau+k_\tau+p).
+\)
+Form the Gaussian sketches
+\[
+    \mtx Y=\mtx A\mtx\Omega,
+    \qquad
+    \mtx Z=\mtx A^*\mtx\Psi
+\]
+using $s$ applications of each operator. Using the same sketch pair, recover the box bases and neighboring
+$\msf R$-containing coefficients. Let
+$\widetilde{\mtx A}\in\mathcal M$ denote the approximation obtained
+by completing these recovered coefficients with the exact
+$\msf{SS}$ block in the recovered coordinates. Then
+\begin{equation}
+\label{eq:one-level-quasioptimality}
+    \E\normfro{\mtx A-\widetilde{\mtx A}}
+    \leq
+    \sqrt{2}
+    \left(\max_\tau\beta_\tau\right)
+    \operatorname{opt}(\mtx A),
+\end{equation}
+where $\beta_\tau:= \alpha_{k_\tau,p} \sqrt{1+{n_\tau}/{(k_\tau+p-1)}}$ and $\alpha_{k,p}$ is the Gaussian range-recovery factor from
+\cref{eq:appendix-range-alpha}.
+\end{lemma}
+1590-1595: \begin{proposition}[Equivalence with the conventional hierarchical form]
+\label{prop:interaction-list-equivalence}
+For fixed box bases, the levelwise approximation
+\eqref{eq:levelwise-expansion} is an exact algebraic regrouping of the
+corresponding conventional adaptive hierarchical approximation.
+\end{proposition}
+1600-1607: \begin{proposition}[Orthogonality across levels]
+\label{lem:orthogonality-levels}
+The terminal component $\mtx W_{\ell_0}$ and the exact level contributions
+$\mtx D_\ell$ are mutually orthogonal in the Frobenius inner product.
+The same cross-level orthogonality holds for levelwise retained or recovered
+contributions having the same incoming coordinate spaces and zero
+$\msf{SS}$ block.
+\end{proposition}
+2048-2061: \begin{theorem}[Quasi-optimal resketched recovery]
+\label{thm:resketched-quasioptimality}
+Suppose $p\geq2$.
+The resketched algorithm of \Cref{subsec:resketched-recovery} produces an approximation
+$\widetilde{\mtx A}$ satisfying
+\begin{equation}
+\label{eq:resketched-error-bound}
+    \E\normfro{\mtx A-\widetilde{\mtx A}}
+    \leq
+    \sqrt{2(L-\ell_0+1)}\,\beta\,\mathrm{OPT}.
+\end{equation}
+The numbers of queries to $\mtx A$ and $\mtx A^*$ are given in
+\Cref{subsec:recovery-complexity}.
+\end{theorem}
+2065-2080: \begin{corollary}[Weak admissibility]
+\label{cor:weak-admissibility-recovery}
+Consider a binary tree.  Take $\ell_0=1$ and
+$\near_\ell(\tau)=\{\tau\}$, and assume $L=O(\log(N/k))$.  In the
+uniform-rank case, leaf dimensions at most $2k$ give
+\[
+    \E\normfro{\mtx A-\widetilde{\mtx A}}
+    \leq
+    \sqrt{2L}\,\alpha_{k,p}
+    \sqrt{1+{2k}/{(k+p-1)}}\,\mathrm{OPT}.
+\]
+Here $\mathrm{OPT}$ uses the corresponding weak-admissibility representation.
+The query counts are at most $L(3k+p)+2k$ for $\mtx A$ and $L(3k+p)$ for
+$\mtx A^*$.
+With $p=O(k)$, both counts are $O(k\log(N/k))$.
+\end{corollary}
+2559-2588: \begin{lemma}
+\label{lem:gaussian-range-estimate}
+Let $\field\in\{\R,\C\}$, let $\mtx A\in\field^{m\times n}$, and let
+$1\leq k\leq m$ and $p\geq2$.  Draw a standard Gaussian matrix
+$\mtx\Omega\in\field^{n\times(k+p)}$, and let $\mtx Q$ contain the top $k$
+left singular vectors of $\mtx A\mtx\Omega$.  Define
+\begin{equation}
+\label{eq:appendix-range-alpha}
+    \alpha_{k,p}^2
+    :=
+    1+
+    \left(
+        \sqrt{
+            p\min\left\{
+                {e^2(k+p)}/{(p^2-1)},
+                {k}/{(p-1)}
+            \right\}
+        }
+        +\sqrt{{k}/{(p-1)}}
+    \right)^2.
+\end{equation}
+Then
+\begin{equation}
+\label{eq:appendix-gaussian-range}
+    \E\normfro{(\mtx I-\mtx Q\mtx Q^*)\mtx A}^2
+    \leq
+    \alpha_{k,p}^2
+    \min_{\rank(\mtx M)\leq k}\normfro{\mtx A-\mtx M}^2.
+\end{equation}
+\end{lemma}
+
+PAPER 2 wave46-triage-2610-06909 Unipotent automorphisms of modular group algebras and the homology of the Lazard Lie algebra
+/home/ogi-agent/github/poly-assist/sources/arxiv/2610.06909/source/UA2026.tex SHA 3a21caae9edfca0a243d42f6317c352775ff9f1c23c531768727a5573c56bf85
+258-263: \begin{lemma}[graded rigidity]\label{lem:grrigid}
+Let $\Theta:KG\to K\widetilde G$ be a $K$-algebra isomorphism. Then
+$\gr\Theta:u(L(G))\to u(L(\widetilde G))$ maps $L_n(G)$ onto
+$L_n(\widetilde G)$ for every $n$, compatibly with brackets and $p$-th
+powers.
+\end{lemma}
+301-305: \begin{theorem}[{\cite[Thm.~4.4, Cor.~3.7]{HS07}}]\label{thm:HS}
+Isomorphism classes of extensions in $\mathcal F(H)$ correspond to
+$\rho(\Out(H))$-orbits of subspaces of $V$, and isomorphism classes of the
+pairs $(s(G,A),\{A-1\})$ correspond to $\rho(\Out(KH))$-orbits.
+\end{theorem}
+315-317: \begin{lemma}\label{lem:welldef}
+The action of $\alpha\in\Aut(KH)$ on $V$ does not depend on the lift.
+\end{lemma}
+327-332: \begin{definition}
+$U(H)$ is the image of $\UAut(KH)$ in $GL(V)$. The \emph{Levi factorization}
+is the statement $\Aut(KH)=\Aut(H)\cdot\UAut(KH)$; it holds if and only if
+the images of $\Aut(H)$ and of $\Aut(KH)$ in $GL(H/\Phi(H))=GL(\I/\I^2)$
+coincide.
+\end{definition}
+334-347: \begin{lemma}\label{lem:reform}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For $\alpha\in\UAut(KH)$ and $v\in W_n$ one has
+$v^\alpha v^{-1}\in W_{n+1}$; in particular $U(H)$ is a $p$-group of
+unipotent transformations stabilizing the depth flag.
+\item $\rho(\Out(KH))\supseteq\rho(\Out(H))\cdot U(H)$, with equality under
+the Levi factorization.
+\item If the Levi factorization holds and every element of $U(H)$ lies in
+$\rho(\im(\Aut(H)\to\Out(KH)))$, then $\rho(\Out(KH))=\rho(\Out(H))$, and
+for $G,\widetilde G\in\mathcal F(H)$ an isomorphism of pairs
+$(s(G,A),\{A-1\})\cong(s(\widetilde G,\widetilde A),\{\widetilde A-1\})$
+implies $G\cong\widetilde G$.
+\end{enumerate}
+\end{lemma}
+399-411: \begin{lemma}\label{lem:Omega}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Any two automorphisms of $\fe$ preserving $\fv$ and inducing the same
+automorphism of $\fl$ agree on $\fv$; the same holds for derivations of $\fe$
+preserving $\fv$ and inducing the same derivation of $\fl$.
+\item Consequently $\Aut(\fl)$ acts on $\fv$, and there is a homomorphism of
+Lie algebras $\Om:\Der(\fl)\to\End(\fv)$, $\Om(\mu)=\tilde\mu|_\fv$.
+\item Inner derivations lie in $\ker\Om$.
+\item If $\Theta=\exp(\tilde\mu)\in\Aut(\fe)$ for a lift $\tilde\mu$ of a
+nilpotent $\mu\in\Der(\fl)$ with $\exp(\mu)$ defined, then
+$\Theta|_\fv=\exp(\Om(\mu))$.
+\end{enumerate}
+\end{lemma}
+
+PAPER 3 wave46-triage-2610-07164 Schubert compactifications of matrix pencils
+/home/ogi-agent/github/poly-assist/sources/arxiv/2610.07164/source/main.tex SHA 0ab4ec28ef49330c6db62494cc5120872bfb554e60e1c9daddfd3b6b7f152d67
+431-437: \begin{definition}\label{def: Schubert variety of matrix space}
+Let $L\subseteq V^\ast \otimes W$ be a linear subspace. The {\em Schubert variety of} $L$ is the projective variety 
+\[ 
+\YL \coloneqq \overline{\YL^\circ} \subset \Gr(n,V\oplus W) , 
+\]
+where $\YL^\circ$ is the image of $L$ in $\Gr(n,V\oplus W)$ via the open embedding $\phi$.
+\end{definition}
+666-671: \begin{lemma}\label{prop: grassmannian direct sum}
+The map $\Delta$ of \eqref{eqn: direct sum grassmannian} is a closed embedding. The pullback of the tautological bundle splits as
+    \[
+    \Delta^*\calS \simeq  \textstyle  \bigoplus_{i=1}^r\pi_i^*\calS_i.
+    \]
+\end{lemma}
+681-687: \begin{corollary}\label{cor: sum of rnc}
+Let $\gamma_i: \bbP^1 \to \Gr(q_i ,U_i)$ be the embedding of a rational normal curve $C_i$ of degree $\delta_i$ in the Pl\"ucker embedding of $\Gr(q_i, U_i)$. Then 
+\[
+\bbP^1 \xto{\gamma_1 \ttimes \gamma_r} \Gr(q_1 ,U_1) \ttimes \Gr(q_r, U_r) \xto{\Delta} \Gr(q_\bullet, U)
+\]
+parameterises a rational normal curve of degree $\sum_{i \in [r]}\delta_i$ in the Pl\"ucker embedding of $\Gr(q_\bullet, U)$.
+\end{corollary}
+807-812: \begin{theorem}\label{theorem: linear series of YL}
+Let $L$ be a matrix pencil of size $n \times m$. Then, the system of maximal minors of $\hat{L} = [x_0 I_n | L(x_1,x_2)]$ is $x_0^{\eta_{\#}} I(Z)_{n-\eta_{\#}}$ where $Z = Z_1 \cup \ldots \cup Z_s$ is the union of the $0$-dimensional scheme defined by each regular component of $L$. In particular, the scheme $Z$ is the indeterminacy locus of the rational map $\phi $ parameterising $Y_L$. Moreover, the regularity of $Z$ is
+    \[
+    \reg(Z) = n_1 + \ldots + n_s -1  .
+    \]
+\end{theorem}
+816-833: \begin{lemma}\label{lemma: systems of minors}  The following hold:
+\begin{enumerate}[leftmargin=*]
+\item Let $S^{\rmleft}_\bullet$ be a pencil of matrices of size $\epsilon_\bullet \times (\epsilon_\bullet + \epsilon_{\#})$ consisting only of left-singular blocks. Then 
+\[
+D_{\epsilon_\bullet} \left(\big[x_0I | S^{\rmleft}_\bullet]\right)  = \bbC[x_0,x_1,x_2]_{\epsilon_\bullet}
+\]
+is the complete linear series of degree $\epsilon_\bullet$ on $\bbP^2$;
+\item Let $S^{\rmright}_\bullet$ be a pencil of matrices of size $(\eta_\bullet + \eta_{\#}) \times \eta_\bullet$ consisting only of right-singular blocks. Then 
+\[
+D_{\eta_\bullet + \eta_{\#}} \left(\big[x_0I | S^{\rmright}_\bullet]\right)  = x_0^{\eta_{\#}}\bbC[x_0,x_1,x_2]_{\eta_\bullet}
+\]
+is a multiple of the complete system of degree $\eta_\bullet$ on $\bbP^2$;
+\item Let $k_1 < \ldots < k_h$ and $e_1 \vvirg e_h$ be positive integers with $n = \sum e_ik_i$. Let $\theta$ be a linear form. Let $L = J_{k_1}(\theta)^{\boxplus e_1} \boxplus \ldots \boxplus J_{k_h}(\theta)^{\boxplus e_h}$ be a regular pencil with unique eigenvalue $\theta$. Then 
+\[
+D_{n} \left(\big[x_0 I_{n}|L(x_1,x_2)\big]\right) = \bigl((x_0,\theta^{k_{1}})^{e_{1}} \ldots (x_0, \theta^{k_h})^{e_h} \bigr)_{n}.
+\]
+\end{enumerate}
+\end{lemma}
+849-858: \begin{lemma}\label{lemma: linear series single eigenvalue}
+    Let $\theta \in \bbC[x_1,x_2]$ be a linear form. Let $\tilde{k}_1 \leq \ldots \leq \tilde{k}_d$ be positive integers. Define the ideal
+    \[
+   J := (x_0,\theta^{\tilde{k}_1}) \cdots (x_0,\theta^{\tilde{k}_d}) \subseteq \bbC[x_0,x_1,x_2].
+    \]
+    Then $J$ is saturated, and it defines a local $0$-dimensional scheme $Z \subseteq \bbP^2$ satisfying 
+    \[
+   \deg Z = \textstyle \sum_{j=1}^{d} (d-j+1)\tilde{k}_i, \qquad \reg(Z) = \tilde{k}_1 + \ldots + \tilde{k}_d -1.
+    \]
+\end{lemma}
+
+PAPER 4 wave46-triage-2610-07248 Commutativity in a Poincar\'e-Type Inequality
+/home/ogi-agent/github/poly-assist/sources/arxiv/2610.07248/source/CommuPoincaType.tex SHA 9c425362c7f9983050f4eea023cebb24a41f8c45d19da23ca992d8e1eb637e0f
+119-125: \begin{prop}\label{PrositionEquivalence}
+The following are equivalent:
+\begin{enumerate}[(i)]
+\item The log-Brunn--Minkowski conjecture holds.
+\item Inequality \eqref{VarlogBM1} holds for $K=B^n_{\infty}$, any $\Sigma\in\mathcal{S}_{\succ0}$, and any $A\in\mathcal{D}$.
+\end{enumerate}
+\end{prop}
+144-151: \begin{theorem}\label{propdirectionalcommuting1}
+Let $\Sigma\in\mathcal S_{\succ0}$ and
+$A\in\mathcal D$. Then the following are equivalent:
+\begin{enumerate}[(i)]
+\item $A$ and $\Sigma$ commute.
+\item Inequality \eqref{VarlogBM1} holds for every origin-symmetric orthogonal box $K\subseteq\R^n$.
+\end{enumerate}
+\end{theorem}
+162-164: \begin{theorem}\label{unconditionalK}
+Inequality \eqref{VarlogBM1} holds for any unconditional convex body $K$, any $\Sigma\in\mathcal{D}_{\succ0}$, and any $A\in\mathcal{S}$.
+\end{theorem}
+197-206: \begin{lemma}\label{ComputationSecondDerivative}
+Let $K\subseteq\R^n$, $\Sigma\in\mathcal{S}_{\succ0}$, and $A\in\mathcal{S}$. Consider the function
+\begin{equation*}
+g(t) = \int_{K}e^{-\frac12\left\langle e^{tA}\Sigma^{-1}e^{tA}y,y	\right\rangle} \,dy.
+\end{equation*}
+Then
+\begin{equation}
+(\log g)''(0) = \operatorname{Var}_{\mu_{K,\Sigma}} \left( \left\langle A\Sigma^{-1}y,y\right\rangle \right)-\int_{\R^n}\left\langle(A^2\Sigma^{-1}+A\Sigma^{-1}A)y,y\right\rangle\,d\mu_{K,\Sigma}(y).
+\end{equation}
+\end{lemma}
+283-288: \begin{lemma}
+Let $K\subseteq\R^n$ be an origin-symmetric convex set and let $\Sigma\in\mathcal S_{\succ0}$. Then, for every smooth even function $f:\R^n\to\R$ such that $f,\nabla f\in L^2(\mu_{K,\Sigma})$, it holds
+\begin{equation}\label{EvenGaussianPoincareSigma1}
+\operatorname{Var}_{\mu_{K,\Sigma}}(f) \leq \frac{1}{2} \int_{\R^n} \langle \Sigma\nabla f(x),\nabla f(x)\rangle \,d\mu_{K,\Sigma}(x).
+\end{equation}
+\end{lemma}
+308-310: \begin{lemma}\label{CommutativeCase}
+Let $\Sigma\in\mathcal S_{\succ0}$ and $A\in\mathcal S$. If $\Sigma$ and $A$ commute, then \eqref{VarlogBM1} holds for every origin-symmetric convex set $K\subseteq\R^n$.
+\end{lemma}
+
+PAPER 5 wave46-triage-2610-07513 Efficient Approximation of Structured Linear Operators using Randomized One-Sided Queries
+/home/ogi-agent/github/poly-assist/sources/arxiv/2610.07513/source/main.tex SHA 209aef4068f9b1275919e2a6e4a92c457ffeaeb3a5e97b0d5f035453d2c00a6b
+372-382: \begin{theorem}
+\label{thm:amselgen}
+    Given a matrix $\bld{A} \in \R^{n_r \times n_c}$, a natural number $k$, and subspaces $\mcal{V}_i \subset \R^{n_c}$, $i = 1,\ldots,n_r$, with dimensions $k_i:=\dim \mcal{V}_i \leq k$ and orthonormal bases for each subspace given by the columns of $\bld{V}_i$. 
+    Then, using $q \geq k + 2$ randomized matrix-vector queries, Algorithm~\ref{alg:amselgen} returns a matrix 
+    $\bld{\tilde{A}} = \text{Alg}(\bld{x} \mapsto \bld{A}\bld{x}, \bld{V}_1, ..., \bld{V}_{n_r}, q)$ 
+    satisfying $\bld{\tilde{A}} = \bld{P}[\bld{\tilde{A}}]$ and
+    \[
+        \mathbb{E}\left[\| \bld{P} [ \bld{A}] - \bld{\tilde{A}}\|_F^2\right] 
+        \leq \frac{k}{q-k-1}\| \bld{A} - \bld{P} [\bld{A}]\|_F^2.
+    \]
+\end{theorem}
+443-451: \begin{corollary} 
+\label{cor:amselsolvesproblem}
+Assume the setting of Theorem~\ref{thm:amselgen}. Using $q \geq k + 2$ randomized matrix-vector queries, Algorithm~\ref{alg:amselgen} returns $\bld{\tilde{A}}$ such that
+\[
+    \mathbb{E}\left[\|  \bld{A} - \bld{\tilde{A}}\|_F^2\right] 
+    \leq \left( 1 +  \frac{k}{q-k-1} \right)\| \bld{A} - \bld{P} [\bld{A}]\|_F^2.
+\]
+In particular using $q \geq \frac{k}{2\varepsilon} + k + 1$ queries, Algorithm~\ref{alg:amselgen} solves Problem \ref{prob:amselgen} in expectation. 
+\end{corollary}
+724-732: \begin{definition}[$L^2$ Asymptotic Smoothness]
+\label{def:l2asymptoticsmoothness}
+A kernel function $\kappa(\cdot, \cdot): \Omega \times \Omega \rightarrow \R$ is $L^2$- asymptotically smooth with respect to the $y$-variable if there exist constants $C,\gamma > 0$ such that the following holds. 
+Let $\mcal{X} \subset \Omega$ be measurable and let $\mcal{Y} \subset \Omega$ be a bounded, connected Lipschitz domain satisfying $\dist(\mcal{X}, \mcal{Y}) > 0$. 
+Define an enlargement $\widehat{\mcal{Y}} := \{z \in \Omega: \dist(z,\mcal{Y}) \leq \frac{1}{2}\dist(\mcal{X},\mcal{Y})\}$. 
+Then, for every multi-index $\alpha \in \mathbb{N}_0^d$ and almost every $x \in \mcal{X}$, the function $\kappa(x,\cdot) \in L^2(\widehat{\mcal{Y}})$,
+the weak derivative $\partial_y^\alpha \kappa(x,\cdot) \in L^2(\mcal{Y})$ and the following inequality is satisfied
+\[\| \partial_y^\alpha \kappa(x,\cdot)\|_{L^2(\mcal{Y})} \leq \frac{C |\alpha|! \gamma^{|\alpha|}}{\text{dist}(\mcal{X},\mcal{Y})^{|\alpha|}} \| \kappa(x,\cdot)\|_{L^2(\widehat{\mcal{Y}})}.\]
+\end{definition}
+743-760: \begin{theorem}
+Let Assumptions 1\ref{assumedomaincondition},\ref{assumefemmesh},\ref{assumerescaling} and 2\ref{assumeglobalregularity},\ref{assumeasymptotic smoothness} hold and let the admissibility constant $0 < \eta < \text{min}\{\frac{1}{\gamma d},1\}$.
+There exist $\varepsilon_0, K_0, K^\prime_0$ with $\varepsilon_0 > 0$ such that the following holds for all $\varepsilon \in (0, \varepsilon_0), K \geq K_0, K^\prime \geq K_0^\prime, \delta \in (0,1)$, and $\rho \in (0,1)$ with $\rho < s - \frac{d}{2}$.
+Let the finite element mesh size parameter be 
+\[
+    h:=\max\{h'\in\mcal H: h'\le \varepsilon^{2/\rho}\},\]
+and let the polynomial degree on convex components of admissible subdomains satisfy
+\[m  \geq  K \log \left( \varepsilon^{-1}\delta^{-1/2} \right). \]
+If the number of queries is at least
+\[q \geq \frac{K^{\prime}}{\rho}\log(\varepsilon^{-1}) m^d,\]
+then Algorithm~\ref{adjointfreealg} produces an approximation $\tilde{\mcal{A}} = Alg(f \mapsto \mcal{A} f, q, m, h, \eta)$ satisfying
+\begin{equation}
+\label{probboundintheorem}
+\mathbb{P} \left( \| \mcal{A} - \tilde{\mcal{A}}\|_{HS:L^2 \rightarrow L^2} 
+\leq \varepsilon \left( \| \mcal{A}\|_{HS:L^2 \rightarrow H^\rho} + \| \mcal{A}^*\|_{HS:L^2 \rightarrow H^\rho} \right) \right)
+\geq 1 - \delta.\end{equation}
+ \label{bigtheorem}
+\end{theorem}
+769-790: \begin{corollary} [Query Budget]
+\label{corquerybudget}
+    Assume the setting of Theorem~\ref{bigtheorem} with $\eta < \min\big\{\frac{1}{\gamma d}, 1\big\}$. There exist constants $\tilde{\varepsilon}_0, \tilde{K}_0,\tilde{K}^\prime_0$ such  that for all $\tilde{K} \geq \tilde{K}_0, \tilde{K}^\prime \geq \tilde{K}_0^\prime$, $\delta \in (0,1)$ and $\rho \in (0,1)$ with $\rho < s - \frac{d}{2}$, using a number of Gaussian queries 
+\[
+    q > q_0
+        := \frac{\tilde{K}^\prime \tilde{K}^d}{\rho} \left[ \max \Big\{\log{(\tilde{\varepsilon}_0^{-1})}, \log{(\delta^{-1/2})}\Big\} \right]^{d+1}
+\] 
+with a finite element mesh size
+\[
+    h = \text{max}\Bigg\{h' \in \mcal{H}: h' \leq e^{-\frac{2}{\rho}\left(\frac{ q \rho}{\tilde{K}^\prime\tilde{K}^d} \right)^\frac{1}{d+1}}\Bigg\}
+\]
+and a polynomial degree of $m_0$ for each admissible cube restricted to a convex component of $\Omega$ 
+\[
+    m_0 = \min\Bigg\{m \in \mathbb{N}: m \geq (\tilde{K}-1)\left( \frac{q \rho}{\tilde{K}^\prime\tilde{K}^d} \right)^\frac{1}{d+1} \Bigg\}, 
+\]
+Algorithm~\ref{adjointfreealg} constructs a finite rank approximation $\tilde{\mcal{A}} = Alg(f \mapsto \mcal{A}f, q, m_0, h, \eta)$ such that 
+\[
+    \mathbb{P}\left( \| \mcal{A} - \tilde{\mcal{A}}\|_{HS:L^2 \rightarrow L^2}
+        \leq e^{- \left( \frac{q \rho}{\tilde{K}^\prime\tilde{K}^d} \right)^\frac{1}{d+1}} \left(\| \mcal{A}\|_{HS:L^2 \rightarrow H^\rho} + \| \mcal{A}^*\|_{HS:L^2 \rightarrow H^\rho} \right) \right) 
+        \geq 1 - \delta. 
+\]
+\end{corollary}
+851-853: \begin{proposition}
+The Green's functions on the unit ball for dimensions $d = 2$ and 3 are $L^2$-asymptotically smooth.     
+\end{proposition}
+
+PAPER 6 wave46-triage-2610-07612 Endpoint-Stable Interval Inverse Inequalities for Multiscale Kernels with Positive Exponential Spectra
+/home/ogi-agent/github/poly-assist/sources/arxiv/2610.07612/source/main.tex SHA 71090f64370618bb0b448864a77e1d5a29789a3062dbf2ffeed52352c1322ec7
+74-81: \begin{definition}[Positive exponential spectral representation]\label{def:kernel}
+Let $K\in C^\infty(\R)\cap L^1(\R)$ be real and even. We say that $K$ has a positive exponential spectral representation if there are $a>0$, a nonnegative integer $\beta$, and a finite or countable family $A_j\ge1$, $w_j>0$, with $A_0=1$, such that
+\begin{equation}\label{eq:spectrum}
+ \widehat K(\xi)=|\xi|^\beta\sum_{j\ge0}w_je^{-aA_j|\xi|}\quad(\xi\ne0),
+ \qquad M_s:=\sum_j\frac{w_j}{w_0}A_j^{-s}<\infty
+\end{equation}
+for some integer $s\ge1$. We write $\Sigma(t)=\int_0^tK(y)\,dy$.
+\end{definition}
+97-103: \begin{theorem}[Interval inverse inequality]\label{thm:inverse}
+Under Definition~\ref{def:kernel} and \eqref{eq:geometry}, there is a constant $C=C(K,\lambda,\Delta)<\infty$ such that
+\begin{equation}\label{eq:inverse}
+ \norm{f'}_{L^2(I)}\le Ch_*^{-1}\norm{f}_{L^2(I)}\qquad(f\in V).
+\end{equation}
+The constant is independent of the number of scales and centres, the individual scales, and the distances of the centres from the endpoints. For each fixed integer $k\ge1$, there is also a constant $C_k=C_k(K,\lambda,\Delta)$ such that $\norm{f^{(k)}}_2\le C_kh_*^{-k}\norm{f}_2$. The generators in \eqref{eq:space} are linearly independent, so $\dim V=2+\sum_\ell\#X_\ell$.
+\end{theorem}
+111-118: \begin{theorem}[Interval coefficient bounds]\label{thm:gram}
+For every $0<\zeta<1/2$, there is $q_0=q_0(K,\lambda,\Delta,\zeta)$ such that, for every integer $q\ge q_0$, every finite configuration satisfying \eqref{eq:geometry}, and every real coefficient family,
+\begin{equation}\label{eq:gram}
+ \left(\frac12-\zeta\right)\sum_{\ell,c}b_{\ell c}^2
+ \le\norm{\sum_{\ell,c}b_{\ell c}\psi^{(q)}_{h_\ell,c}}_{L^2(I)}^2
+ \le(1+\zeta)\sum_{\ell,c}b_{\ell c}^2.
+\end{equation}
+\end{theorem}
+138-140: \begin{proposition}[Finite positive mixtures]\label{prop:finite_mixture}
+If finitely many kernels $K_i$ satisfy Definition~\ref{def:kernel} with the same $\beta$, then every fixed positive mixture $K=\sum_i\omega_iK_i$, with $\omega_i>0$, also satisfies that definition.
+\end{proposition}
+/home/ogi-agent/github/poly-assist/sources/arxiv/2610.07612/source/sections/proof.tex SHA 3a309bd496d24aa349979c884a45ee927941157a2dc4724ef8cf23bd90a2e342
+24-34: \begin{lemma}[Cross-scale estimate with endpoint-distance weights]\label{lem:onesided}
+Let $n=q+\beta+1\ge8$ and $w(u)=(1+u^2)^{-1}$. If $0<h\le H/\lambda$ and $c,d\ge0$, then
+\begin{equation}\label{eq:onesided}
+ \abs{\int_{-\infty}^0\psi_{h,c}(x)\psi_{H,d}(x)\,dx}
+ \le e_n\sqrt{h/H}\,w(c/(ah))w(d/(aH)).
+\end{equation}
+With $\varepsilon=\sqrt{(\lambda-1)/2}$, one may take
+\begin{equation}\label{eq:en}
+ e_n=C_\lambda\bigl\{n^{-1/2}+(1+\varepsilon^2)^{-(n-2)/4}\bigr\}.
+\end{equation}
+\end{lemma}
+189-195: \begin{lemma}[Interval interpolation with a parameter]\label{lem:interpolation}
+For each integer $m\ge1$, there is $A_m\ge1$ such that, for every $v\in H^{m+1}(0,1)$, integer $N\ge1$, and $0\le k\le m$,
+\begin{equation}\label{eq:interpolation}
+ \norm{v^{(k)}}_2
+ \le A_m\bigl(N^k\norm{v}_2+N^{k-m-1}\norm{v^{(m+1)}}_2\bigr).
+\end{equation}
+\end{lemma}
+205-212: \begin{proposition}[Lowering an adjacent-derivative estimate]\label{prop:lowering}
+Let $m\ge1$ be an integer, $f\in H^{m+1}(0,1)$, $0<h\le1$, and $M\ge0$. If
+$\norm{f^{(m+1)}}_2\le Mh^{-1}\norm{f^{(m)}}_2$, then
+\[
+ \norm{f^{(k)}}_2\le C_{m,M}h^{-k}\norm{f}_2
+ \qquad(1\le k\le m+1).
+\]
+\end{proposition}
+/home/ogi-agent/github/poly-assist/sources/arxiv/2610.07612/source/sections/sampling.tex SHA e310e0a114b60a0ce92c980a7eca8dd6c121806b6ab0546392a8d2b7eccff6bb
+14-21: \begin{proposition}[Comparison of discrete and continuous norms]\label{prop:sampling}
+Every $g\in V$ satisfies
+\begin{equation}\label{eq:sampling}
+ \abs{\norm{g}_\nu^2-\norm{g}_2^2}\le\epsilon\norm{g}_2^2,
+ \qquad \epsilon=2d(\nu)Ch_*^{-1},
+\end{equation}
+where $C$ is the constant in Theorem~\ref{thm:inverse}. If $\epsilon<1$, sampling is injective, and the sampling Gram matrix of any basis orthonormal in $L^2(I)$ has spectrum in $[1-\epsilon,1+\epsilon]$.
+\end{proposition}
+/home/ogi-agent/github/poly-assist/sources/arxiv/2610.07612/source/sections/sharpness.tex SHA faaf81dfcf699aadaac294ffa7913a4f5e168b014daa1d7038ca66f212fbe9b6
+4-11: \begin{theorem}[Matching scale lower bound]\label{thm:sharp_scale}
+Fix a kernel satisfying Definition~\ref{def:kernel} and parameters $\lambda>1$, $\Delta>0$. There are single-scale, two-centre spaces $V_h$ satisfying \eqref{eq:geometry} such that, as $h\downarrow0$,
+\begin{equation}\label{eq:sharp_scale}
+ c_{K,\Delta}h^{-1}\le L(V_h)\le C_{K,\lambda,\Delta}h^{-1},
+ \qquad \dim V_h=4.
+\end{equation}
+Thus the exponent of $h_*^{-1}$ is optimal over admissible configurations for every fixed kernel in the class.
+\end{theorem}
+48-51: \begin{corollary}[Dimension order for the prescribed logistic space]\label{cor:dimension}
+For fixed $\gamma>0$,
+$L(V_J)\asymp_\gamma2^J\asymp_\gamma\dim V_J$, where $\dim V_J=2^J+1$.
+\end{corollary}
+56-65: \begin{proposition}[Moving centres attaining the one-sided rate]\label{prop:moving}
+For a single exponential spectrum, fix $a>0$ and a nonnegative integer $\beta$. Let $0<r\le\lambda^{-1}$, $H=1/2$, $h=rH$, and
+$c_n=ah\pi/(2n)$, where $n=q+\beta+1$. Then, as $q\to\infty$,
+\begin{equation}\label{eq:moving_asymptotic}
+ \int_{-\infty}^0\psi_{h,c_n}(x)\psi_{H,0}(x)\,dx
+ =-\frac{\sqrt r}{\sqrt{\pi n}}
+   \left(\frac1{1-r}+\frac{(-1)^q}{1+r}\right)+O_r(n^{-1}).
+\end{equation}
+Consequently, the $n^{-1/2}$ term in the one-sided estimate cannot be replaced by $o(n^{-1/2})$ uniformly over admissible configurations.
+\end{proposition}
+109-139: \begin{corollary}[Two-atom Gram asymptotics and optimal uniform rate]\label{cor:gram_sharp}
+Under the assumptions of Proposition~\ref{prop:moving}, let $\mathcal G_q$ be the interval Gram matrix of the ordered pair $(\psi_{h,c_n},\psi_{H,0})$. Set
+\[
+ \alpha=\frac{\sqrt\pi}{2},\qquad
+ \chi_q(r)=\sqrt{\frac r\pi}
+     \left(\frac1{1-r}+\frac{(-1)^q}{1+r}\right).
+\]
+Then, as $q\to\infty$,
+\begin{equation}\label{eq:two_atom_gram}
+ \mathcal G_q=\frac12 I_2+
+ \frac1{\sqrt n}\begin{pmatrix}\alpha&\chi_q(r)\\\chi_q(r)&0\end{pmatrix}
+ +O_{a,r}(n^{-1}),
+\end{equation}
+where the remainder is in matrix operator norm. In particular,
+\begin{equation}\label{eq:two_atom_eigenvalue}
+ \lambda_{\min}(\mathcal G_q)=\frac12-\frac{\kappa_q(r)}{\sqrt n}
+                 +O_{a,r}(n^{-1}),
+ \qquad
+ \kappa_q(r)=\frac{\sqrt{\alpha^2+4\chi_q(r)^2}-\alpha}{2}>0.
+\end{equation}
+For the fixed single-exponential kernel and fixed $\lambda,\Delta$, define
+\begin{equation}\label{eq:optimal_gram_bound}
+ \underline\Lambda_q=
+ \inf_{\mathcal C}\lambda_{\min}\bigl(G_I^{(q)}(\mathcal C)\bigr),
+\end{equation}
+where the infimum is over the normalized interval Gram matrices of all nonempty finite configurations satisfying \eqref{eq:geometry}. Then
+\begin{equation}\label{eq:sharp_gram_deficit}
+ \frac12-\underline\Lambda_q
+ \asymp_{a,\beta,\lambda,\Delta}n^{-1/2}.
+\end{equation}
+\end{corollary}

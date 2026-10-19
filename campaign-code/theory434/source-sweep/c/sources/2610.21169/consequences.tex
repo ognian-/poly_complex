@@ -1,0 +1,73 @@
+%======================================================================
+\section{Consequences}\label{sec:cons}
+%======================================================================
+
+\begin{lemma}[{classical, cf.~\cite{McDonald}; \cite[Theorem~2]{RS}; \cite[Theorem~2.1]{BS-lift}}]\label{lem:grcrit}
+Let $\widehat f\in\GR(2^k,n)[X]$, $k\ge2$, reduce to $f\in F[X]$. Then $\widehat f$ permutes
+$\GR(2^k,n)$ if and only if $f$ permutes $F$ and $f'$ has no zero on $F$.
+\end{lemma}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bs}]
+Let $Q$ be a quadratic APN permutation of $\F_{2^n}$, $n$ odd, $n\ge5$, and let $P=L\circ Q\circ A$ be optimal as
+in the Main Theorem. Linear equivalence preserves the APN property, so $P$ is an APN permutation of $\F_{2^n}$, and
+the formal derivative of its reduced representative has no zero on $\F_{2^n}$. This contradicts
+\cite[Conjecture~2]{BS-lift} for this $n$. By Lemma~\ref{lem:grcrit} this is equivalent to saying that, for every $k\ge2$, every lift
+of $\red(P)$ permutes $\GR(2^k,n)$, which is the reduced form of the lifting statement discussed in
+\cite[Theorem~2.2]{BS-lift}.
+\end{proof}
+
+For the Gold classes, closed-form counterexamples are also given by Theorem~\ref{thm:gold} in
+Appendix~\ref{app:gold}, and further families are collected in Supplement~S4; neither is needed for
+Corollary~\ref{cor:bs}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:ring}]
+The argument uses only that $P$ is optimal. Differential uniformity on the ring is $\Delta^R$ of
+Section~\ref{sec:prelim}, defined with the difference $\widehat P(x+a)-\widehat P(x)$ as in~\cite[Section~3]{RS};
+on $F$ it is the usual $\delta_P$. Let $\widehat P\in\GR(2^k,n)[X]$, $k\ge2$, be any polynomial whose coefficientwise
+reduction is $\red(P)$; it need not be a reduced polynomial, and only its reduction is used.
+\emph{Permutation.} $\red(P)$ permutes $F$ and $\red(P)'$ has no zero on $F$; the reduction of
+$\widehat P'$ is $\red(P)'$, so Lemma~\ref{lem:grcrit} applies.
+\emph{Unit directions.} Let $a$ be a unit, with residue $\bar a\ne0$. If $\widehat P(x+a)-\widehat P(x)=b$, then
+reducing modulo $2$ gives $P(\bar x+\bar a)+P(\bar x)=\bar b$, so $\bar x$ lies in a set of $\delta_P(\bar a,\bar b)\le2$
+residues, since $P$ is APN. Each residue class modulo $2$ has $|2\GR(2^k,n)|=2^{n(k-1)}$ elements, so
+$\delta^R_{\widehat P}(a,b)\le\delta_P(\bar a,\bar b)\,2^{n(k-1)}\le2\cdot2^{n(k-1)}$
+(this is~\cite[Proposition~4(1)]{RS}).
+\emph{Non-unit directions.} For $0\ne a\in(2)$, \cite[Proposition~5]{RS} gives
+$\delta^R_{\widehat P}(a,b)\le t_{\max}\,2^{n(k-1)}$ with $t_{\max}$ the largest fibre of $\red(P)'$ on $F$,
+which is $2$ because every nonempty fibre of $\red(P)'$ has exactly two elements. This is the only place where the
+fibre condition is used.
+\emph{Lower bound.} \cite[Theorem~3]{RS}: every permutation polynomial of $\GR(2^k,n)$ has
+$\Delta^R\ge2\cdot2^{n(k-1)}$.
+Hence $\Delta^R_{\widehat P}=2\cdot2^{n(k-1)}$. The last sentence of the corollary follows from the Main
+Theorem.
+\end{proof}
+
+\begin{remark}[scope]\label{rem:ringscope}
+Corollary~\ref{cor:ring} concerns permutation \emph{polynomials} of the ring; table-defined permutations of
+$\GR(2^k,n)$ are not considered and can be better (\cite{RS} classifies APN permutations of $\GR(4,2)$).
+Nothing is claimed about the security of any cipher. The theorem numbers of \cite{RS} used here refer to
+its preprint version (IACR Cryptology ePrint Archive, 2026/1393).
+\end{remark}
+
+R{\o}njom and Sandrib already exhibit permutation polynomials over Galois rings with the optimal differential
+uniformity $2\cdot2^{n(k-1)}$: the Dickson polynomials $g_5(x,u)=x^5-5ux^3+5u^2x$ \cite[Theorem~6]{RS}. Their residue
+maps are not APN, so Corollary~\ref{cor:ring} is not implied by that example. For completeness we record the
+short argument.
+
+\begin{proposition}\label{prop:dickson}
+Let $m\ge3$ be odd and $u\in\F_{2^m}^\times$. The map $D(x)=x^5+ux^3+u^2x$ of $\F_{2^m}$ (the reduction of
+$g_5(x,u)$ modulo $2$) is not APN.
+\end{proposition}
+\begin{proof}
+$D$ is quadratic, and for $a\ne0$ the map $\beta_a(x)=D(x+a)+D(x)+D(a)+D(0)=ax^4+a^4x+u(ax^2+a^2x)$ is
+$\F_2$-linear; $D$ is APN iff $\ker\beta_a=\{0,a\}$ for every $a\ne0$. Put $x=ay$ and $z=y^2+y$. Since
+$y^4+y=z^2+z$,
+\[\beta_a(ay)=a^5(y^4+y)+ua^3(y^2+y)=a^3z\,\bigl(a^2z+a^2+u\bigr).\]
+So $\beta_a(ay)=0$ iff $z=0$ or $z=c:=1+u/a^2$. The equation $y^2+y=c$ has two solutions iff $\Tr(c)=0$, and they
+are different from $0$ and $1$ iff moreover $c\ne0$. Since $m$ is odd, $\Tr(1)=1$, so the condition is
+$\Tr(u/a^2)=1$ with $u/a^2\ne1$. The elements of trace $1$ number $2^{m-1}\ge4$; choose one, $w\ne1$, and put
+$a=\sqrt{u/w}$. Then $|\ker\beta_a|=4$ and $D$ is not APN.
+\end{proof}
+
+\noindent A direct computation over $\F_{2^m}$, $m\in\{3,5,7,9\}$, for every $u\ne0$ agrees with
+Proposition~\ref{prop:dickson} (Supplement~S3).

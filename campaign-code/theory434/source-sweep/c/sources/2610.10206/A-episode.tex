@@ -1,0 +1,247 @@
+\section{One episode in the band environment}
+\label{app:episode}
+
+The pipeline of a single episode in the environment of Section~\ref{sec:env} is as follows.
+
+\begin{lstlisting}[mathescape=true, caption={The pipeline of an episode.}, label={lst:episode}]
+A new link is extracted from the dataset: the episode starts
+The observation for the link is created
+We then loop until one of the following holds:
+  - the diagram is terminal                            --> episode won
+  - an illegal state is reached                        --> episode lost
+  - the step budget is reached                         --> episode truncated
+Loop:
+  - all legal actions are enumerated (the illegal ones are masked out)
+  - the agent samples a legal action from the policy $\pi$
+    -- if the action extends the band (start / over / under / twist):
+      $\ast$ only the band path data inside the observation space is updated, 
+        while the diagram is untouched
+    -- if the action ends the band (end0 / end1 / end2):
+      $\ast$ the diagram is rebuilt with the attached band
+      $\ast$ the new diagram is simplified via spherogram-nim 
+      $\ast$ (for genus computations) the surface bookkeeping is updated
+    -- if the action is unknot_birth:
+      $\ast$ a new unlinked trivial component is added to the diagram
+  - the reward is computed and the new observation is created
+
+A won episode returns a certificate: an explicit sequence of moves that 
+provides a verifiable upper bound on the invariant
+\end{lstlisting}
+
+\subsection{A worked example}
+\label{subs:worked-example-episode}
+We close this appendix by displaying one full episode, with all the observations printed.
+The episode we have chosen is exactly the one presented in Example~\ref{ex:trefoil-slice}. 
+It builds a genus-1 surface for the trefoil (Figures~\ref{fig:slice_example1} and~\ref{fig:slice_example2}). 
+In the following discussion, recall that we denote a strand of a link by \texttt{C\{x\}S\{y\}}, where \texttt{x} is the label of the crossing and \texttt{y} identifies which of the four strands at that crossing it is: the zeroth is the incoming under-strand, and the others are numbered in increasing order, going counter-clockwise around the crossing.
+
+\medskip
+
+The episode consists of two bands.
+The first one is of length 2.
+It starts, slides under a strand, and ends.
+The second one is of length 1; i.e., it starts and ends without passing over or under anything. Such bands are the shortest the environment allows.
+As in Example~\ref{ex:trefoil-slice}, attaching the first band to the trefoil yields the Hopf link, and attaching the second to the Hopf link yields the final unknot.
+
+The framework is \texttt{slice}, and the environment is one of the \texttt{slice} models selected in Table~\ref{tab:feature-selection} (the model called \texttt{Slice\_Seif\_840k} in the header of the transcript). 
+The observation is the one described in Section~\ref{subs:RL-policy-features}, with the Seifert genus bound (\texttt{Seif}) appended, and the rewards are those of Section~\ref{subs:env-reward}.
+Note that, in the following transcript, we omit the padding. A line such as \texttt{[+97 pad]} records the $97$ suppressed rows of $-1{,}000$s, and a dash marks a tensor with no live entries.
+The value $-500$ inside \texttt{gauss\_code} closes the Gauss code of a link component, and the value $-10$ inside \texttt{band\_matrix} marks a crossing strand that exists but has not been visited by the band.
+The observation is printed as the environment builds it. 
+Before it reaches the policy network, these sentinels are re-encoded and every entry is scaled, as described in Sections~\ref{subs:env-obs} and~\ref{subs:RL-policy-features}.
+The last seven entries of each block are the Seifert genus bound (\texttt{seifert\_genus\_bound}) and the entries that complete the description of the state: the twist of each band segment (\texttt{band\_twists}), the number of crossings of the current diagram after simplification and of the initial diagram, the CCL of each link component (\texttt{component\_ccl}), one row of \texttt{genera\_info} per CCL, recording the CCL, the number of bands attached to that surface component, the initial number of link components (including the unknots born), the current number of link components, and the number of original link components it contains, and the genus of the surface built so far (\texttt{current\_genus}).
+Finally, an \texttt{end} action is displayed as two blocks. The \texttt{STEP} block shows the diagram just after the band has been attached and the PD code rebuilt, and the \texttt{SIMPLIFY} block that follows shows the same diagram once \texttt{spherogram-nim} has simplified it; this is the diagram on which the next step acts.
+Since the rebuilt diagram before the simplification is never a state of the environment, its \texttt{STEP} block shows only the entries relative to the diagram and the band path.
+In Listing~\ref{lst:worked-example}, we present the episode.
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, escapechar=@, caption={A complete episode on the trefoil, in the \texttt{slice} framework.}, label={lst:worked-example}]
+================================================================================
+framework = slice      link = 3_1      shape = (100, 16)
+policy = Slice_Seif_840k
+max_twists = 5   max_actions = 80   observation = base + SeifertGenusBound
+================================================================================
+
+RESET      link 0 = 3_1: 3 crossings, 1 component        genus so far = 0
+  PD_code                    : (6,3,1,4) (4,1,5,2) (2,5,3,6)  [+97 pad]
+  crossing_signs             : -1 -1 -1
+  writhe                     : -3
+  gauss_code                 : -1 2 -3 1 -2 3 -500
+  num_link_components        : 1
+  unlinked_unknot_components : 0
+  num_connected_components   : 1
+  band_path                  : -  (no band in progress)
+  total_twists               : +0
+  band_matrix                : (-10,-10,-10,-10) (-10,-10,-10,-10) (-10,-10,-10,-10)
+  seifert_genus_bound        : 1
+  band_twists                : -
+  simplified_num_crossings   : 3
+  init_num_crossings         : 3
+  component_ccl              : 0
+  genera_info                : (0,0,1,1,1)
+  current_genus              : 0
+
+--------------------------------------------------------------------------------
+STEP 1   action = C2S3_start     (13 of 2403 legal)   reward = -0.0100
+  -> 3 crossings, 1 component        genus so far = 0
+  PD_code                    : (6,3,1,4) (4,1,5,2) (2,5,3,6)  [+97 pad]
+  crossing_signs             : -1 -1 -1
+  writhe                     : -3
+  gauss_code                 : -1 2 -3 1 -2 3 -500
+  num_link_components        : 1
+  unlinked_unknot_components : 0
+  num_connected_components   : 1
+  band_path                  : (2,3,0)
+  total_twists               : +0
+  band_matrix                : (-10,-10,-10,-10) (-10,-10,-10,0) (-10,-10,-10,-10)
+  seifert_genus_bound        : 1
+  band_twists                : 0
+  simplified_num_crossings   : 3
+  init_num_crossings         : 3
+  component_ccl              : 0
+  genera_info                : (0,0,1,1,1)
+  current_genus              : 0
+
+--------------------------------------------------------------------------------
+STEP 2   action = C2S2_under     (6 of 2403 legal)   reward = -0.0100
+  -> 3 crossings, 1 component        genus so far = 0
+  PD_code                    : (6,3,1,4) (4,1,5,2) (2,5,3,6)  [+97 pad]
+  crossing_signs             : -1 -1 -1
+  writhe                     : -3
+  gauss_code                 : -1 2 -3 1 -2 3 -500
+  num_link_components        : 1
+  unlinked_unknot_components : 0
+  num_connected_components   : 1
+  band_path                  : (2,3,0) (2,2,-1)
+  total_twists               : +0
+  band_matrix                : (-10,-10,-10,-10) (-10,-10,-1,0) (-10,-10,-10,-10)
+  seifert_genus_bound        : 1
+  band_twists                : 0 0
+  simplified_num_crossings   : 3
+  init_num_crossings         : 3
+  component_ccl              : 0
+  genera_info                : (0,0,1,1,1)
+  current_genus              : 0
+
+--------------------------------------------------------------------------------
+STEP 3   action = C2S1_end0      (8 of 2403 legal)   reward = +0.1879
+  -> band attached, diagram rebuilt   (not yet simplified)
+  PD_code                    : (10,5,3,6) (6,2,7,1) (4,9,5,10) (1,7,2,8) (3,9,4,8)  [+95 pad]
+  crossing_signs             : -1 -1 -1 -1 +1
+  writhe                     : -3
+  gauss_code                 : 2 -4 -500 -1 -5 -3 1 -2 4 5 3 -500
+  num_link_components        : 2
+  unlinked_unknot_components : 0
+  num_connected_components   : 1
+  band_path                  : (2,3,0) (2,2,-1) (2,1,0)
+  total_twists               : +0
+  band_matrix                : (-10,-10,-10,-10) (-10,0,-1,0) (-10,-10,-10,-10)
+
+--------------------------------------------------------------------------------
+SIMPLIFY   the diagram rebuilt by step 3   (spherogram-nim, global mode)
+  -> 2 crossings, 2 components        genus so far = 0
+  PD_code                    : (1,4,2,3) (3,2,4,1)  [+98 pad]
+  crossing_signs             : -1 -1
+  writhe                     : -2
+  gauss_code                 : 2 -1 -500 1 -2 -500
+  num_link_components        : 2
+  unlinked_unknot_components : 0
+  num_connected_components   : 1
+  band_path                  : -  (no band in progress)
+  total_twists               : +0
+  band_matrix                : (-10,-10,-10,-10) (-10,-10,-10,-10)
+  seifert_genus_bound        : 0
+  band_twists                : -
+  simplified_num_crossings   : 2
+  init_num_crossings         : 3
+  component_ccl              : 0 0
+  genera_info                : (0,1,1,2,1)
+  current_genus              : 0
+
+--------------------------------------------------------------------------------
+STEP 4   action = C2S0_start     (9 of 2403 legal)   reward = -0.0100
+  -> 2 crossings, 2 components        genus so far = 0
+  PD_code                    : (1,4,2,3) (3,2,4,1)  [+98 pad]
+  crossing_signs             : -1 -1
+  writhe                     : -2
+  gauss_code                 : 2 -1 -500 1 -2 -500
+  num_link_components        : 2
+  unlinked_unknot_components : 0
+  num_connected_components   : 1
+  band_path                  : (2,0,0)
+  total_twists               : +0
+  band_matrix                : (-10,-10,-10,-10) (0,-10,-10,-10)
+  seifert_genus_bound        : 0
+  band_twists                : 0
+  simplified_num_crossings   : 2
+  init_num_crossings         : 3
+  component_ccl              : 0 0
+  genera_info                : (0,1,1,2,1)
+  current_genus              : 0
+
+--------------------------------------------------------------------------------
+STEP 5   action = C2S3_end0      (5 of 2403 legal)   reward = +32.4758
+  -> band attached, diagram rebuilt   (not yet simplified)
+  PD_code                    : (1,4,2,1) (3,2,4,3)  [+98 pad]
+  crossing_signs             : -1 -1
+  writhe                     : -2
+  gauss_code                 : 1 -1 2 -2 -500
+  num_link_components        : 1
+  unlinked_unknot_components : 0
+  num_connected_components   : 1
+  band_path                  : (2,0,0) (2,3,0)
+  total_twists               : +0
+  band_matrix                : (-10,-10,-10,-10) (0,-10,-10,0)
+
+--------------------------------------------------------------------------------
+SIMPLIFY   the diagram rebuilt by step 5   (spherogram-nim, global mode)
+  -> 0 crossings, 1 unlinked unknot        genus so far = 1
+  PD_code                    : (no crossings)  [+100 pad]
+  crossing_signs             : -
+  writhe                     : +0
+  gauss_code                 : -
+  num_link_components        : 0
+  unlinked_unknot_components : 1
+  num_connected_components   : 0
+  band_path                  : -  (no band in progress)
+  total_twists               : +0
+  band_matrix                : -
+  seifert_genus_bound        : 0
+  band_twists                : -
+  simplified_num_crossings   : 0
+  init_num_crossings         : 3
+  component_ccl              : -
+  genera_info                : (0,2,1,1,1)
+  current_genus              : 1
+
+================================================================================
+EPISODE WON  reached the unlink with 2 band moves,
+             resulting in a slice surface of genus 1 with 1 unlinked unknot component
+return = sum of the rewards = +32.6337   (gamma = 1)
+================================================================================
+\end{lstlisting}
+
+\paragraph{Reading the transcript.}
+The first band starts at the crossing strand \texttt{C2S3}, slides under the strand \texttt{C2S2} (a Reidemeister~II move, recorded as the entry $(2,2,-1)$ of \texttt{band\_path} and as the $-1$ in \texttt{band\_matrix}), and is attached at \texttt{C2S1} with no final twist.
+Attaching the band rebuilds the diagram with $5$ crossings (step~3). 
+Simplification then cuts this down to a $2$-crossing, $2$-component diagram of the Hopf link $L_{t_g}$ of Figure~\ref{subfig:slice2-g}.
+The second band is the shortest one possible. It begins at \texttt{C2S0} and ends at \texttt{C2S3}, two strands of the same crossing that share a face.
+The band rebuilds the $2$-crossing diagram \texttt{(1,4,2,1) (3,2,4,3)} of step~5, in which each crossing repeats one of its labels and is therefore a Reidemeister~I loop.
+Undoing both loops is precisely what the last simplification does, and what is left is the unknot, which the environment reports as a diagram with $0$ crossings and \texttt{unlinked\_unknot\_components} equal to $1$.
+
+The line \texttt{genus so far} shows the genus of the surface built up to that point. It is still $0$ after the first band (the surface is a pair of pants, with $\chi = -1$ and $3$ boundary components) and becomes $1$ after the second one since $2g = 2 + \#\{\text{bands}\} - \#\{\text{boundary components}\} = 2 + 2 - (1+1)$.
+The \texttt{genera\_info} row records the same computation for the single surface component: $(0,1,1,2,1)$ after the first band, which is attached to it and raises its boundary components from $1$ to $2$, and $(0,2,1,1,1)$ at the end.
+The episode therefore returns the certificate $\gen{\mathtt{3_1}} \leq 1$, which we know to be sharp.
+
+Note that no \texttt{unknot\_birth} was played, even though the \texttt{slice} framework offers it (which is why the action space has size $2403 = 24 \cdot 100 + 2 + 1$ rather than $2402$).
+This is expected since, for the trefoil, the ribbon genus already equals the slice genus, and adding a maximum to the surface would only make the certificate longer.
+
+In Step~5, the reward is computed as
+\begin{align*}
+    R(s,a,s') & = \sigma\bigl(R_{\text{win}} - W (i(s') - i(s)) + \Phi(s') - \Phi(s)\bigr)\\
+              & = 0.01\bigl(3600 - 400\cdot(1-0) + 2\kappa\bigr) = 32.4758,
+\end{align*}
+using $\kappa = \frac{65}{1 + \sqrt{3}}$: the reward for winning, minus the charge for the unit of genus that the band adds, plus the shaping term for the two crossings that it removes, all scaled by $0.01$; see Section~\ref{subs:env-reward}.
+Since $\gamma = 1$, the return of the episode is the plain sum of its rewards, $32.6337$.
+
+A further feature of the environment is visible in the transcript: the effect of the action masking of Section~\ref{subs:env-mdp}.
+Given the small size of the trefoil, only $13$, $6$, $8$, $9$, and $5$ of the $2403$ actions are legal at the five steps, respectively, so the agent chooses from a set smaller by more than two orders of magnitude.

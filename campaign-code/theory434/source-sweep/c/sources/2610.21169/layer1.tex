@@ -1,0 +1,412 @@
+%======================================================================
+\section{The output at a fixed input}\label{sec:layer1}
+%======================================================================
+
+Throughout this section $n\ge5$ is odd unless stated otherwise. We work at a fixed input: $Q$ is a quadratic APN
+permutation, $A$ an invertible $\F_2$-linear map and $g=Q\circ A$. The section gives a sufficient condition, in
+terms of two invariants of $g$, for an optimal representative obtained from $g$ by a change of output and, in the
+zero-derivative branch, one additional input shear $A\mapsto A\circ A_t$ (Theorem~\ref{thm:twoinv}). The condition is
+not claimed to be necessary for the existence of an optimal output at the input $A$. Several ingredients are
+standard facts on rank-metric codes and almost bent functions; we give short proofs so that the argument is
+self-contained, and we indicate the known sources. No character-sum estimate is used in this section.
+
+\subsection{The interpolation data}\label{ss:data}
+Recall from Section~\ref{sec:prelim} that $\red(L_\ell\circ g)'=p\cdot\ell+K_\ell$ with
+$K_\ell(X)=\sum_{j=1}^{n-1}(N\ell)_jX^{2^j}$. We recall why both parts are $F$-linear in $\ell$, with
+no Frobenius twist. Since $L_\ell\circ g=\sum_i\ell_i\,g^{2^i}$ and reduction is $F$-linear, every coefficient of
+$\red(L_\ell\circ g)$ has the form $\sum_i\ell_ir_i$ with $r_i\in F$ independent of $\ell$. The exponents of
+$\red(g^{2^i})$ have binary weight $\le2$; the formal derivative of $X^e$ is $eX^{e-1}$, nonzero only for odd $e$,
+and among weights $\le2$ these are $e=1$ (giving the constant) and $e=1+2^j$, $1\le j\le n-1$ (giving the
+coefficient of $X^{2^j}$). Hence $W=\ker_FN$ is an $F$-subspace of $F^n$, and since $\ell\mapsto L_\ell$ is
+$F$-linear for the \emph{left} action $(\alpha L)(y)=\alpha L(y)$, $\{L_\ell:\ell\in W\}$ is a left $F$-subspace of
+$\mathrm{Hom}_{\F_2}(F,F)$. We identify $\ell$ with $L_\ell$ throughout. \emph{CD} abbreviates \emph{constant derivative}: \emph{CD at $A$} means that some $\ell\in W_A$
+has $L_\ell$ bijective; a \emph{CD output} is any $\ell\in W_A$, with no normalization of the constant; a
+\emph{common root} is a common \emph{nonzero} root in $F$.
+
+\subsection{Translation invariance}\label{ss:transl}
+\begin{lemma}\label{lem:L1red}
+For every $f:F\to F$ and $b\in F$, $\red(f(\cdot+b))(X)=\red(f)(X+b)$; hence $\red(f(\cdot+b))'(X)=\red(f)'(X+b)$.
+In particular, if $\red(f)'$ is a constant $\delta$ (zero or not), then $\red(f(\cdot+b))'=\delta$ for every $b$.
+\end{lemma}
+\begin{proof}
+$\red(f)(X+b)$ has degree $<q$ and takes the value $f(x+b)$ at every $x$; uniqueness of the representative of
+degree $<q$ gives the first identity. The formal derivative commutes with the substitution $X\mapsto X+b$.
+\end{proof}
+
+\begin{proposition}\label{prop:L1Np}
+Let $g$ be quadratic and $g_b=g(\cdot+b)$. Then
+\[N_{g_b}=N_g,\qquad p_{g_b}-p_g=N_g^{\top}\beta\in\row_FN_g,\qquad \beta=(b^{2^j})_{j=1}^{n-1}.\]
+Consequently $\ell\mapsto p\cdot\ell$ is unchanged on $W=\ker_FN_g$; in particular $\eta$ is unchanged.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:L1red} applied to $f=L_\ell\circ g$,
+$\red(L_\ell\circ g_b)'(X)=p\cdot\ell+K_\ell(X+b)=\bigl(p\cdot\ell+K_\ell(b)\bigr)+K_\ell(X)$, since $K_\ell$ is additive.
+The non-constant part is unchanged, so $N$ is unchanged; the constant changes by
+$K_\ell(b)=\sum_j(N\ell)_jb^{2^j}=(N^\top\beta)\cdot\ell$, an $F$-linear functional of $\ell$ lying in $\row_FN$
+and vanishing on $\ker_FN$.
+\end{proof}
+
+\subsection{Maximal rank in a left \texorpdfstring{$F$}{F}-space}\label{ss:maxrank}
+In \S\ref{ss:maxrank}--\ref{ss:label}, $W\subseteq\mathrm{Hom}_{\F_2}(F,F)$ is any left $F$-subspace, $d=\dim_FW$,
+$U=\bigcap_{L\in W}\ker L$ and $s=\dim_{\F_2}U$ ($U=F$ if $W=0$). APN is not used. For $y\in F$ put
+$\mathrm{ev}_y:W\to F$, $L\mapsto L(y)$.
+
+\begin{lemma}\label{lem:L1ev}
+(a) $\mathrm{ev}_y$ is $F$-linear. (b) $\mathrm{ev}_y=0$ iff $y\in U$. (c) $\mathrm{ev}_{y+u}=\mathrm{ev}_y$ for $u\in U$.
+Hence $y\mapsto\mathrm{ev}_y$ factors through $F/U$, and the nonzero functionals of the form $\mathrm{ev}_y$ are
+indexed by at most $2^{n-s}-1$ nonzero cosets.
+\end{lemma}
+\begin{proof}
+(a) $\mathrm{ev}_y(\alpha L+\beta L')=\alpha L(y)+\beta L'(y)$ by the definition of the left action; this, together
+with $|W|=q^d$ and $|\ker\mathrm{ev}_y|=q^{d-1}$ in Theorem~\ref{thm:L1max}, is where $F$-closure enters, and it is
+essential (Example~\ref{ex:L1neg}). (b) is the definition of $U$. (c) $L(y+u)=L(y)+L(u)=L(y)$ for $L\in W$.
+\end{proof}
+
+\begin{theorem}[maximal rank]\label{thm:L1max}
+$\max_{L\in W}\rk L=n-s$. More precisely, if $W\ne0$, the set $\mathcal G=\{L\in W:\ker L=U\}$ satisfies
+$|\mathcal G|\ge q^d-(2^{n-s}-1)q^{d-1}\ge q^{d-1}>0$.
+\end{theorem}
+\begin{proof}
+Every $L\in W$ kills $U$, so $\rk L\le n-s$. If $W=0$ then $s=n$ and the maximum is $0=n-s$. Let $W\ne0$. Then
+$L\notin\mathcal G$ iff $L(y)=0$ for some $y\notin U$, i.e.\ $L\in\ker\mathrm{ev}_y$. By Lemma~\ref{lem:L1ev} each such
+$\ker\mathrm{ev}_y$ is an $F$-hyperplane of $W$ ($q^{d-1}$ elements), and there are at most $2^{n-s}-1\le q-1$
+distinct ones. Their union has at most $(2^{n-s}-1)q^{d-1}<q^d$ elements. Any $L\in\mathcal G$ has kernel exactly $U$,
+so rank $n-s$.
+\end{proof}
+
+\begin{corollary}\label{cor:L1bij}
+(a) If $W=F\cdot L_1$ with $L_1\ne0$, then every nonzero element of $W$ has kernel exactly $U=\ker L_1$.
+(b) $W$ contains a bijection iff $s=0$, i.e.\ iff the maps in $W$ have no common nonzero root. Applied to
+$W_A=\ker_FN_A$: CD holds at $A$ iff $s(A)=0$ and, whether or not CD holds, the
+largest rank of a CD output at $A$ is exactly $n-s(A)$.
+\end{corollary}
+\begin{proof}
+(a) $\ker(\alpha L_1)=\ker L_1$ for $\alpha\ne0$. (b) $s=0$ gives rank $n$ by Theorem~\ref{thm:L1max}; conversely a
+bijection has trivial kernel, so $U=0$. $W_A$ is a left $F$-subspace by \S\ref{ss:data}.
+\end{proof}
+
+\begin{example}[$F$-closure cannot be dropped]\label{ex:L1neg}
+Let $n\ge2$, $u\in F^\times$, and $W'=\{y\mapsto\Tr(ay)\,u:a\in F\}$. This $\F_2$-space has common kernel $0$, but
+every element has rank $\le1$. It is not left $F$-closed, and the proof breaks at Lemma~\ref{lem:L1ev}(a):
+$\ker\mathrm{ev}_y$ is then an $\F_2$-hyperplane, and $2^n-1$ of them cover $W'$.
+\end{example}
+
+\begin{remark}
+The argument is the elementary fact that at most $q-1$ proper $F$-hyperplanes cannot cover an $F$-space of
+dimension $\ge1$ (cf.\ \cite{Clark}), plus the factorization through $F/U$; no novelty is claimed. In coding
+language the maximal-rank statement is \cite[Proposition~3.11]{ABNR}, and a count of maximum-rank elements is
+in \cite[Theorems~3.2 and~3.9]{PSZ}.
+\end{remark}
+
+\subsection{Maximal rank on a prescribed nonzero label}\label{ss:label}
+\begin{theorem}[prescribed nonzero label]\label{thm:L1lab}
+Let $W\ne0$, $\mathcal G$ as in Theorem~\ref{thm:L1max}, $c:W\to F$ a nonzero $F$-linear functional, $\delta\in F^\times$
+and $H=\{L\in W:c(L)=\delta\}$. Then
+\[|H\cap\mathcal G|\ \ge\ \begin{cases}1,&d=1,\\ q^{d-2}\bigl(q-q/2^s+1\bigr),&d\ge2;\end{cases}\]
+in particular some $L\in W$ has $c(L)=\delta$ and $\ker L=U$ (rank $n-s$).
+\end{theorem}
+\begin{proof}
+$H$ is an affine hyperplane of $W$, $|H|=q^{d-1}$, and $0\notin H$ since $\delta\ne0$.
+\emph{$d=1$.} $W=FL_1$ and $c(\alpha L_1)=\alpha c(L_1)$ with $c(L_1)\ne0$, so $H=\{(\delta/c(L_1))L_1\}$, a nonzero
+multiple of $L_1$, whose kernel is $U$.
+\emph{$d\ge2$.} $L\in H\setminus\mathcal G$ iff $L\in H$ and $\mathrm{ev}_y(L)=0$ for some $y\notin U$. Fix $y\notin U$;
+$\mathrm{ev}_y$ is a nonzero $F$-linear functional (Lemma~\ref{lem:L1ev}). (i) If $\mathrm{ev}_y=\lambda c$, then
+$\lambda\ne0$ and $\mathrm{ev}_y\equiv\lambda\delta\ne0$ on $H$: no point of $H$ is excluded. (ii) If
+$\mathrm{ev}_y$ and $c$ are $F$-linearly independent, $(c,\mathrm{ev}_y):W\to F^2$ is surjective and
+$H\cap\ker\mathrm{ev}_y$ is the fibre over $(\delta,0)$, of size $q^{d-2}$. Since $\mathrm{ev}_y$ depends only on
+$y+U$, at most $q/2^s-1$ distinct conditions occur. Hence $|H\setminus\mathcal G|\le(q/2^s-1)q^{d-2}$ and
+$|H\cap\mathcal G|\ge q^{d-1}-(q/2^s-1)q^{d-2}=q^{d-2}(q-q/2^s+1)\ge q^{d-2}>0$.
+\end{proof}
+
+\begin{example}[$\delta=0$ is different]\label{ex:L1zero}
+Let $n\ge2$, $W=F\,\mathrm{id}\oplus F\,\Tr$ ($d=2$), $c(a\,\mathrm{id}+b\Tr)=a$. Then $s=0$, but $\ker c=F\Tr$
+consists of maps of rank $\le1$. For $\delta=0$ the relevant statement is Theorem~\ref{thm:L1max} for the
+subspace $\ker c$ and its own common kernel, which can be larger than $U$.
+\end{example}
+
+\begin{corollary}[normalization for the kernel-line route]\label{cor:L1norm}
+Let $c_A(\ell)=p_A\cdot\ell$. The hypothesis of Proposition~\ref{prop:outKL} at $A$ is: some $w\in W_A$ has
+$c_A(w)\ne0$ and $\rk L_w\ge n-1$. If $c_A\not\equiv0$ on $W_A$ and $s(A)\le1$, this hypothesis holds; moreover,
+for every $\delta\ne0$ the witness can be chosen with $c_A(w)=\delta$ and $\ker L_w=U_A$.
+\end{corollary}
+\begin{proof}
+$W_A\ne0$ and $c_A|_{W_A}$ is a nonzero $F$-linear functional; Theorem~\ref{thm:L1lab} gives $w$ with
+$c_A(w)=\delta$ and $\ker L_w=U_A$, so $\rk L_w=n-s(A)\ge n-1$.
+\end{proof}
+
+\subsection{The polar identity and minimum rank three}\label{ss:min3}
+For $f\in F$ put $\ell_f=(f^{2^i})_i=m(f)$, so that $L_{\ell_f}=\Tr(f\,\cdot)$, and $K_f:=K_{\ell_f}$,
+$c_f:=p\cdot\ell_f$. In this subsection and the next, $g$ is quadratic (every exponent of $\red(g)$ has binary
+weight $\le2$) and need not be a permutation.
+
+\begin{lemma}[polar identity]\label{lem:L1polar}
+Let $n\ge3$, $\varphi=\Tr(fg)$ and $B_f(x,y)=\varphi(x+y)+\varphi(x)+\varphi(y)+\varphi(0)$. Then
+$B_f(x,y)=\Tr(x\,K_f(y))$ for all $x,y$. Consequently $K_f$ is self-adjoint for $\langle x,y\rangle=\Tr(xy)$,
+$\ker K_f=\operatorname{rad}B_f$, and $\rk K_f=n-\dim\operatorname{rad}B_f$.
+\end{lemma}
+\begin{proof}
+$\varphi$ is $\F_2$-valued, so $\red(\varphi)^2$ reduces to $\red(\varphi)$; writing $\red(\varphi)=\sum_ec_eX^e$
+this says $c_{2e\bmod(q-1)}=c_e^2$ for $1\le e\le q-2$ (for $n\ge3$ no weight-two exponent equals $q-1$). The map
+$\varphi=\sum_i(fg)^{2^i}$ is again quadratic. A monomial of weight one contributes nothing to $B_f$; a monomial
+$X^{2^a+2^b}$, $a\ne b$, contributes $x^{2^a}y^{2^b}+x^{2^b}y^{2^a}$. Hence
+$B_f(x,y)=\sum_{a\ne b}c_{2^a+2^b}x^{2^a}y^{2^b}$ (ordered pairs). As in \S\ref{ss:data},
+$K_f(y)=\sum_{j=1}^{n-1}c_{1+2^j}y^{2^j}$, and
+\[\Tr(xK_f(y))=\sum_{k=0}^{n-1}\sum_{j=1}^{n-1}c_{1+2^j}^{2^k}x^{2^k}y^{2^{j+k}}
+=\sum_k\sum_jc_{2^k+2^{j+k}}x^{2^k}y^{2^{j+k}},\]
+using $c_{2^ke}=c_e^{2^k}$. The map $(k,j)\mapsto(a,b)=(k,k+j\bmod n)$ is a bijection onto the ordered pairs with
+$a\ne b$, which gives $B_f$. Symmetry of $B_f$ gives self-adjointness, and nondegeneracy of the trace form gives
+$\ker K_f=\{y:B_f(x,y)=0\ \forall x\}=\operatorname{rad}B_f$.
+\end{proof}
+
+\begin{lemma}[APN, $n$ odd]\label{lem:L1apn}
+If $g$ is quadratic APN and $n$ is odd, then $\dim\operatorname{rad}B_f=1$, i.e.\ $\rk K_f=n-1$, for every $f\ne0$.
+Moreover, for every $a\ne0$ exactly one $f\ne0$ has $a\in\ker K_f$; writing $\ker K_f=\{0,r_f\}$, the map
+$f\mapsto r_f$ is a bijection $F^\times\to F^\times$.
+\end{lemma}
+\begin{proof}
+For $a\ne0$ the map $\beta_a(x)=g(x+a)+g(x)+g(a)+g(0)$ is $\F_2$-linear. APN makes $x\mapsto g(x+a)+g(x)$
+two-to-one, so $\ker\beta_a=\{0,a\}$ and $\operatorname{im}\beta_a$ is a hyperplane. Hence exactly one $f\ne0$ has
+$\Tr(f\beta_a(x))=0$ for all $x$. Since $\Tr(f\beta_a(x))=B_f(x,a)$, for each $a\ne0$ exactly one $f\ne0$ has
+$a\in\operatorname{rad}B_f$. So there are exactly $q-1$ pairs $(a,f)$ with $a,f\ne0$ and $a\in\operatorname{rad}B_f$.
+Each $B_f$ is alternating, hence of even rank, and for odd $n$ its radical has dimension $\ge1$. Thus each of the
+$q-1$ values of $f$ contributes at least one pair, and equality forces exactly one nonzero radical vector. The
+last sentence restates the count.
+\end{proof}
+A function is \emph{almost bent} if all its nonzero component functions $\Tr(fg)$ have Walsh spectrum in
+$\{0,\pm2^{(n+1)/2}\}$; for quadratic functions this is equivalent to $\dim\operatorname{rad}B_f=1$ for all $f\ne0$, which is
+the statement above. So Lemma~\ref{lem:L1apn} is the classical fact that quadratic APN functions in odd dimension are almost
+bent \cite{CCZ98}; the double
+count is included for completeness.
+
+\begin{theorem}[minimum rank three]\label{thm:L1min3}
+Let $n\ge3$ be odd and $g$ quadratic APN (not necessarily a permutation). Every nonzero $L\in W_g$ has
+$\rk L\ge3$.
+\end{theorem}
+\begin{proof}
+An $\F_2$-linear $L$ of rank $r$ can be written $L(y)=\sum_{t=1}^ru_t\Tr(f_ty)$ with $u_1,\dots,u_r$ and
+$f_1,\dots,f_r$ each $\F_2$-independent. As a left $F$-combination $L=\sum_tu_tL_{\ell_{f_t}}$, so its linear part is
+$\sum_tu_tK_{f_t}$, and $L\in W_g$ iff this is $0$.
+\emph{Rank one.} $u_1K_{f_1}=0$ with $u_1\ne0$ forces $K_{f_1}=0$, contradicting $\rk K_{f_1}=n-1\ge2$
+(Lemma~\ref{lem:L1apn}).
+\emph{Rank two.} $u_1K_{f_1}=u_2K_{f_2}$. Put $\alpha=u_1/u_2\notin\{0,1\}$; then $K_{f_2}=m_\alpha\circ K_{f_1}$ with
+$m_\alpha(z)=\alpha z$. Taking adjoints ($m_\alpha^*=m_\alpha$, $K_{f_i}^*=K_{f_i}$ by Lemma~\ref{lem:L1polar}),
+$K_{f_2}=K_{f_1}\circ m_\alpha$. Hence $m_\alpha$ commutes with $K_{f_1}$ and maps $\ker K_{f_1}=\{0,r\}$ into itself;
+$\alpha r\ne0$ gives $\alpha r=r$ and $\alpha=1$, a contradiction.
+\end{proof}
+
+\begin{remark}
+APN is essential: for $g=x^3+c\,\Tr(x^3)$ with $\Tr c=1$ the component $\Tr(g)$ vanishes, so $K_1=0$ and the rank-one
+map $\Tr$ lies in $W_g$. Rank three occurs: for $g=x^3$ over $\F_{32}$ the $32768$ elements of $W_g$ have ranks
+$\{0\!:\!1,\ 3\!:\!4805,\ 4\!:\!17298,\ 5\!:\!10664\}$ (direct computation; Supplement~S3).
+\end{remark}
+
+\subsection{A dimension constraint}\label{ss:dim}
+\begin{theorem}\label{thm:L1dim}
+Let $n\ge3$ be odd and $g$ quadratic APN. Then $W_g\ne0$, $\rank N\ge2$, and
+\[s\le n-3,\qquad d+s\le n-2,\qquad s\le\rank N-2,\qquad \max_{L\in W_g}\rk L=n-s\ge d+2.\]
+\end{theorem}
+\begin{proof}
+$N$ is $(n-1)\times n$, so $d=n-\rank N\ge1$ and $W\ne0$. A nonzero $L\in W$ kills $U$, so $3\le\rk L\le n-s$
+(Theorem~\ref{thm:L1min3}); hence $s\le n-3$ and $m:=n-s-2\ge1$. Choose $\F_2$-independent $y_1,\dots,y_m$ in a
+complement of $U$ and let $E:W\to F^m$, $L\mapsto(L(y_1),\dots,L(y_m))$, which is $F$-linear for the left action. If
+$E(L)=0$ then $\ker L\supseteq U\oplus\langle y_1,\dots,y_m\rangle$, of dimension $n-2$, so $\rk L\le2$ and $L=0$.
+So $E$ is injective and $d\le n-s-2$. With $d=n-\rank N$ this is $s\le\rank N-2$, hence $\rank N\ge2$; with
+Theorem~\ref{thm:L1max} the maximal rank is $n-s\ge d+2$.
+\end{proof}
+
+\begin{remark}
+Identify $L\in W$ with its evaluation vector $(L(b_1),\dots,L(b_n))$ for an $\F_2$-basis $(b_i)$ of $F$; this is an
+$F$-linear injection, and the rank of the vector (over $\F_2$) equals $\rk L$. (The coefficient vector $\ell$ does
+not have this property.) So $W$ is an $F$-linear rank-metric code of length $n$ and minimum distance $\ge3$, and
+the rank-metric Singleton bound (see \cite{Sheekey}) gives $d\le n-2$, the case $s=0$. The bound $d+s\le n-2$ is
+the same argument after factoring through $F/U$. No novelty is claimed.
+\end{remark}
+
+\subsection{Three output constructions}\label{ss:outputs}
+The fixed-input criterion (Theorem~\ref{thm:twoinv}(iii)) ends with one of three explicit constructions, which we
+prove here. They use only the following elementary lemma on trace values.
+
+\begin{lemma}[four trace values]\label{lem:trace4}
+Let $n\ge4$, $\gamma\in F^\times$ and $\beta,\varepsilon\in\F_2$. There is $z\in F^\times$ with $\Tr(z)=\beta$ and
+$\Tr(\gamma/z)=\varepsilon$.
+\end{lemma}
+\begin{proof}
+Put $M=q/2$, $T(X)=\sum_{i<n}X^{2^i}$, $\mathcal R(X)=\sum_{i<n}\gamma^{2^i}X^{M-2^i}$ and $\mathcal P(X)=X^M+\mathcal R(X)$. For $z\ne0$,
+$\mathcal R(z)=z^M\Tr(\gamma/z)$ and $\mathcal P(z)=z^M(1+\Tr(\gamma/z))$. The exponents $M-2^i$ are distinct; $\mathcal R$ has degree $M-1$
+with coefficients $\gamma$ at $X^{M-1}$ and $\gamma^2$ at $X^{M-2}$. $T$ is separable ($T'=1$), so the $M$ trace-one
+elements are the roots of $H_1=T+1$ (monic of degree $M$, exponents $0$ and powers of two), and the $M-1$ nonzero
+trace-zero elements are the roots of $H_0=T/X=\sum_iX^{2^i-1}$ (monic of degree $M-1$, exponents $0$ and odd numbers).
+Suppose no $z$ exists.
+\emph{$(\beta,\varepsilon)=(1,1)$:} $\mathcal R$ vanishes at $M$ points and has degree $<M$, so $\mathcal R=0$; but $[X^{M-1}]\mathcal R=\gamma\ne0$.
+\emph{$(0,1)$:} $\mathcal R$ vanishes at the roots of $H_0$; $\mathcal R-\gamma H_0$ has degree $\le M-2$ and $M-1$ roots, so
+$\mathcal R=\gamma H_0$; but $M-2\ge2$ is even, so $[X^{M-2}]H_0=0\ne\gamma^2$.
+\emph{$(1,0)$:} $\mathcal P$ vanishes at the roots of $H_1$ and both are monic of degree $M$, so $\mathcal P=H_1$; but $M-1\ge3$ is odd,
+so $[X^{M-1}]H_1=0\ne\gamma$.
+\emph{$(0,0)$:} $H_0\mid\mathcal P$, so $\mathcal P=(X+u)H_0$, whose exponents are $2^i$ or $2^i-1$. For $n\ge4$, $M-2=2(2^{n-2}-1)$ is
+even and not a power of two, so $[X^{M-2}]\mathcal P=0$; but $[X^{M-2}]\mathcal P=\gamma^2\ne0$.
+\end{proof}
+For $n=3$, $\gamma=1$, $(\beta,\varepsilon)=(0,0)$ the statement fails; we only use $n\ge5$.
+
+\begin{lemma}[component derivatives]\label{lem:comp}
+Let $g$ be quadratic APN, $n$ odd, $f\ne0$, and write $\red(\Tr(fg))'=c_f+K_f$ with $K_f$ additive
+(\S\ref{ss:min3}). Then $K_f$ is self-adjoint for $\langle x,y\rangle=\Tr(xy)$, $\ker K_f=\{0,r_f\}$ with
+$r_f\ne0$, and $\im K_f=\{v:\Tr(r_fv)=0\}$.
+\end{lemma}
+\begin{proof}
+Self-adjointness and $\rk K_f=n-1$ are Lemmas~\ref{lem:L1polar} and~\ref{lem:L1apn}. For self-adjoint $K$,
+$\im K=(\ker K)^\perp$ for the nondegenerate trace form.
+\end{proof}
+
+\begin{proposition}[nonzero constant]\label{prop:outC}
+Let $n\ge5$ be odd and $h$ a quadratic APN permutation with $\red(h)'=\delta\in F^\times$. For every $\theta\in F^\times$
+there is $\sigma\in F^\times$ such that $L(y)=\sigma y+\Tr(\theta y)$ is bijective and $L\circ h$ is optimal.
+\end{proposition}
+\begin{proof}
+If $y\ne0$ and $\sigma y=\Tr(\theta y)$, then $\sigma y=1$ and $\Tr(\theta/\sigma)=1$; so $L$ is bijective iff $\Tr(\theta/\sigma)=0$. Reduction
+is $F$-linear, so $\red(L\circ h)=\sigma\,\red(h)+\red(\Tr(\theta h))$ and $\red(L\circ h)'=(\sigma\delta+c_\theta)+K_\theta$. By
+Lemma~\ref{lem:comp} the linear part has rank $n-1$, and the constant is outside its image iff
+$\Tr(r_\theta\delta\sigma)=1+\Tr(r_\theta c_\theta)$. Lemma~\ref{lem:trace4} with $z=r_\theta\delta\sigma$, $\gamma=r_\theta\delta\theta\ne0$,
+$\beta=1+\Tr(r_\theta c_\theta)$, $\varepsilon=0$ gives $\sigma\ne0$ satisfying both conditions (note $\Tr(\theta/\sigma)=\Tr(\gamma/z)$).
+Then $L\circ h$ is a quadratic APN permutation, and its reduced derivative is $c+K$ with $\rk K=n-1$ and
+$c\notin\im K$, i.e.\ root-free and exactly two-to-one.
+\end{proof}
+
+\begin{proposition}[zero derivative, input shear]\label{prop:outNF}
+Let $n\ge5$ be odd and $S$ a quadratic APN permutation with $\red(S)'=0$. There is $t\ne0$ with $\Tr t=0$ such that
+$S\circ A_t$ is optimal, $A_t(x)=x+\Tr(tx)$ (a bijection since $\Tr t=0$).
+\end{proposition}
+\begin{proof}
+Put $H(x)=B_S(1,x)$ and $s_S=S(1)+S(0)$. By APN, $\ker H=\{0,1\}$, so $\im H=\{y:\Tr(\pi y)=0\}$ for some $\pi\ne0$;
+and $s_S\notin\im H$, since $s_S=H(x)$ would give $S(x+1)=S(x)$. So $\Tr(\pi s_S)=1$. Since $\red(S)'=0$, every
+exponent of $\red(S)$ is even, hence $H=\sum_{k=1}^{n-1}h_kX^{2^k}$ has no $X$-term; put $u=h_{n-1}$. For
+$\ell=\Tr(tx)\in\F_2$, $S(x+\ell)=S(x)+\ell\,(H(x)+s_S)$, so $S\circ A_t$ is represented by
+$\red(S)+T_t\,(H+s_S)$ with $T_t=\sum_it^{2^i}X^{2^i}$. The products $X^{2^i}X^{2^k}$ ($k\ge1$) have exponent $<q$
+except $i=k=n-1$, where $X^q$ reduces to $X$; hence
+$\red(S\circ A_t)=\red(S)+T_t(H+s_S)+t^{q/2}u\,(X+X^q)$ and, differentiating,
+\[\red(S\circ A_t)'=t\,(H+s_S)+t^{q/2}u .\]
+Its linear part $tH$ has kernel $\{0,1\}$, so rank $n-1$, and the constant lies outside
+$\im(tH)=t\,\im H$ iff $\Tr(\pi(s_S+t^{q/2-1}u))=1$, i.e.\ iff $\Tr(\pi u\,t^{-1/2})=0$, i.e.\ (squaring inside the
+trace) iff $\Tr(\gamma/t)=0$ with $\gamma=\pi^2u^2$. If $\gamma=0$ any $t\ne0$ with $\Tr t=0$ works; otherwise
+Lemma~\ref{lem:trace4} with $(\beta,\varepsilon)=(0,0)$ gives one.
+\end{proof}
+
+\begin{proposition}[kernel line]\label{prop:outKL}
+Let $n\ge5$ be odd, $Q$ a quadratic APN permutation, $A$ invertible, $g=Q\circ A$, $c(\ell)=p\cdot\ell$. Suppose
+$w\in W_A=\ker_FN$ has $c(w)\ne0$ and $\rk L_w\ge n-1$. Then for suitable $a\in F^\times$ and $f\in F^\times$ the map
+$L=aL_w+\Tr(f\,\cdot)$ is bijective and $L\circ Q\circ A$ is optimal.
+\end{proposition}
+\begin{proof}
+Let $v=m(f)$, so $L_v=\Tr(f\,\cdot)$ and $L=L_{aw+v}$. Since $w\in\ker N$, $K_{aw+v}=aK_w+K_v=K_v=K_f$, which has rank
+$n-1$, kernel $\{0,r\}$ and image $\{x:\Tr(rx)=0\}$ (Lemma~\ref{lem:comp}); and $c(aw+v)=a\,c(w)+c_f$. So the constant
+is outside the image iff $\Tr(\rho a)=\beta$ with $\rho=r\,c(w)\ne0$ and $\beta=1+\Tr(rc_f)$.
+
+\emph{Bijectivity.} If $L_w$ is bijective, choose any $f\ne0$ and write $\Tr(f\,\cdot)=\Tr(f_1L_w(\cdot))$ with
+$f_1\ne0$; then $L=(a\,\mathrm{id}+\Tr(f_1\,\cdot))\circ L_w$, which is bijective iff $a\ne0$ and $\Tr(f_1/a)=0$ (as in
+Proposition~\ref{prop:outC}). If $\ker L_w=\{0,z_0\}$ and $\im L_w=\{u:\Tr(\tau u)=0\}$ ($\tau\ne0$), choose $f$ with
+$\Tr(fz_0)=1$. A root $y\ne0$ of $L$ with $\Tr(fy)=0$ would have $L_w(y)=0$, so $y=z_0$, contradicting $\Tr(fz_0)=1$.
+A root with $\Tr(fy)=1$ needs $L_w(y)=1/a$, which is solvable iff $\Tr(\tau/a)=0$, and then exactly one of the two
+preimages $y,y+z_0$ has $\Tr(fy)=1$. So $L$ is bijective iff $a\ne0$ and $\Tr(\tau/a)=1$.
+
+\emph{Existence.} We need $a\ne0$ with $\Tr(\rho a)=\beta$ and $\Tr(\kappa/a)=\varepsilon$, where
+$(\kappa,\varepsilon)=(f_1,0)$ or $(\tau,1)$. With $z=\rho a$ and $\gamma=\rho\kappa\ne0$ this is
+Lemma~\ref{lem:trace4}. Then $L\circ Q\circ A$ is a quadratic APN permutation whose reduced derivative has rank-$(n-1)$
+linear part and constant outside its image.
+\end{proof}
+
+\subsection{The two-invariant criterion}\label{ss:twoinv}
+Throughout \S\ref{ss:twoinv}--\ref{ss:relabel}, $n\ge5$ is odd, $Q$ is a quadratic APN permutation, $A$ is
+invertible, $g=Q\circ A$, $c(\ell)=p\cdot\ell$, and $W,d,U,s,\eta$ are those of $g$ (Section~\ref{sec:prelim}).
+
+\begin{proposition}[the constant invariant]\label{prop:L1eta}
+$\eta=1$ iff $p\notin\row_FN$ iff $\rank\binom{p}{N}=\rank N+1$; otherwise $\rank\binom pN=\rank N$.
+\end{proposition}
+\begin{proof}
+For the nondegenerate $F$-bilinear form $u\cdot v$ on $F^n$, $(\ker N)^\perp=\row N$ (the inclusion $\supseteq$ is
+immediate and both sides have dimension $\rank N$). So $c|_W\equiv0$ iff $p\in\row N$. The rank of $\binom pN$
+exceeds that of $N$ by one exactly when the added row $p$ lies outside $\row N$.
+\end{proof}
+
+\begin{lemma}[all rank strata]\label{lem:L1local}
+There is $w\in W$ with $c(w)\ne0$ and $\rk L_w\ge n-1$ if and only if $s\le1$ and $\eta=1$. When this holds, for
+every $\delta\ne0$ the witness can be chosen with $c(w)=\delta$ and $\ker L_w=U$. No assumption on $\rank N$ is made.
+\end{lemma}
+\begin{proof}
+($\Leftarrow$) $\eta=1$ makes $W\ne0$ and $c|_W$ a nonzero $F$-linear functional; Theorem~\ref{thm:L1lab} gives
+$w\in W$ with $c(w)=\delta$ and $\ker L_w=U$, so $\rk L_w=n-s\ge n-1$. ($\Rightarrow$) $c(w)\ne0$ gives $\eta=1$;
+every $L_w$ with $w\in W$ kills $U$, so $n-1\le\rk L_w\le n-s$.
+\end{proof}
+
+\begin{theorem}[two-invariant criterion]\label{thm:twoinv}
+Let $n\ge5$ be odd, $Q$ a quadratic APN permutation and $A$ invertible.
+\begin{enumerate}
+\item[(i)] There is $w\in W_A$ with $p_A\cdot w\ne0$ and $\rk w\ge n-1$ if and only if $s(A)\le1$ and
+$\eta(A)=1$.
+\item[(ii)] At the fixed input $A$: CD (some $w\in W_A$ with $L_w$ bijective) holds iff $s(A)=0$;
+nonzero-constant CD (some such $w$ with $p_A\cdot w\ne0$) holds iff $s(A)=0$ and $\eta(A)=1$; the kernel-line
+hypothesis of Proposition~\ref{prop:outKL} holds iff $s(A)\le1$ and $\eta(A)=1$. CD with $c|_{W_A}\equiv0$ ($s=0$, $\eta=0$) is not
+contained in the kernel-line case (example: $Q=x^3$, $A=x^2$, $n=5$). Nothing is asserted here about the existence
+of a good $A$.
+\item[(iii)] If $s(A)=0$, or $s(A)=1$ and $\eta(A)=1$, then there are invertible $\F_2$-linear maps $L,A'$ such that
+$L\circ Q\circ A'$ is optimal, obtained explicitly: via Proposition~\ref{prop:outC} if $(s,\eta)=(0,1)$, via Proposition~\ref{prop:outNF}
+(input shear) if $(s,\eta)=(0,0)$, via Proposition~\ref{prop:outKL} if $(s,\eta)=(1,1)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) is Lemma~\ref{lem:L1local}. (ii) The first equivalence is Corollary~\ref{cor:L1bij}(b). For the second,
+($\Leftarrow$) is Theorem~\ref{thm:L1lab} with $s=0$ and any $\delta\ne0$, and ($\Rightarrow$) holds because a
+bijective $L_w$ forces $U=0$ and $c(w)\ne0$ forces $\eta=1$. The third is (i) together with
+Corollary~\ref{cor:L1norm}. For the example: $x^3\circ x^2=x^6$ has $d=3$, $U=0$, $s=0$, $\eta=0$
+(direct computation; Supplement~S3).
+
+(iii) In branches (1) and (2) below, let $h=L_w\circ Q\circ A$ with $w\in W_A$ and $L_w$ bijective. Then $h$ is linearly
+equivalent to $Q$, hence a quadratic APN permutation, and $\red(h)'=c(w)$ is constant because $w\in\ker N$
+(\S\ref{ss:data}). In branch (3) $L_w$ has rank $n-1$ and $L_w\circ Q\circ A$ is not a permutation; it is not used there.
+\begin{enumerate}
+\item $s=0$, $\eta=1$: choose $w\in W_A$ with $\ker L_w=0$ and $c(w)=\delta\ne0$ (Theorem~\ref{thm:L1lab}). Then
+$\red(h)'=\delta$, and Proposition~\ref{prop:outC} gives an output update $y\mapsto\sigma y+\Tr(\theta y)$ making $h$
+optimal.
+\item $s=0$, $\eta=0$: choose $w\in W_A$ with $L_w$ bijective (Theorem~\ref{thm:L1max}); then $\red(h)'=0$ and
+Proposition~\ref{prop:outNF} gives $t\ne0$, $\Tr t=0$, with $h\circ A_t$ optimal, $A_t(x)=x+\Tr(tx)$.
+\item $s=1$, $\eta=1$: (i) gives $w\in W_A$ with $c(w)\ne0$ and $\rk L_w=n-1$, which is the hypothesis of
+Proposition~\ref{prop:outKL}; Proposition~\ref{prop:outKL} gives an optimal $L_{\ell}\circ Q\circ A$ with $\ell=aw+m(f)$,
+$L_{m(f)}=\Tr(f\,\cdot)$.
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[form of the representative]\label{rem:form}
+In each branch of (iii) the optimal representative has the form $P=L\circ Q\circ A'$ with $L$ and $A'$ invertible
+$\F_2$-linear maps: in (1) $L$ is the output update composed with $L_w$ and $A'=A$; in (2) $A'=A\circ A_t$ with
+$A_t(x)=x+\Tr(tx)$, which is bijective because $\Tr t=0$; in (3) $L=L_\ell$ and $A'=A$. In every case $A'$ is bijective
+and $P$ is a permutation (optimal representatives are permutations by definition), so the linear map $L$ is bijective
+as well. This is also the form of the formal statement (Section~\ref{sec:lean}).
+\end{remark}
+
+
+\begin{remark}
+The criterion is sufficient only: it describes when the three constructions above succeed at the given input, not
+when an optimal representative $L\circ Q\circ A$ exists for that $A$. Inputs outside the criterion are not needed:
+Sections~\ref{sec:layer2}--\ref{sec:small} show that an input satisfying it always exists. Same-input constructions
+for some other values of $(s,\eta)$ are collected in Supplement~S2; they are not used.
+\end{remark}
+
+\subsection{Output relabeling}\label{ss:relabel}
+\begin{proposition}\label{prop:L1relabel}
+Let $B$ be an invertible $\F_2$-linear map and $g'=B\circ g$. Then $d,s,\eta$ of $g'$ equal those of $g$, and
+$U_{g'}=B(U_g)$.
+\end{proposition}
+\begin{proof}
+$L\mapsto L\circ B$ is a bijection of $\mathrm{Hom}_{\F_2}(F,F)$ that is $F$-linear for the left action. By
+\S\ref{ss:data}, $L\in W_{g'}$ (i.e.\ $\red(L\circ B\circ g)'$ is constant) iff $L\circ B\in W_g$; so
+$W_{g'}=\{L\circ B^{-1}:L\in W_g\}$, of the same $F$-dimension, with common kernel $B(U_g)$. The constant is
+transported unchanged, $c_{g'}(L\circ B^{-1})=c_g(L)$, since both are the constant term of $\red(L\circ g)'$.
+\end{proof}
+
+\begin{remark}[scope]\label{rem:L1scope}
+Among the linear-equivalence representatives $B\circ Q\circ A$, once the full space $W_A$ is used, re-choosing the
+output cannot repair a failing $(s,\eta)$. For a general EA member $B\circ Q\circ A+C$ with $C$ affine, $N$ is
+unchanged (it depends only on the quadratic part), hence $W$, $U$, $s$ are unchanged; but $c$ changes by the
+$F$-linear functional $\ell\mapsto[X^1]\red(L_\ell\circ C)$, so invariance of $\eta$ is \emph{not} claimed.
+Translations are covered by Proposition~\ref{prop:L1Np}. Whether a permutation-preserving linear $C$ can change
+$\eta$ is not needed here.
+\end{remark}
+

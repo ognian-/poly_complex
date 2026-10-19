@@ -1,0 +1,171 @@
+ITEM 5 2610.07471 Gaps theorems for linear forms with cubic coefficients
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07471/source/GapsCubicV1.7.tex SHA256 e2577de060a743206d05b69afbcd0b7d5d5c08b802ef7e789e9659c98694d079 LINES 73-108
+73: \mc D_{\btau}=\{(\tau_1x_1,\ldots ,\tau_dx_d):\bx\in\mc D\},\qquad \btau=(\tau_1,\ldots ,\tau_d),\ \tau_i\ge 1 .
+74: \]
+75: We take $d=2$ and $\mc D=[0,1)^2$ throughout, and we write
+76: \[
+77: S(\balph,\btau)=S(\balph,\mc D_{\btau})=\{m_1\alpha_1+m_2\alpha_2\bmod 1:\bmm\in\Z^2,\ 0\le m_1<\tau_1,\ 0\le m_2<\tau_2\},
+78: \]
+79: and $G(\balph,\btau)=G(\balph,\mc D_{\btau})$. We also write $|\btau|=\max\{\tau_1,\tau_2\}$. The case we have in mind is that in which $1,\alpha_1,\alpha_2$ is a $\Q$-basis for a cubic number field $K\subset\R$. Such an $\balph$ is badly approximable \cite{Perr1921} so, taking $\mc D=[0,1)\times[0,c)$ in the result of Boshernitzan and Dyson mentioned above, for each fixed $c>0$ the quantity $G(\balph,(R,cR))$ is bounded as a function of $R\ge 1$. Therefore if $G(\balph,\btau)$ is to be unbounded then this can only happen along sequences of $\btau$ which do not lie on a single ray. First we have the following result, for cubic fields with no complex embeddings.
+80: \begin{theorem}\label{thm.TotReal}
+81: Let $1,\alpha_1,\alpha_2$ be a $\Q$-basis for a totally real cubic field $K\subset\R$. Then
+82: \[
+83: \sup_{\tau_1,\tau_2\ge 1}G(\balph,\btau)=\infty .
+84: \]
+85: \end{theorem}
+86: For cubic fields possessing a complex embedding we are able to prove more, namely that the number of gaps tends to infinity at a prescribed rate along a sequence of $\btau$ tending to $\infty$.
+87: \begin{theorem}\label{thm.Complex}
+88: Let $1,\alpha_1,\alpha_2$ be a $\Q$-basis for a cubic field $K\subset\R$ which has a complex embedding. Then there are constants $c,\kappa>0$, depending only on $\balph$, such that
+89: \[
+90: G(\balph,\btau)\ \ge\ c\,(\log|\btau|)^{\kappa}
+91: \]
+92: for infinitely many $\btau\in\N^2$. In particular $\sup_{\tau_1,\tau_2\ge 1}G(\balph,\btau)=\infty$.
+93: \end{theorem}
+94: The constants $c$ and $\kappa$ in Theorem \ref{thm.Complex} are effectively computable, but $\kappa$ comes from a lower bound for linear forms in logarithms, due to Baker and W\"{u}stholz, and is very small. We do not claim that the exponent is near optimal, and in fact numerical experiments with $\balph=(2^{1/3},4^{1/3})$ suggest that along the sequence of $\btau$ which our proof produces the number of gaps grows like a power of $\log|\btau|$ with exponent close to $1/2$.
+95: 
+96: The proof of Theorem \ref{thm.TotReal} uses the correspondence from \cite{HaynMark2020}, building on work from \cite{MarkStro2017}, which identifies the gaps in $S(\balph,\btau)$ with values of a certain function on the space of unimodular lattices in $\R^3$. This is combined with a theorem of Shapira \cite{Shap2011}, which says that the orbit of the relevant lattice under the full diagonal group $A$ is dense in that space. The gaps problem only sees the dilations with $\tau_1,\tau_2\ge 1$, which form a sub-semigroup of $A$, and density of an $A$-orbit does not in general give density of the orbit of a semigroup. For the lattices in question, however, this follows from an elementary observation about their dual lattices, and the proof of Theorem \ref{thm.TotReal} then becomes quite short.
+97: 
+98: For Theorem \ref{thm.Complex} we proceed instead by a direct construction. The unit group of the field has rank one, and if $u\in(0,1)$ is a unit and $\sigma$ is a complex embedding of the field then the powers $\sigma(u)^k$ spiral outward, with $\arg\sigma(u)$ an irrational multiple of $\pi$. Reading the coefficients of $u^k$ with respect to the basis $1,\alpha_1,\alpha_2$ from its complex embedding, we are able to find elements of $\Z+\Z\alpha_1+\Z\alpha_2$ whose coefficient vectors are of prescribed sign and size, and from two such elements we build a `ladder' of gaps of distinct lengths in $S(\balph,\btau)$. The same mechanism was used in \cite{DhanHayn2025} to study accumulation points of normalized approximations. The rate in Theorem \ref{thm.Complex} then reduces to the question of how long the sequence $k\arg\sigma(u)$ takes to enter a prescribed arc, and this is where Baker's theorem enters.
+99: 
+100: This paper is organized as follows. In Section \ref{sec.Lattices} we recall the correspondence between gaps and lattices from \cite{HaynMark2020}, in the coordinates we will use, together with the one result from that paper which we need. In Section \ref{sec.TotReal} we prove Theorem \ref{thm.TotReal}. Sections \ref{sec.Prelim}--\ref{sec.Complex} are devoted to the proof of Theorem \ref{thm.Complex}: Section \ref{sec.Prelim} collects the facts we need about cubic fields with a complex embedding, Section \ref{sec.Ladder} contains the combinatorial lemma which produces many gaps from two well chosen elements of the field, and Section \ref{sec.Complex} completes the proof.
+101: 
+102: \noindent\textbf{Acknowledgments:} The author would like to thank Jens Marklof for helpful conversations, and for introducing him to the lattice perspective for studying gaps problems. AI was used in this research, and to assist in the preparation of this manuscript. However, the final details of all proofs, as well as every statement, citation, and claim in the paper, has been checked by the author.
+103: 
+104: \noindent\textbf{Notation:} We use $O$ and $\ll$ to denote the standard big-oh and Vinogradov notations, with implied constants depending only on $\balph$ unless otherwise indicated. For $x\in\R$ we write $\|x\|_{\R/\Z}$ for the distance from $x$ to the nearest integer, and $\langle x\rangle$ for the unique element of $(x+\Z)\cap(0,1]$. Vectors in $\R^2$ and $\R^3$ are columns, written in boldface; matrices act on the left. For $\bx\in\R^2$ we write $\bx\cdot\balph=x_1\alpha_1+x_2\alpha_2$. Coordinates on $\R^3$ are written $\bx=(x_0,x_1,x_2)$. Finally, $\log$ denotes the natural logarithm.
+105: 
+106: \section{The gap counting function on the space of lattices}\label{sec.Lattices}
+107: 
+108: Let $X=\SL(3,\R)/\SL(3,\Z)$. We identify a point $\cL\in X$ with the unimodular lattice $\cL\Z^3\subset\R^3$ spanned by the columns of any representative of $\cL$, and for $\bt=(t_1,t_2)\in[0,1)^2$ we define
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07471/source/GapsCubicV1.7.tex SHA256 e2577de060a743206d05b69afbcd0b7d5d5c08b802ef7e789e9659c98694d079 LINES 120-161
+120: Let $\balph\in\R^2$ and let $\tau_1,\tau_2\ge 1$. Then for every $\bmm_0\in W_{\btau}$,
+121: \begin{equation}\label{eqn.Dict}
+122: F\bigl(\hat g_{\btau} z_{\balph},\,g_{\btau}^{-1}\bmm_0\bigr)=\tau_1\tau_2\,s(\bmm_0).
+123: \end{equation}
+124: Consequently $G(\balph,\btau)$ is the number of distinct values taken by the left hand side of \eqref{eqn.Dict}, as $\bmm_0$ runs over $W_{\btau}$.
+125: \end{lemma}
+126: Lemma \ref{lem.Dict} is the identity $s_{k,B}=(\det B)^{-1}F(A_B,kB^{-1})$ of \cite[eq. (2.8)]{HaynMark2020}, in the special case $\mc D=[0,1)^2$, $B=g_{\btau}$ and $k=\bmm_0$, and we refer to \cite[Section 2]{HaynMark2020} for its proof. The only differences are in notation. In \cite{HaynMark2020} lattices are written as $\Z^3M$, with $M\in\SL(3,\R)$ acting on row vectors, the distinguished coordinate is the last one, and $F$ is a function on $\SL(3,\Z)\backslash\SL(3,\R)$. We also use Proposition 5 of \cite{HaynMark2020}, which gives the following result.
+127: \begin{proposition}[{\cite[Proposition 5]{HaynMark2020}}]\label{prop.OpenSet}
+128: There are constants $\lambda,\epsilon_0>0$ with the following property. For every $\epsilon\in(0,\epsilon_0]$ there are a non-empty open set $\cU\subseteq X$ and non-empty open sets $\cV_j\subseteq(0,1)^2$, $1\le j\le\lfloor\lambda/\epsilon\rfloor$, such that
+129: \[
+130: F(\cL,\bt)=\epsilon\,(j+a_j(\cL))\qquad\text{for all }\cL\in\cU\text{ and }\bt\in\cV_j,
+131: \]
+132: with $a_j(\cL)\in[-\tfrac{1}{100},\tfrac{1}{100}]$.
+133: \end{proposition}
+134: 
+135: 
+136: \section{Totally real cubic fields: Proof of Theorem \ref{thm.TotReal}}\label{sec.TotReal}
+137: 
+138: Let $A$ denote the group of diagonal matrices in $\SL(3,\R)$ with positive entries, acting on $X$ by left multiplication. The map $\btau\mapsto\hat g_{\btau}$, extended to all $\btau\in\R_{>0}^2$ by the same formula, is an isomorphism from $(\R_{>0}^2,\times)$ onto $A$, and the dilations which occur in the gaps problem correspond to the sub-semigroup $\{\hat g_{\btau}:\tau_1,\tau_2\ge 1\}$. The input we need from the dynamics of $A$ is the following theorem of Shapira, which he proved as part of his resolution of a problem of Cassels on the inhomogeneous minima of products of linear forms.
+139: 
+140: \begin{theorem*}[{\cite[Corollary 5.2]{Shap2011}}]
+141: Let $1,\alpha_1,\alpha_2$ be a $\Q$-basis for a totally real cubic field $K\subset\R$. Then $\overline{Az_{\balph}}=X$.
+142: \end{theorem*}
+143: 
+144: Density of the $A$-orbit of a lattice does not by itself give density of its orbit under the semigroup $\{\hat g_{\btau}:\tau_1,\tau_2\ge 1\}$, which is what the gaps problem sees. For the lattices $z_{\balph}$, however, the passage from the group to the semigroup is elementary, as we will now show. For $\cL\in X$ we write $\cL^*$ for the Euclidean dual lattice of $\cL\Z^3$, that is, the set of $\by\in\R^3$ with $\by\cdot\bx\in\Z$ for all $\bx\in\cL\Z^3$, so that $(M\Z^3)^*=M^{-t}\Z^3$ for $M\in\SL(3,\R)$.
+145: We also write $\be_1=(0,1,0)^t$ and $\be_2=(0,0,1)^t$.
+146: 
+147: \begin{lemma}\label{lem.Tails}
+148: Let $\balph\in\R^2$ be such that $\overline{Az_{\balph}}=X$. Then for every $T>0$ the set $\{\hat g_{\btau} z_{\balph}:\tau_1,\tau_2>T\}$ is dense in $X$.
+149: \end{lemma}
+150: 
+151: \begin{proof}
+152: The matrix $(u_{\balph}^{\,t})^{-t}=u_{\balph}^{-1}$ has second and third columns $\be_1$ and $\be_2$, so for every $\btau\in\R_{>0}^2$ we have that
+153: \begin{equation}\label{eqn.DualVecs}
+154: \tau_1\be_1,\ \tau_2\be_2\in\hat g_{\btau}^{-1}u_{\balph}^{-1}\Z^3=(\hat g_{\btau} z_{\balph})^* .
+155: \end{equation}
+156: Fix $T>0$ and let
+157: \[
+158: E_T=\bigl\{\cL\in X:s\be_i\in\cL^*\text{ for some }i\in\{1,2\}\text{ and some }0<s\le T\bigr\}.
+159: \]
+160: By \eqref{eqn.DualVecs}, $\hat g_{\btau} z_{\balph}\in E_T$ whenever $\min\{\tau_1,\tau_2\}\le T$. We claim that $E_T$ is closed and has empty interior. Granting this, let $\cU\subseteq X$ be non-empty and open. Then $\cU\setminus E_T$ is non-empty and open, so by hypothesis it contains a point $\hat g_{\btau} z_{\balph}$, and this point has $\tau_1,\tau_2>T$.
+161: 
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07471/source/GapsCubicV1.7.tex SHA256 e2577de060a743206d05b69afbcd0b7d5d5c08b802ef7e789e9659c98694d079 LINES 281-309
+281: 
+282: In this section we show how suitably chosen elements of $\Lambda$ can be used to produce many distinct gaps in $S(\balph,\btau)$. Suppose that $\beta,\beta'\in\Lambda$ have coefficient vectors $\bmm,\bmm'$ with $m_1,m_2<0<m_1',m_2'$, that $m_1'$ and $m_2'$ are large compared with $|m_1|$ and $|m_2|$, respectively, that $\beta>0$ is very small, and that $|\beta'|<\beta$. Taking $\btau=(m_1',m_2')$, the vector $j\bmm+\bmm'=(m_1'-j|m_1|,\,m_2'-j|m_2|)$ lies in $W_{\btau}$ for every integer $1\le j\le\min\{m_1'/|m_1|,m_2'/|m_2|\}$ and, since $\beta$ is very small, for these $j$ the fractional parts of $(j\bmm+\bmm')\cdot\balph$ are the numbers $j\beta+\beta'$, an increasing `ladder' of small positive numbers, and we refer to the individual numbers $j\beta+\beta'$ as its `rungs'.
+283: 
+284: We will show that, by moving the base point $\bk_0$ in the formula
+285: \[s(\bk_0)=\min_{\bk\in W_{\btau}-\bk_0}\langle\bk\cdot\balph\rangle,\]
+286: which follows directly from the definition of $s(\bk_0)$, each rung of the ladder can be made to appear as a gap. Note that, since $1,\alpha_1,\alpha_2$ are linearly independent over $\Q$, the points $\bk\cdot\balph\bmod 1$ with $\bk\in W_{\btau}$ are distinct.
+287: 
+288: \begin{proposition}\label{prop.Ladder}
+289: Let $\beta=n+\bmm\cdot\balph$ and $\beta'=n'+\bmm'\cdot\balph$ be elements of $\Lambda$, and suppose that
+290: \begin{enumerate}[topsep=2pt,itemsep=4pt,parsep=4pt]
+291: \item[(i)] $\beta>0$ and $m_1,m_2<0$;
+292: \item[(ii)] $m_1',m_2'>0$ and, writing $M=m_1'$, $N=m_2'$, $C_1=M/|m_1|$ and $C_2=N/|m_2|$, we have that $C_1,C_2\ge 3$;
+293: \item[(iii)] $|\beta'|<\beta$;
+294: \item[(iv)] $4MN\beta<1$;
+295: \item[(v)] the three $2\times 2$ minors of the matrix $\left(\begin{smallmatrix}n&m_1&m_2\\ n'&m_1'&m_2'\end{smallmatrix}\right)$ have greatest common divisor $1$.
+296: \end{enumerate}
+297: Then $G(\balph,(M,N))\ge\min\{\lfloor C_1\rfloor,\lfloor C_2\rfloor\}$.
+298: \end{proposition}
+299: 
+300: \begin{proof}
+301: Write $a=1/C_1=|m_1|/M$ and $b=1/C_2=|m_2|/N$, so that $a,b\le 1/3$, and write $\lambda_0=MN\beta$ and $\lambda_0'=MN\beta'$, so that $|\lambda_0'|<\lambda_0$ by (iii), and $\lambda_0<1/4$ by (iv). Put $J=\min\{\lfloor C_1\rfloor,\lfloor C_2\rfloor\}\ge 3$ and $Y=J\lambda_0+\lambda_0'$. Then $Y>0$, and since $J\le 1/\max\{a,b\}$ we have that $Y\le\lambda_0(J+1)\le\lambda_0\bigl(1/\max\{a,b\}+1\bigr)$.
+302: 
+303: \noindent\emph{Lattice points below the top of the ladder:} We first show that every $(\tilde n,\bk)\in\Z\times\Z^2$ with
+304: \begin{equation}\label{eqn.Forcing}
+305: 0<\tilde n+\bk\cdot\balph\le\frac{Y}{MN},\qquad |k_1|<M,\qquad |k_2|<N,
+306: \end{equation}
+307: is an integer combination of $(n,m_1,m_2)$ and $(n',m_1',m_2')$. Let $\tilde\beta=\tilde n+\bk\cdot\balph$ and let $D$ be the determinant of the integer matrix with rows $(n,m_1,m_2)$, $(n',m_1',m_2')$ and $(\tilde n,k_1,k_2)$. Adding $\alpha_1$ times the second column and $\alpha_2$ times the third column to the first replaces the first column by $(\beta,\beta',\tilde\beta)^t$ without changing $D$, and expanding along the last row then gives
+308: \[
+309: D=\tilde\beta\,(m_1m_2'-m_2m_1')-k_1(\beta m_2'-m_2\beta')+k_2(\beta m_1'-m_1\beta').
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07471/source/GapsCubicV1.7.tex SHA256 e2577de060a743206d05b69afbcd0b7d5d5c08b802ef7e789e9659c98694d079 LINES 379-407
+379: \delta_0=\frac{1}{128P_1P_2}.
+380: \]
+381: For $\gamma$ as in Lemma \ref{lem.Pair} with $Q^2\ge 2\delta_0$, let $v_0\in(0,\pi/6]$ be defined by $\sin v_0=\delta_0/Q^2$, and let
+382: \begin{equation}\label{eqn.ArcDef}
+383: \cA_\gamma=\Bigl\{\frac{\pi}{2}-\chi_1-\mu+v:v_0\le v\le 2v_0\Bigr\}\subseteq\R/2\pi\Z .
+384: \end{equation}
+385: 
+386: \begin{proposition}\label{prop.Window}
+387: There are constants $Q_1,c_2,c_3,c_4>0$ with the following property. Let $\gamma$ be an element of the sequence of Lemma \ref{lem.Mult} with $Q\ge Q_1$, and let $k\ge c_2\log Q$ be an integer with $2\pi k\vartheta\in\cA_\gamma$ modulo $2\pi$. Then $\beta=u^k$ and $\beta'=\gamma u^k$ satisfy hypotheses (i)--(v) of Proposition \ref{prop.Ladder}, with
+388: \[
+389: \min\{C_1,C_2\}\ge\frac{Q}{c_3}\qquad\text{and}\qquad \max\{M,N\}\le c_4\,Q\,u^{-k/2}.
+390: \]
+391: In particular, with $\btau=(M,N)$,
+392: \begin{equation}\label{eqn.WindowOut}
+393: G(\balph,\btau)\ge\frac{Q}{c_3}-1\qquad\text{and}\qquad\log|\btau|\le\frac{k}{2}\log(1/u)+\log(c_4Q).
+394: \end{equation}
+395: \end{proposition}
+396: 
+397: \begin{proof}
+398: By Lemma \ref{lem.Mult}(iii) and \eqref{eqn.MuBd}, both $v_0$ and $|\mu|$ tend to $0$ as $Q\rar\infty$ along the sequence, so we may choose $Q_1$ so large that $Q^2\ge 2\delta_0$ and
+399: \begin{equation}\label{eqn.SmallAngles}
+400: 2v_0+|\mu|\le\eta_0/2
+401: \end{equation}
+402: whenever $Q\ge Q_1$. Write $\varphi=\frac{\pi}{2}-\chi_1-\mu+v$ with $v_0\le v\le 2v_0$, and $s=v+|\mu|$, so that $0<v<s\le\eta_0/2\le 1/2$. Then $\varphi+\chi_1=\frac{\pi}{2}+s$, $\varphi+\mu+\chi_1=\frac{\pi}{2}+v$, $\varphi+\chi_2=\frac{\pi}{2}+\theta_0+s$ and $\varphi+\mu+\chi_2=\frac{\pi}{2}+\theta_0+v$. The main terms in \eqref{eqn.PairM} and \eqref{eqn.PairMp} are therefore
+403: \begin{align*}
+404: F_1&:=2P_1\cos(\varphi+\chi_1)=-2P_1\sin s,\\
+405: F_1'&:=-2P_1Q\cos(\varphi+\mu+\chi_1)=2P_1Q\sin v,\\
+406: F_2&:=2P_2\cos(\varphi+\chi_2)=-2P_2\sin(\theta_0+s),\\
+407: F_2'&:=-2P_2Q\cos(\varphi+\mu+\chi_2)=2P_2Q\sin(\theta_0+v).
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.07471/source/GapsCubicV1.7.tex SHA256 e2577de060a743206d05b69afbcd0b7d5d5c08b802ef7e789e9659c98694d079 LINES 448-476
+448: 
+449: \begin{proof}
+450: Replacing $I$ by $I-k_0\vartheta$, we may assume that $k_0=0$. By Dirichlet's theorem there is an integer $q$ with $1\le q\le R$ and $\|q\vartheta\|_{\R/\Z}<1/R\le\ell$. Put $\delta=\|q\vartheta\|_{\R/\Z}>0$, and let $\varepsilon=q\vartheta-p$, where $p$ is the nearest integer to $q\vartheta$, so that $|\varepsilon|=\delta$ and $jq\vartheta\equiv j\varepsilon\bmod 1$ for every $j$. Suppose, with little loss of generality, that $\varepsilon>0$. Write $I=[a,a+\ell)\bmod 1$ with $a\in[0,1)$, and let $j\ge 1$ be the least integer with $j\varepsilon>a$. Then $(j-1)\varepsilon\le a$, so $a<j\varepsilon\le a+\delta<a+\ell$, and $j\varepsilon\bmod 1\in I$. Moreover $j\le a/\varepsilon+1<1/\delta+1$, so $k=jq$ satisfies $k\le R(\Phi(R)^{-1}+1)$, because $\delta\ge\Phi(q)\ge\Phi(R)$.
+451: \end{proof}
+452: 
+453: The second lemma is the one place where we use a deep result, a lower bound from Baker's theory on linear forms in logarithms. We use it in the following form.
+454: 
+455: \begin{theorem*}
+456: Let $\xi$ be an algebraic number with $|\xi|=1$ which is not a root of unity. Then there are effectively computable constants $c_\xi>0$ and $C_\xi\ge 1$, depending only on $\xi$, such that $|\xi^q-1|\ge c_\xi\,q^{-C_\xi}$ for every $q\in\N$.
+457: \end{theorem*}
+458: 
+459: 
+460: This follows from the theorem of Baker and W\"ustholz \cite{BakeWust1993}. Let $\log$ denote the principal branch of the logarithm, so that $\log(-1)=i\pi$, let $q\in\N$, let $p$ be the integer nearest to $q\log\xi/(2\pi i)$, and put
+461: \[
+462: \Lambda=q\log\xi-2p\log(-1).
+463: \]
+464: Then $\Lambda$ is purely imaginary with $|\Lambda|\le\pi$, and it is non-zero because $\xi$ is not a root of unity. Since $\xi^q=e^{\Lambda}$ and $|e^{ix}-1|=2|\sin(x/2)|\ge 2|x|/\pi$ for $|x|\le\pi$, we have that $|\xi^q-1|\ge 2|\Lambda|/\pi$. Finally, $|p|\le(q+1)/2$, so both coefficients of $\Lambda$ are at most $q+1$ in absolute value, and the theorem of Baker and W\"ustholz, applied to $\Lambda$ as a linear form in the logarithms of the algebraic numbers $\xi$ and $-1$, gives $|\Lambda|\ge(q+1)^{-C}$ for a constant $C$ depending only on $\xi$.
+465: 
+466: 
+467: \begin{lemma}\label{lem.Baker}
+468: There are effectively computable constants $c_5>0$ and $C\ge 1$ such that
+469: \[
+470: \|q\vartheta\|_{\R/\Z}\ge c_5\,q^{-C}\qquad\text{for every }q\in\N .
+471: \]
+472: \end{lemma}
+473: 
+474: \begin{proof}
+475: Put $\xi=\sigma(u)/\overline{\sigma(u)}$. This is an algebraic number, being a quotient of two conjugates of $u$, it has $|\xi|=1$, and $\xi=e^{2i\arg\sigma(u)}=e^{4\pi i\vartheta}$. It is not a root of unity, since $\xi^n=1$ would force $2n\vartheta\in\Z$, contradicting Lemma \ref{lem.Unit}. By the quoted theorem,
+476: \[

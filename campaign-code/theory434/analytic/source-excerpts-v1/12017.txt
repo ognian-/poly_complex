@@ -1,0 +1,241 @@
+LINES 1-240
+\section{Error analysis and greedy convergence}
+\label{sec:error-analysis}
+
+We now analyze the approximation errors 
+and greedy procedures introduced in the previous section. 
+\Cref{subsec:postprocessing_effect} discusses the effect of positivity postprocessing.
+In \Cref{subsec:state-error}, 
+we relate the pointwise Lindbladian residual 
+to the distance from its kernel and, 
+under a pointwise non-degeneracy assumption, 
+to the error with respect to the unique steady state.
+We then recall in \Cref{subsec:weak-greedy} the weak greedy convergence framework 
+for RBM and verify the validity of the two greedy selection rules.
+Finally, in \Cref{subsec:width-convergence}, we combine analytic regularity of
+the steady-state map with polynomial interpolation and width estimates to
+derive (sub-)exponential convergence for the idealized full-domain greedy procedures,
+and then relate this result to the finite training set used in \Cref{alg:greedy_reduced_basis}.
+
+
+
+
+
+\subsection{Effect of positivity post-processing}\label{subsec:postprocessing_effect}
+
+Let us quantify the additional approximation error introduced by the two
+post-processing procedures from \Cref{subsec:post_processing}. 
+
+\begin{lemma}[Error after projection onto the state set]
+\label[lemma]{prop:projection_postprocessing_error}
+For $\rho\in A_1$ and
+$\SteadyState(\prmtr)\in S$,
+it holds that 
+\begin{equation*}
+\left\|
+\Pi_S(\rho)
+-
+\SteadyState(\prmtr)
+\right\| 
+\leq
+\left\|
+\rho-\SteadyState(\prmtr)
+\right\| .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Metric projections onto a nonempty closed convex subset 
+of a Hilbert space are nonexpansive 
+by \cite[Prp.~4.8]{BauschkeCombettes2017}.
+Hence, for $\Pi_S$ from \Cref{subsubsec:metric_proj} and $S$ convex,
+we have $\|\Pi_S(X)-\Pi_S(Y)\|\leq\|X-Y\|$ for all $X,Y\in\mathcal{H}$. 
+With $\Pi_S\bigl(\SteadyState(\prmtr)\bigr) = \SteadyState(\prmtr) \in S$,
+the assertion follows.
+\end{proof}
+
+Thus, exact projection onto $S$ does not increase the state approximation
+error.
+
+\begin{lemma}[Error after partial spectral clipping]
+\label[lemma]{prop:partial_clipping_error}
+Let $\rho\in A_1$, $\SteadyState(\prmtr)\in S$, 
+and $\Pi_{\mathrm{clip},k}(\rho)$ the partially clipped approximation from
+\eqref{eq:partial_clipping_map}. 
+Then, it holds that 
+\begin{equation*}
+\left\|
+\Pi_{\mathrm{clip},k}(\rho)
+-
+\SteadyState(\prmtr)
+\right\| 
+\, \leq \, 
+\bigl(2+\sqrt{n_{\mathrm{clip}}}\bigr)
+\left\|
+\rho-\SteadyState(\prmtr)
+\right\| ,
+\end{equation*}
+where $n_{\mathrm{clip}} $
+ is the number of actually clipped eigenvalues, 
+i.e.,
+\begin{equation*}
+n_{\mathrm{clip}} 
+\coloneqq
+\rank C_k(\rho)
+=
+\operatorname{card}
+\bigl\{
+j\in\{\fdim-k+1,\ldots,\fdim\}:
+\lambda_j<0
+\bigr\} 
+\leq k.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For brevity, set
+$C_k\coloneqq C_k(\rho)$,
+$s_k\coloneqq s_k(\rho)$ 
+and
+$E\coloneqq\rho-\SteadyState(\prmtr)$.
+Let $\mu_1\geq\cdots\geq\mu_\fdim\geq0$ denote the eigenvalues of
+$\SteadyState(\prmtr)$. Since
+$\max\{-\lambda_j,0\}\leq|\lambda_j-\mu_j|$,
+the Hoffman--Wielandt inequality
+\cite[Thm.~6.3.5 and Cor.~6.3.8]{HornJohnson2012} yields
+\[
+\begin{aligned}
+\|C_k\|^2
+=
+\sum_{j=\fdim-k+1}^{\fdim}
+\max\{-\lambda_j,0\}^2 
+\leq
+\sum_{j=1}^{\fdim}|\lambda_j-\mu_j|^2
+\leq
+\|E\|^2.
+\end{aligned}
+\]
+Moreover, $C_k$ is positive semidefinite and has rank
+$n_{\mathrm{clip}}$. 
+Hence, we have 
+\[
+s_k
+=
+\tr C_k
+\leq
+\sqrt{n_{\mathrm{clip}}}\,\|C_k\|
+\leq
+\sqrt{n_{\mathrm{clip}}}\,\|E\|.
+\]
+Finally, using \eqref{eq:partial_clipping_map},
+$\|\SteadyState(\prmtr)\|\leq1$ and $1+s_k\geq1$, we obtain
+\[
+\begin{aligned}
+\left\|
+\Pi_{\mathrm{clip},k}(\rho)-\SteadyState(\prmtr)
+\right\|
+=
+\frac{
+\left\|E+C_k-s_k\SteadyState(\prmtr)\right\|
+}{1+s_k} 
+\leq
+\|E\|+\|C_k\|+s_k\|\SteadyState(\prmtr)\| 
+\leq
+\bigl(2+\sqrt{n_{\mathrm{clip}}}\bigr)\|E\|,
+\end{aligned}
+\]
+which proves the assertion.
+\end{proof}
+
+
+
+
+
+To summarize, both positivity post-processing procedures 
+only scale the steady state approximation error by a prefactor, 
+which is $1$ for the exact projection onto the quantum state set $S$, 
+and at most $2+\sqrt{k}$ for partial clipping.
+
+
+
+
+
+
+
+\subsection{Residual-based state-error estimates}
+\label{subsec:state-error}
+
+
+In this subsection, 
+let us fix a reduced space $V \subseteq\mathcal H$,
+constructed by POD or greedy procedures.
+We denote the corresponding reduced approximation by
+$\rho_{\star}^{(r)}(\prmtr)$ for
+$\star\in\{\mathrm{eig},\mathrm{aff}\}$ obtained by 
+\eqref{eq:trace_normalized_reduced_eigenvector} or \eqref{eq:reduced_affine_approximation}, respectively. 
+The goal of this subsection is to relate the RB approximation error to the residual. 
+
+
+For $\prmtr\in\prmtrSet$, recall
+$\mathcal A(\prmtr)=\Lindbladian(\prmtr)^\dagger\Lindbladian(\prmtr)$ and
+$\ker\Lindbladian(\prmtr)=\ker\mathcal A(\prmtr)$.  
+We introduce 
+\begin{align}
+\gamma(\prmtr)
+\coloneqq
+\min_{\substack{X\perp\ker\Lindbladian(\prmtr)\\ \|X\|=1}}
+\langle X,\mathcal A(\prmtr)X\rangle
+\qquad \text{and} \qquad
+\beta(\prmtr)
+\coloneqq
+\min_{\substack{X\in A_0\\ \|X\|=1}}
+\|\Lindbladian(\prmtr)X\|.
+\label{eq:gap_and_trace_zero_stability}
+\end{align}
+Thus, $\gamma(\prmtr)$ is the smallest positive eigenvalue of
+$\mathcal A(\prmtr)$,
+which represents the spectral gap of $\mathcal A(\prmtr)$
+and controls the distance to the kernel, 
+whereas $\beta(\prmtr)$ is the $\inf$-$\sup$-constant 
+on the trace-zero space and 
+directly controls trace-zero errors.
+
+By \Cref{lem:Lindbladian_properties},
+$\ker\Lindbladian(\prmtr)$ contains a steady state. 
+ Hence, the restriction of
+the trace functional to $\ker\Lindbladian(\prmtr)$ is surjective and has kernel
+$A_0\cap\ker\Lindbladian(\prmtr)$.  
+Applying the rank--nullity theorem to this restricted trace functional 
+yields $ 1 = \dim \ker \Lindbladian(\prmtr) - \dim (A_0 \cap \ker\Lindbladian(\prmtr)) $.
+Consequently, we obtain
+\begin{equation}
+\beta(\prmtr)>0
+\quad\Longleftrightarrow\quad
+A_0\cap\ker\Lindbladian(\prmtr)=\{0\}
+\quad\Longleftrightarrow\quad
+\Lindbladian(\prmtr)\text{ has a unique steady state}.
+\label{eq:equivalence_unique_steady_state}
+\end{equation}
+
+To relate $\beta(\prmtr)$ to $\gamma(\prmtr)$, 
+we introduce the auxiliary minimal angle $\psi(\prmtr)\in[0,\pi/2]$ 
+between $A_0$ and $\ker\Lindbladian(\prmtr)$ by
+\begin{equation*}
+\sin\psi(\prmtr)
+\coloneqq
+\inf_{\substack{X\in A_0\\\|X\|=1}}
+\operatorname{dist}\bigl(X,\ker\Lindbladian(\prmtr)\bigr).
+\end{equation*}
+
+
+\begin{lemma}[Gap--angle bound for trace-zero stability]
+\label[lemma]{lem:beta_gap_angle_relation}
+For every $\prmtr\in\prmtrSet$, it holds that
+\begin{equation}
+    \beta(\prmtr)
+\geq
+\sqrt{\gamma(\prmtr)}\sin\psi(\prmtr).
+\label{eq:beta_gamma_angle_rel}
+\end{equation}
+If $\Lindbladian(\prmtr)$ has a unique steady state, 
+then it holds that 

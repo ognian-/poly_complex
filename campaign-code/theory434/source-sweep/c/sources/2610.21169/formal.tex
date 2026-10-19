@@ -1,0 +1,53 @@
+%======================================================================
+\section{Formalization}\label{sec:lean}
+%======================================================================
+
+The Main Theorem for odd $n\ge9$ is formalized in Lean~4~\cite{Lean4} with the Mathlib library~\cite{Mathlib}. The
+final theorem is \lean{APNLift.LabelFormula.uopt\_odd}. In mathematical notation it states: for a finite field $F$
+of characteristic $2$ with $|F|=2^n$, $n\ge9$ odd, and $Q:F\to F$ quadratic, APN and injective, there are additive
+injective maps $L_1,A_1:F\to F$ such that $x\mapsto L_1(Q(A_1(x)))$ is an optimal representative. The definitions
+used in the statement are the following.
+\begin{itemize}
+\item \lean{IsQuadratic Q}: for all $a,x,y$, $B(a,x+y)=B(a,x)+B(a,y)$, where $B(a,x)=Q(a+x)+Q(a)+Q(x)+Q(0)$
+(Definition~\ref{def:quad}).
+\item \lean{IsAPN Q}: for all $a\ne0$ and all $b$, $\#\{x:Q(x+a)+Q(x)=b\}\le2$ (Definition~\ref{def:apn}).
+\item The reduced representative is the Lagrange interpolant of the map on all of $F$.
+\item \lean{IsOptimalRepR38}\footnote{The suffix of this name is a version tag inside the formal development; the name is quoted as it occurs in the source.} \lean{h}: $h$ is quadratic, APN and bijective; the derivative of its reduced representative has
+no zero on $F$; and there is $r\ne0$ with $\red(h)'(x)=\red(h)'(y)$ iff $y\in\{x,x+r\}$
+(Definition~\ref{def:opt} and Remark~\ref{rem:optaffine}).
+\end{itemize}
+Additive injective maps of a finite field are exactly the invertible $\F_2$-linear maps, so the formal statement is
+the Main Theorem for odd $n\ge9$. No hypothesis beyond those displayed remains: the existence of a good input, the
+nonvanishing of $\Phi$ and $R$, and the linearization are proved inside the development.
+
+The formal proof follows Sections~\ref{sec:layer1}--\ref{sec:mainproof}: the output constructions of
+Section~\ref{ss:outputs}, the linearization of Theorem~\ref{thm:lin}, the Moore-point arguments of
+Section~\ref{sec:cofactor}, and the count of Theorem~\ref{thm:count} with the degree $E_n=n(n-1)$ and the inequality of
+Theorem~\ref{thm:universal} for all odd $n\ge9$. The Schwartz--Zippel bound is taken from Mathlib. A table
+matching each statement of this paper with its formal declaration is in Supplement~S1.
+
+The development was checked as follows. The source files were fixed by a SHA-256 digest of their contents. A build
+from a new, empty directory completed without errors. The final theorem and its main lemmas depend only on the axioms
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, and no \lean{sorry} occurs. The statement of the
+final theorem was restated in an audit file and checked against the declaration. This detects a declaration that
+no longer proves the displayed type. It does not detect a change of the definitions that the type names, nor a
+definitionally equal restatement; the meanings of those definitions were compared by the author with the list
+above. The independent checker \lean{lean4checker}~\cite{lean4checker}, run in its \lean{--fresh} mode on
+the module containing the final theorem, replayed every declaration that the theorem depends on, including those of
+Mathlib and the Lean core library, and accepted them. The versions, the digests and the commands are listed in
+Supplement~S1, which also gives a script that repeats these checks and fails if any of them fails.
+
+\emph{Not formalized.} The Main Theorem for $n=5,7$ (Section~\ref{sec:small}); Appendix~\ref{app:pfaff} and the
+numerical margins of Remark~\ref{rem:numbers}; Lemma~\ref{lem:grcrit} and the ring estimates used for
+Corollary~\ref{cor:ring}; Proposition~\ref{prop:dickson}; Corollary~\ref{cor:proportion} and
+Remark~\ref{rem:algorithm}; Proposition~\ref{prop:nthree} and the recount in Remark~\ref{rem:small}. Appendix~\ref{app:gold} is formalized separately in the
+same development, except the hyperplane description of the image and the trace form of the zero criterion in Theorem~\ref{thm:sstrace} and the two points
+named after Theorem~\ref{thm:gold} (Supplement~S1).
+
+\emph{Data and code availability.} The Lean development (math-source digest
+\texttt{409cc345b44d15399a3d33dbf81393ea79c61de777e0c2a9a214740c291ea37a}; Supplement~S1), the certificates and input
+witnesses for $n=5,7$, the scripts for Proposition~\ref{prop:nthree} and Corollary~\ref{cor:proportion}, and the
+sources of this paper, its supplement and its blueprint are available at \url{https://github.com/hirokifukui/apnlift}
+(release v1.0.3) and are archived at Zenodo under \url{https://doi.org/10.5281/zenodo.23053111} (all versions of the
+source archive); the paper and its supplementary files are archived under
+\url{https://doi.org/10.5281/zenodo.23053113}.

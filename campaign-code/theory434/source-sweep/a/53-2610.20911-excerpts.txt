@@ -1,0 +1,172 @@
+ITEM 53 2610.20911 Symplectic groupoid multiplication and Poisson integrators
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20911/source/v1-main_poisson_integrators_multiplication.tex SHA256 93c107d2e61587dd9fba864c9eb46f5b0391fdba86bc4a3df1e7f4f28af1be0f LINES 288-337
+288: the corresponding local groupoid multiplication. Conversely, every local symplectic groupoid structure $G$ arises in this way since the source map always defines a symplectic realization. The key relation behind this correspondence, which is also a characterizing property of $m$, is that $\phi^{\al^*H}_t$ is \emph{left-invariant} for $m$,
+289: \begin{equation}\label{eq:defmflows} \phi^{\al^*H}_t(z) = m(z, \phi^{\al^*H}_t(1_{\al(z)})), \ for \ z\in G. \end{equation}
+290: %\textcolor{red}{Ojo con distinguir $G$ y $P$}
+291: 
+292: \medskip
+293: \noindent{\bf An approximating family from $m$.}
+294: We now move towards approximating the family of Lagrangian bisections $L_t=\phi^{\al^*H}_t(\si(M)) \subset P$ using the groupoid multiplication. The first step is the following.
+295: \begin{definition}
+296: An \emph{initial approximation} $\A{1}_h$ to $L_t$ is a smooth family of Lagrangian submanifolds of $G$ parametrized by $h\geq 0$ such that it is a deformation of the identity, $\A{1}_0 = 1(M)$, and that $\frac{d}{dh}\A{1}_h|_{h=0}=dH(M)$.
+297: \end{definition}
+298: In the above definition, we use the fact that the derivative $d/dh|_{h=0}$ of a smooth family $\Sigma_h$ of submanifolds can be described as a section of its normal bundle $N\Sigma_0$ and that, in the Lagrangian case, the normal bundle is naturally isomorphic to $T^*\Sigma_0$ (with $\Sigma_0 = 1(M)\simeq M$ above).
+299: 
+300: \begin{example}\label{ex:initial}
+301: When $G$ is in normal form, so that we can assume $P=T^*M$, we can then take $\A{1}_h= h dH(M)$ as an initial approximation. This is the general normal form of an initial approximation modulo higher order $O(h^2)$ terms.
+302: \end{example}
+303: 
+304: Given an initial approximation $\A{1}_h$, we introduce the associated \emph{multiplicative approximating sequence} $\A{N}_h$ of families of local Lagrangian bisections (recall Section \ref{subsec:lsg}), with $N>1$, to be the $(h\geq 0)$-family
+305: \begin{equation} \label{eq:defAN}
+306: \A{N}_h := \underset{N \ times}{\underbrace{\A{1}_h \cdot_m \dots \cdot_m \A{1}_h}}, 
+307: \end{equation}
+308: where $\cdot_m$ denotes the multiplication \eqref{eq:multbisec} induced by $m$. Let us recall from Section \ref{subsec:lsg} that it has the following properties: since $\A{1}_0=1(M)$ and $1(M)\cdot_m 1(M)=1(M)$, then, $\A{N}_h$ is also a deformation of the identity and, for every compact $K\subset M$, there is a small enough interval $I$ containing $0$ so that $\A{1}_h\cap \alpha^{-1}(K)$ is close enough to $1(K), \ \forall h\in I$. This last condition ensures that the $N$-multiplication above yields a non-empty result relative to the domain $D_m$ of multiplication.
+309: 
+310: It is also interesting to notice that these approximations can be recursively defined as a \emph{composition of canonical relations},
+311: \[ \A{N+1}_h = m \circ (\A{1}_h \times \A{N}_h),\]
+312: as we shall explore further in Section \ref{subsec:genfunc} below.
+313: 
+314: \medskip
+315: \noindent{\bf The main theoretical approximation result.} The key result relating these approximations, which are induced by groupoid multiplication, and the bisection $L_t$ of interest is the following. Let us recall that, when thinking of the limit $N\to \infty$ of submanifolds $\Sigma_N$ which are close enough to some $\Sigma_0$,  the limit can be understood as that of sections $\sigma_N$ of the normal bundle $N\Sigma_0$. In turn, in this paper, we shall focus on convergence to a smooth section $\sigma_N\to \sigma_\infty$ in the sense of uniform convergence over compact subsets of the base $\Sigma_0$. Also notice that, for Lagrangian submanifolds, this yields a limit of closed  $1$-forms on $\Sigma_0$. Let us write $\theta_{N,h},\theta_t\in \Omega^1_{cl}(K)$ such that $\A{N}_h \cap q^{-1}(K)\simeq \theta_{N,h}(K)$  and $L_t\cap q^{-1}(K)\simeq \theta_t(K)$, respectively, as submanifolds of $T^*M$ for $K\subset M$ compact and $t=N h$ small enough.
+316: \begin{theorem}\label{thm:AN-and-mult}
+317: For any initial approximation $\A{1}_h$, the associated approximating sequence satisfies
+318: \[ \underset{N\to \infty}{lim} \A{N}_{t/N} = \phi^{\al^*H}_t(1(M)) = L_t\]
+319: for finite, small enough $t\geq 0$, and where the convergence is uniform over compact subsets of $1(M)\simeq M$.  Moreover, using addition of $1$-forms on $M$, the estimate $\theta_t = \theta_{N,t/N} + O(t^2/N)$ holds uniformly over compacts $K\subset M$ and for small enough values of $t$ and $1/N$. 
+320: \end{theorem}
+321: %
+322: %
+323: \begin{pf}
+324: Let us simplify the notation $m(z_1,z_2)=z_1\cdot z_2$ for $(z_1,z_2)\in D_m$ within the proof.
+325: Using left-invariance of eq. \eqref{eq:defmflows}, we have
+326: \begin{equation}\label{eq:flow1}
+327: \phi^{\al^*H}_t (z)=\phi^{\al^*H}_t (z\cdot 1_{\alpha (z)})
+328: =z\cdot \phi^{\al^*H}_t (1_{\alpha (z)}).
+329: \end{equation}
+330: Let us first fix $x\in M$ and $N>1$. We consider $z_n\in G, \ n\leq N$ recursively defined by $z_1=\phi^{\al^*H}_{\frac{t}{N}}(1_x)$ and
+331: \[ z_{n+1} = \phi^{\al^*H}_{\frac{t}{N}}(1_{\al(z_n)}).   \]
+332: %Now, since $\phi^{\al^*H}_{t}=\phi^{\al^*H}_{\frac{Nt}{N}}=\phi^{\al^*H}_{\frac{t}{N}}\circ \ldots \circ
+333: %\phi^{\al^*H}_{\frac{t}{N}}$, denoting $z_1=\phi^{\al^*H}_{\frac{t}{N}}(1_x)$ and
+334: %\[
+335: %z_{i+1}=\phi^{\al^*H}_{\frac{t}{N}}(z_i)
+336: %\]
+337: %we deduce, from \eqref{eq:flow1}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20911/source/v1-main_poisson_integrators_multiplication.tex SHA256 93c107d2e61587dd9fba864c9eb46f5b0391fdba86bc4a3df1e7f4f28af1be0f LINES 499-527
+499: \[ p:Z \subset A\oplus A^*= TM\times_M TM \times_M T^*M \times_M T^*M \to M^3,\] 
+500: \[ p(v_1,v_2,\alpha_1,\alpha_2) = \varphi(v_1,v_2), \]
+501: where $Z$ is a small enough neighborhood of the zero section of $A\oplus A^*$. We take the corresponding generalized generating function as
+502: \[ \hS: Z \to \R, \ \hS(v_1,v_2,\alpha_1,\alpha_2) = -\alpha_1(v_1) - \alpha_2(v_2) + \tilde S(\alpha_1,\alpha_2),\]
+503: where $\tilde S$ is the function \eqref{eq:deftildeS} above. On the other hand, for any $\tilde S:U_S \subset A^*\to \R$, taking $(p,\hS)$ to be defined by the formulas above, it is straightforward to check that
+504: \[ \nu(L_{\tilde S}) = \bar L_{(p,\hS)}. \]
+505: Combining these facts, we obtain the following:
+506: \begin{prop}\label{prop:hS}
+507: Let $(G,\omega)$ be a local symplectic groupoid in normal form and assume $D_m$ to be contained in a small enough neighborhood of $\{(0_x,0_x):x\in M\}$ in $A^*=T^*M\times_M T^*M$.
+508: The data $(p:Z\subset A\oplus A^* \to M^3,\hS)$ induced by an auxiliary Riemannian metric $g$ on $M$, as above, defines generalized generating function data for $m:G\times G\dto G$, namely,
+509: \[ \bar L_{(p,\hS)}=\gr(m) \hookrightarrow (T^*M,-\omega_c)\times (T^*M,-\omega_c) \times (T^*M,\omega_c) \]
+510: or, equivalently, $R_{(p,\hS)}=m$.
+511: \end{prop}
+512: 
+513: \begin{example}(The zero Poisson case)
+514: For $\pi=0$, we have $\tilde S=0$ and thus $\hS(v_1,v_2,\alpha_1,\alpha_2)=-\a_1(v_1)-\a_2(v_2)$. As explained above, the underlying multiplication map is $m_0(\a_1,\a_2)=\a_1+\a_2$ for $(\a_1,\a_2)\in T^*M\times_M T^*M$.
+515: \end{example}
+516: 
+517: In Section \ref{sec:coord} below, we shall see further concrete examples when $M\simeq \R^n$ is a coordinate space.
+518: 
+519: 
+520: 
+521: 
+522: 
+523: \medskip
+524: \noindent{\bf Constructing generating functions $f_N$ for $\A{N}_h$.}
+525: Let us now come back to the approximations $\A{N}_h$ of eq. \eqref{eq:defAN}. As observed in Example \ref{ex:ANascompo}, we have that they are recursively defined via composition of canonical relations $\A{N+1}_h = m \circ (\A{1}_h \times \A{N}_h)$. We now look to describe the $\A{N}_h$ using generating function data.
+526: 
+527: To that end, let us consider the generalized generating function data $(p,\hS)$ for $m$ defined by Proposition \ref{prop:hS}. Let us also consider two functions $g_j\in C^\infty(M)$ such that $L_{g_1}\times L_{g_2} \subset T^*M \times T^*M$ is close enough to the zero section $0^{T^*M}(M) \times 0^{T^*M}(M)$. Let us then compute 
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20911/source/v1-main_poisson_integrators_multiplication.tex SHA256 93c107d2e61587dd9fba864c9eb46f5b0391fdba86bc4a3df1e7f4f28af1be0f LINES 546-574
+546: with $exp_x:T_x M\to M$ the exponential restricted to the fiber over $x\in M$.
+547: 
+548: 
+549: 
+550: 
+551: 
+552: Combining the above results, we get the following description of the approximating sequence $\A{N}_h$ in terms of generating functions. 
+553: \begin{theorem}\label{thm:fNgeneral}
+554: Let $(G,\omega)$ be a local symplectic groupoid in normal form and $(p,\hS)$ the generating function data for $m$ of Proposition \ref{prop:hS}. Consider $\A{1}_h=L_{h f_1^h}$ to define an initial approximation for some smooth family of functions $(f_1^h:M\to \R)_{h\in I}$. 
+555: %
+556: Then, for each $N>1$ there exists an open $U_N\subset \R\times M$ containing $0 \times M$ such that
+557: \[ \A{N}_h \cap q^{-1}(x) = h df^h_N|_x, \forall (h,x)\in U_N\]
+558: with $q:T^*M\to M$ the projection and with $U_N \ni (h,x)\mapsto f_N^h(x)$ smooth functions recursively defined by
+559: \begin{equation} \label{eq:genrecursfN}
+560: h f^h_{N+1}(x) =  h f^h_1(exp(v_1(x))) + h f^h_N(exp(v_2(x))) + \hS(v_1(x),v_2(x),\a_1(x),\a_2(x))
+561: \end{equation}
+562: where $(v_1(x),v_2(x),\a_1(x),\a_2(x))$ is defined by \eqref{eq:dvhatS} with $g_1=h f_1^h$ and $g_2=h f_N^h$.  
+563: \end{theorem}
+564: %
+565: %
+566: It also follows that, for given $N_0>1$ and any compact $K\subset M$, there exist an interval $I\subset \R$ containing $0$ such that
+567: \[ \A{N}_h \cap q^{-1}(K) = L_{h f_N}\cap q^{-1}(K) \subset T^*M, \ \forall h\in I, \ \forall N\leq N_0,\]
+568: where the smooth families of functions $(f^h_N:K\to \R)_{h\in I}$, $1<N\leq N_0$, are recursively defined by \eqref{eq:genrecursfN} above.
+569: Note that the compact $K\subset M$ is needed to be able to choose $h$ in a uniform interval while satisfying the underlying smallness conditions.
+570: Also note that, considering eqs. \eqref{eq:dvhatS} with $g_1=h f_1^h$ and $g_2=h f_N^h$, and since the function $\tilde S(\a_1,\a_2)$ defined in \eqref{eq:deftildeS} satisfies 
+571: $$\tilde S(0_x,0_x)=0,$$ 
+572: then the families $f^h_N$ indeed recursively extend smoothly to $h=0$. In the following section, we shall obtain a more concrete description of the $f_N^h$ when $M\simeq \R^n$.
+573: 
+574: 
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20911/source/v1-main_poisson_integrators_multiplication.tex SHA256 93c107d2e61587dd9fba864c9eb46f5b0391fdba86bc4a3df1e7f4f28af1be0f LINES 639-667
+639: 
+640: 
+641: 
+642: 
+643: 
+644: \medskip
+645: \noindent {\bf The main approximation result on a coordinate space.} With the information of this generating function $S^\pi$ for $G_\pi$, we have  the following more explicit recurrence method of approximations for $L_t$.
+646: \begin{theorem}\label{thm:recurcoord}
+647: Consider $\A{1}_h = h dH(M) \subset T^*M$ as an initial approximation. Then, for every $N\geq 1$ there exists an open $U_N\subset \R\times M$ containing $0\times M$ such that
+648: \[ \A{N}_h\cap q^{-1}(x) = h df^h_N(x) \subset T^*M, \ \forall (h,x)\in U_N,\]
+649: where the smooth functions $U_N\ni (h,x)\mapsto f^h_N(x)$ are recursively defined by:  $f^h_1 = H$ and
+650: \begin{equation}\label{eq:recurfNcoord}
+651:  f^h_{N+1}(x) = H(x_1) + f^h_N(x_2) - \langle d H|_{x_1},x_1 \rangle - \langle d f^h_N|_{x_2},x_2\rangle + S^{h\pi}( d H|_{x_1}, d f^h_N|_{x_2}, x),
+652: \end{equation}
+653: with $x_1,x_2 \in M$ implicitly defined as functions of $x$ via
+654: \[ x_k = \partial_{\xi_k}S^{h\pi} (d H|_{x_1},d f^h_N|_{x_2},x), \ k=1,2.\]
+655: \end{theorem}
+656: 
+657: \begin{pf}
+658: We shall use Theorem \ref{thm:fNgeneral} with the choice of flat Euclidean metric $g$ on $M\simeq \R^n$, as above, and the initial $\A{1}_h=h dH(M)$. The $z(x)\in A_x\oplus A_x^*$ appearing in that theorem is now 
+659: $$z(x)\equiv (u_1(x),u_2(x),\xi_1(x),\xi_2(x))\in M\times M \times M^* \times M^*.$$ 
+660: Since $exp(x,u)=x+u$, let us denote $x_j=x+u_j$ for $j=1,2$.
+661: The defining equations \eqref{eq:dvhatS} for $z(x)$ now read:
+662: \[ \xi_1 = h dH|_{x_1}, \ \xi_2=h df^h_N|_{x_2}, \]
+663: \[ u_j = \partial_{\xi_j}\tilde S(\xi_1,\xi_2,x), \ j=1,2. \]
+664: Using the relation \eqref{eq:SpivstildeS} between $\tilde S$ and $S^\pi$, together with the $x_j=x+u_j$, the above equations are equivalent to 
+665: \[ x_j = \partial_{\xi_j}S^\pi(h dH|_{x_1}, h df^h_N|_{x_2},x), \ j=1,2. \]
+666: Finally, the recursion \eqref{eq:genrecursfN} for the $f_N^h$, together with the relation \eqref{eq:SpivstildeS}, and the scaling property \eqref{eq:scaling} for $S^\pi$ imply the desired result directly.
+667: \end{pf}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.20911/source/v1-main_poisson_integrators_multiplication.tex SHA256 93c107d2e61587dd9fba864c9eb46f5b0391fdba86bc4a3df1e7f4f28af1be0f LINES 794-822
+794: \eeq
+795: with $\tilde f^h_N$ the functions solving the recurrence \eqref{eq:recurF} for $F^h=\SA{h}$ and with
+796: \beq\label{eq:defhatalbe}
+797: \hat\al_h(x,\xi) := \partial_{\xi_2}\SA{h}(\xi,0,x), \ \hat\be_h(x,\xi):= \partial_{\xi_1}\SA{h}(0,\xi,x).
+798: \eeq
+799: Observe that the families $\hat\al_h,\hat\be_h$ are approximations of order $k$ of the exact birealization $\al_{h\pi}, \be_{h\pi}$, respectively, in the sense of \cite[\S 3.2]{CabMarVaq}. 
+800: 
+801: \begin{theorem} \label{thm:methodSapp}
+802: Let $(M,\pi)$ be a coordinate Poisson manifold with canonical generating function $S^\pi$. Consider $(\SA{h})_{h\in I}$ an approximation of order $k$ for $(S^{h\pi})_{h\in I}$ as in \eqref{eq:defSA}. Then, the $F$-approximation of Method \ref{met:general} with $F^h=\SA{h\pi}$,
+803: \[ \hat\varphi^{H,\SA{}}_{h,N}:M\to M \]
+804: has the following properties: %\ale{ add $\e \pi$ with $\e$ small for preservation of $\pi$?}  
+805: %\\ \textcolor{red}{wrong extra term (in red)?} \\ \ale{seems ok, it comes from the approximation error in the first theorem \ref{thm:AN-and-mult}...}
+806: \begin{equation}
+807:   \hat{\varphi}^{H,\SA{}}_{t/N,N} = \varphi^H_{t} + O(t^2/N)+O((t/N)^{k+1}), \ (\hat{\varphi}^{H,\SA{}}_{h,N})^*\pi = \pi + O(h^{k+1}),
+808:   \end{equation}
+809:   where $t$ is small enough and the error terms are uniform over compact subsets of $M$.
+810: \end{theorem}
+811: 
+812: \begin{pf}
+813: Let us first focus on step (E1) of the method. We denote $\tilde f^h_N$ the functions solving the recurrence \eqref{eq:recurF} with $F^h=\SA{h}$, as above, and $f^h_N$ the ones solving the recurrence with the same $H$ but with $F^h=S^{h\pi}$. One can then check recursively that, for $t=hN$ small enough,
+814: \beq\label{eq:fNapprox}
+815: \tilde f^h_N = f^h_N + O(h^{k+1})  
+816: \eeq
+817: with uniform error bound over compacts. Similarly, the solution $\tilde x'_N$ of (E2) with $F^h=\SA{h}$ satisfies
+818: \[ \tilde x'_N = \tilde x_N + O(h^{k+1})\]
+819: where $\tilde x_N$ is the solution of the same step with $F^h=S^{h\pi}$. (See more details in Facts 1,2 in \cite[Thm. 7 proof]{CabMarVaq}.) We can also easily conclude that step (E3) also yields the same result as for $F^h=S^{h\pi}$ modulo $O(h^{k+1})$ errors, so that
+820: \[ \hat\varphi^{H,\SA{}}_{h,N}(x_0)=\hat\varphi^{H,S^\pi}_{h,N}(x_0) + O(h^{k+1}), \]
+821: with error term being uniform on $x_0\subset K$ compact. We can then apply Corollary \ref{cor:methodSpi} and finish the proof of the first part.
+822: % Finally, we use the fact that $\A{N}_h= L_{h f^h_N}$ by Theorem \ref{thm:recurcoord} (note the extra $h$ factor which yields an additional error $O(h^{k+2})<O(h^{k+1})$), and the estimate $\A{N}_{t/N}=L_t + O(t^2/N)$ fiberwise on $T^*M\to M$.

@@ -1,0 +1,344 @@
+\section{The environment}
+\label{sec:env}
+
+In this section, we present the environment we have built.
+The environment encodes the game the agent will play via states, actions, rewards, and terminal conditions. 
+We therefore deliberately describe it without any reference to the agent, which is nothing but a choice of a policy $\pi$ inside the environment.
+Indeed, the same environment is shared by the three agents of Section~\ref{sec:agents}: the RL policy, the random walker (RW), and the mixed RL$+$RW agent.
+
+Before any episode takes place, we need to fix two fundamental parameters:
+\begin{itemize}
+    \item The \textbf{framework} selects the set of moves, the terminal condition, and the invariant that the episode computes (Section~\ref{subs:env-frameworks}).
+    \item The \textbf{shape} $(c_{\max}, \ell_{\max})$ is a pair of upper bounds on the number of crossings and link components a diagram is allowed to have during an episode. 
+    It is what makes all observations live in a common, fixed-dimensional space.
+    The default we use is $(c_{\max}, \ell_{\max}) = (100,16)$.
+\end{itemize}
+Throughout this section, we denote by $c$ the number of crossings of the current diagram and by $\ell$ the number of link components.
+An outline of an episode is given in Appendix~\ref{app:episode} alongside a worked example.
+
+\paragraph{Implementation.}
+The environment is implemented as a hybrid Nim/Python system. 
+The diagram modifications, the construction of the band, the surface bookkeeping, the invariant features, and the random walker are written in Nim and compiled into shared libraries, while the RL layer (the Gymnasium environments, the datasets, and the experiment drivers) is written in Python.
+Link manipulation and simplification rely on \texttt{spherogram-nim}~\cite{dai2025spherogramnim}, the Nim port of \texttt{spherogram} (the SnapPy module~\cite{culler2024snappy} that manages links).
+
+\subsection{Frameworks}
+\label{subs:env-frameworks}
+
+With this environment, we can play five different games by slightly changing the rules and the move set.
+These are: unknotting, ribbon, slice, strong ribbon, and strong slice.
+
+\paragraph{Unknotting.}
+This is the framework in which we can apply crossing changes to a link diagram.
+A crossing change is applied via a band, which starts at an edge of the diagram and may travel over or under other edges.
+The crossing change itself takes place when the band ``passes through'' a final edge.
+A won episode returns an upper bound on the unknotting number of the input link.
+
+\paragraph{Ribbon and slice.}
+These are the frameworks for finding upper bounds on the ribbon genus and the slice genus of a link.
+They operate almost identically to the unknotting framework, but we apply a band move instead of a crossing change when we end the band.
+We equip every link component with a \emph{connected component label} (CCL for short).
+Two current link components have the same CCL precisely when they belong to the same connected component of the evolving surface $F^t$.
+This is used to keep track of the component count in the genus computation of equation~\eqref{eq:genus}.
+In the slice frameworks, it is also possible, before starting a band, to add a crossingless unknotted component to the diagram; i.e., a local maximum of the radial function on the surface. 
+The ribbon frameworks forbid this. 
+Internally, we apply a reverse Reidemeister~II move to the crossingless unknot born and a neighbouring edge in order to provide crossing strands along which band sums can later be performed.
+The unknot also receives a new provisional CCL marked as containing no original link component. 
+When a fusion joins different CCL classes, these classes and their associated surface bookkeeping records (see Section~\ref{subs:env-mdp}) are merged. 
+The implementation retains the larger CCL for the merged class. 
+If a crossingless unknot born reaches the terminal state of an episode, it is discarded. 
+
+\paragraph{The strong ribbon and strong slice frameworks.}
+The strong ribbon and strong slice frameworks find upper bounds on the strong ribbon genus and the strong slice genus, respectively.
+In the strong ribbon framework, a band may only join strands with the same CCL. 
+In the strong slice framework, it may also join different CCL classes provided at least one contains no original link component. 
+Thus, no connected surface component can contain two different original link components.
+In the strong slice case, where \texttt{unknot\_birth} is allowed, the crossingless unknotted components introduced are managed as in the slice framework. 
+These frameworks apply only to algebraically split links, and links outside this family are rejected when the episode is created.
+
+\subsection{States and actions}
+\label{subs:env-mdp}
+
+\paragraph{State.}
+\label{par:env-mdp-state}
+A state of the game can be thought of as a tuple $(D, B, \FM)$, where:
+\begin{itemize}
+    \item $D$ is the working diagram; i.e., its PD code, together with the vector of crossing signs, the number of split unknotted components, and the CCL data for each link component (relevant only in the genus frameworks).
+    If the diagram is split, then it is made into a connected diagram via inverse Reidemeister II moves.
+    \item $B$ is the partially built band, represented by a list of quadruples 
+    \[
+    [\mathrm{crossing},\mathrm{strand},\mathrm{over/under},\mathrm{twists}].
+    \] 
+    The pair $[\mathrm{crossing},\mathrm{strand}]$ encodes an edge of the diagram and the side into which the band extends.
+    The entry $\mathrm{over/under}$ specifies whether the band goes over or under this edge.
+    The fourth entry records the signed number of half-twists inserted in the band segment following that crossing strand. 
+    Thus, the internal state records both the total number of twists and their placement along the band.
+    \item $\FM$ is the framework metadata.
+    For all frameworks, it stores the number of crossings of the initial diagram of an episode. 
+    In the unknotting framework, it stores the number of crossing changes performed.
+    In the genus frameworks, it is a table indexed by CCL used for surface bookkeeping. 
+    For each surface component, it records the number of bands attached to it, the number of initial link components (including unknots introduced by birth) and the number of current link components belonging to it,  and the number of original link components it contains (newborn unknots excluded).
+\end{itemize}
+
+\paragraph{Actions.}
+An action is encoded as a string that can be of three different forms:
+\begin{itemize}
+    \item \texttt{ccw\_twist}/\texttt{cw\_twist}: insert a counter-clockwise (resp.\ clockwise) half-twist into the band;
+    \item \texttt{unknot\_birth}: add a new unlinked trivial component (slice frameworks only);
+    \item \texttt{C\{c\}S\{i\}\_\{type\}}: here $(c,i)$ identifies a crossing strand and \texttt{\{type\}} is one of the following:
+        \begin{itemize}
+            \item \texttt{start}: begin a band at the crossing strand $(c,i)$;
+            \item \texttt{over}/\texttt{under}: route the band into the next face, passing over (resp.\ under) the strand $(c,i)$;
+            \item \texttt{end1}/\texttt{end2}: in the unknotting framework, these describe whether the band goes over or under the final strand; in the genus frameworks, they specify whether we attach the band at $(c,i)$ with a positive or negative twist inserted just before closing it;
+            \item \texttt{end0}: attach the band at $(c,i)$ with no extra twist (genus frameworks only).
+        \end{itemize}
+\end{itemize}
+Note that only the \texttt{end} actions and \texttt{unknot\_birth} modify the link. An \texttt{end} builds the new PD code and the new crossing signs, and then calls a simplification routine.
+All the other actions only extend the band path.
+
+\paragraph{Size of the action space.}
+For each of the $c_{\max}$ crossings and each of their $4$ strands, the environment emits \texttt{start}, \texttt{over}, \texttt{under}, \texttt{end1}, \texttt{end2}, plus the two global twist actions: $20\,c_{\max} + 2$ actions.
+Genus frameworks add one \texttt{end0} per crossing strand, giving $24\,c_{\max}+2$, and the slice frameworks append \texttt{unknot\_birth} as the last index.
+At $c_{\max} = 100$, this is $2002$, $2402$, and $2403$ discrete actions, respectively.
+
+\paragraph{Legality and masking.}
+Most of these actions are illegal in any given state, and the illegal ones are \emph{masked out} before the agent selects an action so that a policy never assigns a positive probability to an illegal move.
+Illegal actions consist of:
+\begin{itemize}
+    \item starting a band while one is already in progress, or on a crossing strand that does not exist;
+    \item routing the band over or under a strand that does not lie on the band's current face;
+    \item re-crossing an already visited edge;
+    \item reaching a position admitting no legal continuation;
+    \item mixing twists of opposite signs within the same band or exceeding the maximum allowed number of twists \texttt{max\_twists} (we use $\texttt{max\_twists} = 5$ for the RL agent);
+    \item ending a band before it has started;
+    \item ending a band on a strand not reachable from the current face, or, in the strong frameworks, joining different CCL classes that both contain an original link component;
+    \item performing a band move that is incompatible with the orientations;
+    \item giving birth to an unknot outside the slice frameworks or while a band is in progress.
+\end{itemize}
+In the strong slice framework, a surface component containing no original link component may merge with another CCL class, subject to the other legality conditions. 
+This remains possible after earlier fusions with other birth components.
+
+\subsection{The observation}
+\label{subs:env-obs}
+
+The observation is a dictionary of named NumPy arrays of type float64, whose shapes depend only on $(c_{\max},\ell_{\max})$. 
+Observation values are not clipped.
+Each array is represented by a Gymnasium Box with unbounded numerical limits and a matching dtype. 
+The value $-1000$ is used both as raw padding and as a sentinel for quantities that cannot be computed on a given diagram.
+The environment replaces raw padding by $0$, except in \texttt{band\_matrix}, where it uses $-3$.
+Unavailable invariant values are also replaced by $0$.
+Each invariant that may be unavailable has a flag equal to $0$ when its value is available and $1$ otherwise.
+The observation common to all the frameworks consists of the thirteen entries of Table~\ref{tab:observation}, which at $(c_{\max},\ell_{\max}) = (100,16)$ amount to $1923$ floats.
+The base observation for the unknotting framework additionally carries the number of crossing changes performed, for a total of $1924$ floats.
+In the genus frameworks, the base observation includes the last three entries of Table~\ref{tab:observation-specific}, for a total of $2020$ floats.
+Note that some of these tensors are intentionally made redundant in order to make the base observation as explicit as possible for the agent.
+
+\begin{table}[ht]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.2}
+    \renewcommand{\tabularxcolumn}[1]{m{#1}}
+    \begin{tabularx}{\textwidth}{|l|c|>{\raggedright\arraybackslash}X|}
+        \hline
+        Tensor Name & Tensor Shape & Tensor Content \\
+        \hline
+        \texttt{PD\_code}                     & $c_{\max} \times 4$       & PD code of the current diagram \\ \greyrule
+        \texttt{crossing\_signs}              & $c_{\max}$                & sign of each crossing \\ \greyrule
+        \texttt{writhe}                       & $1$                       & writhe of the diagram \\ \greyrule
+        \texttt{gauss\_code}                  & $2c_{\max} + \ell_{\max}$ & Gauss code \\ \greyrule
+        \texttt{num\_link\_components}        & $1$                       & number of link components that have crossings\\ \greyrule
+        \texttt{unlinked\_unknot\_components} & $1$                       & number of crossingless unknot components \\ \greyrule
+        \texttt{num\_connected\_components}   & $1$                       & number of connected components of the diagram containing crossings, counted before the reverse Reidemeister~II moves that connect them \\ \greyrule
+        \texttt{band\_path}                   & $2c_{\max} \times 3$      & the band built so far: each row is a triple (crossing, strand, over/under), where the first two entries determine a crossing strand and the last one is the sign of the action (0 for start, $+1$ if the band goes over the strand, $-1$ if it goes under). \\ \greyrule
+        \texttt{total\_twists}                & $1$                       & signed number of twists in the current band \\ \greyrule
+        \texttt{band\_matrix}                 & $c_{\max} \times 4$       & the band path re-indexed per crossing strand: each position corresponds to a crossing strand and each entry is $0$/$1$/$-1$ if that strand lies on the band, according to its start/over/under sign, $-2$ if the crossing exists but the strand was never visited, and $-3$ if the crossing strand does not exist (padding) \\ \greyrule
+        \texttt{band\_twists}                 & $2c_{\max}$               & signed number of twists in each segment of the band, row-by-row with \texttt{band\_path} \\ \greyrule
+        \texttt{simplified\_num\_crossings}   & $1$                       & number of crossings of the current diagram after simplification \\ \greyrule
+        \texttt{init\_num\_crossings}         & $1$                       & number of crossings of the initial diagram of the episode \\
+        \hline
+    \end{tabularx}
+    \caption{The elements of the base observation common to all frameworks (they describe the diagram and the band being built).}
+    \label{tab:observation}
+\end{table}
+
+\begin{table}[ht]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.2}
+    \renewcommand{\tabularxcolumn}[1]{m{#1}}
+    \begin{tabularx}{\textwidth}{|l|c|>{\raggedright\arraybackslash}X|}
+        \hline
+        Tensor Name & Tensor Shape & Tensor Content \\
+        \hline
+        \texttt{crossing\_changes}            & $1$                       & number of crossing changes performed so far (unknotting only) \\ \hline
+        \texttt{component\_ccl}               & $\ell_{\max}$             & CCL of each link component (genus frameworks only) \\ \greyrule
+        \texttt{genera\_info}                 & $\ell_{\max} \times 5$    & one row per CCL, recording the CCL, the number of bands attached to that surface component, the number of initial link components (including unknots introduced by birth) and the number of current link components belonging to it, and the number of original link components it contains (genus frameworks only) \\ \greyrule
+        \texttt{current\_genus}               & $1$                       & genus of the surface built so far (genus frameworks only) \\
+        \hline
+    \end{tabularx}
+    \caption{The elements of the base observation specific to each framework: \texttt{crossing\_changes} is used in the unknotting framework and the last three in the genus frameworks.}
+    \label{tab:observation-specific}
+\end{table}
+
+To this base observation, we may concatenate a number of topological invariants that the agent might not be able to extract directly from the diagram.
+We encoded some of them (the linking matrix, the determinant, the signature, the Alexander and Jones polynomials, and a few others) in order to determine which ones help the agent improve its accuracy.
+Which of them actually help is an experimental question, and is the subject of Section~\ref{subs:RL-policy-features}.
+
+\begin{remark}
+\label{rmk:env-limitations}
+    The shape is a hard upper bound on diagram size. 
+    A diagram exceeding $c_{\max}$ crossings or $\ell_{\max}$ components during an episode cannot be represented (illegal state), and the episode is lost rather than truncated.
+    Since band moves may increase the number of crossings, some bands are inadmissible.
+\end{remark}
+
+\subsection{Terminal states: won, lost, and truncated episodes}
+\label{subs:env-terminal}
+
+An episode finishes when it reaches a terminal state.
+This happens on three different occasions: either the episode is \emph{won} (i.e., the diagram represents an unlink), or it is \emph{lost} (i.e., an illegal state has been reached), or it is \emph{truncated} (i.e., the step budget \texttt{max\_actions}, which we set to $80$ in training, is exhausted).
+
+A state can be illegal for different reasons:
+\begin{itemize}
+    \item the agent picks an illegal action (the action mask makes this unreachable, but the check is kept as a guard);
+    \item the diagram no longer fits the shape $(c_{\max}, \ell_{\max})$;
+    \item a band in progress terminates prematurely with no legal continuation (which can only happen in the strong frameworks because of the CCL constraint).
+\end{itemize}
+
+If an episode is won, the agent has produced a certificate for an upper bound.
+In the \texttt{unknotting} case, the agent's answer coincides with the number of crossing changes performed during the episode; i.e., the number of \texttt{end} actions.
+In the other frameworks, we need to compute the genus of the surface built as indicated in Section~\ref{subsubs:computation-slice-genus-from-movie}.
+After the episode terminates in any way, we move to the next link in the dataset and start a new one.
+
+\subsection{Rewards}
+\label{subs:env-reward}
+
+All frameworks use \emph{potential-based} reward shaping.
+This means that the reward $R$ splits into an immediate reward term and a potential reward $\Phi$.
+The potential reward is a function of the state, while the immediate term also depends on the action.
+We denote by $s$ the present state, $a$ the action applied, and $s^{\prime}$ the next state.
+
+\paragraph{The immediate term.}
+The immediate term rewards winning, punishes errors, and charges a price for every other action.
+This splits again into two terms: the action reward $r(a, s^{\prime})$, a function of the action and the next state, and the answer charge $C(s, s^{\prime})$, a function of the present and next states.
+In Table~\ref{tab:rewards}, we report all the possible action reward values.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|c|}
+        \hline
+        Event & $r(a, s^{\prime})$ \\
+        \hline
+        the diagram becomes terminal (episode won)                   & $+R_{\text{win}}$ \\
+        an error state is entered (episode lost)                     & $-R_{\text{win}}$ \\
+        a non-terminal \texttt{end} action (a band move or crossing change)     & $-5$ \\
+        an \texttt{unknot\_birth}                                   & $-1$ \\
+        any other action, with pre-action band length $L \geq 9$ & $-\min(L - 7,\, 5)$ \\
+        otherwise & $-1$ \\
+        \hline
+    \end{tabular}
+    \caption{The action rewards.}
+    \label{tab:rewards}
+\end{table}
+Conditions are tested in the following order: error, win, birth, end, and other.
+The band length test $L \ge 9$ uses the pre-action band path length $L$, and twist actions do not increase that length.
+All non-winning actions are charged.
+An \texttt{end} action that reaches a terminal state receives a base reward $+R_{\text{win}}$ without an additional $-5$ charge.
+
+The answer charge is designed to give negative rewards for any increase in the returned invariant value, so that lower answers are preferred.
+We first need to define an invariant cap $i_{\text{cap}}$. 
+We guarantee that the reward of a won episode is higher than that of any episode that is not won and that lower answers are better than higher ones, both up to $i_{\text{cap}}$.
+In Remark~\ref{rem:answer-charge-cap}, we discuss the reward behaviour past this cap.
+We set $i_{\text{cap}} = 8$ as it is the highest invariant value in the datasets we are interested in.
+Denote by $i(s)$ the current invariant value at the state $s$.
+In the unknotting framework, this is the number of crossing changes made so far. 
+In the genus frameworks, it is the current genus of the surface being built; see Section~\ref{subsubs:computation-slice-genus-from-movie}.
+Note that for the initial state $s_0$, we have $i(s_0) = 0$.
+The answer charge depends on the framework.
+In the case of ribbon and slice, the cost of increasing the genus is charged immediately by defining $C$ as
+\[
+   C\left(s,s^{\prime}\right) = W \bigl( i(s^{\prime}) - i(s) \bigr),
+\]
+where $W \in \N$ is an integer factor called ``answer weight''.
+For unknotting, strong ribbon, and strong slice, the cost of increasing the invariant value is charged only at the end of an episode. 
+$C$ is defined as
+\[
+    C\left(s,s^{\prime}\right) =
+    \begin{cases}
+    W \min\bigl(i(s^{\prime}),\, i_{\text{cap}}\bigr), & \text{if $s^{\prime}$ is won,} \\
+    0, & \text{otherwise.} \\
+    \end{cases}
+\]
+This difference is justified in Remark~\ref{rem:answer-charge-cap}.
+
+
+
+\paragraph{The potential term.}
+The potential $\Phi$ brings the number of crossings of the diagram into the reward.
+The potential contributes to the final reward as $\gamma\, \Phi\left(s^{\prime}\right) - \Phi\left(s\right)$, generally discounting the potential of the new state by the factor $\gamma \in (0, 1]$.
+As already stated in Section~\ref{subs:rl-basics}, we use $\gamma = 1$.
+This shaping term telescopes along an episode and it guides the agent towards promising states with fewer crossings~\cite{ng1999shaping}.
+More specifically,
+\[
+\Phi(s) =
+\begin{cases}
+    0 \qquad & \text{if $s$ is terminal or an error state}, \\
+    -\kappa \, c(s) \qquad & \text{otherwise},
+\end{cases}
+\]
+where $c(s)$ is the number of crossings of the simplified current diagram, and $\kappa = 65/(1+\sqrt{c_0})$ scales the crossing term by the number of crossings $c_0$ of the initial diagram.
+In particular, an error transition receives no potential shaping.
+The numerator of $\kappa$ is an empirical constant left unchanged in all our experiments.
+The total shaping accumulated over a successful episode is
+\[
+\sum_{t=0}^{T-1} \left( \Phi(s_{t+1}) - \Phi(s_t)\right) = -\Phi(s_0) + \Phi(s_T).
+\]
+For a successful episode, this is $\kappa c_0$.
+Note that
+\[
+\kappa c_0 = \frac{65 c_0}{1 + \sqrt{c_0}} = 65\left( \sqrt{c_0} - 1 + \frac{1}{1 + \sqrt{c_0}} \right),
+\]
+which is asymptotic to $65\sqrt{c_0}$.
+Links whose crossing numbers differ by an order of magnitude still receive shaping of comparable size.
+
+
+\paragraph{The complete reward.}
+The complete reward is defined as
+\[
+    R\left(s,a,s^{\prime}\right) =
+    \begin{cases}
+    -\sigma R_{\text{win}}, &s^{\prime} \text{ is an error state,} \\
+    \sigma \bigl( r\left(a,s^{\prime}\right) - C\left(s,s^{\prime}\right) + \Phi\left(s^{\prime}\right) - \Phi\left(s\right) \bigr), &\text{otherwise,}\\
+    \end{cases}
+\]
+where $\sigma \in (0,1)$ is a rescaling factor.
+
+It remains to choose the values of $R_{\text{win}}$, $W$, and $\sigma$.
+The first two depend on three factors: the maximum number of actions allowed in an episode, the invariant cap defined above, and the rewards of non-terminal actions of Table~\ref{tab:rewards}, which are between $-1$ and $-5$.
+We choose $W = 5 \cdot 80 = 400$ to guarantee that an episode returning a lower invariant is better rewarded than one returning a higher value.
+Indeed, a won episode has at most $79$ non-terminal actions (plus one winning end action), which cost at most $5 \cdot 79 = 395 < W$ in total, so a single unit of invariant outweighs any difference in the length of the path.
+Then, to guarantee that a won episode is rewarded more than a truncated one, we choose $R_{\text{win}} = 5 \cdot 80 (i_{\text{cap}} + 1) = 3600$.
+Lastly, the choice of $\sigma = 0.01$ rescales the rewards to the order of $10$ so that they do not saturate the value network's tanh units.
+
+\begin{remark}[On the answer weight $W$ and the invariant cap $i_{\text{cap}}$]
+    \label{rem:answer-charge-cap}
+    Recall that $i_{\text{cap}} = 8$ is the highest invariant value in our datasets.
+    We chose $W$ so that one unit of answer costs more than all the actions of a won episode together, and $R_{\text{win}} = W (i_{\text{cap}} + 1)$ so that it exceeds the largest charge, $W i_{\text{cap}}$, by $W$ as well.
+
+    In the unknotting, strong ribbon, and strong slice frameworks, the answer is charged once, when the episode is won.
+    In the strong frameworks, a band can reach a state with no legal move, and the episode then ends on an error.
+    When we charged the genus band by band in these frameworks, ending an episode early on an error was cheaper than playing on and paying for the genus built, and the agents learned to end their episodes on an error.
+    In the unknotting framework, charging every crossing change taught the agent to avoid crossing changes, although they are its only \texttt{end} actions.
+    Without the cap, the first wins found in training used many crossing changes and were worth less than a truncated episode, and the episodes of the agent went back to the time limit.
+    Since the charge is at most $W i_{\text{cap}}$, every won episode is better rewarded than every episode that is not won, whatever its answer.
+    The better reward of a lower answer is guaranteed below the cap. 
+    Answers from $i_{\text{cap}}$ and above receive the same charge and are compared only through the length of the path.
+    If the initial diagram has at least two crossings, a truncated episode loses less than $R_{\text{win}}$ through its actions and the crossings it adds, so an error is worse rewarded than any other outcome.
+
+    In the ribbon and slice frameworks, the genus is charged as the surface is built, with no cap.
+    Here a lower genus is always better rewarded. 
+    However, the reward of a won episode is guaranteed to be higher than that of every episode that is not won only up to genus $i_{\text{cap}}$.
+    A truncated episode has already paid for the genus it built, so an error can be cheaper than a long truncated episode.
+    Since ribbon and slice always have a legal move, they reach an error only when the diagram outgrows the shape.
+\end{remark}

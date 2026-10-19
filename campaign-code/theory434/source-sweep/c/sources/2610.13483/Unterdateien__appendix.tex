@@ -1,0 +1,50 @@
+
+\subsection{Basics from Regularisation Theory}\label{subsec:RegThBasics}
+The Picard-condition connects the source condition and the singular value decomposition of the operator in question.
+\begin{thm}[Picard-Condition, \text{\cite[Prop 3.13]{EHN_1996}}]\label{thm:Picard}
+Let $A : X \to Z$ linear and compact with singular value decomposition
+$Ax = \sum _n \lambda _n\mu_n \SP{x}{x_n}z_n$ and $z \in \overline{\mathcal R(A)}$. Then $z\in \mathcal R(A)$ if and only if 
+\[\sum_{n}\frac{\abs{\SP{z}{z_n}}^2}{\lambda_n^2\mu_n^2}<\infty.\]
+\end{thm}
+
+We apply the interpolation inequality in the proof of Theorem~\ref{thm:RegMorozov}.
+\begin{thm}[Interpolation inequality \text{\cite[eqn. (2.49)]{EHN_1996}}]\label{eqn:IntEq}
+For an operator $A: X \to Z$ and $x \in X$, the inequality
+\begin{equation}
+\norm{\abs{A}^rx} \leq \norm{\abs{A}^qx}^\frac r q\norm{x}^{1-\frac r q}
+\end{equation}
+applies for all $q > r > 0$.
+\end{thm}
+The following Lemma links the properties of the filter function with the norm of the related regularisation.
+\begin{lem}[\text{\cite[Satz 3.3.3]{Rieder_2003}}]\label{lem:OpNormRF}
+We have $\norm{R^F_s} \leq \sqrt{C_F \sup_{\lambda \in (0, \norm{F}^2]}\abs{f^F_s(\lambda)}} \leq \sqrt{C_FM_F s^{-1}}$.
+\end{lem}
+
+\subsection{Basics from Computer Tomography}
+
+
+We present the Fourier Slice theorem connecting the Radon transform with the ground truth, which is paramount for proving reconstruction formulas.
+
+\begin{thm}[Fourier-Slice Theorem \text{\cite{Natterer1986}}]\label{thm:FourierSlice}
+	Let $f\in \mathscr S(\R^2)$. Then,
+	\[\mathcal F_1 \mathcal Rf(s, \varphi) = \mathcal F_2 f(s\cos\varphi, s\sin\varphi).\]
+\end{thm}
+
+In order to use a regularisation for the Radon transform using filter methods, the singular value decomposition is needed. To state this, we need the weighted Hilbert space 
+\[\left( \mathrm L^2( [-1, 1] \times \mathbb S^1), \norm \cdot _ {w^{-1}}\right)\]
+with weight function $w(s, \varphi) = \sqrt{1-s^2}$, i.e. with the norm
+\[\norm{f}_{w^{-1}}^2 = \int_{-1}^1 \int_{\mathbb S^1}\frac{\abs{f(s, \varphi)}^2}{w(s, \varphi)}\uprd \varphi \uprd s.\]
+For this weighted Hilbert spaces, the singular value decomposition is explicitly known \cite{Davidson_1983, Louis_1984}.
+\begin{thm}[\text{\cite[Satz 2.5.3]{Rieder_2003}}]\label{thm:SVDRadon}
+The Radon transform $\mathcal R : \mathrm L^2(\Omega) \to \left( \mathrm L^2( [-1, 1] \times \mathbb S^1), \norm \cdot _ {w^{-1}}\right)$ on the domain $\Omega = \{(x,y) \in \R^2 \mid \norm{(x,y)^T}\leq 1\}$ has  the singular value decomposition 
+\[\left\{ \sigma_{m, l}, v_{m, l}, u_{m, l} \mid m \in \N_0, l \in \Z, \abs l \leq m, m + l \in 2 \Z  \right\}\]
+with
+\begin{itemize}
+\item singular value $\sigma_m = \sigma_{m,l} = 2 \sqrt{\frac{\pi}{m+1}}$ of multiplicity $m+1$,
+\item the orthogonal basis of $\ker(\mathcal R)^\perp$, 
+\[v_{m, l}(x,y) = \sqrt{\frac{m+1}{\pi}} \exp(i l \arg(x + iy)) \norm{(x,y)^T}^{\abs{l}} P^{(0, \abs{l})}_{\frac{m - \abs{l}}{2}}\left( 2 \norm{(x,y)^T}^2 -1\right),\]
+\item and the orthogonal basis of $\mathrm{ran}(\mathcal R)$,
+\[u_{m,l}(s, \varphi) = \frac 1 \pi \exp(i l \varphi) w(s) U_m(s).\]
+\end{itemize}
+We denoted by $U_m$ the Chebyshev polynomials of second kind  and by $P^{(\alpha, \beta)}_n$ the Jakobi polynomials .
+\end{thm}

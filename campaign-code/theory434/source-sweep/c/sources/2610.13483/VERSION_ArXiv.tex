@@ -1,0 +1,137 @@
+% !TeX spellcheck = en_GB
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\input{LatexIntro.tex}
+\addbibresource{refs.bib}
+
+
+\newcommand{\nameMethode}{double discrepancy principle}
+\newcommand{\nameRegmethode}{double regularisation}
+
+\title{Regularisation and Parameter Choice Rules for Composite Linear Inverse Problems}
+
+\author{Christina Brandt$^1$%\orcid{0000-0002-8368-6807}
+, Patrick Horn$^1$%\orcid{0009-0001-1950-1898}
+}
+\date{
+\scriptsize $^1$ University of Greifswald\\
+Institute for Mathematics \& Computer Science\\
+Walter-Rathenau-Straße 47, 17487 Greifswald\\
+}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+In this paper we propose a novel regularisation strategy for structured linear inverse problems of the form $Ax=F \circ G x = z$. Instead of using the operator $A$ or a complex scheme involving both $F$ and $G$ simultaneously, combining already existing and simpler regularisations for $F$ and $G$ allows the use of established and optimised programs for high-speed computations. As classical parameter choice rules fail in the scenario when no source conditions are known because intermediate error bounds may be unavailable, we provide both a-priori and a-posteriori rules with a convergence speed analysis given source conditions.
+We test the proposed method on the pre-clinical medical imaging technique of magnetic particle imaging with different choices of regularisation 
+and on a convolution problem for an analysis of the convergence speed.
+\end{abstract}
+
+
+\section{Introduction}
+Considering a linear inverse problem, we are interested in solving the operator equation
+\begin{equation}\label{eqn:OpEq}
+Ax = z,
+\end{equation}
+with a linear map $A : X \to Z$ between  Hilbert spaces $X$ and $Z$. However, the right hand side $z$ is not readily available
+but only 
+a noisy version $z^\delta$ with $\norm{z-z^\delta}\leq \delta$ with 
+noise level  $\delta$. The operator is often times ill-posed and  naive solutions are thus  heavily corrupted by the noise. Regularisation methods are necessary to stabilise the inversion process. Therefore, the reconstruction error  is split in two parts resulting in 
+	the data error 
+	and the approximation error. 
+It is  necessary to balance both types of error against each other. 
+Classical regularisation approaches include variational  or iterative methods. Variational methods are based on minimisation  of functionals  consisting of   
+	a data term which ensures that the minimising solution solves the operator equation \eqref{eqn:OpEq} approximately and a regularisation term penalising undesired behaviour such as oscillations or enforcing desired behaviour like sharp edges, depending on the application. Machine learning can be included in modern approaches, see for example \cite{Arridge+_2019} for an overview and further \cite{ZhangPNP, HuraultChambollePNP, Cannas+_2026, RomanoRED}. Regularisation methods include a parameter describing how 
+	well the unstable inverse of $A$ is approximated and which therefore influence data  and approximation error. For high-quality reconstructions it is not only important to choose an appropriate regularisation, but also to pick the regularisation parameter properly in dependence of the noise level. Additional information about the forward operator can be used to choose or design the regularisation, for example by including PDE constraints on the solution \cite{Westen+_2024, Abdulla+_2025, Moon+_2026}.
+
+In this manuscript, we assume that the operator $A$
+\begin{equation}\label{eqn:OpSplitting}
+A = G \circ F
+\end{equation}
+is composed of two linear maps  $F: X \to Y$ and $G : Y \to Z$ with an additional Hilbert space $Y$. This type of additional information was already used to design regularisation terms, see for example \cite{Westen+_2024} or \cite{Burger_2023}. Instead of applying one adapted but complicated regularisation scheme, we want to split the regularisation process into multiple regularisation steps which may be easier to compute, i.e. we want to design regularisations for the operator equation~\eqref{eqn:OpEq} using regularisations for the operators $F$ and $G$. 
+
+
+As already mentioned above, not only the choice of regularisation is important, but also the way to choose the regularisation parameter. For the most extreme cases, where no error bound exists,  heuristic parameter choice rules such as the L-curve method \cite{HansenOleary_1993, KindermannRaik_2020} or the Hanke-Raus rule \cite{HankeRaus_1996, Jin_2016} can be used. Even though they perform well in practise, as they do not depend on the noise level, they don't stabilise the reconstruction in the classical sense and cannot form a regularisation scheme. Nevertheless, heuristic methods can be analysed 
+and  convergence to the ground truth can be guaranteed \cite{Kindermann_2011, KindermannRaik_2019, Bakushinsky_1984}. On the other hand, given an error bound and additional smoothness information about the ground truth, it is  possible to design parameter choice rules behaving optimally. 
+Without this smoothness information on the ground truth, it is still possible to use a-posteriori  parameter choice rules as the Morozov discrepancy principle \cite{Morozov_1968} which then performs suboptimally. 
+
+In this study, we extend  classical results based on filters to the presented case with a composite operator. We will first show that under mild assumptions, given smoothness information,  classical parameter choice rules again result in optimal methods. Moreover, we analyse the situation without smoothness information. Here, it is not possible to directly use the Morozov method as for the second operator equation no error estimate is known. We propose an adapted discrepancy principle and show the order of convergence.
+
+
+We use 
+magnetic particle imaging (MPI) as a test application to evaluate our approach. MPI is a novel, pre-clinical medical imaging modality introduced in 2005  \cite{GleichWeizenecker_2005}. Here, a magnetisable tracer is injected in the blood flow of a patient which reacts to an applied dynamic magnetic field. Its non-linear response is measured allowing reconstruction of the spatial distribution of the tracer.
+Naturally, different settings in the magnetic field result in different forward operators. Applying particular 
+magnetic fields, the forward operator is given by a composition of convolution $G$ and  Radon transform $F$  \cite{Knopp_2011}, which was used in \cite{Weinmann+_2025} to construct a regularisation scheme. 
+
+
+Of course, the operator splitting is not limited to MPI.  % Other examples include the following. 
+Another application which is given as a composite operator is the image zooming operator, i.e. the change of resolution in a picture. It can be interpreted as a concatenation of a blurring operator and a subsample operator \cite{EbrahimiVrscay_2007}. In medical imaging, it is sometimes desired to measure less data, for example if the measuring process is destructive in some sense. The problem can be interpreted as the usual operator $F$  followed by an operator $G$ forgetting some part of the measurement. Examples include compressed sensing in MRI \cite{YeMRICS}, limited angle tomography \cite{Tovey+_2019} and low-count PET \cite{WangQi_2016}.
+Other pre-processing steps as artefact removal in the measurement-space \cite{Lequan+_2021} or noise-reduction \cite{HebertGopal_1994} fit this splitting as well. This corresponds to a concatenation of the measurement-operator $F$ and the identity operator $G = \mathrm{id}$.
+Depending on the application, not only  a reconstructed tomographic image  but also  a segmentation is sought. This means, we want to reconstruct a solution $x^\dagger \in \tilde X$ solving the inverse problem \eqref{eqn:OpEq}, where $\tilde X \subset X$. For example, if $X$ denotes a space of pixelated images, $\tilde X$ could be  the corresponding space where each pixel value has to be equal to some pre-defined values. In total, we can interpret this as a inverse problem of the above form, where $F$ is the embedding $\tilde X \hookrightarrow  X$ and $G$ is the measurement operator, see for example \cite{UNetRonneberger+_2015} or  \cite{KuopioChallenge2023}.
+General post-processing can be applied to blurry images as in \cite{HamiltonHauptmann_2018}.
+
+
+
+In this manuscript, we investigate  regularisations tailored to the above-mentioned structure of the operator equation. First, we present sufficient conditions such that the composition of regularisations possesses the regularisation property in Subsection~\ref{subsec:RegProperty}. Afterwards in Subsection~\ref{sec:convSpeed}, we analyse the convergence speed of the method given source conditions for two cases. 
+We investigate the case where only one operator $F$ or $G$ is ill-posed and  the case where both operators are ill-posed, proposing a-priori and a-posteriori parameter choice rules.
+Section~\ref{sec:NumExp} consists of numerical experiments testing qualitative and quantitative performance, once on simulated MPI data (Subsection~\ref{sec:NumerikMPI}) and on a deconvolution task (Subsection~\ref{sec:NumerikConv}). We conclude our findings in Section~\ref{sec:Conclusion}.
+
+
+
+
+
+\section{Regularisation of Composite Operator Equations}\label{sec:RegComp}
+\input{Unterdateien/theorie}
+
+
+\subsection{Analysis of the Convergence Speed}\label{sec:convSpeed}
+\input{Unterdateien/ConvergenceSpeed}
+
+
+\section{Numerical Experiments}\label{sec:NumExp}
+In this section, we evaluate the proposed \nameRegmethode ~method on two examples. We test it once on the pre-clinical imaging technique of magnetic particle imaging in Subsection~\ref{sec:NumerikMPI}, which we will briefly introduce in Subsection~\ref{sec:MPI}. Since no smoothness information is available for the MPI example,  we apply the \nameMethode ~\eqref{eqn:ownMor1} and \eqref{eqn:ownMor2} on a convolution example in Subsection~\ref{sec:NumerikConv}.
+
+\subsection{Basics for Model-based Reconstruction in MPI}\label{sec:MPI}
+\input{Unterdateien/MPI}
+
+
+\subsection{Experiment 1: Model-based MPI Reconstruction}\label{sec:NumerikMPI}
+\input{Unterdateien/MPInumerics}
+
+\subsection{Experiment 2: Convergence speed with the DDP}\label{sec:NumerikConv}
+
+
+\input{Unterdateien/SpeedAnalysis_numerics}
+
+
+\section{Conclusion}\label{sec:Conclusion}
+
+In this paper, we proposed a method to design regularisation methods for structured inverse problems with applications in imaging and machine learning. By combining existing regularisations, it is possible to use optimised methods. We further derived a-priori parameter choice rules if source conditions are known and the double discrepancy principle, an a-posteriori choice rule if they are not known. All parameter choice rules were analysed with regard to convergence speed, resulting in the expected, but suboptimal result of $\mathcal O\left(\delta^{\left(\frac{\nu}{\nu+1}\right)^2}\right)$ for the a-priori choice rules. It remains an open question whether this suboptimal convergence speed is the optimal speed for this setting. Further, the double discrepancy principle is a generalisation of the discrepancy principle and has a suboptimal result of $\mathcal O\left( \delta^\frac{\nu-1}{\nu+1}\right)$ for regularisations with finite qualification. Next research angles include  the use of $\delta$-free parameter choice rules such as the $L$-curve method for this composite setting. 
+
+
+We tested the double discrepancy principle on a simulated MPI problem comparing the reconstructions with different regularisation methods to a benchmark regularisation using a system matrix and the Kaczmarz-algorithm. This gave visually great results, regardless of the regularisation methods and showed stability of the second chosen regularisation parameter independent of the regularisation method used in the step before. Moreover, the method performed well even for regularisation methods not covered in the Assumptions~\ref{ass_filter} used for the proof of the regularisation parameter, leading to future research angles. 
+
+The convergence speed of the double discrepancy principle given source condition was explored
+confirming the regularisation property derived theoretically and mostly confirming the convergence speed. In case of the Tikhonov regularisation with finite qualification, the method showed superior performance than expected, which needs further investigation.
+
+
+\printbibliography
+\newpage
+\appendix
+\section{Established Foundational Theory}
+ \input{Unterdateien/appendix}
+
+\section{Functional Calculus for Convolution }\label{sec:App:functCalc}
+\input{Unterdateien/FunctionalCalculus}
+
+\subsection*{Acknowledgments}
+We thank Dr. Patrick Vogel and the Magnetic Particle Imaging research group at the University of Würzburg who provided the MPI simulation software MFS5 \cite{SoftwareVogel} and offered technical support.
+
+
+
+\end{document}
+
+

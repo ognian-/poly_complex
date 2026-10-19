@@ -1,0 +1,309 @@
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 166
+\begin{lemma}\label{lem:reordersmith}
+Let $a_1,\ldots,a_r$ be positive integers. For each prime $p$, let $\eta_{p,1}\leq\cdots\leq \eta_{p,r}$ be the list of the $p$-adic valuations of the indexed list $(a_i)_{i=1}^r$, rearranged in increasing order. Then
+\[ \SF\left(\bigoplus_{i=1}^r a_i\right) =\bigoplus_{i=1}^r s_i, \qquad s_i:=\prod_p p^{\eta_{p,i}}.\]
+More generally, if $A$ is an integer matrix having rank $r$ and nonzero local invariant factors $p^{\eta_{p,1}},\ldots,p^{\eta_{p,r}}$ over $\Z_p$, then its invariant factors over $ \Z $ are given by $s_i = \prod_p p^{\eta_{p,i}}$, $i=1,\dots,r$.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 189
+\begin{theorem}\label{thm:closed}
+Let $p$ be a prime, and let $A,B$ be disjoint finite sets of nonnegative integers, with $B\neq\varnothing$. For each $h\in A$, let $k_h$ be a positive integer, and define
+\[ F(t):=\prod_{h\in A}\Phi_{p^h}(t)^{k_h},\qquad G(t):=\prod_{b\in B}\Phi_{p^b}(t). \]
+For every $b\in B$, define $q_b,r_b$ by the Euclidean division
+\begin{equation}\label{eq:division}
+ \max\left(0,\sum_{\substack{h\in A\\h<b}}\varphi(p^h)k_h-
+                   \sum_{\substack{c\in B\\c<b}}\varphi(p^c)\right)
+       =:q_b\varphi(p^b)+r_b,\qquad 0\leq r_b<\varphi(p^b).
+\end{equation}
+Also define
+\begin{equation}\label{eq:gap}
+ \alpha_b:=\sum_{\substack{h\in A\\h>b}}k_h+\#\{c\in B:c>b\},\quad
+ \delta_b:=\#\{c\in B:c>b,\
+       \nexists \ h\in A\text{ with }b<h<c\}.
+\end{equation}
+Then, over $\Z_p$,
+\begin{equation}\label{eq:closed}
+ F(C_G)\sim\bigoplus_{b\in B}
+ \begin{cases}
+  p^{\alpha_b-\delta_b}I_{\varphi(p^b)-r_b}
+       \oplus p^{\alpha_b+1}I_{r_b},&\text{if }q_b=0,\\p^{\alpha_b+q_b}I_{\varphi(p^b)-r_b} \oplus p^{\alpha_b+q_b+1}I_{r_b},&\text{if }q_b\geq1.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 235
+\begin{theorem}\label{thm:global}
+Let $A,B$ be finite sets of positive integers, with $B\neq\varnothing$, and let $u(d)$, for $d\in A$, and $v(d)$, for $d\in B$, be positive integers. Let
+\[ f(t):=\prod_{d\in A}\Phi_d(t)^{u(d)},\qquad g(t):=\prod_{d\in B}\Phi_d(t)^{v(d)},\]
+ $z:=\gcd(f,g)$, $F:=f/z$, $G:=g/z$, $\ell:=\deg z$, and $m:=\deg G$. Suppose that $G$ is squarefree.
+For every $d\in A$, define
+\[ k(d):=\begin{cases}  \max\{u(d)-v(d),0\},&\text{if }d\in B,\\  u(d),&\text{if }d\notin B,\end{cases}\]
+so that $F(t)=\prod_{d\in A}\Phi_d(t)^{k(d)}$. For every prime $p$ and every positive integer $a$ coprime to $p$, define
+\[ A_{p,a}:=\{h\in\Z_{\geq0}:ap^h\in A,\ k(ap^h)>0\},\qquad  B_{p,a}:=\{h\in\Z_{\geq0}:\Phi_{ap^h}\mid G\}. \]
+For each such pair $(p,a)$ with $B_{p,a}\ne\varnothing$, let $D_{p,a}$ be the diagonal matrix on the right hand side of \eqref{eq:closed} for the sets $A_{p,a}$, $B_{p,a}$, and multiplicities $k_h=k(ap^h)$. Then, for every prime $p$,
+\begin{equation}\label{eq:globallocal}
+ f(C_g)\sim \left(\bigoplus_{\substack{a\geq1,\ p\nmid a\\B_{p,a}\ne\varnothing}} \bigoplus_{j=1}^{\varphi(a)}D_{p,a}\right)  \oplus0_{\ell\times\ell} \qquad \text{over} \ \Z_p.
+\end{equation}
+Let $\eta_{p,1}\leq\cdots\leq\eta_{p,m}$ be the $p$-adic valuations of the nonzero diagonal entries on the right hand side of \eqref{eq:globallocal}, arranged in increasing order. Then
+\begin{equation}\label{eq:global}
+ \SF(f(C_g))=\left(\bigoplus_{i=1}^m d_i\right)\oplus0_{\ell\times\ell},
+ \qquad d_i:=\prod_p p^{\eta_{p,i}}.\end{equation}
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 283
+\begin{corollary}\label{thm:originale}
+Let $n\geq1$, $g(t):=t^n-1$, and $f(t):=\prod_{d\in A}\Phi_d(t)^{u(d)}$, where $A$ is a finite
+set of positive integers and $u(d)$ is a positive integer for each $d\in A$. Suppose that every
+cyclotomic factor common to $f$ and $g$ has multiplicity $1$ in $f$, that is, $u(d)=1$ for every $d\in A$ dividing $n$. Define $\ell:=\sum_{\substack{d\in A\\d\mid n}}\varphi(d)$. Given a prime $p$, write $n=\alpha p^\beta$, $p\nmid\alpha$. For every $a\mid\alpha$, define
+\[ \mu_{p,a}:=\sum_{\substack{0\leq h\leq\beta\\ap^h\notin A}} \varphi(ap^h), \qquad n_{p,a}:=\sum_{\substack{h>\beta\\ap^h\in A}}u(ap^h).\]
+Let $a_1,\ldots,a_s \in \Z$ be the divisors of $\alpha$, ordered so that $n_{p,a_1}\leq\cdots\leq n_{p,a_s}$, and define
+\[ D_p:=\bigoplus_{j=1}^s p^{n_{p,a_j}}I_{\mu_{p,a_j}}  \in\Z^{(n-\ell)\times(n-\ell)}.\]
+Then,
+\begin{equation}\label{eq:easySF}
+ \SF\left(f(C_{t^n-1})\right) =\left(\prod_p D_p\right)\oplus0_{\ell\times\ell},
+\end{equation}
+where the product is over all primes dividing $n\prod_{d\in A}d$.
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 318
+\begin{corollary}\label{cor:composition}
+Let $f,g\in\Z_p[t]$, with $g$ monic, and define $h(t):=f(1+t)$ and $k(t):=g(1+t)$. Then $f(C_g)$ and $h(C_k)$ are unimodularly similar over $\Z_p$.
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 334
+\begin{lemma}\label{lem:multiplication}
+Let $\zeta$, $\pi$, and $e_c$ be as above, and let $f\in\Z_p[t]$ satisfy $f(\zeta)\ne0$. Consider the Euclidean division $\nu_\pi(f(\zeta))=:qe_c+r$, with $0\leq r<e_c$. Then,
+\[\SF(f(C_{\Phi_{p^c}}))=p^q I_{e_c-r}\oplus p^{q+1}I_r.\]
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 378
+\begin{theorem}\label{thm:collage}
+Let $c\geq1$, and let $A,B_-$ be disjoint subsets of $\{0,\ldots,c-1\}$. Given positive integers
+$\{k_h\}_{h \in A}$, define
+\[ F(t):=\prod_{h\in A}\Phi_{p^h}(t)^{k_h},\qquad  H(t):=\prod_{b\in B_-}\Phi_{p^b}(t),\qquad Q(t):=\Phi_{p^c}(t).\]
+Suppose that $0<\deg H<\deg F$. Then $H(C_Q)^{-1}F(C_Q)$ has entries in $\Z_p$, and
+\begin{equation}\label{eq:wedontprovethat}
+ F(C_{HQ})\sim pF(C_H)\oplus H(C_Q)^{-1}F(C_Q).
+\end{equation}
+In particular, if the invariant factors of $F(C_H)$ are $p^{\eta_1},\ldots,p^{\eta_{\deg H}}$, then the partial multiplicities of $F(C_{HQ})$ over $\Z_p$ are obtained by joining the two lists
+\[ (\eta_1+1,\ldots,\eta_{\deg H}+1),\qquad \mathcal U_{\varphi(p^c)}(\deg F-\deg H)\]
+and arranging their entries in increasing order, where $\mathcal U_{\varphi(p^c)}$ is defined as in \eqref{eq:uniformizer}.
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 392
+\begin{lemma}\label{lem:restocoeff}
+Fix $c\geq1$, and let $\pi$ and $\O$ be defined as in Subsection \ref{sec:localproof}. Let $F$ and $H$ be products, with repetitions allowed, of polynomials of the form $\Phi_{p^h}(1+x)$ with $0\leq h<c$. Suppose that $\deg F\geq\deg H>0$, and write $R(x):=F(x)\bmod H(x)=\sum_{j=0}^{\deg H-1}a_jx^j$. Then
+\begin{equation}\label{eq:restocoeff}
+ \varphi(p^c)\nu_p(a_j)+j>\deg F\qquad(0\leq j<\deg H).
+\end{equation}
+In particular, $\nu_\pi(R(\pi))>\deg F$.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 411
+\begin{lemma}\label{lem:compablocchi}
+Fix $c\geq1$, and define $q(x):=\Phi_{p^c}(1+x)$. Let $b$ and $h$ be products, with repetitions allowed, of polynomials of the form $\Phi_{p^j}(1+x)$ with $0\leq j<c$. Suppose that $0<\deg h<\deg b$ and $\deg h\leq\varphi(p^c)$. Then $T:=h(C_q)^{-1}b(C_q)$ is nonsingular and belongs to $\Z_p[C_q]$. Moreover, there exist a unimodular matrix $V$ and a matrix $W\in\Z_p^{(\deg h)\times\varphi(p^c)}$ such that
+\begin{equation}\label{eq:blocktriang}
+ Vb(C_{hq})V^{-1}
+ =\begin{bmatrix}b(C_h)&WT\\0&b(C_q)\end{bmatrix},
+\end{equation}
+and $\mathrm{rank}\left(\begin{bmatrix}W\\h(C_q)\end{bmatrix} \bmod \langle p \rangle \right) = \varphi(p^c)$.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 465
+\begin{lemma}\label{lem:elimina}
+Let $0<d\leq e$, and let $A\in\Z_p^{d\times d}$, $B,T\in\Z_p^{e\times e}$, and $W\in\Z_p^{d\times e}$, with $T$ nonsingular. Suppose that (i) $\SF(B)=I_{e-d}\oplus pI_d$;
+(ii) $\left[\begin{smallmatrix}W\\B\end{smallmatrix}\right]\in\Z_p^{(d+e)\times e}$ has full column rank modulo $p$; and (iii) there exists $k\in \mathbb{N}$ such that both $p^{-k}A$ and $p^kT^{-1}$ have entries in $\Z_p$. Then
+\[ \begin{bmatrix}A&WT\\0&BT\end{bmatrix}\sim pA\oplus T.\]
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 509
+\begin{lemma}\label{thm:local}
+Let $F,G,A,B$ be defined as in Theorem \ref{thm:closed}. Let $c:=\max B$ and
+\[ P(t):=\prod_{\substack{h\in A\\h<c}} \Phi_{p^h}(t)^{k_h},\qquad H:=G/\Phi_{p^c}.\]
+Write $N:=\sum_{\substack{h\in A\\h>c}}k_h$, and the Euclidean division $\max(\deg P-\deg H,0)=:qe_c+r$, $0\leq r<e_c$. Let $p^{\eta_1},\ldots,p^{\eta_{\deg H}}$ be the invariant factors of $P(C_H)$. Then,
+\begin{equation}\label{eq:recursion}
+ F(C_G)\sim p^N\left(\left(\bigoplus_{i=1}^{\deg H} p^{\mu_i}\right)\oplus p^q I_{e_c-r}\oplus p^{q+1}I_r\right),
+\end{equation}
+where $\mu_i=0$ if $\eta_i=0$, and $\mu_i=\eta_i+1$ if $\eta_i>0$.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 563
+\begin{lemma}[Hensel's Lemma, {\cite[Chapter II, (4.6)]{Neukirch99}}]
+\label{lem:hensel}
+Let $K$ be a finite extension of $\QQ_p$, with ring of integers $\O$, maximal ideal $\mathfrak m$, and residue field $k:=\O/\mathfrak m$. Let the monic polynomial $P\in\O[t]$ satisfy $\overline P= \prod_{i=1}^s\overline P_i$, where the $\overline P_i\in k[t]$ are monic and pairwise coprime polynomials. Then, there are unique monic polynomials $P_i\in\O[t], i=1,\dots,s,$ such that
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\item $P_i\equiv\overline P_i\bmod\mathfrak m$ for $i=1,\ldots,s$;
+\item $\deg P_i=\deg\overline P_i$ for $i=1,\ldots,s$; and
+\item $P=P_1\cdots P_s$.
+\end{enumerate}
+In particular, every simple root of $\overline P$ in $k$ is congruent modulo $\mathfrak m$ to a unique root of $P$ in $\O$.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 577
+\begin{lemma}\label{lem:bezout}
+In the notation of Lemma \ref{lem:hensel}, suppose that $P,H \in \O[t]$, with $H$ monic, are such that $ \overline{P}, \overline{H} $ are coprime. Then, $\operatorname{Res}(P,H)$ is a unit of $\O$, or equivalently, the matrix $P(C_H)$ is unimodular over $\O$. 
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 589
+\begin{theorem}\label{lem:bello}
+Let $R$ be a commutative ring (with unity), and let $H_1,H_2\in R[t]$ be monic polynomials. If $\operatorname{Res}(H_1,H_2)$ is a unit of $R$, then, for every $P\in R[t]$, there exists a unimodular $U$, independent of $P$, such that $ UP(C_{H_1H_2})=  (P(C_{H_1}) \oplus P(C_{H_2}))U$. In particular, $P(C_{H_1H_2}) \sim P(C_{H_1}) \oplus P(C_{H_2})$.
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 670
+\begin{corollary}\label{cor:typeZeven}
+Let $a,b,n\geq1$, $f(t):=(t^a+1)(t^b-1)/(t-1)$ and $g(t):=t^n-1$. Define $d:=\gcd(a,n)$, $e:=\gcd(b,n)$,
+$h:=\gcd(a,b,n)$, and $L:=nh/(de)$. Then
+\begin{equation}\label{eq:typeZ}
+\operatorname{coker}f(C_g)\cong
+\begin{cases}
+\Z^{e-1}\oplus(\Z/2\Z)^{d-h}\oplus\Z/(2b/e)\Z,
+ &\text{if }\nu_2(n)\leq\nu_2(a),\\
+\Z^{d+e-1}\oplus\Z/(b/e)\Z,
+ &\text{if }\nu_2(b)\leq\nu_2(a)<\nu_2(n),\\
+\Z^{d+e-h-1}\oplus(\Z/L\Z)^{h-1}\oplus\Z/(2bL/e)\Z,
+ &\text{if }\nu_2(a)<\min\{\nu_2(b),\nu_2(n)\}.
+\end{cases}
+\end{equation}
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 712
+\begin{corollary}\label{cor:typeZodd}
+Let $c,d,n\geq1$, with $c,d$ odd, $f(t):=(t^c+1)(t^d-1)/(t^2-1)$, and $g(t):=t^n-1$. Let $\delta:=\gcd(c,n)$, $\varepsilon:=\gcd(d,n)$, and $h:=\gcd(c,d,n)$. Then,
+\begin{equation}\label{eq:typeZodd}
+\operatorname{coker}f(C_g)\cong
+\begin{cases}
+\Z^{\varepsilon-1}\oplus(\Z/2\Z)^{\delta-h}\oplus\Z/(d/\varepsilon)\Z,
+ &\text{if} \ n \ \text{is odd},\\
+\Z^{\delta+\varepsilon-2}\oplus\Z/(c/\delta)\Z\oplus\Z/(d/\varepsilon)\Z,
+ &\text{if} \ n \ \text{is even}.
+\end{cases}
+\end{equation}
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 737
+\begin{corollary}\label{cor:Zeveryq}
+Let $n,q\geq1$ and $r,s,A\in\Z$ satisfy $r>|s|>0$ and $2A+(r-s)q=0$. Then, for the abelianization $G^{ab}$ of the group of type $\ZZ$ with these parameters, the following holds.
+\begin{enumerate}
+\item If $r+s$ is even, let $\kappa:=\gcd(n,q)$. Then, $G^{ab}$ is isomorphic to the direct sum of $\kappa$ copies of the group in \eqref{eq:typeZ}, with $a=(r+s)/2$, $b=(r-s)/2$, and $n$ replaced by $n/\kappa$.
+\item If $r+s$ is odd, let $\kappa:=\gcd(n,q/2)$. Then, $G^{ab}$ is isomorphic to the direct sum of $\kappa$ copies of the group in \eqref{eq:typeZodd}, with $c=r+s$, $d=r-s$, and $n$ replaced by $n/\kappa$.
+\end{enumerate}
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 797
+\begin{proposition}\label{prop:hyperbolic}
+Let $m\geq3$ be an odd integer, and let
+\[ K_m:=T(m,4;2,-m),\qquad \epsilon:=\begin{cases}
+ 1,&\text{if }m\equiv1\bmod4,\\
+ -1,&\text{if }m\equiv3\bmod4,
+ \end{cases} \qquad k:=\frac{m+\epsilon}{2}.\]
+Then $K_m$ has Alexander polynomial
+\begin{equation}\label{eq:KmAlexander}
+ \Delta_{K_m}(t) =\left(\frac{t^m+1}{t+1}\right)^2 \frac{t^{2k}+1}{t^2+1} =\prod_{\substack{a\mid m\\a>1}}\Phi_{2a}(t)^2 \prod_{\substack{b\mid k\\b>1}}\Phi_{4b}(t).
+\end{equation}
+Moreover, the knots $K_m$ are pairwise distinct for distinct values of $m$.
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 834
+\begin{lemma}\label{lem:Pm2}
+Let $m\geq 1$ be odd, $n\geq1$, and define $P_m(t):=(t^m+1)/(t+1)$ and $d:=\gcd(m,n)$.
+Then
+\begin{equation}\label{eq:Pm2}
+ \operatorname{coker}\left(P_m(C_{t^n-1})^2\right) \cong
+ \begin{cases}
+ (\Z/4\Z)^{d-1},&\text{if}\ n \ \text{is odd},\\
+ \Z/m^2\Z,&\text{if}\ n \ \text{is even and} \ d=1,\\
+ \Z^{d-1}\oplus(\Z/(n/d)\Z)^{d-2}
+       \oplus\Z/\left(nm^2/d^2\right)\Z,
+       &\text{if}\ n \ \text{is even and} \ d>1.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 871
+\begin{corollary}\label{cor:Km}
+Let $K_m$ and $k$ be as in Proposition \ref{prop:hyperbolic}. For $n\geq1$, define $d:=\gcd(m,n)$ and $e:=\gcd(k,n)$. Then $H_1(\Sigma_n(K_m))$ is isomorphic to
+\begin{equation}\label{eq:hyperbolic-all-covers}
+ \begin{cases}
+ (\Z/2\Z)^{e-1}\oplus(\Z/4\Z)^{d-1},
+       &\text{if} \ n \ \text{is odd},\\[4pt]
+ (\Z/2\Z)^{2(e-1)}\oplus\Z/m^2\Z,
+       &\text{if}\ n  \equiv2\bmod4,\ d=1,\\[4pt]
+ \Z^{d-1}\oplus(\Z/2\Z)^{2(e-1)}\oplus(\Z/(n/d)\Z)^{d-2}
+             \oplus\Z/\left(nm^2/d^2\right)\Z,
+       &\text{if} \ n\equiv2\bmod4,\ d>1,\\[4pt]
+ \Z^{2(e-1)}\oplus\Z/(k/e)\Z\oplus\Z/(m^2k/e)\Z,
+       &\text{if} \ n\equiv0\bmod4,\ d=1,\\[4pt]
+ \Z^{d+2e-3}\oplus(\Z/(k/e)\Z)^2\oplus(\Z/(n/d)\Z)^{d-2}
+             \oplus\Z/\left(nm^2/d^2\right)\Z,
+       &\text{if} \ n\equiv0\bmod4,\ d>1.
+ \end{cases}
+\end{equation}
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 911
+\begin{corollary}\label{cor:pretzel}
+Let $m\geq3$ be odd, $n\geq1$, and $d:=\gcd(m,n)$. The pretzel knot $J_m:=P(2,m,-m)$ is hyperbolic and has Alexander polynomial $\left(\frac{t^m+1}{t+1}\right)^2$. Moreover, $H_1(\Sigma_n(J_m))$ is isomorphic to
+\begin{equation}\label{eq:pretzel}
+ \begin{cases}
+ (\Z/4\Z)^{d-1},&\text{if} \ n \ \text{is odd},\\
+ \Z/m^2\Z,&\text{if}\ n \ \text{is even and} \ d=1,\\
+ \Z^{d-1}\oplus(\Z/(n/d)\Z)^{d-2}
+       \oplus\Z/\left(nm^2/d^2\right)\Z,
+       &\text{if} \ n \ \text{is even and} \ d>1.
+ \end{cases}
+\end{equation}
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 943
+\begin{corollary}\label{cor:cattacovers}
+Let $m\geq3$ be odd and $K_m=K(1,m-2,0,1)\subset L(m-2,1)$. For every $n>1$ such that $\gcd(n,m-2)=1$, let $\Sigma_n(K_m)$ be its $n$-fold strongly cyclic branched cover, and let $h:=\gcd(m,n)$. Then
+\begin{equation}\label{eq:cattacovers}
+H_1(\Sigma_n(K_m))\cong
+\begin{cases}
+\Z/(m-2)\Z, &\text{if} \ n \ \text{is odd and} \ h=1,\\
+(\Z/2\Z)^{h-2}\oplus\Z/(2(m-2))\Z,
+ &\text{if} \ n \ \text{is odd and} \ h>1,\\
+\Z^{h-1}\oplus\Z/(m(m-2)/h)\Z, &\text{if} \ n \ \text{is even}.
+\end{cases}
+\end{equation}
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 974
+\begin{corollary}\label{cor:cyclepowers}
+Let $n,v\geq1$, and define $d:=\gcd(n,v+1)$ and $e:=\gcd(n,v)$. Then, defining $H_{n,v}$ as above,
+\[ \operatorname{coker}H_{n,v}\cong
+\begin{cases}
+\Z^{e-1}\oplus(\Z/2\Z)^{d-1}\oplus\Z/(2v/e)\Z,
+ &\text{if} \ \nu_2(n)\leq\nu_2(v+1),\\
+\Z^{d+e-1}\oplus\Z/(v/e)\Z,
+ &\text{if} \ v \ \text{is odd and} \ \nu_2(n)>\nu_2(v+1),\\
+\Z^{d+e-2}\oplus\Z/(2nv/(de^2))\Z,
+ &\text{if} \ n,v \ \text{are even}.
+\end{cases}\]
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 1002
+\begin{corollary}\label{cor:graphL}
+Let $n\geq5$, and let $L_n$ be the graph Laplacian of the graph $G_n$ defined as above. Then, the Smith form of $L_n-6 I_{2n}$ is
+\[I_{2n-r_n-1}\oplus d_n\oplus0_{r_n\times r_n},\]
+where $r_n:=\gcd(n,4)+\gcd(n,6)-\gcd(n,2)-1$, and $d_n:=24/\gcd(n,3)$ if $n$ is odd, while $d_n:=24n/\gcd(n,12)^2$ if $n$ is even.
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 1036
+\begin{corollary}\label{cor:illustKtheory}
+Let $p$ be prime, $N=p^3$, and $u,v\geq1$. Consider the action of $C_{p^3}$ on $\C^{u+v}$ generated by the matrix
+$\zeta I_u\oplus\zeta^p I_v$, where $\zeta:=e^{2\pi i/p^3}$. Define $D:=u+pv-p$, $e_2:=\varphi(p^2)=p(p-1)$, and
+$e_3:=\varphi(p^3)=p^2(p-1)$. If $D<e_2$, then
+\[K^0_{C_{p^3}}(S(\C^{u+v}))\cong\Z^p\oplus(\Z/p^2\Z)^D.\]
+If $D\geq e_2$, write the Euclidean divisions $D=:q_2e_2+r_2$, $0\leq r_2<e_2$, and $D-e_2=:q_3e_3+r_3$, $0\leq r_3<e_3$. Then,
+\[K^0_{C_{p^3}}(S(\C^{u+v}))\cong\Z^p\oplus(\Z/p^{q_3}\Z)^{e_3-r_3}\oplus(\Z/p^{q_3+1}\Z)^{r_3}\oplus(\Z/p^{q_2+1}\Z)^{e_2-r_2}\oplus(\Z/p^{q_2+2}\Z)^{r_2}.\]
+\end{corollary}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.19205/cyclotomic_smith_arbitrary_multiplicities.tex LINE 1090
+\begin{theorem}\label{thm:final}
+Let $f,g\in\Z[t]$ be products of cyclotomic polynomials, with $g$ squarefree. Define $X:=f(C_g)$, $n:=\deg g$, and $r:=\operatorname{rank}X$. For every prime $p$, denote the $p$-adic valuations of the nonzero eigenvalues of $X$, counted with multiplicity, by $\gamma_{p,1}\leq\cdots\leq\gamma_{p,r}$.
+Let $T$ be the least common denominator of $ \{\gamma_{p,i}\}$, taken over all $i=1,\dots,r$ and all primes $p$ dividing $\operatorname{Res}(f,\frac{g}{\gcd(f,g)})$. Then, for all sufficiently large values of $m$,
+\[\SF(X^{m+T})=D\SF(X^m),\qquad D:=\left(\bigoplus_{i=1}^r\prod_p p^{T\gamma_{p,i}}\right) \oplus I_{n-r}.\]
+Moreover, $T$ is the least possible such eventual period.
+\end{theorem}

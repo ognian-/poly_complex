@@ -1,0 +1,271 @@
+ITEM 65 2610.02983 \bf From Continuous to Fully Discrete Carleman Estimates:\\ A Transfer Principle for Parabolic Schemes
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.02983/source/main.tex SHA256 492d3a5ece01681b2440b1481e75937a1daa7214d0e582901566b1a144555cef LINES 518-546
+518: d_*&=\max\{0,\max_{1\leq j\leq m}(c_j-2(m-j))\},\qquad
+519: b_*=\max\{c_0,o,4m\}.\label{eq:transfer-exponents}
+520: \end{align}
+521: These exponents determine the weight powers that enter the smallness conditions below.
+522: 
+523: We are now ready to state the main transfer theorem.
+524: 
+525: \begin{theorem}\label{thm:main}
+526: Assume
+527: \cref{ass:form,ass:localization,ass:weighted,ass:carleman} and \cref{ass:interfaces,ass:loads,Papprox,Ptest,ass:observation},
+528: and
+529: \begin{equation}\label{eq:weightcoverage}
+530: \tau_*\ge\max\{d_*/2,b_*/2\}.
+531: \end{equation}
+532: Then there exist positive constants
+533: $\delta_x,\delta_{\mathrm{time}},\eta_*,c_*,C$, with
+534: $\delta_x\le\delta_{\rm num}$, such that the following holds.
+535: 
+536: Put
+537: \begin{equation}
+538: \varepsilon_E=a_E(h)+\eta_A(h)+\sqrt{\delta t},
+539: \qquad
+540: \varepsilon_0=a_0(h)+a_E(h)^2+\eta_A(h)+\delta t.
+541: \label{eq:error-scales}
+542: \end{equation}
+543: Assume that
+544: \[
+545: a_E\le1,\qquad
+546: \eta_A\le\eta_*,\qquad
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.02983/source/main.tex SHA256 492d3a5ece01681b2440b1481e75937a1daa7214d0e582901566b1a144555cef LINES 1016-1044
+1016: %
+1017: Thus \cref{eq:frozengraph} holds with $C=2C_0$, independent of $L$.
+1018: \end{proof}
+1019: %
+1020: 
+1021: The estimates \cref{eq:eulerMR,eq:frozengraph} yield the temporal $L^2$ error by duality. Spatial interpolation then gives the energy error.
+1022: %
+1023: \begin{theorem}\label{thm:timeerror}
+1024: Under the hypotheses and temporal restrictions of \cref{lem:eulerMR,lem:frozen}, there exists $C>0$ such that, for every $g\in\ell_{\delta t}^2(L^2(\Omega))$ and every allowed weight, the solutions $u$ of \cref{eq:spacecontinuousEuler} and $U$ of \cref{eq:frozencontinuous} with $G=\bar g$ satisfy
+1025: %
+1026: \begin{align}\label{eq:temporal-errors}
+1027: \|\sigma(U-\bar u)\|_{L^2(\mathcal Q)}\leq C{\delta t}\|\sigma g\|_{\ell_{\delta t}^2(L^2(\Omega))}.
+1028: \end{align}
+1029: %
+1030: Their weighted energy error satisfies
+1031: %
+1032: \begin{align}\label{eq:temporal-energy-error}
+1033: \mathcal{N}_{\sigma,\mathcal Q}(U-\bar u)\leq C\sqrt{{\delta t}}\|\sigma g\|_{\ell_{\delta t}^2(L^2(\Omega))}.
+1034: \end{align}
+1035: %
+1036: \end{theorem}
+1037: %
+1038: \begin{proof}
+1039: {\bf Step 1.} In this step, we estimate the $L^2$ error by duality.
+1040: 
+1041: Put $\delta=\widehat u-\bar u$, $E=U-\widehat u$, and $e_t=U-\bar u=E+\delta$. The interpolation formula and \cref{eq:cellbounds,eq:eulerMR} give
+1042: %
+1043: \begin{align}\label{eq:timedelta}
+1044: \|\sigma\delta\|_{L^2(\mathcal Q)}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.02983/source/main.tex SHA256 492d3a5ece01681b2440b1481e75937a1daa7214d0e582901566b1a144555cef LINES 1280-1308
+1280: %
+1281: Combining these estimates with \cref{eq:completeidentity,eq:spatial-dual-graph} and $a_E\leq1$ proves the $L^2$ estimate in \cref{eq:spatialEulerL2Error}.
+1282: \end{proof}
+1283: %
+1284: 
+1285: Combining the spatial and temporal estimates, we obtain the full space-time error.
+1286: %
+1287: \begin{theorem}\label{thm:combined}
+1288: Under the assumptions of this section, let $U$ solve \cref{eq:frozencontinuous} with $G=\bar g$, and let $u_h$ solve \cref{eq:auxEuler}, for $g\in\ell_{\delta t}^2(H)$. For either orientation and every allowed weight, with $\varepsilon_E,\varepsilon_0$ defined in \cref{eq:error-scales},
+1289: %
+1290: \begin{align}\label{eq:combinederror}
+1291: \mathcal N_{\sigma,\mathcal Q}(U-R_h\bar u_h)
+1292: \leq C\varepsilon_E\|\sigma g\|_{\ell_{\delta t}^2(L^2(\Omega))}.
+1293: \end{align}
+1294: %
+1295: The weighted $L^2$ error satisfies
+1296: %
+1297: \begin{align}\label{eq:combined-l2-error}
+1298: \|\sigma(U-R_h\bar u_h)\|_{L^2(\mathcal Q)}
+1299: \leq C\varepsilon_0\|\sigma g\|_{\ell_{\delta t}^2(L^2(\Omega))}.
+1300: \end{align}
+1301: %
+1302: \end{theorem}
+1303: %
+1304: \begin{proof}
+1305: Decompose $U-R_h\bar u_h=(U-\bar u)+\overline{u-R_hu_h}$ and apply \cref{eq:temporal-errors,eq:temporal-energy-error,eq:spatialEulerError,eq:spatialEulerL2Error,eq:cellbounds}.
+1306: \end{proof}
+1307: %
+1308: 
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.02983/source/main.tex SHA256 492d3a5ece01681b2440b1481e75937a1daa7214d0e582901566b1a144555cef LINES 1492-1520
+1492: \|f\|_{\mathfrak F_h,\sigma}&:=\|\sigma f\|_{L^2(\Omega)},&
+1493: \|w\|_{U_h,\sigma}&:=\|\sigma w\|_{L^2(\omega)}.
+1494: \end{align*}
+1495: %
+1496: 
+1497: The following proposition verifies \cref{ass:interfaces,ass:loads,Papprox,Ptest,ass:observation} for $P_1$ elements under the mesh grading condition.
+1498: %
+1499: \begin{proposition}\label{prop:p1}
+1500: Under \cref{eq:grading}, there exist $\delta_{\rm num},C>0$, depending additionally on the grading bounds in \cref{eq:grading} and the shape-regularity bound, such that \cref{ass:interfaces,ass:loads,Papprox,Ptest,ass:observation} hold whenever $hq_{\max}\leq\delta_{\rm num}$, with $m=1$, $a_E=Ch$, $a_0=Ch^2$, $\eta_A=0$, and $\mathscr{T}_{\sigma,h}z=\Pi_h(\sigma^2z)$.
+1501: \end{proposition}
+1502: %
+1503: \begin{proof}
+1504: We verify the assumptions in three steps: weighted stability of the $L^2$ projection, weighted approximation estimates, and the weighted test estimates.
+1505: 
+1506: {\bf Step 1.} In this step, we establish the weighted stability of the $L^2$ projection.
+1507: 
+1508: We use the weighted projection stability in \cite[Theorems~4.4 and~4.14(i), Remark~4.5]{DST} for degree one, $p=2$, and zero boundary values on $\partial\Omega$. The admissible weight-grading threshold is $\Gamma_d$. Consider the four weights\vspace{-3mm}
+1509: %
+1510: \begin{align}\label{eq:fourweights}
+1511: \sigma,\qquad\sigma^{-1},\qquad\ell^{-1}\sigma,\qquad\ell^{-1}\sigma^{-1}.
+1512: \end{align}
+1513: %
+1514: For each such weight $\zeta$, \cref{eq:allowed-weight-derivatives,eq:grading} give $\zeta(x)/\zeta(y)\leq\gamma e^{Chq}$ for a.e. $x\in K$, $y\in K'$ whenever $K,K'$ share a vertex. Choose $\delta_{\rm num}\leq1$ so that
+1515: $$\gamma e^{Chq_{\max}}\leq(\gamma+\Gamma_d)/2<\Gamma_d,\qquad \mbox{for }hq_{\max}\leq\delta_{\rm num}.$$
+1516: The cited stability result then gives, uniformly for every $\zeta$ in \cref{eq:fourweights},
+1517: %
+1518: \begin{align}\label{eq:p1-weighted-projection}
+1519: \|\zeta\Pi_hv\|_{L^2(\Omega)}\leq C\|\zeta v\|_{L^2(\Omega)}.
+1520: \end{align}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.02983/source/main.tex SHA256 492d3a5ece01681b2440b1481e75937a1daa7214d0e582901566b1a144555cef LINES 1665-1693
+1665: \|f\|_{\mathfrak F_h,\sigma}:=\|f\|_{X_h,\sigma},\qquad
+1666: \|w\|_{U_h,\sigma}^2:=\sum_{i:x_i\in\omega}\omega_i\sigma(x_i)^2w_i^2.
+1667: \end{align*}
+1668: %
+1669: 
+1670: The following proposition shows that the Cartesian difference scheme satisfies the same numerical assumptions as the finite-element scheme, through its piecewise affine reconstruction.
+1671: %
+1672: \begin{proposition}\label{prop:fd}
+1673: There exist $\delta_{\rm num},C>0$, depending additionally on the comparability bound for $h_r$, such that \cref{eq:physicalFD} satisfies \cref{ass:interfaces,ass:loads,Papprox,Ptest,ass:observation} whenever $hq_{\max}\leq\delta_{\rm num}$, with $m=1$, $a_E=Ch$, $a_0=Ch^2$, $\eta_A=0$, and the test operator\vspace{-2mm}
+1674: %
+1675: \begin{align*}
+1676: (\mathscr{T}_{\sigma,h}z)_i=\sigma(x_i)^2z_i.
+1677: \end{align*}
+1678: %
+1679: \end{proposition}
+1680: %
+1681: \begin{proof}
+1682: We first prove the exact stiffness identity\vspace{-2mm}
+1683: %
+1684: \begin{align}\label{eq:fdstiffness}
+1685: (A_hz,w)_{X_h}=a(R_hz,R_hw).
+1686: \end{align}
+1687: %
+1688: A Kuhn simplex associated with a permutation $\pi$ has vertices $v_0,\ldots,v_d$ with $v_j-v_{j-1}=h_{\pi_j}e_{\pi_j}$. Since $R_hz$ is affine on the simplex,\vspace{-2mm}
+1689: %
+1690: \begin{align*}
+1691: \partial_{\pi_j}R_hz=\frac{z(v_j)-z(v_{j-1})}{h_{\pi_j}}.
+1692: \end{align*}
+1693: %
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.02983/source/main.tex SHA256 492d3a5ece01681b2440b1481e75937a1daa7214d0e582901566b1a144555cef LINES 1820-1848
+1820: 
+1821: \subsection{Relaxed observability with exponentially small terminal remainder}\label{sec:observability}
+1822: 
+1823: We now derive the relaxed observability estimate from the discrete Carleman estimate. Fix the constants $\kappa,h_0,\Delta_0$ supplied by \cref{cor:scales}. Recall that $S_{h,{\delta t}}$ is defined in \cref{eq:mainS}. For $h\leq h_0$ and ${\delta t}\leq \Delta_0$, the discrete Carleman estimate is valid whenever $q_{\max}\leq S_{h,{\delta t}}$.
+1824: 
+1825: The discrete Carleman estimate yields observability with an exponentially small terminal remainder.
+1826: %
+1827: \begin{theorem}\label{prop:physicalO}
+1828: There exist constants $C_{\mathrm b},d_0>0$, depending additionally on $\omega$ and on the mesh bounds in \cref{prop:p1,prop:fd} for the chosen realization, such that the following holds:
+1829: 
+1830: Given $T>0$ and $M\ge0$, set
+1831: $
+1832: q_{\mathrm b}=C_{\mathrm b}\bigl(q_c+T^{-1}+M^{2/3}\bigr)$.
+1833: Then there exists a constant $C(T,M)>0$ such that, for every spatial mesh size $h$ and time step $\delta t=T/N$ satisfying
+1834: %
+1835: \begin{align}\label{eq:physicalconditions}
+1836: h\le h_0,\qquad
+1837: \delta t\le\min\{\Delta_0,T/12\},\qquad
+1838: \delta t M\le\tfrac12,\qquad
+1839: 16q_{\mathrm b}\le S_{h,\delta t}\le\frac{q_{\mathrm b}T}{4\delta t},
+1840: \end{align}
+1841: %
+1842: every solution of \cref{eq:adjoint} satisfies
+1843: %
+1844: \begin{align}\label{eq:mainO}
+1845: \|p^0\|_{X_h}^2
+1846: \le C(T,M)\Bigl(
+1847: \delta t\sum_{n=1}^N\|B_h^*p^{n-1}\|_{U_h}^2
+1848: +e^{-2d_0S_{h,\delta t}}\|p^N\|_{X_h}^2\Bigr).
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.02983/source/main.tex SHA256 492d3a5ece01681b2440b1481e75937a1daa7214d0e582901566b1a144555cef LINES 2025-2053
+2025: 
+2026: %
+2027: 
+2028: \subsection{Uniform approximate null controllability with exponentially small terminal error}\label{sec:approximate-control}
+2029: 
+2030: By duality, \cref{prop:physicalO} yields approximate null controls with a cost uniform in $h$ and ${\delta t}$.
+2031: %
+2032: \begin{theorem}\label{prop:physicalC}
+2033: Under the hypotheses of \cref{prop:physicalO}, there exists $C(T,M)>0$ such that, for every $y_{0,h}\in X_h$, there is a control $u\in\ell_{\delta t}^2(U_h)$ satisfying
+2034: %
+2035: \begin{align}\label{eq:mainC}
+2036: \|u\|_{\ell_{\delta t}^2(U_h)}\leq C(T,M)\|y_{0,h}\|_{X_h}.
+2037: \end{align}
+2038: %
+2039: The corresponding solution of \cref{eq:forward} satisfies
+2040: %
+2041: \begin{align}\label{eq:main-terminal}
+2042: \|y^N\|_{X_h}\leq C(T,M)e^{-d_0S_{h,{\delta t}}}\|y_{0,h}\|_{X_h},
+2043: \end{align}
+2044: %
+2045: with $d_0$ as in \cref{prop:physicalO}.
+2046: \end{theorem}
+2047: %
+2048: 
+2049: %
+2050: \begin{proof}
+2051: We use the standard penalized HUM argument; see \cite[Propositions~2.2 and~2.4]{Boyer2013}. For completeness, we present the details in four steps: we introduce a strictly convex functional, take its unique minimizer, use the optimality condition to identify the resulting control and terminal state, and finally estimate them.
+2052: 
+2053: \medskip
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.02983/source/main.tex SHA256 492d3a5ece01681b2440b1481e75937a1daa7214d0e582901566b1a144555cef LINES 2170-2198
+2170: %
+2171: \end{lemma}
+2172: %
+2173: The proof of \cref{lem:filter-reverse} is given in \cref{sec:filter-reverse-proof}.
+2174: It shows that, at each backward-Euler step, the Rayleigh quotient can increase by at most $\delta t\,M^2$. Importantly, the resulting constants are independent of both $\dim X_h$ and $\|A_h\|$.
+2175: 
+2176: %
+2177: \begin{theorem}\label{thm:filtered-observability}
+2178: Recall $C_0$ is given by \cref{9.26-eq15}. If
+2179: %
+2180: \begin{align}\label{eq:filter-condition}
+2181: T\Lambda_F\leq\vartheta d_0S,
+2182: \qquad (1-\vartheta)d_0S\geq D_{T,M}+\tfrac12\log(4C_0),
+2183: \end{align}
+2184: %
+2185: then every solution of \cref{eq:adjoint} with $p^N\in F$ satisfies
+2186: %
+2187: \begin{align}\label{eq:filtered-observability}
+2188: \|p^0\|_{X_h}^2
+2189: \leq2C_0\,\delta t\sum_{n=1}^N\|B_h^*p^{n-1}\|_{U_h}^2.
+2190: \end{align}
+2191: %
+2192: \end{theorem}
+2193: %
+2194: \begin{proof}
+2195: By \cref{eq:filter-condition}, $4C_0e^{-2d_0S}K_F^2\leq1$. Inserting \cref{eq:filter-reverse} into \cref{eq:mainO} bounds the remainder by $\tfrac14\|p^0\|_{X_h}^2$. Absorption proves \cref{eq:filtered-observability}.
+2196: \end{proof}
+2197: %
+2198: 
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.02983/source/main.tex SHA256 492d3a5ece01681b2440b1481e75937a1daa7214d0e582901566b1a144555cef LINES 2217-2245
+2217: %
+2218: The proof of \cref{cor:filtered-control} is given in \cref{sec:filter-control-proof}.
+2219: 
+2220: Coarse-space realizations are motivated by the two-grid strategies studied for numerical wave controllability in \cite{NegreanuZuazua2004,IgnatZuazua2009}, where interpolation from a coarser grid yields adjoint data with mesh-uniform observability. In the present parabolic setting, the admissible coarse scale follows from \cref{eq:filter-condition}.
+2221: 
+2222: For consistent-mass finite elements, a nested coarse space gives the required Rayleigh bound.
+2223: %
+2224: \begin{proposition}\label{prop:filter-p1}
+2225: Let $V_h$ be the space in \cref{prop:p1}. Suppose a conforming, shape-regular, quasi-uniform coarse triangulation of maximum diameter $H_c$ has a $P_1$ space $V_{H_c}\subset V_h$. Then $F=V_{H_c}$ satisfies
+2226: %
+2227: \begin{align}\label{eq:filter-p1-bound}
+2228: \Lambda_F\leq CH_c^{-2},
+2229: \end{align}
+2230: %
+2231: where $C$ depends only on the coarse mesh regularity bounds and the dimension.
+2232: \end{proposition}
+2233: %
+2234: \begin{proof}
+2235: The coarse-space inverse estimate gives $\|\nabla v\|_{L^2(\Omega)}^2\leq CH_c^{-2}\|v\|_{L^2(\Omega)}^2$ for $v\in V_{H_c}$. Since the physical inner product is the consistent $L^2$ product and $(A_hv,v)_{X_h}=\|\nabla v\|_{L^2(\Omega)}^2$, this proves \cref{eq:filter-p1-bound}. The fine mesh need only satisfy \cref{prop:p1}.
+2236: \end{proof}
+2237: %
+2238: 
+2239: For Cartesian differences, tensor-product linear interpolation gives the corresponding bound in the original diagonal mass.
+2240: %
+2241: \begin{proposition}\label{prop:filter-fd}
+2242: Consider \cref{eq:physicalFD} and a nested Cartesian coarse grid with steps $H_r=m_rh_r$, where $m_r\in\mathbb N$ divides $N_r$, $1\le r\le d$. Let $H_c=\max_rH_r$. Let $I_{H_c}^h$ prolong zero-boundary coarse nodal values by tensor-product piecewise linear interpolation, and set $F=\operatorname{Ran}I_{H_c}^h$. Then the discrete Rayleigh quotient of $F$ satisfies\vspace{-2mm}
+2243: %
+2244: \begin{align}\label{eq:filter-fd-bound}
+2245: \Lambda_F\le12\sum_{r=1}^dH_r^{-2}.

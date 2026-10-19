@@ -1,0 +1,271 @@
+ITEM 75 2610.13209 Open WDVV equations for non-commutative families of bounding cochains
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13209/source/main.tex SHA256 ed20124d1e0c176a2e3d00acf39232ead359bb1ecf6e412cef42fb776f23e6c5 LINES 46-74
+46: % recomputes cleveref's \cref@currentlabel from \@currentcounter -- i.e.
+47: % from the *shared* amsthm counter name (e.g. "prop") -- rather than from
+48: % the specific environment used at \label time (e.g. "dfn", "thm", "lm").
+49: % Since every theorem-like environment below shares the "prop" counter,
+50: % that shim makes every \cref print "Proposition" regardless of the actual
+51: % environment. The fix below records the correct type every time cleveref's
+52: % amsthm-aware \refstepcounter[type]{counter} runs (i.e. only at a genuine
+53: % \begin{dfn}/\begin{thm}/... opening -- NOT the plain \refstepcounter{counter}
+54: % form, which cleveref also fires internally while formatting cref ranges, so
+55: % caching from *that* form picks up unrelated internal state), and has the
+56: % shim consult that record -- keyed to the counter it was for -- instead of
+57: % guessing the type from the counter name.
+58: \makeatletter
+59: \let\cref@old@refstepcounter@optarg\refstepcounter@optarg
+60: \def\refstepcounter@optarg[#1]#2{%
+61:   \cref@old@refstepcounter@optarg[#1]{#2}%
+62:   \global\let\cref@lastlabeltype\@tempa
+63:   \xdef\cref@lastlabelcounter{#2}%
+64: }
+65: \@ifundefined{firstaid@cref@updatelabeldata}{}{%
+66:   \renewcommand\firstaid@cref@updatelabeldata[1]{%
+67:     \cref@constructprefix{#1}{\cref@result}%
+68:     \edef\@tempb{#1}%
+69:     \@ifundefined{cref@lastlabelcounter}{\let\@tempc\@empty}{\let\@tempc\cref@lastlabelcounter}%
+70:     \ifx\@tempc\@tempb
+71:       \let\@tempa\cref@lastlabeltype
+72:     \else
+73:       \@ifundefined{cref@#1@alias}%
+74:         {\def\@tempa{#1}}%
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13209/source/main.tex SHA256 ed20124d1e0c176a2e3d00acf39232ead359bb1ecf6e412cef42fb776f23e6c5 LINES 850-878
+850: For constant classes $a,b,d\in U$, the quantum product and closed
+851: potential satisfy \cite[Sections~1.2.6--1.2.7]{solomon2019relative}
+852: \[
+853:  \langle a\star_U b,d\rangle_X
+854:  =\langle a,b\star_U d\rangle_X
+855:  =\partial_a\partial_b\partial_d\Phi_U.
+856: \]
+857: \subsection{Results}
+858: \label{subsec:intro-results}
+859: 
+860: \subsubsection{The relative and enhanced potentials}
+861: \label{subsubsec:intro-potentials}
+862: The scalar disk potential must be combined with sphere contributions
+863: to account for disks whose boundary collapses.  Following
+864: \cite{solomon2019relative}, this combination is naturally a class in
+865: a cone complex.  Extend $\mathfrak i_\R$ to
+866: $\mathfrak i:A^*(X)\otimes Q_W\to HH_0(R_W)[-n]$ and set
+867: \begin{equation}\label{eq:intro-cone}
+868:  \Cone{\mathfrak i}
+869:  =(A^*(X)\otimes Q_W)\oplus HH_0(R_W)[-n-1],\qquad
+870:  d_{\Cone}(\eta,\xi)=(d\eta,\mathfrak i(\eta)).
+871: \end{equation}
+872: For a bounding pair $(\gamma_W,b)$, put
+873: \[
+874:  \q_{\emptyset,0}^{\gamma_W}
+875:  =\sum_{l\ge0}\frac1{l!}\q_{\emptyset,l}(\gamma_W^{\otimes l}),
+876: \]
+877: \[
+878:  \q_{-1,0}^{\gamma_W,b}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13209/source/main.tex SHA256 ed20124d1e0c176a2e3d00acf39232ead359bb1ecf6e412cef42fb776f23e6c5 LINES 975-1003
+975: $\overline u=\rho(u_W)$, and
+976: write $\overline w=\rho(w)$ for $w\in W$.  For constant $a,b,d\in U$, abbreviate
+977: $\Phi_{abd}=\rho^*(\partial_a\partial_b\partial_d\Phi_U)$ and
+978: extend this tensor $Q_W$-trilinearly.  For such $u$ and a constant
+979: $w\in W$, write
+980: $\overline\Omega_{uw}=\partial_u\partial_w\overline\Omega$.
+981: 
+982: \begin{thm}[Non-commutative open WDVV]
+983: \label{thm:intro-open-wdvv}
+984: Let $u,v\in(W\otimes Q_W)\oplus R_W$ be such that
+985: $\partial_u$ and $\partial_v$ are homogeneous derivations, and let
+986: $w\in W$.  Then the following identity holds in $\Coker\mathfrak i$:
+987: \begin{equation}\label{eq:intro-open-wdvv}
+988: \begin{aligned}
+989:  &\sum_{\substack{l\in I_L\\m\in I_U}}
+990:     \overline\Omega_{u\Gamma_l}g^{lm}
+991:     \Phi_{\Delta_m\overline w\overline v}
+992:     -(\partial_uc)\cdot\overline\Omega_{vw}\\
+993:  &\quad=(-1)^{|\partial_u||\partial_v|}
+994:   \left(\sum_{\substack{l\in I_U\\m\in I_L}}
+995:     \Phi_{\overline u\overline w\Delta_l}g^{lm}
+996:     \overline\Omega_{v\Gamma_m}
+997:     -(\partial_vc)\cdot\overline\Omega_{uw}\right).
+998: \end{aligned}
+999: \end{equation}
+1000: Here $c\in\mathcal Z(R_W)$ is the coefficient in~\eqref{eq:intro-maurer-cartan}.
+1001: Multiplication by $\partial_uc$ and $\partial_vc$ is well defined on
+1002: $\Coker\mathfrak i$ by~\cref{lm:mc-coefficient-actions-coker}.
+1003: \end{thm}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13209/source/main.tex SHA256 ed20124d1e0c176a2e3d00acf39232ead359bb1ecf6e412cef42fb776f23e6c5 LINES 1007-1035
+1007: potential on the cone.  In the present conventions it is
+1008: \begin{equation}\label{eq:tensor-potential-definition}
+1009:  \nun(\eta,\xi)=
+1010:  \bigl(\q_{\emptyset,1}^{\gamma_W}(\eta),
+1011:        -\q_{-1,1}^{\gamma_W,b}(\eta)-c\cdot\xi\bigr).
+1012: \end{equation}
+1013: 
+1014: \begin{thm}[Boundary Euler identity]
+1015: \label{thm:intro-boundary-euler}
+1016: Let $(\gamma_W,b)$ be a point-like bounding pair with Maurer--Cartan
+1017: coefficient $c$ as in~\eqref{eq:intro-maurer-cartan}.  Let
+1018: $\mathcal E_s=\partial_{(0,s)}$.  Then
+1019: \[
+1020:  \mathcal E_s\overline\Omega=[-cs]
+1021:  \quad\text{in }\Coker\mathfrak i.
+1022: \]
+1023: \end{thm}
+1024: This result follows from~\cref{thm:enhanced-superpotential-axioms}.
+1025: This identity expresses the Maurer--Cartan coefficient $c$ in terms of
+1026: coefficients of the potential and is used in both the
+1027: character construction and the recursions below.
+1028: 
+1029: \subsubsection{A character of quantum cohomology}
+1030: \label{subsubsec:intro-character}
+1031: Following Solomon and Tukachinsky~\cite{solomon2019relative}, we
+1032: identify a subalgebra of quantum cohomology
+1033: (\cref{cor:liftable-quantum-subalgebra}):
+1034: \[
+1035:  \mathcal A=U_L\otimes Q_W\subset(U\otimes Q_W,\star).
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13209/source/main.tex SHA256 ed20124d1e0c176a2e3d00acf39232ead359bb1ecf6e412cef42fb776f23e6c5 LINES 1039-1067
+1039: identity gives
+1040: \begin{equation}\label{eq:one-boundary-superpotential}
+1041:  [\overline\Omega]_{s^1}=-c_0[s],
+1042: \end{equation}
+1043: so applying the bulk derivations to $-c_0$ gives generating functions
+1044: for the invariants with one boundary constraint.
+1045: 
+1046: \begin{thm}[Boundary character]
+1047: \label{thm:intro-boundary-character}
+1048: Suppose the bounding pair is point-like and satisfies
+1049: \[
+1050:  \kappa^*\bigl((\partial_sc)|_{s=0}\bigr)=0.
+1051: \]
+1052: Then the map
+1053: \[
+1054:  \mathcal L:(\mathcal A,\star)\longrightarrow\kappa^*R_W^0,
+1055:  \qquad \mathcal L(u)=-\kappa^*(\partial_uc_0)
+1056: \]
+1057: is a degree-zero character.  More explicitly,
+1058: \[
+1059:  \mathcal L(1)=1,\qquad
+1060:  \mathcal L(u\star v)=\mathcal L(u)\mathcal L(v),\qquad
+1061:  \mathcal L(qu)=\kappa^*(q)\mathcal L(u)\quad(q\in Q_W).
+1062: \]
+1063: \end{thm}
+1064: 
+1065: This is~\cref{thm:open-character}.  If $L$ is monotone, that is,
+1066: $\omega$ is a positive multiple of $\mu_L$ on $\Pi$, and
+1067: $c_1(TX)\in U$, the character also determines its value on the
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13209/source/main.tex SHA256 ed20124d1e0c176a2e3d00acf39232ead359bb1ecf6e412cef42fb776f23e6c5 LINES 1093-1121
+1093: basis of $U_L$ by $\Delta_L=p$, and let
+1094: \[
+1095:  D=\mathcal L\bigl(p\star p-g^{LL}\Phi_{ppp}p\bigr),\qquad
+1096:  Q'_W=Q_W[\xi]/\bigl(\xi^2-(g^{LL}\Phi_{ppp})^2-4D\bigr),
+1097:  \quad |\xi|=n.
+1098: \]
+1099: 
+1100: \begin{thm}[Characters from even-dimensional spheres]
+1101: \label{thm:intro-monotone-sphere-character}
+1102: The character $\mathcal L$ extends to two characters
+1103: \[
+1104:  \mathcal L_\pm:(U\otimes Q_W,\star)\longrightarrow Q'_W,
+1105:  \qquad
+1106:  \mathcal L_\pm(p)=\tfrac12\bigl(g^{LL}\Phi_{ppp}\pm\xi\bigr).
+1107: \]
+1108: They agree on the Euler element, where both equal the generating
+1109: function of invariants with one boundary constraint:
+1110: \[
+1111:  \mathcal L_\pm(E)=-c_0
+1112:  =\sum_{\substack{\beta\in\Pi\\ l\ge0}}\frac{T^\beta}{l!}\,
+1113:    \ogw_{\beta,1}(\Gamma_W^{\otimes l}),
+1114: \]
+1115: with $\ogw_{\beta,1}$ extended $Q_W$-multilinearly.
+1116: \end{thm}
+1117: The extensions are given in~\cref{prop:boundary-character-extensions}, and the
+1118: value on $E$ follows from~\eqref{eq:euler-element}, since
+1119: $E\in\mathcal A$.
+1120: 
+1121: \subsubsection{Reconstruction for the even quadric}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13209/source/main.tex SHA256 ed20124d1e0c176a2e3d00acf39232ead359bb1ecf6e412cef42fb776f23e6c5 LINES 1145-1173
+1145: \[
+1146:  U_L=\operatorname{span}\{1,h,\ldots,h^n\},\qquad
+1147:  W'=W,\qquad P_\R=0,\qquad\kappa^*=\Id.
+1148: \]
+1149: The point-like bounding pair is unique up to gauge equivalence
+1150: by~\cite{kosloff2025pointlikenoncommutativef}. So, one can define open Gromov--Witten invariants as the coefficients of the enhanced superpotential $\overline\Omega$.
+1151: 
+1152: \begin{thm}[Reconstruction from two open invariants]
+1153: \label{thm:intro-quadric-reconstruction}
+1154: The classical cohomology of $X$, the open and closed axioms and WDVV
+1155: relations, and the initial values
+1156: \[
+1157:  \ogw_{1,1}(\Gamma_n)=-2,\qquad
+1158:  \ogw_{1,3}=2(-1)^{n/2+1}
+1159: \]
+1160: determine all positive-degree genus-zero closed invariants of $X$ and
+1161: all enhanced open invariants
+1162: $\ogw_{d,k}(\Gamma_{i_1},\ldots,\Gamma_{i_l})$ of $(X,L)$.
+1163: \end{thm}
+1164: 
+1165: The first value determines the closed invariant
+1166: $\GW_1(h^{n-1},h^n)=4$.  If the closed invariants are given, the
+1167: second value alone is sufficient to reconstruct the open invariants.
+1168: The open reconstruction is proved
+1169: in~\cref{cor:even-quadric-open-reconstruction}, and the recovery of
+1170: the closed invariants is explained
+1171: in~\cref{rem:even-quadric-open-to-closed-reconstruction}.
+1172: 
+1173: \subsubsection{Two characters of the quadric}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13209/source/main.tex SHA256 ed20124d1e0c176a2e3d00acf39232ead359bb1ecf6e412cef42fb776f23e6c5 LINES 1195-1223
+1195:  \varepsilon=(-1)^{n/2+1},\quad H\in(t_0,\ldots,t_n)Q_W.
+1196: \end{equation}
+1197: The coefficient $[s^3/3!]\overline\Omega=3![s^3]\overline\Omega$
+1198: is the generating function for invariants with three boundary
+1199: constraints.  Thus these invariants determine $D$, and hence
+1200: $\vartheta=(1+H)^{1/2}$, the formal square root with constant term one.
+1201: 
+1202: \begin{thm}[Enumerative formulas for the quadric characters]
+1203: \label{thm:intro-quadric-characters}
+1204: Adjoin $\zeta$ with $\zeta^2=\varepsilon q$ and $|\zeta|=n$.
+1205: The character $\mathcal L$ has two distinct unital degree-zero
+1206: extensions
+1207: \[
+1208:  \mathcal L_\pm:(U\otimes Q_W,\star)\longrightarrow Q_W[\zeta],
+1209:  \qquad
+1210:  \mathcal L_\pm(\alpha+fp)=\mathcal L(\alpha)\pm2f\zeta\vartheta,
+1211: \]
+1212: where $\alpha\in\mathcal A$ and $f\in Q_W$.
+1213: \end{thm}
+1214: 
+1215: This is~\cref{prop:even-quadric-character-extensions}.
+1216: At zero bulk, the two extensions take the primitive class
+1217: $p=\operatorname{PD}[L]$ to $\mathcal L_\pm(p)=\pm2\zeta$, where
+1218: $\zeta^2=(-1)^{n/2+1}q$.  The invariants
+1219: with one boundary constraint determine the common restriction to
+1220: $\mathcal A$, and those with three boundary constraints determine
+1221: the two primitive values.  Composing with $\Id\otimes\rho^*$ gives
+1222: characters of the big closed quantum algebra over $Q_U$ that factor
+1223: through $t_L=0$.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.13209/source/main.tex SHA256 ed20124d1e0c176a2e3d00acf39232ead359bb1ecf6e412cef42fb776f23e6c5 LINES 1850-1878
+1850: \(\beta\) and \(A\) in these operators, so that
+1851: \[
+1852: \q_{k,l}=\sum_{\beta\in\Pi}T^\beta\q_{k,l}^\beta,\qquad
+1853: \q_{-1,l}=\sum_{\beta\in\Pi}T^\beta\q_{-1,l}^\beta,\qquad
+1854: \q_{\emptyset,l}=\sum_{A\in H_2(X;\Z)}T^{\varpi(A)}\q_{\emptyset,l}^A.
+1855: \]
+1856: 
+1857: \begin{prop}\label[prop]{prop:de-rham-structure-maps}
+1858: Under the assumptions of \cref{subsec:intro-geometric-background}, the
+1859: operators \(\q_{k,l}^\beta\), \(\q_{\emptyset,l}^A\), and
+1860: \(\q_{-1,l}^\beta\) form a system of structure maps in the sense of
+1861: \cref{dfn:structure-maps}.  Moreover, the geodesic operators of
+1862: \cite[Section~3]{solomon2019relative} satisfy the assumptions stated after
+1863: \cref{dfn:structure-maps}.
+1864: \end{prop}
+1865: 
+1866: \begin{proof}
+1867: We verify the axioms of \cref{dfn:structure-maps}.  Some of the results of
+1868: \cite{solomon2016differential,solomon2019relative} cited below are stated
+1869: for the sums over $\Pi$, but their proofs apply to each $\beta$ separately.
+1870: The degrees of the operators are computed in
+1871: \cite[Proposition~3.5]{solomon2016differential} and
+1872: \cite[Lemmas~2.9 and~2.15]{solomon2019relative}.
+1873: 
+1874: The operators \(\q_{k,l}^\beta\) satisfy the structure equations
+1875: \ref{ax:qkl-structure-equation} by
+1876: \cite[Proposition~2.4]{solomon2016differential}.  Axioms
+1877: \ref{ax:qkl-closed-symmetry}, \ref{ax:qkl-divisor},
+1878: \ref{ax:qkl-fundamental-class}, and \ref{ax:qkl-cyclic-symmetry} follow from

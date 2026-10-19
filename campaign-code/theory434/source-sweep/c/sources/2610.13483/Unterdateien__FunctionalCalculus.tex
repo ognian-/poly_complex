@@ -1,0 +1,88 @@
+	In preparation for those numerical experiments, we fix an even, real function $h\in L^1(\R)\cap L^2(\R)$ and  consider the convolution operator
+\begin{equation}\label{eqn:ConvOp}
+		A: L^2(\R) \to L^2(\R),\quad x \mapsto x * h. 
+\end{equation}
+
+
+The convolution theorem implies
+\[\mathcal F Ax = \mathcal F x \mathcal F                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       h.\]
+
+To check for smoothness prerequisites, we need to define $\abs A$. As $A$ is non-compact, we restate functional calculus for non-compact operators. 
+We denote by $\sigma(A)$ the spectrum of $A$ and by $B(K)$ the Banach space of measurable functions $K \to \R$ equipped with the supremum norm for some compact set $K$.
+We denote $\mathrm{id}$ as the identity mapping and $\mathds{1}$ as the constant function $t \mapsto 1$.
+
+\begin{thm}[\text{\cite[Satz VII.1.6] {Werner_2018}}]\label{thm:FunCalc}
+	Let $H$ be a Hilbert space and $A \in \mathrm{L} (H)$ be self-adjoint. Then there exists a unique mapping
+	\[\Phi: B(\sigma(A)) \to \mathrm L(H)\] with the following properties:
+	\begin{enumerate}
+		\item $\Phi(\mathrm{id}) = A$ and $\Phi(\mathds 1) = \mathrm{id}$,
+		\item $\Phi$ is an involutary algebrahomomorphism, i.e.
+		\begin{enumerate}
+			\item $\Phi$ is linear,
+			\item $\Phi$ is multiplicative $\Phi(f \cdot g) = \Phi(f) \circ \Phi(g)$,
+			\item $\Phi$ is involutary $\Phi\left(\bar f\right) = \Phi(f)^*$,
+		\end{enumerate}
+		\item $\Phi$ is continuous,
+		\item For any family $\left\{ f_n\right\} \in B(\sigma(A))$ with $\sup_n \norm{f_n} <\infty$ converging point-wise to $f \in B(\sigma(A))$ we have for all $x, y \in H$
+		\[\SP{\Phi(f_n)x}{y} \to \SP{\Phi(f)x}{y}.\]
+	\end{enumerate}
+We set 
+\begin{equation}
+f(A) := \Phi(f)
+\end{equation}
+ and call $\Phi$ the functional calculus of functional $A$.
+\end{thm}
+
+
+The spectrum of the convolution operator \eqref{eqn:ConvOp}  
+is given by $\sigma(A) = \mathcal F(h)(\R)\subset \R$. 
+Using again the multiplication operator $M$, the convolution operator has the representation
+\begin{equation}\label{eqn:AfunCalc}
+	A = \mathcal F^{-1} M_{\mathcal Fh}\mathcal F.
+\end{equation}
+
+The following theorem formulates the functional calculus of $A$.
+\begin{thm}
+	For $f \in B(\sigma(A))$, it holds
+	\[f(A) = \mathcal F^{-1} M_{f\circ\mathcal Fh}\mathcal F.\]
+	\begin{proof}
+		We need to show that the conditions of Theorem~\ref{thm:FunCalc} are fulfilled.
+		\begin{enumerate}
+			\item It follows immediately from representation~\eqref{eqn:AfunCalc}.
+			\item \begin{enumerate}
+				\item The identity  
+				$M_{\alpha f + \beta g} = \alpha M_f + \beta M_g$ 
+				implies
+				\[(\alpha f + \beta g)(A) = \mathcal F^{-1} (\alpha M_{f \circ \mathcal Fh} + \beta M_{g \circ \mathcal Fh})\mathcal F.\]
+				The linearity follows from the linearity of $\mathcal F$.
+				\item We have
+				\[ 	(f \cdot g)(A) = \mathcal F^{-1}M_{(f\circ \mathcal Fh) \cdot (g \circ \mathcal Fh)}\mathcal F= \mathcal F^{-1}M_{f\circ \mathcal Fh}M_{g \circ \mathcal Fh}\mathcal F= f(A) \circ g(A)\,.\]
+			
+				\item From $M_h^* = M_{\bar h}$ it follows that
+				\[					f(A)^* = (\mathcal F)^* M_{f\circ \mathcal F h}^* (\mathcal F^{-1})^*=\mathcal F^{-1} M_{\bar f \circ \mathcal Fh} \mathcal F= \bar f (A).\]
+		
+			\end{enumerate}
+			\item Let $f \in B(\sigma(A))$. Then we obtain
+			\[
+				\norm{f(A)} = \sup_{\norm{x} \leq 1}\norm{f(A)x}_2=\sup_{\norm{x} \leq 1}\norm{\mathcal F^{-1}  M_{f \circ \mathcal Fh}\mathcal Fx}_2= \sup_{\norm{\tilde x}\leq 1}\norm{M_{f \circ \mathcal Fh}\tilde x}_2,
+			\]
+		
+			as the Fourier transform is, up to a constant, an isometric isomorphism. Moreover, it holds
+			\begin{align*}
+				\norm{M_{f \circ \mathcal Fh}x}_2 &\leq \norm{f\circ\mathcal Fh}_\infty \norm{x }_2 \leq \norm{f}_\infty \norm{x}_2.
+			\end{align*}
+			\item Let $\left\{f_n\right\} $ be a family as desired in the theorem with $\sup_n\norm{f_n}_\infty<N$ and $f$ be the point-wise limit. For
+			all $n\in \N$ and $x, y \in L^2(\R)$ it holds that 
+			\[f_n(\mathcal Fh(t))x(t)\overline{y(t)}\in L^1(\R)\]
+			and each of these functions is bounded by $N\abs{x(t)y(t)}\in L^1(\R)$. Thus,  the Lebesgue convergence theorem implies
+			\begin{multline*}
+				\SP{f_n(A)x}{y} = \SP{M_{f_n \circ \mathcal Fh}\mathcal Fx }{\mathcal F y}
+				= \int_\R f_n(\mathcal Fh(t))\hat x(t) \overline{\hat y(t)}\, \mathrm dt\\
+				\to \int_\R f(\mathcal Fh(t))\hat x(t) \overline{\hat y(t)}\, \mathrm dt
+				= \SP{M_{f \circ \mathcal Fh}\mathcal Fx }{\mathcal F y}= \SP{f(A)x}{y}.
+			\end{multline*}
+			
+			Here, we abbreviated $\mathcal F x = \hat x$ and $\mathcal Fy = \hat y$.
+		\end{enumerate} 
+	\end{proof}
+\end{thm}

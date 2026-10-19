@@ -1,0 +1,91 @@
+ITEM 70 2610.10095 Making Every Number from $1$ to $N$\\ Under a Fixed Cycle of $+$, $\times$, $-$, $\div$
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.10095/source/AMSD_fixed_2.0.tex SHA256 5a844a61a90f89a2f52f02295479a88230e8f3f3ac4ba08b16a519e5734aed1b LINES 70-98
+70: fixed order is that the cycle sometimes calls for a division when we would rather
+71: add, and a division need not even yield a whole number. We show that for $N\ge 9$
+72: the fixed order does not increase the smallest number of moves needed. The reason
+73: is that the order fixes which operation we use, but not which numbers we use it
+74: on. Move~6 has to be a multiplication, and we may multiply any two numbers made so
+75: far, which turns out to be freedom enough. Our main result is the following.
+76: 
+77: \begin{theorem}\label{thm:main}
+78: For every $N\ge9$, starting from $2$ with the cycle $+,\times,-,\div$, all of
+79: $1,\dots,N$ can be made in exactly $N-1$ moves, and no fewer is possible.
+80: \end{theorem}
+81: 
+82: The bound $N\ge9$ cannot be lowered (Section~\ref{sec:small}).
+83: 
+84: Related problems have been studied as \emph{addition chains}~\cite{DLS}, where
+85: numbers are built only by adding, and \emph{$B$-chains}~\cite{BN}, where each step
+86: may use any operation from a fixed set $B$. Here the target is a whole interval
+87: rather than one number, and the operation at each step is fixed in advance.
+88: Finding shortest chains is hard in general. Downey, Leong and Sethi showed that
+89: the addition-sequence problem, of reaching several given numbers as cheaply as
+90: possible, is NP-complete~\cite{DLS}. That difficulty comes from targets that are
+91: few and arbitrary, so that a short chain must be searched for and its optimality
+92: argued afterwards. Here the target is a complete interval, and the counting
+93: bound of Section~\ref{sec:lower} settles optimality: a sequence that wastes no
+94: move meets it, so it is optimal by construction and no search is needed to prove
+95: it. Addition chains are
+96: treated at length by Knuth~\cite{Knuth}. A related question is integer
+97: complexity, the fewest $1$s needed to write $n$ with $+$ and $\times$~\cite{OEIS},
+98: which again fixes one target and leaves the operations free.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.10095/source/AMSD_fixed_2.0.tex SHA256 5a844a61a90f89a2f52f02295479a88230e8f3f3ac4ba08b16a519e5734aed1b LINES 143-171
+143: 
+144: \begin{proof}
+145: We start with $1$ number (the number $s$), so $N-1$ numbers are missing from
+146: $\interval{N}$. Since each move creates at most $1$ new number, reaching $N$
+147: numbers requires at least $N-1$ moves.
+148: \end{proof}
+149: 
+150: \begin{definition}
+151: A sequence of moves is \emph{perfect} if it makes all of $1,\dots,N$ in exactly
+152: $N-1$ moves. In a perfect sequence, every single move must make a previously
+153: unconstructed number between $1$ and $N$.
+154: \end{definition}
+155: 
+156: For $N=9$, starting from $2$, a perfect sequence uses $N-1=8$ moves
+157: (Table~\ref{tab:n9}).
+158: 
+159: \begin{table}[ht]
+160: \centering
+161: \begin{tabular}{cccc}
+162: \toprule
+163: Move & Op & Calculation & New number\\
+164: \midrule
+165: 1 & $\op A$ & $2+2$ & $\hl{cB}{4}$\\
+166: 2 & $\op M$ & $2\times\hl{cB}{4}$ & $\hl{cR}{8}$\\
+167: 3 & $\op S$ & $\hl{cR}{8}-2$ & $\hl{cG}{6}$\\
+168: 4 & $\op D$ & $\hl{cG}{6}/2$ & $\hl{cM}{3}$\\
+169: 5 & $\op A$ & $2+\hl{cM}{3}$ & $5$\\
+170: 6 & $\op M$ & $\hl{cM}{3}\times\hl{cM}{3}$ & $\hl{cO}{9}$\\
+171: 7 & $\op S$ & $\hl{cO}{9}-2$ & $7$\\
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.10095/source/AMSD_fixed_2.0.tex SHA256 5a844a61a90f89a2f52f02295479a88230e8f3f3ac4ba08b16a519e5734aed1b LINES 767-795
+767: $P=(N-c)/3$ & 10&10&10&10&10&10&14&14&14&10&10&10\\
+768: \bottomrule
+769: \end{tabular}
+770: \caption{The value of $P$ for the smallest $N\ge34$ in each residue class.}
+771: \label{tab:smallP}
+772: \end{table}
+773: 
+774: \begin{theorem}\label{thm:large}
+775: Every $N\ge34$ has a perfect sequence from $2$ with the cycle $\AMSD$.
+776: \end{theorem}
+777: 
+778: \begin{proof}
+779: Let $c$ be the offset for $N\bmod12$ from Table~\ref{tab:offsets}, and let
+780: $P=(N-c)/3$. Then $P\equiv2\pmod4$ and $P\ge10$ (with $P\ge14$ when $c=1$).
+781: Lemma~\ref{lem:allP} gives a perfect sequence for $P$. If $c=0$,
+782: Lemma~\ref{lem:tripling} extends it to $3P=N$. Otherwise, Lemma~\ref{lem:patches}
+783: in Appendix~\ref{app:proof} shows that applying patch $c$ yields a perfect sequence
+784: for $3P+c=N$.
+785: \end{proof}
+786: 
+787: \subsection{An example: the reduction chain}\label{sec:chain}
+788: 
+789: The whole proof is a chain of reductions. One patch takes $N$ to $P$, and repeated
+790: steps of Lemma~\ref{lem:allP} take $P$ down to a base case. For $N=100000$,
+791: \begin{multline*}
+792:   14\xrightarrow{\times3}42\xrightarrow{+8}134\xrightarrow{+8}410\xrightarrow{+4}1234\\
+793:   \xrightarrow{\times3}3702\xrightarrow{+4}11110\xrightarrow{\times3}33330\xrightarrow{+10}100000 .
+794: \end{multline*}
+795: Here $\xrightarrow{\times3}$ means $P\to3P$ and $\xrightarrow{+c}$ means $P\to3P+c$.

@@ -1,0 +1,46 @@
+\subsection{Operator system invariants}
+Let us start by recalling some concepts related to the theory of operator systems, while referring to \cite{Paulsen2003} for further details. \\
+\\
+An abstract unital operator system $(E,e)$ is a complex $*$-vector space with a matrix ordering, and an Archimedean order unit $e$. A linear map $\phi \colon E \to F$ between operator systems $(E,e)$ and $(F,f)$ is called unital if $\phi(e) = f$ and unital completely positive (ucp) if additionally for each $n \in \N$ it holds that the map $\phi^{(n)} \colon M_n(E) \to M_n(F)$ given by $\phi^{(n)}([x_{ij}]_{ij}) = [\phi(x_{ij})]_{ij}$ is positive. A complete order isomorphism is a ucp map $\phi \colon E \to F$ such that $\phi^{-1}$ is also ucp, and a complete order embedding is a map $\phi \colon E \to F$ such that $\phi \colon E \to \phi(E)$ is a complete order isomorphism. \\
+Every closed linear subspace $S$ of a unital $C^*$-algebra $A$ such that $1 \in S$ and $S = S^*$ is an operator system with the inherited matrix ordering. An operator system of this type is called a concrete unital operator system, and it turns out that every unital operator system is of this form by the Choi-Effros theorem \cite{Choi1977}. As such, it is interesting to ask for the `smallest' $C^*$-algebra containing an operator system $E$, which is captured in the notion of $C^*$-envelope. 
+For a given operator system $E$, the $C^*$-envelope $C^*_{env}(E)$ together with a complete order embedding $i_E \colon E \to C^*_{env}(E)$ is the unique $C^*$-algebra up to isomorphism such that $C^*(i_E(E)) = C^*_{env}(E)$ and for any other pair consisting of a $C^*$-algebra $A$ and complete order embedding $\lambda \colon E \to A$ such that $C^*(\lambda(E)) = A$, there is a surjective unital $*$-homomorphism $\pi \colon A \to C^*_{env}(E)$ making the diagram
+% https://q.uiver.app/#q=WzAsMyxbMCwwLCJTIl0sWzEsMCwiQSJdLFsxLDEsIkNeKl97ZW52fShTKSJdLFswLDIsImkiLDIseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6ImJvdHRvbSJ9fX1dLFswLDEsIlxcbGFtYmRhIiwwLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifX19XSxbMSwyLCJcXGV4aXN0cyAhXFxyaG8iLDAseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJlcGkifX19XV0=
+\[\begin{tikzcd}
+	E & A \\
+	& {C^*_{env}(E)}
+	\arrow["\lambda", hook, from=1-1, to=1-2]
+	\arrow["i_E"', hook', from=1-1, to=2-2]
+	\arrow["{\exists \pi}", two heads, from=1-2, to=2-2]
+\end{tikzcd}\]
+commute, and this $C^*$-envelope always exists \cite{Hamana1979}. \\
+\\
+The propagation number was introduced in \cite{ConnesvS2020} by Connes and Van Suijlekom as an invariant for operator systems, used for measuring how far an operator system is removed from being a $C^*$-algebra. Let $i_E(E)^{\circ n} \subseteq C^*_{env}(E)$ denote the norm-closure of the linear span of $n$-fold products of elements in $E$ for $n \in \N$. The propagation number $\prop(E)$ is defined to be the smallest $n$ such that $i_E(E)^{\circ n}$ is a $C^*$-algebra if such an $n$ exists, and $\prop(E) = \infty$ otherwise. The propagation number is invariant under stable equivalence of operator systems \cite{ConnesvS2020}, and hence invariant under a suitable notion of operator system Morita equivalence as well \cite{Koot2021, Gielen2023, Eleftherakis2026}.
+
+\subsection{Representation theory of $\SU(2)$}
+The representation theory of $\SU(2)$ is the main tool with which we carry out calculations. As such, we briefly review the relevant results, which are standard and can be found in many books on representation theory of Lie groups \cite{Hall2015,Duistermaat2000}. The unitary irreducible representations are labeled by half-integers $j \in \frac{1}{2}\N$, and the associated representations $(\pi_j, V_j)$ are $(2j+1)$-dimensional. The weight vectors $e_m$ of $V_j$ are labeled by $m \in \{-j, -j+1, \ldots, j\}$, which we will denote by $\jrel{m}{j}$ in the sequel, and these vectors form an orthonormal basis of $V_j$. We say that two half-integers have the same parity if their fractional parts are equal. By the Peter-Weyl theorem, we know that the normalized matrix coefficients
+\begin{equation*}
+	f^j_{m,m'}(g) := \sqrt{2j+1} \langle \pi_j(g) e_m, e_{m'} \rangle
+\end{equation*}
+with $j \in \frac{1}{2}\N$ and $\jrel{m,m'}{j}$ form an orthonormal basis of $L^2(\SU(2))$ under the Haar measure. These functions are furthermore dense in $C(\SU(2))$ in the supremum-norm.\\
+\\
+The product of two matrix coefficients is related to the tensor product of representations. For $\SU(2)$ specifically, the tensor product of irreducible representations decomposes via
+\begin{equation*}
+	V_{j_1} \tensor V_{j_2} \cong \bigoplus_{j_3 = |j_1 - j_2|}^{j_1 + j_2} V_{j_3}
+\end{equation*}
+and this isomorphism is realized by the Clebsch-Gordan intertwiner $C^{j_1, j_2}$. The coefficients
+\begin{equation*}
+	C^{j_1, j_2, j_3}_{m_1, m_2, m_3} := \langle C^{j_1, j_2} e_{m_1} \tensor e_{m_2}, e_{m_3} \rangle
+\end{equation*}
+are called the Clebsch-Gordan Coefficients (CGCs). All CGCs are real-valued when considering an appropriate phase convention \cite{Koornwinder1981,Varshalovich1988}. \begin{proposition}\label{prop:CGcond}
+	The following conditions are necessary for the CGC $C^{j_1,j_2,j_3}_{m_1,m_2,m_3}$ to be nonvanishing:
+	\begin{itemize}
+	\item (Eligible weights) $\jrel{m_i}{j_i}$ for $i=1,2, 3$.
+	\item (Triangle condition) $j_3 \in \{|j_1 - j_2|, |j_1 - j_2| + 1, \ldots, j_1 + j_2\}$.
+	\item (Addition of weights) $m_1 + m_2 = m_3$.  
+	\end{itemize}
+\end{proposition}
+With this, we can calculate the product of matrix coefficients to be
+\begin{equation}\label{eq:matcoeffprod}
+	f^{j_1}_{m_1, m_1'}f^{j_2}_{m_2, m_2'} = \sum_{j=|j_1 - j_2|}^{j_1 + j_2} \frac{\sqrt{2j_1 + 1}\sqrt{2j_2 + 1}}{\sqrt{2j + 1}} C^{j_1, j_2, j}_{m_1, m_2, m} C^{j_1, j_2, j}_{m_1', m_2', m'} f^{j}_{mm'}
+\end{equation}
+where $m = m_1 + m_2$ and $m' = m_1' + m_2'$. We view this equation as describing the multiplicative action of $f^{j_1}_{m_1, m_1'} \in C(\SU(2))$ on a basis function $f^{j_2}_{m_2, m_2'} \in L^2(\SU(2))$ in terms of basis functions $f^{j}_{m,m'} \in L^2(\SU(2))$.

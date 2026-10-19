@@ -1,0 +1,447 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\CalC}{\mathcal C}
+
+\title[Standard identities for polynomial vector fields]{Standard identities for polynomial vector fields}
+\author{Nurtas Shyntas}
+\date{13 October 2026}
+\subjclass[2020]{Primary 17B66; Secondary 17B56, 16R10}
+\keywords{Polynomial vector fields, standard polynomial, $N$-commutator, Lie algebra homology, invariant tensors}
+\hypersetup{pdftitle={Standard identities for polynomial vector fields},pdfauthor={Nurtas Shyntas}}
+
+\begin{document}
+
+\begin{abstract}
+Let $W_n$ be the Lie algebra of polynomial vector fields in $n$ variables over a field of characteristic zero, and let $s_k$ denote the alternating sum of compositions of $k$ vector fields. The identity $s_{n^2+2n-1}=0$ has been asserted for arbitrary $n$. We give an explicit counterexample in dimension five, verified by an exact integer computation of a $34$-commutator. Together with the known vanishing of $s_{35}$, this shows that $35$ is the least degree of a standard identity on $W_5$. We then prove that $s_{n^2+2n-1}=0$ for every even $n\geq2$. The proof uses Lie algebra homology with coefficients in the polynomial algebra modulo constants and a lemma on invariant tensors. We describe the computation and provide the source code and verification results.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $K$ be a field of characteristic zero, let $A=K[x_1,\ldots,x_n]$, and write
+\[
+W_n=\Der_K(A).
+\]
+We regard vector fields as endomorphisms of $A$, with the rightmost operator acting first. Define the standard polynomial by
+\begin{equation}\label{eq:standard}
+s_k(X_1,\ldots,X_k)
+=\sum_{\sigma\in S_k}\sgn(\sigma)
+X_{\sigma(1)}\cdots X_{\sigma(k)}.
+\end{equation}
+For $k=2$, the terms of differential order two cancel, leaving the usual Lie bracket. For larger $k$, the operator $s_k$ need not be a vector field. Dzhumadil'daev studied the values of $k>2$ for which $s_k$ is nonzero and always takes values in $W_n$, calling such an operation a $k$-commutator \cite{Dzh02,Dzh04}. A related question is to determine the least $k$ for which $s_k$ vanishes identically as an operator on $A$.
+
+In dimension two, Dzhumadil'daev proved that $s_6$ is a nonzero operation with values in $W_2$, whereas $s_7=0$ \cite[Theorem~2.3]{Dzh04}. For vector fields in three variables, he later proved that $s_{10}$ and $s_{13}$ are nonzero higher commutators and that $s_{14}=0$ \cite[Theorem~1]{Dzh08}. His proof expresses alternating compositions of vector fields in terms of powers of an odd derivation. Lebedev and Leites subsequently discussed this construction and its relation to the Amitsur--Levitzki identity in~\cite{LL}.
+
+Put $N=n^2+2n-2$. For arbitrary $n\geq2$, Dzhumadil'daev proved that $s_k$ takes values in $W_n$ for $k\geq N$ and vanishes for $k\geq N+2$ \cite[Theorem~2.1]{Dzh04}. In particular, $s_{n^2+2n-1}$ has differential order at most one; the question at this degree is whether its first-order part also vanishes. The identity $s_{n^2+2n-1}=0$ was asserted for all $n$ in the remark following Lemma~7.4 of the 2002 preprint \cite{Dzh02}, and is also stated in \cite[\S1.5]{LL}.
+
+This identity fails in dimension five. Write $D_i=\partial_i$, $E_{ab}=x_a\partial_b$, and $Z_i=x_i^2\partial_i$. In the following statement, the $25$ fields $E_{ab}$ are ordered lexicographically by $(a,b)$.
+
+\begin{samepage}
+\begin{theorem}\label{thm:counterexample}
+For the ordered list
+\begin{equation}\label{eq:witness}
+\mathcal X=(D_1,\ldots,D_5,\ E_{11},E_{12},\ldots,E_{55},\ Z_1,\ldots,Z_4),
+\end{equation}
+we have
+\begin{equation}\label{eq:counterexample}
+s_{34}(\mathcal X)=-3\,239\,792\,640\,\partial_5.
+\end{equation}
+Consequently, $35$ is the least integer $k$ for which $s_k$ vanishes identically on $W_5$.
+\end{theorem}
+\end{samepage}
+
+The nonzero coefficient in \eqref{eq:counterexample} is obtained by an exact integer computation. Section~\ref{sec:computation} proves the recurrence used to evaluate it and describes the verification. The general vanishing assertion is therefore false, but it holds in every even dimension.
+
+
+\begin{theorem}\label{thm:main}
+For every even integer $n\geq 2$,
+\begin{equation}\label{eq:main}
+s_{n^2+2n-1}(X_1,\ldots,X_{n^2+2n-1})=0
+\qquad (X_i\in W_n)
+\end{equation}
+as an endomorphism of $A$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main} is independent of the computation. Put $m=N+1=n^2+2n-1$. We recall the order estimate for $s_m$ and reduce the required calculation to constant, linear, and quadratic vector fields. The remaining argument takes place in the Chevalley--Eilenberg complex with coefficients in $A/K$. The alternating composition is determined by its values on invariant chains, which we show are cycles. Lemma~\ref{lem:boundary} then gives the vanishing of $s_m$ when $m$ is odd, which is where the assumption that $n$ is even enters the proof.
+
+For odd $n$, the same homological argument gives no constraint on $s_{N+1}$. The known identity $s_{14}=0$ on $W_3$ and Theorem~\ref{thm:counterexample} show that the odd-dimensional cases do not have a uniform answer. Determining $s_{N+1}$ in the remaining odd dimensions requires further arguments.
+
+Since \eqref{eq:standard} is multilinear and has integer coefficients on monomial vector fields, it suffices to take $K=\C$.
+
+\section{Reduction to quadratic vector fields}\label{sec:jets}
+
+For $d\geq -1$, let $L_d\subset W_n$ consist of vector fields whose coefficients are homogeneous of degree $d+1$. Thus $L_{-1}$, $L_0$, and $L_1$ are the spaces of constant, linear, and quadratic vector fields, respectively.
+
+\begin{proposition}\label{prop:profile}
+For $n\geq2$, put $m=n^2+2n-1$. The operator $s_m$ has order at most one. Its vanishing is equivalent to vanishing at the origin on
+\begin{equation}\label{eq:profile}
+\Lambda^nL_{-1}\otimes\Lambda^{n^2}L_0
+\otimes\Lambda^{n-1}L_1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $E$ be the exterior algebra on independent generators $u_{j,\alpha}$, where $1\leq j\leq n$ and $\alpha\in\N^n$, with $\N=\{0,1,2,\ldots\}$. The generators are odd. Equip $E$ with commuting even derivations
+\[
+\partial_i u_{j,\alpha}=u_{j,\alpha+e_i},
+\]
+and assign weight $|\alpha|$ to $u_{j,\alpha}$. Set $u_j=u_{j,0}$ and consider
+\[
+Q=\sum_{j=1}^n u_j\partial_j.
+\]
+Write $Q^k$ with all derivatives to the right of the coefficients. The coefficient of a derivative of order $r$ has exterior degree $k$ and weight $k-r$. This follows by induction on $k$: multiplication on the left by $Q$ adds one exterior generator, and a derivative either acts on a coefficient or remains on the right. The first possibility increases the weight by one; the second increases $r$ by one. No term of order zero can occur, since every term in a composition still has a derivative on the right.
+
+There are $n$ generators of weight zero and $n^2$ of weight one. If a nonzero exterior monomial of degree $m$ contains $q_0$ generators of weight zero and $q_1$ of weight one, its weight is at least
+\[
+q_1+2(m-q_0-q_1)
+=2m-2q_0-q_1
+\geq 2m-2n-n^2=m-1.
+\]
+Equality requires $q_0=n$, $q_1=n^2$, and weight two for every remaining generator. Since a term of order $r$ in $Q^m$ has coefficient of weight $m-r$, we must have $r=1$. Each monomial in such a coefficient contains all $n$ generators of weight zero, all $n^2$ generators of weight one, and $n-1$ generators of weight two.
+
+Now write $X_i=\sum_j f_i^j\partial_j$ and substitute
+\begin{equation}\label{eq:substitution}
+u_{j,\alpha}=\sum_{i=1}^m\xi_i\partial^\alpha f_i^j,
+\end{equation}
+where $\xi_1,\ldots,\xi_m$ are independent odd constants. Then $Q=\sum_i\xi_iX_i$. The coefficient of $\xi_1\cdots\xi_m$ in $Q^m$ is $s_m(X_1,\ldots,X_m)$, since each permutation occurs once and acquires its sign when the $\xi_i$ are put in order.
+
+At the origin, the values of the coefficients and their first and second derivatives are determined by the components in $L_{-1}$, $L_0$, and $L_1$, respectively. The preceding count shows that only terms with $n$ constant, $n^2$ linear, and $n-1$ quadratic inputs can contribute. This gives \eqref{eq:profile}. Every choice of these values and derivatives can be realized by vector fields of degree at most two. Translating the fields gives the same statement at any point. Finally, an operator of order at most one with no term of order zero is determined by its values on $x_1,\ldots,x_n$.
+\end{proof}
+
+\section{The Chevalley--Eilenberg differential}\label{sec:boundary}
+
+Let $P=A/\C$, with its natural left $W_n$-module structure. For $k\geq1$, define
+\begin{equation}\label{eq:F}
+\begin{split}
+F_k:\Lambda^kW_n\otimes P&\longrightarrow A,\\
+X_1\wedge\cdots\wedge X_k\otimes\bar f
+&\longmapsto s_k(X_1,\ldots,X_k)(f).
+\end{split}
+\end{equation}
+Every nonempty composition of vector fields annihilates constants, so $F_k$ is well defined. Its values lie in $A$, not in $P$; constant values are therefore not identified with zero.
+
+Our convention for the Chevalley--Eilenberg differential is
+\begin{equation}\label{eq:CE}
+\begin{aligned}
+&\partial(X_1\wedge\cdots\wedge X_k\otimes\bar f)\\
+&\quad=\sum_{i=1}^k(-1)^{i+1}
+X_1\wedge\cdots\widehat X_i\cdots\wedge X_k
+\otimes\overline{X_i f}\\
+&\qquad+\sum_{1\leq i<j\leq k}(-1)^{i+j+1}
+[X_i,X_j]\wedge X_1\wedge\cdots\widehat X_i
+\cdots\widehat X_j\cdots\wedge X_k\otimes\bar f.
+\end{aligned}
+\end{equation}
+Here $[X,Y]=XY-YX$. This convention satisfies $\partial^2=0$; for instance,
+\[
+\partial(X\wedge Y\otimes\bar f)
+=Y\otimes\overline{Xf}-X\otimes\overline{Yf}
++[X,Y]\otimes\bar f,
+\]
+whose boundary is the class of $YXf-XYf+[X,Y]f=0$.
+
+\begin{lemma}\label{lem:boundary}
+For every $k\geq2$,
+\begin{equation}\label{eq:boundary-identity}
+F_{k-1}\partial=
+\begin{cases}
+F_k,& k\text{ odd},\\
+0,& k\text{ even}.
+\end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Applying $F_{k-1}$ to the first sum in \eqref{eq:CE} gives
+\[
+\sum_{i=1}^k(-1)^{i+1}
+s_{k-1}(X_1,\ldots,\widehat X_i,\ldots,X_k)X_i
+=(-1)^{k-1}s_k(X_1,\ldots,X_k),
+\]
+as one sees by grouping the terms of $s_k$ according to their last factor.
+
+Applying $F_{k-1}$ to the second sum gives an alternating multilinear polynomial in the free associative algebra on $X_1,\ldots,X_k$. It is enough to find the coefficient of $X_1\cdots X_k$, since alternation determines the other coefficients. Only the brackets $[X_i,X_{i+1}]$ can produce this word. Each has a positive sign in \eqref{eq:CE}, and moving it from the first argument of $s_{k-1}$ to position $i$ gives the sign $(-1)^{i-1}$. The coefficient is therefore
+\[
+\sum_{i=1}^{k-1}(-1)^{i-1}
+=\begin{cases}0,&k\text{ odd},\\1,&k\text{ even}.
+\end{cases}
+\]
+Adding the two sums proves the lemma.
+\end{proof}
+
+Thus $F_k$ vanishes on cycles whenever $k$ is odd.
+
+\section{Invariant chains}\label{sec:invariants}
+
+Let $V=A_1$ be the space of linear coordinate functions and let $G=\GL(V)$. The action on $A=S(V)$ induces the action $g\cdot X=gXg^{-1}$ on $W_n$. With this convention,
+\[
+\begin{aligned}
+L_{-1}&=V^*, &\qquad \h=L_0&=\End(V),\\
+H=L_1&=S^2V\otimes V^*, & J=L_2&=S^3V\otimes V^*.
+\end{aligned}
+\]
+Write $d=n^2$ and $r=n-1$, and consider the subspace
+\begin{equation}\label{eq:critical-chain}
+\CalC=\Lambda^nV^*\otimes\Lambda^d\h
+\otimes\Lambda^rH\otimes V
+\subset\Lambda^mW_n\otimes P.
+\end{equation}
+The inclusion takes the exterior product of the vector fields in the displayed order and uses the natural inclusion $V\subset P$.
+
+A decomposable tensor in $\CalC$ has $n$ constant fields, $d$ linear fields, $r$ quadratic fields, and a linear polynomial as coefficient. Applying the fields to this polynomial gives degree
+\[
+-n+(n-1)+1=0.
+\]
+Hence $F_m(\CalC)\subset\C$. Composition commutes with linear changes of variables, so $F_m|_{\CalC}$ is a $G$-invariant linear functional. Since $\CalC$ is a finite-dimensional rational $G$-module, it is completely reducible. Let $R:\CalC\to\CalC^G$ be a $G$-equivariant projection. Then
+\begin{equation}\label{eq:Reynolds}
+F_m|_{\CalC}=F_mR.
+\end{equation}
+Indeed, a $G$-invariant linear functional is zero on every nontrivial irreducible summand. It remains to show that the elements of $\CalC^G$ are cycles.
+
+\subsection{A lemma on invariant tensors}
+
+We will use the following lemma.
+
+\begin{lemma}\label{lem:tensors}
+Let $\dim V=n$, and let $a_1,\ldots,a_s,t$ be nonnegative integers. If $s<n$, then
+\begin{equation}\label{eq:no-invariants}
+\left[(\det V)^{-1}\otimes
+\bigotimes_{i=1}^s S^{a_i}V\otimes(V^*)^{\otimes t}\right]^G=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $T$ be an invariant tensor in the space on the left of \eqref{eq:no-invariants}. Evaluate the factor $S^{a_i}V$ on $a_i$ copies of a covector $\alpha_i$, for each $i$. This defines a polynomial map
+\[
+Y:(V^*)^s\longrightarrow (\det V)^{-1}\otimes(V^*)^{\otimes t}.
+\]
+Since $T$ is invariant, $Y$ is $G$-equivariant.
+
+Fix $\alpha_1,\ldots,\alpha_s$, and put $U=\operatorname{span}\{\alpha_1,\ldots,\alpha_s\}$, with $q=\dim U<n$. Choose $g\in G$ acting on $V^*$ as the identity on $U$ and as multiplication by $2$ on a complement. Since $g$ fixes each $\alpha_i$, it fixes $Y(\alpha_1,\ldots,\alpha_s)$. But the eigenvalues of $g$ on $(\det V)^{-1}\otimes(V^*)^{\otimes t}$ are of the form
+\[
+2^{n-q+j},\qquad 0\leq j\leq t.
+\]
+The element $g$ acts on $(\det V)^{-1}=\det(V^*)$ by $2^{n-q}$. None of the displayed eigenvalues is $1$, so $Y(\alpha_1,\ldots,\alpha_s)=0$. This holds for every choice of the covectors. Polarization in each symmetric factor gives $T=0$.
+\end{proof}
+
+The lemma also follows from the first fundamental theorem for $\GL(V)$; see \cite{Sch}. In a complete pairing, the $n$ covectors in the determinant factor must be paired with vectors in the $s$ symmetric factors. Since $s<n$, two must be paired with vectors in the same factor, and antisymmetry makes the result zero.
+
+\subsection{Invariant cycles}
+
+\begin{proposition}\label{prop:cycles}
+For every $n\geq2$,
+\begin{equation}\label{eq:cycles}
+\partial(\CalC^G)=0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose a basis $h_1,\ldots,h_d$ of $\h$ and put $\Omega=h_1\wedge\cdots\wedge h_d$. The determinant of conjugation on $\End(V)$ is $1$, so $\Omega$ is $G$-invariant. Put the $\h$ factors first in the exterior product. Then any $z\in\CalC^G$ can be written as
+\[
+z=\Omega\wedge y,\qquad
+y\in\left[\Lambda^nV^*\otimes\Lambda^rH\otimes V\right]^G.
+\]
+We compute $\partial z$ using \eqref{eq:CE}.
+
+The terms containing brackets of two elements of $\h$ give $(\partial_{\h}\Omega)\wedge y$. They vanish because $\h$ is unimodular: the trace of $\operatorname{ad}h$ on $\End(V)$ is zero for every $h$, and hence $\partial_{\h}\Omega=0$. The brackets of an element of $\h$ with the other fields, together with its action on the polynomial coefficient, give
+\begin{equation}\label{eq:linear-cancellation}
+\sum_{a=1}^d(-1)^{a+1}
+\Omega_{\widehat a}\wedge(h_a\cdot y)=0.
+\end{equation}
+Here $\Omega_{\widehat a}$ denotes $\Omega$ with $h_a$ omitted. The action of $h_a$ is the sum of its actions on all factors of $y$, including $\Lambda^nV^*$ and $V$. Since $y$ is invariant, $h_a\cdot y=0$.
+
+Constant fields commute. The bracket of a constant and a quadratic field lies in $\h$, so its exterior product with $\Omega$ is zero. A constant field applied to the linear polynomial coefficient gives a constant, which is zero in $P$. Thus all terms involving a constant field vanish as well.
+
+The only terms left come from a quadratic field acting on the polynomial coefficient or from the bracket of two quadratic fields. Omitting the factor $\Omega$, which is invariant, these terms belong respectively to
+\begin{align}
+B_1&=(\det V)^{-1}\otimes\Lambda^{n-2}H\otimes S^2V,
+\label{eq:B1}\\
+B_2&=(\det V)^{-1}\otimes\Lambda^{n-3}H\otimes J\otimes V
+\qquad(n\geq3).
+\label{eq:B2}
+\end{align}
+There is only one quadratic field when $n=2$, so the second case does not occur. Each homogeneous subspace is $G$-stable. Since $\partial$ is equivariant and $z$ is invariant, the two components lie in $B_1^G$ and $B_2^G$.
+
+By antisymmetrization, we may regard exterior powers as subspaces of tensor powers. Thus $B_1$ is a $G$-submodule of
+\[
+(\det V)^{-1}\otimes(S^2V)^{\otimes(n-1)}
+\otimes(V^*)^{\otimes(n-2)}.
+\]
+There are $n-1$ symmetric factors, so Lemma~\ref{lem:tensors} gives $B_1^G=0$. For $n\geq3$, $B_2$ is a $G$-submodule of
+\[
+(\det V)^{-1}\otimes(S^2V)^{\otimes(n-3)}
+\otimes S^3V\otimes V\otimes(V^*)^{\otimes(n-2)}.
+\]
+With $V=S^1V$, this space also has $n-1$ symmetric factors, so $B_2^G=0$ by the same lemma. For $n=2$, the assertion $B_1^G=0$ applies to $(\det V)^{-1}\otimes S^2V$. It follows that $\partial z=0$ in every case.
+\end{proof}
+
+\begin{samepage}
+\section{Proof in even dimension}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $n$ is even, then $m=n^2+2n-1$ is odd. By \eqref{eq:Reynolds}, Lemma~\ref{lem:boundary}, and Proposition~\ref{prop:cycles},
+\[
+F_m|_{\CalC}=F_mR=F_{m-1}\partial R=0.
+\]
+Thus $s_m$ is zero when evaluated on the vector fields in \eqref{eq:profile} and applied to any linear polynomial. Proposition~\ref{prop:profile} gives $s_m=0$ on all polynomial vector fields over $\C$. The argument in the introduction gives the result over every field of characteristic zero.
+\end{proof}
+\end{samepage}
+
+\begin{samepage}
+\begin{remark}\label{rem:quotient}
+The use of $P=A/\C$ is necessary here. In the proof of Proposition~\ref{prop:cycles}, a constant field applied to the linear polynomial coefficient gives a constant. This term is zero in $P$, but would remain if we used coefficients in $A$. The maps $F_k$ take values in $A$, so $F_m|_{\CalC}=0$ is an equality in $A$.
+\end{remark}
+\end{samepage}
+
+\begin{remark}\label{rem:parity}
+If $n$ is odd, Proposition~\ref{prop:cycles} still applies, but $m$ is even and Lemma~\ref{lem:boundary} gives $F_{m-1}\partial=0$. We can therefore draw no conclusion about $F_m$ from this argument. This is the obstruction to extending the proof to odd dimension; it is consistent with both $s_{14}=0$ on $W_3$ and $s_{34}\ne0$ on $W_5$.
+\end{remark}
+
+\section{The counterexample in dimension five}\label{sec:computation}
+
+We compute $s_{34}(\mathcal X)(x_5)$ for the list in \eqref{eq:witness}. Each field is a monomial times a coordinate derivative. Applying any sublist in any order to a monomial therefore gives a scalar multiple of one fixed monomial, or zero. This allows us to evaluate the alternating sum by storing one integer for each subset of the inputs, instead of summing over $34!$ permutations.
+
+\subsection{The recurrence}
+
+More generally, let $X_i=x^{\alpha_i}\partial_{d_i}$ for $1\leq i\leq q$, and let $x^\lambda$ be the input monomial. Set
+\[
+\delta_i=\alpha_i-e_{d_i},\qquad
+\nu(S)=\lambda+\sum_{i\in S}\delta_i
+\quad(S\subseteq\{1,\ldots,q\}).
+\]
+We always keep the inputs in their original order. If every coordinate of $\nu(S)$ is nonnegative, define $c(S)$ by
+\[
+s_{|S|}((X_i)_{i\in S})(x^\lambda)=c(S)x^{\nu(S)}.
+\]
+For the empty set, the composition is the identity and $c(\varnothing)=1$. If $\nu(S)$ has a negative coordinate, the result is zero and we set $c(S)=0$. This convention follows from the monomial formula
+\[
+X_i(x^\mu)=\mu_{d_i}x^{\mu+\delta_i}.
+\]
+Whenever $\mu_{d_i}>0$ and $\mu$ is nonnegative, the exponent on the right is also nonnegative.
+
+Let $r_S(i)=|\{j\in S:j<i\}|$. Grouping permutations according to their first factor gives
+\begin{equation}\label{eq:subset-recursion}
+c(S)=\sum_{i\in S}(-1)^{r_S(i)}
+\nu(S\setminus\{i\})_{d_i}\,c(S\setminus\{i\}).
+\end{equation}
+Terms with a negative coordinate in $\nu(S\setminus\{i\})$ are omitted. The sign counts the transpositions needed to move $i$ to the first position. Thus \eqref{eq:subset-recursion}, together with $c(\varnothing)=1$, determines the coefficient by induction on $|S|$.
+
+For \eqref{eq:witness}, we have $q=34$, $\lambda=e_5$, and
+\[
+\sum_{i=1}^{34}\delta_i=-e_5.
+\]
+The final exponent is zero. Evaluation of \eqref{eq:subset-recursion} gives
+\begin{equation}\label{eq:computed-value}
+c(\{1,\ldots,34\})=-3\,239\,792\,640.
+\end{equation}
+This integer evaluation is the computer-assisted part of the proof.
+
+\subsection{Implementation and verification}
+
+The C++ source, tests, and recorded outputs are available in~\cite{Code}. The program constructs the list \eqref{eq:witness} directly and uses exact integer arithmetic throughout. It evaluates \eqref{eq:subset-recursion} recursively, storing each coefficient after its first evaluation. Each subset retains the identities of all its inputs, including the five diagonal linear fields $E_{aa}$, whose exponent shifts are zero.
+
+For a second calculation, the program groups the permutations according to their last factor. If $T=\{1,\ldots,34\}$ and $S$ is the set of fields still to be applied, the current exponent is
+\[
+\mu(S)=e_5+\sum_{i\in T\setminus S}\delta_i
+=-\sum_{i\in S}\delta_i.
+\]
+For nonnegative $\mu(S)$, let $b(S)$ be the scalar
+$s_{|S|}((X_i)_{i\in S})(x^{\mu(S)})$; its final exponent is zero. Set $b(S)=0$ when $\mu(S)$ has a negative coordinate. The corresponding recurrence is
+\begin{equation}\label{eq:right-recursion}
+b(S)=\sum_{i\in S}(-1)^{|S|-1-r_S(i)}
+\mu(S)_{d_i}\,b(S\setminus\{i\}),\qquad b(\varnothing)=1.
+\end{equation}
+Again, impossible monomials and zero derivative factors contribute zero. The two recurrences give the same integer in \eqref{eq:computed-value}; they evaluate $499\,457\,290$ and $468\,931\,939$ nonempty subsets, respectively. Literal summation over permutations on $160$ smaller lists, including $18$ nonzero examples, agrees with both recurrences.
+
+To index the stored coefficients, write a subset as $(B,A)$, where $A$ records the five diagonal fields and $B$ records the other $29$ fields. The program orders the choices of $B$ that give nonnegative exponents and assigns each a rank starting from zero. The address $32\,\operatorname{rank}(B)+A$ is injective, since $0\leq A<32$. In each run, the validity table is also checked on $100\,000$ masks against exponents summed directly from the field list.
+
+No intermediate monomial has total degree greater than five, so every derivative factor lies between zero and five. Each stored coefficient is checked to fit in a signed $64$-bit integer. Products and sums are formed in signed $128$-bit arithmetic; at most $34$ terms, each of absolute value at most $5\cdot2^{63}$, occur in a sum. This prevents overflow before the range check. Smaller coefficients are stored in $32$ bits to reduce memory use, with larger values retained separately as $64$-bit integers. The repository gives the compilation commands, resource requirements, and complete output of each run.
+
+\begin{proof}[Proof of Theorem~\ref{thm:counterexample}]
+The recurrences above and the exact computation establish
+\[
+s_{34}(\mathcal X)(x_5)=-3\,239\,792\,640.
+\]
+By Proposition~\ref{prop:profile}, $s_{34}(\mathcal X)$ has differential order at most one and no term of order zero. Every composition of the fields in $\mathcal X$ shifts monomial exponents by $-e_5$. A term $f_j\partial_j$ in the resulting vector field must therefore have coefficient of exponent $e_j-e_5$. This is a polynomial exponent only for $j=5$, in which case the coefficient is constant. Hence \eqref{eq:counterexample} follows from the value on $x_5$.
+
+Dzhumadil'daev's general bound gives $s_{35}=0$ on $W_5$ \cite[Theorem~2.1]{Dzh04}. Grouping permutations by their first factor gives
+\[
+s_{k+1}(X_1,\ldots,X_{k+1})
+=\sum_{i=1}^{k+1}(-1)^{i-1}X_i
+s_k(X_1,\ldots,\widehat X_i,\ldots,X_{k+1}).
+\]
+Thus an identity $s_k=0$ implies all subsequent standard identities. Since $s_{34}\ne0$, no $k\leq34$ can be an identity on $W_5$.
+\end{proof}
+
+\begin{samepage}
+\section*{Acknowledgments}
+
+The author used OpenAI Codex to assist with the preparation of this manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Dzh02}
+A.~S.~Dzhumadil'daev,
+\emph{$N$-commutators on vector fields},
+preprint, 2002,
+\href{https://arxiv.org/abs/math/0203036v2}{arXiv:math/0203036v2}.
+
+\bibitem{Dzh04}
+A.~S.~Dzhumadil'daev,
+\emph{$N$-commutators},
+Comment. Math. Helv. \textbf{79} (2004), no.~3, 516--553.
+\href{https://doi.org/10.1007/s00014-004-0807-2}{doi:10.1007/s00014-004-0807-2}.
+
+\bibitem{Dzh08}
+A.~S.~Dzhumadil'daev,
+\emph{10-Commutators, 13-commutators and odd derivations},
+J. Nonlinear Math. Phys. \textbf{15} (2008), no.~1, 87--103.
+\href{https://doi.org/10.2991/jnmp.2008.15.1.7}{doi:10.2991/jnmp.2008.15.1.7}.
+Preprint: \href{https://arxiv.org/abs/math-ph/0603054}{arXiv:math-ph/0603054}.
+
+\bibitem{LL}
+A.~Lebedev and D.~Leites,
+\emph{The Dzhumadildaev brackets: a hidden supersymmetry of commutators and the Amitsur--Levitzki-type identities},
+Mathematical Journal \textbf{16} (2016), no.~2 (60), 159--179.
+\href{https://arxiv.org/abs/1906.01380}{arXiv:1906.01380}.
+
+\bibitem{Sch}
+A.~Schrijver,
+\emph{Tensor subalgebras and first fundamental theorems in invariant theory},
+J. Algebra \textbf{319} (2008), no.~3, 1305--1319.
+\href{https://doi.org/10.1016/j.jalgebra.2007.10.039}{doi:10.1016/j.jalgebra.2007.10.039}.
+\href{https://arxiv.org/abs/math/0604240}{arXiv:math/0604240}.
+
+\bibitem{Code}
+N.~Shyntas,
+\emph{Exact verification of a $34$-commutator in five variables},
+source code and computation results, 2026,
+commit \href{https://github.com/nurtasshyntas/n-commutator-verifier/tree/717db2eafbfefb59b2634291ec46a8da7a2a4419}{\texttt{717db2eafbfefb59b2634291ec46a8da7a2a4419}}.
+\url{https://github.com/nurtasshyntas/n-commutator-verifier}.
+
+\end{thebibliography}
+\end{samepage}
+\end{document}

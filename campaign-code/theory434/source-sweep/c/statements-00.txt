@@ -1,0 +1,367 @@
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 154
+\begin{theorem}[Quantitative convergence rates] 
+Consider the dynamics
+\begin{equation}
+    d\mathbf{X}_t =  -S  \mathbf{X}_t\, dt + \sqrt{2}\, J S \, \mathbf{X}_t  \circ  d\beta_t + \sqrt{2} \, d\mathbf W_t. \label{Stratonovich quadratic SDE}
+\end{equation}
+Given a symmetric positive definite matrix \(S \in \mathbb R^{d\times d}\), there exists a constructive algorithm for building a skew-symmetric matrix \(J_d\) so that the spectral gap of the generator associated with the dynamics \eqref{Stratonovich quadratic SDE} is bounded below by an explicit constant \(\gamma_d \). We have
+    \[
+    \lVert \pi_t - \pi \rVert_{L^2(\pi^{-1})} \leq e^{-\gamma_d t } \lVert \pi_0 - \pi  \rVert_{L^2(\pi^{-1})}.
+    \]
+ In particular, in the two dimensional case, when
+    \[
+    S_2 = \begin{pmatrix}
+        1 & 0 \\ 0 & \lambda
+    \end{pmatrix}, \: J_2 = \frac{1}{\sqrt \lambda} \begin{pmatrix}
+       0 & 1\\ -1 & 0
+    \end{pmatrix}, \: 0<\lambda \ll 1,
+    \]
+    the convergence rate of the Stratonovich dynamics \eqref{Stratonovich quadratic SDE} induced by \(J_2\) is at least \(\gamma_2 = 3 - \sqrt{5}\).
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 245
+\begin{theorem*} [\cite{NRPLelievre2013}] \label{Theorem NR}
+    Define $B_J = (I + J)S$. Then
+\begin{equation}
+    \max_{J \in A_d(\mathbb{R})} \min \mathrm{Re} \ \sigma(B_J) = \frac{\mathrm{Tr}(S)}{d}. \label{19}
+\end{equation}
+ Furthermore, there is a constructive algorithm to construct matrices $J_{\text{opt}} \in A_d(\mathbb{R})$ such that the maximum in \eqref{19} is attained. The matrix $J_{\text{opt}}$ can be chosen so that the semigroup associated with $B_{J_{\text{opt}}}$ satisfies the bound
+\[
+\lVert e^{-(I + J_{\text{opt}})St} \rVert \leq \frac{C_d^{(1)}}{d} \kappa(S)^{1/2} \exp \left( - \frac{\mathrm{Tr}(S)}{d} t \right),
+\]
+for all $t \geq 0$, where the matrix norm is induced by the Euclidean norm on $\mathbb{R}^d$ and $\kappa(S) = \|S\| \|S^{-1}\|$ denotes the condition number.
+\end{theorem*}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 259
+\begin{proposition*}[\cite{NRPLelievre2013}]
+    Assume that $J \in \mathcal{A}_d(\mathbb{R})$, define \(\tilde J = S^{1/2} JS^{1/2} \) and assume that $S \in \mathcal{S}^{>0}_d(\mathbb{R})$. Given a matrix $Q \in S^{>0}_d(\mathbb{R})$, we denote $\{\lambda_k\}_{k=1}^d$ the positive real eigenvalues of $Q$ (counted with multiplicity), and $\{\psi_k\}_{k=1}^d$ the associated eigenvectors, which form an orthonormal basis of $\mathbb{R}^d$.
+    
+Then the following conditions are equivalent
+\begin{itemize}
+    \item[(i)] The matrix $\tilde{B}_J = S + \tilde{J}$ is diagonalizable in $\mathbb{C}$ and its spectrum satisfies $\sigma(\tilde{B}_J) \subset \frac{\text{Tr}(S)}{d} + i\mathbb{R}$.
+    \item[(ii)] There exists \(Q\in S^{>0}_d(\mathbb{R})\), such that for all $k \in \{1, \dots, d\}$,
+\begin{equation}
+(\psi_k, S \psi_k)_{\mathbb{R}} = \frac{\operatorname{Tr}(S)}{d}, \label{36}
+\end{equation} 
+and, for all $ j \neq k \in \{1, \dots, d\}$,
+\begin{equation}
+(\lambda_j - \lambda_k)(\psi_j, \tilde{J} \psi_k)_{\mathbb{R}} = (\lambda_k + \lambda_j)(\psi_j, S \psi_k)_{\mathbb{R}}. \label{37}
+\end{equation}
+    
+\end{itemize}
+\end{proposition*}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 298
+\begin{theorem*}[\cite{StraoAbd19}]
+    The generator of \eqref{Stratonovich SDE} is
+    \[
+    \mathcal{R}= \mathcal{L} + \mathcal{A}_g^2,
+    \]
+    where \(\mathcal{L} = -\nabla V \cdot \nabla + \Delta\) is the generator of \eqref{OLD} and \(\mathcal {A}_g  = g \cdot \nabla\) is the generator of the perturbation. If \(g\) is divergence free under \(\pi\), i.e \(\nabla \cdot (g \,\pi) =0\), then \(\mathcal{R}\) is self-adjoint in \(L^2(\pi)\) which is equivalent to the fact that the dynamics \eqref{Stratonovich SDE} is reversible w.r.t \(\pi\). Moreover,
+    \[
+    \lambda_\mathcal{R} \ge \lambda_\mathcal{L}, \text{ and }  \sigma_\mathcal{R} \le \sigma_\mathcal{L},
+    \]
+    where \(\lambda_{(\cdot)}\) is the spectral gap and \(\sigma_{(\cdot)}\) is the asymptotic variance of the corresponding generator.
+\end{theorem*}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 361
+\begin{theorem} \label{Main Result 2d}
+Let \(\lambda > 0\), and consider the perturbed stochastic differential equation~\eqref{Reversible SDE 2d} with parameters \(\delta = \lambda^{-1/2}\). Then, the spectral gap of the perturbed operator \(\mathcal{R}\) is at least \(\gamma = 3 - \sqrt{5}\). In particular, for all \(t \geq 0\), we have
+\begin{equation}
+        \lVert e^{t\mathcal{R}}\phi - \pi(\phi) \rVert_{L^2(\pi)} \leq  e^{-\gamma t} \: \lVert \phi - \pi(\phi) \rVert_{L^2(\pi)} , \: \text{ for all } \phi \in L^2(\pi). 
+\end{equation}
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 385
+\begin{theorem} \label{Main result d=2n asymptotic}
+Let us denote \(J_{\hat \delta} = {\hat \delta} J\), where \(J\) is of the form \eqref{J pairwise matching}. Let \(\lambda_{\hat \delta}\) be the spectral gap of the generator associated with the drift matrix \(S\) and the perturbation defined by \(J_{\hat \delta}\). We have
+\[
+\lim_{{\hat \delta} \to \infty} \lambda_{\hat \delta}  = \gamma_{\min}.
+\]
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 392
+\begin{theorem} \label{Main result d=2n non asymptotic}
+    In the notation of Theorem \ref{Main result d=2n asymptotic},
+  If 
+        \[
+    \hat \delta^2 \ge \max \left(\frac{ (\gamma_{\min})^2 + 16s_1^2 - 4 \gamma_{\min} s_d }{4\gamma_{\min}s_d}, 1\right),
+    \]
+    Then 
+    \[
+    \lambda_{\hat \delta} \geq \frac{\gamma_{\min}}{2}.
+    \]
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 568
+\begin{lemma} \label{Smallest eigenvalue M}
+    \(\Lambda(2M)\) is an increasing function of \(\lambda > 0\) and an increasing and bounded function of \(\delta\). Moreover, if we set \(\delta  = \lambda^{-\alpha} \) for \(\alpha \in \mathbb{R}^*_+\), we have
+    \[
+\Lambda(2M)  \xrightarrow[\lambda \to 0]{} \begin{cases}
+     1, \text{ if } \alpha > 1/2, \\
+     3 - \sqrt{5} \approx 0.764 , \text{ if } \alpha = 1/2, \\ 
+     0, \text{ if } 0 < \alpha <  1/2.
+ \end{cases}
+\]
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 610
+\begin{proposition} \label{prop ODEs Moments}
+    The moments \(\Phi_{k,l}\) of order \( k + l = n\) satisfy a system of ODEs of the form
+ \begin{equation}
+    \frac{d}{dt}\mathbf{A}_{n} = -M_n\mathbf{A}_{n} + \mathbf{B}_n, \quad \mathbf{A}_n,\mathbf{B}_n  \in \mathbb{R}^{r_n}, \: M_n \in \mathbb{R}^{r_n\times r_n}, r_n\in \mathbb N.\label{ODEs Moments}
+ \end{equation}
+ In particular, the moments of even order of the form \(\Phi_{2k,2n-2k}\) satisfy \eqref{ODEs Moments} with \(r_{2n} = n+1\) and
+\begin{align*}
+    &\mathbf{A}_{2n} = \begin{pmatrix}
+    \Phi_{2n,0} \\  \vdots \\  \Phi_{2n-2k,2k} \\ \vdots \\ \Phi_{0,2n}, \end{pmatrix}, \: M_{2n} =  \begin{pmatrix}
+    a_0 &  b_0 \\
+     c_1 & a_1 & b_1 \\
+      & \ddots & \ddots & \ddots &  \\
+     &  &c_n & a_n
+\end{pmatrix} ,
+\end{align*}
+where the entries of $M_{2n}$ are given by
+\begin{align*}
+     a_k &= 2n(1+ \lambda \delta^2)  + 2k(\lambda - 1 + 4(n-k)\lambda\delta^2 ),  \\
+     b_k &= -(2n-2k)(2n-2k-1)\lambda^2 \delta^2 , \\
+      c_k &= -(2k)(2k-1) \delta^2,
+\end{align*}
+for \(k=0, \dots, n\) and the entries of \(\mathbf{B}_{2n}\) for are given by 
+\[
+(\mathbf{B}_{2n})_k = -\frac{b_k}{(\lambda \delta)^2} \Phi_{2n-2k-2,2k} -\frac{c_k}{\delta^2} \Phi_{2n-2k,2k-2}, \quad k=0, \dots, n.
+\]
+
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 688
+\begin{proposition}\label{solution of ODEs Moments}
+    The spectral gap of \(\mathcal{R}\) restricted to polynomials of degree at most \(2n\) with only monomials of even degree is at least 
+    \[
+    \gamma = \min_{k=1,\dots,n} \Lambda(M_{2n}).
+    \]
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 710
+\begin{lemma}\label{M_n similar to T_n}
+    In the notation of Proposition \ref{prop ODEs Moments}, the matrix $M_{2n}$ associated with moments containing only even order is similar to a symmetric tri-diagonal matrix $T_{2n}$. Namely, there exists a invertible matrix \(P\) such that
+    \[
+    P^{-1} M_{2n} P  = T_{2n}.
+    \]
+    In particular, $M_{2n}$ has real eigenvalues for all \(n\).
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 751
+\begin{lemma} \label{lemma gap M_n}
+Set $\delta = \lambda^{-1/2}$, then for all $\lambda >0,\: n \geq 1$ we have
+\[
+\Lambda(M_{2n}) \ge \inf_{\lambda>0} \, \Lambda(M_2) =  \gamma.
+\]
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 819
+\begin{proposition}
+    
+\label{SP Gap on polynomials}
+    The spectral gap of \(\mathcal{R}\) restricted to the space of polynomial \(\mathcal{P}\) is at least \(\gamma\). In particular, we have
+    \[
+        \lVert e^{t\mathcal{R}}P - \pi(P) \rVert_{L^2(\pi)} \leq \lVert P - \pi(P) \rVert_{L^2(\pi)} e^{-\gamma t}, \text{ for all } P \in \mathcal{P}.
+    \]
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 869
+\begin{lemma} \label{Constant}
+Let \(\lambda \) be the spectral gap of \( \mathcal{R}\) in \(L^2(\pi)\), a symmetric negative semi-definite operator, then, for all \(\phi \in L^2(\pi) \), we have
+    \[
+    \lVert e^{t\mathcal{R}}\phi - \pi(\phi) \rVert_{L^2(\pi)} \leq  \lVert \phi - \pi(\phi) \rVert_{L^2(\pi)}  e^{-\lambda t}. 
+    \] 
+    
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 909
+\begin{lemma} \label{Bound spectral gap}
+    Suppose that
+    \[
+    \lVert e^{t\mathcal{R}}\phi - \pi(\phi) \rVert_{L^2(\pi)} \leq  \lVert \phi - \pi(\phi) \rVert_{L^2(\pi)} e^{-\gamma t}, \text{ for all } \phi \in L^2(\pi).
+    \]
+    Then the spectral gap \(\lambda\) of \( \mathcal{R}\) is at least \(\gamma\).
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 984
+\begin{lemma} \label{Wiener Chaos preservation}
+    The generator \(\mathcal{A}\) preserves the \(n\)-th Wiener chaos for all \(n\in \mathbb{N}\). That is
+    \[
+    \mathcal{A}( \mathcal{H}_n) \subset \mathcal{H}_n.
+    \]
+    Therefore, \(\mathcal{R}(\mathcal{H}_m) \subset \mathcal{H}_m \).
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1008
+\begin{proposition}\label{reduction to Wiener Chaos}
+    For any \(f \in L^2_0(\pi)\backslash\{\mathbf{0}\}\) , we have
+    \[
+    R(f) \geq  \inf_{k \geq 1} \inf_{f_k \in \mathcal{H}_k} R(f_k).
+    \]
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1027
+\begin{proposition}[Characterization of $A^k$] \label{Characterization of $A^k$}
+    The set
+    \[
+    A^{k} = \left\{ u\in\mathcal{H}_{k} | \: \forall \textbf x \in \mathbb{R}^d ,\,\nabla u(\textbf x) ^TJS \textbf x = 0 \right\},
+    \]
+    contains only polynomials with monomials of even degree. In fact, it is spanned by polynomials of the form 
+    \[
+    \Phi = \Phi(\mathcal{R}e(z_i\bar z_j),\mathcal{I}m(z_i\bar z_j)), \: \Phi \in \mathcal{P}^{k},
+    \]
+    where \(z_i = \sqrt{s_i}x_i +\mathrm{i}\sqrt{s_{d+1-i}}x_{d+1-i}\).
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1112
+\begin{proposition}\label{Prop sp gap A^2k}
+        For all \(k\ge1\), we have
+        \[
+        \inf_{u  \in A^{2k} \backslash \{0\}} R(u) \geq  k \gamma_{\min},
+        \]
+        with equality when \(k = 1\).
+    \end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1172
+\begin{lemma} \label{Computation Ei bar}
+        In the notation of the proof above, we have
+    \[
+    \bar E_i = \frac{E_i + E_{d+1-i}}{2}.
+    \]
+    \end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1209
+\begin{proposition} \label{sp gap on ker(A)}
+We have
+    \[
+    \inf_{\substack{ g \in \ker(\mathcal{A}) \\ \langle g,g\rangle = 1, \:\langle g,1\rangle = 0 }} R(g) \geq \gamma_{\min}.
+    \]
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1251
+\begin{proposition}
+    
+ \label{Spectrum of T}
+Let \(\mathbb{K}\) be a field (either \(\mathbb{C}\) or \(\mathbb{R}\)). Let \(B \in \mathbb K^{d\times d}\) and let 
+\[
+\mu = \mathcal N(0,S^{-1}),
+\qquad 
+S=\mathrm{diag}(s_1,\dots,s_d), \; s_i>0.
+\]
+Consider the operator
+\[
+T = \mathbf x^\top B \nabla
+\]
+defined on the domain of polynomials in \(L^2(\mu)\). 
+
+Let \(b_1,\dots,b_d\) denote the eigenvalues of \(B\), counted with algebraic multiplicity. Suppose that \(B\) is diagonalisable in \(\mathbb{K}\). Then the spectrum of \(T\) in the space of polynomials \(\mathcal{P}[\mathbb{K}]\) is
+\[
+\sigma(T)
+=
+\left\{
+\sum_{i=1}^d \alpha_i b_i
+\;:\;
+\mathbf{\alpha} \in \mathbb N^d
+\right\} \subset \mathbb{K}.
+\]
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1320
+\begin{lemma} \label{B_k spans polynomials}
+        In the notation of Proposition \ref{Spectrum of T}, when \(B\) is diagonalisable, the set \(\mathcal{B}_k\) spans of polynomials of degree \(k\).
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1350
+\begin{lemma} \label{Spectrum of JS}
+    The matrix \(JS\) is similar to the skew symmetric matrix \(S^{1/2}JS^{1/2}\). I.e.
+    \[
+    S^{1/2} (JS) S^{-1/2} = S^{1/2} J S^{1/2}
+    \]
+    In particular, its eigenvalues are purely imaginary and \(\sigma(JS) = \{ \pm \mathrm{i} \}\). Moreover, the matrix \(JS\) is diagonalizable over \(\mathbb{C}\).
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1387
+\begin{proposition}
+    For all \(k\geq1\), we have
+    \[
+     \inf_{u\in B^k \backslash\{0\}} R(u) \geq 1 + k\, s_d.
+    \]
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1469
+\begin{proposition} \label{prop cv non asymptotic pairwise matching}
+    Let \(S \in \mathcal{S}_d^{>0}(\mathbb{R}), J \in \mathcal{A}_d(\mathbb{R})\) be as in Section \ref{Pairwise matching in a general dimension}. For all \(\delta \ge 1\), we have
+    \[
+    \inf_{f \in L^2_0(\pi)}R_\delta(f) \geq \min\{1, \min_{k\in 2\mathbb{N}\cap[2,s_d^{-1}]} \inf_{f \in \mathcal{H}_k} R_\delta(f_k)  \}.
+    \]
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1496
+\begin{proposition} \label{prop cv non asymptotic remainding cases}
+    Let \(k \in \mathbb{N} \cap[1, (2s_d)^{-1}]\). Let \(\delta \) denotes the strength of the Stratonovich perturbation. If 
+    \[
+    \delta^2 \ge k\frac{ (\gamma_{\min})^2 + 16 s_1^2 - 4 \gamma_{\min} s_d }{2\gamma_{\min}},
+    \]
+    Then 
+    \[
+    \inf_{f\in \mathcal{H}_{2k}} R_\delta(f) \geq k\frac{\gamma_{\min}}{2}.
+    \]
+\end{proposition}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1553
+\begin{lemma}\label{H_k = A^k oplus B^k}
+    Let \(k\ge 1\) and consider \(A^k = \ker(\mathcal{A}) \cap \mathcal{H}_k\) and \(B^k = (A^k)^\perp = \{ p \in \mathcal{H}_k : p \perp a, \forall a \in A^k \}\). We have
+    \[
+    H_k = A^k \oplus B^k.
+    \]
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1571
+\begin{lemma}\label{constraint pb lemma}
+    For all weights \(c_1,c_2,c_3 >0\), we have
+    \[
+    \inf_{\substack{a,b \geq 0 \\ a^2 + b^2 = 1} }c_1 a^2  + c_2b^2 - c_3 ab = \frac{c_1 + c_2 - \sqrt{(c_1 - c_2)^2 + c_3^2}}{2}.
+    \]
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1610
+\begin{lemma}\label{F(x,a,b) >= a/2}
+    Let \(a,b,x> 0\) and consider 
+    \[
+    F(x,a,b) = \frac{a+b+x - \sqrt{(a-b-x)^2 + c^2}}{2}.
+    \]
+    If
+    \[
+    x \ge \frac{a^2 + c^2 - 2ab}{2a},
+    \]
+    Then \(F(x,a,b) \ge a/2\).
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1924
+\begin{lemma}\label{borne n ge 11}
+For all \(n \geq 1\) and all \(k = 0, \dots, n\), let
+\[
+\eta_n(k) = \left(1+\frac{1}{n}\right)\sqrt{\frac{2(n-k)}{2(n-k)-1}}.
+\]
+For all \(n \geq 11\) and all \(k = 0, \dots, n\), we have
+\[
+G^{(n)}(k) \geq \frac{5}{2}.
+\]
+
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.03191/main.tex LINE 1992
+\begin{lemma}\label{borne n leq 11}
+For all \( 2 \leq n \leq 11\) and all \(k = 0, \dots, n\), let
+\[
+\eta_n(k) = \left(1+\frac{1}{10}\right)\sqrt{\frac{2(n-k)}{2(n-k)-1}}.
+\]
+For all \(1 \leq n \leq 11\) and all \(k = 0, \dots, n\), we have
+\[
+G^{(n)}(k) \geq \frac{9}{11}.
+\]
+\end{lemma}

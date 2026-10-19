@@ -1,0 +1,51 @@
+
+In the following, all occurring spaces are Hilbert spaces if not otherwise mentioned. In the case of an ill-posed operator $A: X \to Z$ in the operator equation~\eqref{eqn:OpEq}, solutions may not exist or may not be unique. Nevertheless, to achieve some reconstruction, a minimum-norm solution $x^\dagger$ to the least-squares problem $x^\dagger = \min_x \norm{Ax-z}^2$ can be computed with help of the Moore-Penrose inverse $A^\dagger$, i.e. the solution is given by $A^\dagger z$. In practise, the true data $z$ is not available but only a noisy version $z^\delta$ with $\norm{z-z^\delta}<\delta$. Thus, in the noise-free case, a reconstruction via $x^\dagger := A^\dagger z$ is possible. In the case of noise, this formula may not be applied, as the Moore-Penrose inverse is unbounded for ill-posed operator equations. 
+Instead, regularisation is necessary for the stabilisation of the inversion.  Given the ill-posed operator equation \eqref{eqn:OpEq}, a map  $\alpha: \R_{> 0}\times Z \to \R_{> 0}$ and a family of operators $\left\{ R_\alpha \right\}_{\alpha}$ , the tuple $(\{R_\alpha\}_\alpha, \alpha)$ is said to be a regularisation for the pseudo-inverse  $A^\dagger$ with parameter choice rule $\alpha$ if 
+\begin{enumerate}
+	\item $\sup \set{ \norm{R_{\alpha(\delta, z^\delta)}z^\delta - A^\dagger z} }{ z^\delta \in Z, \norm{z - z^\delta}\leq \delta}\rightarrow 0$ as $\delta \searrow 0$,
+
+\item	$\sup \set{ \alpha(\delta, z^\delta) }{ z^\delta \in Z, \norm{z-z^\delta} \leq \delta}\rightarrow 0$ as $\delta \searrow 0$.
+\end{enumerate}
+See definition 3.1 in  \cite{EHN_1996}.
+
+
+\subsection{Regularisation Property of the double regularisation}\label{subsec:RegProperty}
+We consider the forward operator $A$ of the form
+	\[A = G \circ F\]
+	with $F: X \to Y$ and $G : Y \to Z$. Assuming all operators to be invertible  results in 
+	$A^{-1} = F^{-1} \circ G ^{-1}$. Introducing regularisations $R^G_\alpha$ and $R^F_\gamma$ for $G^\dagger$ and $F^\dagger$ as approximations to the inverse operators $G^{-1}$ and $F^{-1}$ respectively, motivates the regularisation approach $R^A = R^F_\gamma \circ R^G_\alpha$, which converges to the concatenation of the inverses, i.e. $R^F_\gamma \circ R^G_\alpha \to F^{-1} \circ G^{-1}$ for $\gamma, \alpha \to 0$. However, in general with non-invertible $F$ and $G$,  we have $A^\dagger \neq F^\dagger \circ G^\dagger$ and we cannot expect any convergence to the pseudo-inverse of $A$. Sufficient and necessary conditions for $A^\dagger = F^\dagger \circ G^\dagger$ are given in \cite{Ben-Israel_2003, Greville_1966}.
+We thus assume $A^\dagger = F^\dagger \circ G ^\dagger$  to obtain the following result.
+
+\begin{thm}\label{thm:compRegIsReg}
+	Let $A$, $F$ and $G$ be operators between Hilbert spaces $X$, $Y$ and $Z$ as defined above. Moreover, let $\mathfrak Z \subset Z$ be a subset of $Z$ such that for all $z\in \mathfrak Z \subset Z$ there exists a minimum-norm solution $y^\dagger\in Y$ to the operator equation $Gy =z$ and a minimum-norm solution $x^\dagger \in X$ for the operator equation $Fx = y^\dagger$.
+	Assume there exists a parameter choice rules $\gamma: \R_{>0} \times Z \to R_{>0}$ 
+	with 
+	\[\sup \set{\gamma(\delta, z^\delta)}{\norm{z-z^\delta}\leq \delta} \overset{\delta \to 0}{\longrightarrow} 0\]
+	and a parameter choice rule $\alpha: \R_{>0} \times Z \to \R_{>0}$ such that
+	\begin{equation}\label{eqn:CondcompReg}
+		\sup \set{ \norm{R^F_{\gamma(\delta, z^\delta)}}\norm{y^\dagger - R^G_{\alpha(\delta, z^\delta)}z^\delta}_Y }{ \norm{z-z^\delta}\leq \delta} \overset{\delta \to 0}{\longrightarrow} 0\,.
+	\end{equation}
+	Then the concatenation $R^F \circ R^G$ is a regularisation for  $\restr{A^\dagger}{\mathfrak Z}$, i.e.
+	\[\sup \set{ \norm{x^\dagger - R^F_{\gamma(\delta, z^\delta)} R^G_{\alpha(\delta, z^\delta)}z^\delta}_X }{ \norm{z-z^\delta}\leq \delta, z \in \mathfrak Z} \overset{\delta \to 0}{\longrightarrow} 0\,.\]
+	\begin{proof}
+		In the following, we will abbreviate $\gamma(\delta, z^\delta)$ with $\gamma$. As $R_\gamma^F$ defines a regularisation for $F^\dagger$ and $y^\dagger$ denotes the noise-free right hand side in $Fx = y^\dagger$,
+		it holds \[\norm{x^\dagger - R^F_\gamma y^\dagger}_X\overset{\gamma \to 0}{\longrightarrow} 0\,.\]   
+		Further, by the regularisation property of $R^G$
+		\[\norm{y^\dagger - R^G_{\alpha(\delta, z^\delta)}z^\delta}_Y \overset{\delta \to 0}{\longrightarrow} 0\]
+		holds. The   
+		assumption on $z \in \mathfrak Z$  implies %, we now have 
+		\begin{align*}
+			\norm{x^\dagger - R^F_\gamma R^G_{\alpha(\delta, z^\delta)}z^\delta}_X&\leq \norm{x^\dagger - R^F_\gamma y^\dagger}_X  + \norm{R^F_\gamma\left( y^\dagger - R^G_{\alpha(\delta, z^\delta)}z^\delta\right) }_X\\
+			&\leq \norm{x^\dagger - R^F_\gamma y^\dagger}_X + \norm{R^F_\gamma}\norm{y^\dagger - R^G_{\alpha(\delta, z^\delta)}z^\delta}_Y \overset{\delta \to 0}{\longrightarrow} 0\,.
+		\end{align*}
+		This shows the claim.
+	\end{proof}
+\end{thm}
+We denote this kind of regularisation scheme in the following \textbf{\nameRegmethode}.
+We assumed that for $\delta \to 0$  the convergence of $R^Gz^\delta$ to $G^\dagger z$ is faster than the divergence of $\norm{R^F_\gamma}$. For this, the restriction of the exact data $z$ to a subset $\mathfrak Z$ is crucial. In general, for any ill-posed operator $G$ there cannot exist such a convergence speed result for  arbitrary $z \in Z$, see  \cite{Bakushinsky_1984, EHN_1996}.
+%
+
+%
+The needed type of results are however readily available for restricted true solutions, see \cite[Section 3.2]{EHN_1996}. Based on these assumptions, we will analyse the convergence speed of the DDP in Section~\ref{sec:convSpeed}. 
+
+

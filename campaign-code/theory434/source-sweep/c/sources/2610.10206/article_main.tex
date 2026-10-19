@@ -1,0 +1,253 @@
+\documentclass{amsart}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+
+\usepackage[a4paper]{geometry}
+
+%% Useful packages
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{mathtools}
+\usepackage{tikz-cd}
+\usepackage{bm}
+\usepackage{float} % To force figure positioning
+\usepackage{wasysym} % For equation tags
+\usepackage{rotating} % To rotate pages
+\usepackage{tcolorbox} % For coding background
+\usepackage{listings} % For coding boxes
+\usepackage{caption}
+\usepackage{nicefrac}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkbordercolor = {gray}, allcolors=blue]{hyperref}
+\usepackage{booktabs} % tabelle con righe di qualità tipografica
+\usepackage{multirow}
+\usepackage{tabularx} % tabelle a larghezza fissa con colonne di testo che vanno a capo
+\usepackage{colortbl} % righe orizzontali colorate (\arrayrulecolor)
+\usepackage[export]{adjustbox}
+\usepackage{wrapfig}
+\setlength{\columnsep}{15pt} % horizontal gap between wrapfigure and surrounding text
+\usepackage{relsize}
+%\usepackage{geometry} % Decrease the margins %
+
+%mimic articla section formatting
+\makeatletter
+% 1. Remove the period after section numbers and match heading font
+\def\@seccntformat#1{\csname the#1\endcsname\quad}
+
+% 2. Match article's \section (Large, bold, display heading on its own line)
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus .2ex}%
+  {\normalfont\Large\bfseries}}
+
+% 3. Match article's \subsection (large, bold, display heading on its own line)
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex \@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries}}
+
+% 4. Match article's \subsubsection (normalsize, bold, display heading)
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex \@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+% 5. Match article's \paragraph
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {3.25ex \@plus1ex \@minus.2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+\hypersetup{
+    pdftitle={Computations of the slice genus and the unknotting number of links via machine learning},
+    pdfauthor={Yutong Dai, Oliver Hayman, Andr\'as Juh\'asz, Ludovico Morellato},
+    pdfkeywords={knot theory, machine learning, reinforcement learning, Bayesian optimisation}
+}
+
+% Le figure vivono nella cartella del progetto padre
+\graphicspath{{./}}
+
+% Bibliografia
+\usepackage[style = alphabetic]{biblatex}
+\usepackage{csquotes}
+\addbibresource{bibliography.bib}
+
+\setcounter{biburllcpenalty}{7000} % Allow breaks at lowercase letters
+\setcounter{biburlucpenalty}{8000} % Allow breaks at uppercase letters
+\setcounter{biburlnumpenalty}{9000} % Allow breaks at numbers
+\renewcommand*{\bibfont}{\small}
+
+\numberwithin{equation}{section}
+%%%% NUMERAZIONE IN SEZIONE
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{corollary*}{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{example}[theorem]{Example}
+
+
+
+% Rinominazione comandi
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\S}{S}
+
+
+%% Definizioni utili
+\def\R{{\mathbb R}}
+\def\C{{\mathbb C}}
+\def\Q{{\mathbb Q}}
+\def\Z{{\mathbb Z}}
+\def\N{{\mathbb N}}
+
+\newcommand\abs[1]{\left\lvert #1 \right\rvert}
+\newcommand\norm[1]{\left\lVert #1 \right\rVert}
+\newcommand{\ktparen}[1]{\IfNoValueF{#1}{\if\relax\detokenize{#1}\relax\else(#1)\fi}}
+\newcommand{\ktsub}[1]{\IfNoValueF{#1}{\if\relax\detokenize{#1}\relax\else_{#1}\fi}}
+\NewDocumentCommand{\unk}{!g}{\ensuremath{{u}\ktparen{#1}}}
+\NewDocumentCommand{\genSeif}{!g}{\ensuremath{{g}_3\ktparen{#1}}}
+\NewDocumentCommand{\gentop}{!g}{\ensuremath{{g}_4^{top}\ktparen{#1}}}
+\NewDocumentCommand{\gen}{!g}{\ensuremath{{g}_4\ktparen{#1}}}
+\NewDocumentCommand{\sgen}{!g}{\ensuremath{{g}_4^{\ast}\ktparen{#1}}}
+\NewDocumentCommand{\rgen}{!g}{\ensuremath{{g}_r\ktparen{#1}}}
+\NewDocumentCommand{\rsgen}{!g}{\ensuremath{{g}_r^{\ast}\ktparen{#1}}}
+\NewDocumentCommand{\ualg}{!g}{\ensuremath{\mathnormal{u}_a\ktparen{#1}}}
+\NewDocumentCommand{\lk}{!g}{\ensuremath{\mathrm{lk}\ktparen{#1}}}
+\NewDocumentCommand{\abslk}{!g}{\ensuremath{\abs{\mathrm{lk}}\IfNoValueF{#1}{\if\relax\detokenize{#1}\relax\else\!(#1)\fi}}}
+\NewDocumentCommand{\mir}{!g}{\ensuremath{\operatorname{m}\ktparen{#1}}}
+\NewDocumentCommand{\torus}{!g}{\ensuremath{\operatorname{T}\ktsub{#1}}}
+
+\DeclareMathOperator{\FM}{FM}
+
+% Coding boxes
+\definecolor{light-gray}{gray}{0.95}
+\newcommand{\code}[1]{\colorbox{light-gray}{\texttt{#1}}}
+\newcommand{\codebf}[1]{{\colorbox{light-gray}{\fontseries{b}\selectfont #1}}}
+
+% Riga orizzontale grigio chiaro per separare le entrate di una tabella
+\newcommand{\greyrule}{\arrayrulecolor{black!25}\hline\arrayrulecolor{black}}
+
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{light-gray},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=lines,
+    rulecolor=\color{gray}
+}
+
+\lstset{style=mystyle}
+
+%make subfigure labels small letters
+\captionsetup[subfigure]{labelfont=normalfont,textfont=normalfont}
+
+\usetikzlibrary{shapes.geometric}
+\tikzset{
+    mynode/.style={rounded corners, inner sep=4pt, fill=#1, draw=none}
+}
+\title[Computations of the slice genus and the unknotting number of links]{Computations of the slice genus and the unknotting number of links via machine learning%
+}
+
+\author{Yutong Dai}
+\address{Department of Mathematics, Humboldt-Universit\"at zu Berlin, Unter den Linden 6, 10099 Berlin, Germany}
+\email{yutong.dai@student.hu-berlin.de}
+
+\author{Oliver Hayman}
+\address{DRW Holdings, 540 West Madison Street, Suite 2500, Chicago, IL 60661, US}
+\email{ohayman@drwholdings.com}
+
+\author{Andr\'{a}s Juh\'{a}sz}
+\address{Mathematical Institute, University of Oxford, Andrew Wiles Building,
+	Radcliffe Observatory Quarter, Woodstock Road, Oxford, OX2 6GG, UK}
+\email{juhasza@maths.ox.ac.uk}
+
+\author{Ludovico Morellato}
+\address{Department of Mathematics, Università di Padova, via Trieste, 63, 35121 Padova, Italy}
+\email{ludovico.morellato@phd.unipd.it}
+
+%\date{\today}
+
+\begin{document}
+% Affiliation marks are symbols on the title page, numbers in the body.
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\setcounter{footnote}{0}
+
+
+\begin{abstract}
+    Links are disjoint unions of circles smoothly embedded in $\S^3$. We use reinforcement learning and Bayesian optimisation to obtain new upper bounds on several link invariants that are not known to be algorithmically computable: the slice genus and the unknotting number for links, and the strong slice genus for algebraically split links. We also compute lower bounds using known invariants. Combining the upper and lower bounds, we obtain new exact values in many cases. Our unknotting agents can reproduce the non-additivity of the unknotting number for several counterexamples due to Brittenham and Hermiller, in some cases finding new unknotting trajectories.
+\end{abstract}
+
+\maketitle
+
+%\tableofcontents
+
+\input{01-introduction.tex}
+
+\input{02-background.tex}
+
+\input{03-environment.tex}
+
+\input{04-agents.tex}
+
+\input{05-results.tex}
+
+% \input{sections/06-conclusion.tex}
+
+
+\appendix
+
+\input{A-episode.tex}
+
+\input{B-bounds.tex}
+
+\input{C-sequences.tex}
+
+
+
+\newpage
+
+\printbibliography[
+heading=bibliography,
+title={Bibliography}
+]
+
+\end{document}

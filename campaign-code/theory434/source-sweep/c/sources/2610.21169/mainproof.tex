@@ -1,0 +1,132 @@
+%======================================================================
+\section{Universal input existence for \texorpdfstring{$n\ge9$}{n >= 9} and proof of the Main Theorem}\label{sec:mainproof}
+%======================================================================
+
+The exceptional set of inputs is cut out by the polynomial $\Phi R$, of degree at most
+\[E_n:=(2n-2)+(n-1)(n-2)=n(n-1).\]
+A Pfaffian variant gives the smaller degree $D_n=(n^2+n-4)/2$ and a larger margin; it is recorded in
+Appendix~\ref{app:pfaff} and is not needed.
+
+Let $\rho_n(r)=\#\{M\in M_n(\F_2):\rank M=r\}$ and $\rho_n(\le r)=\sum_{j\le r}\rho_n(j)$; $\rho_n(\le n-2)$ counts the
+zero matrix. Let
+\[\mathrm{Fail}(Q)=\{A\in\GL(F):\ \text{neither }s(A)=0\text{ nor }(s(A)=1\text{ and }\eta(A)=1)\}.\]
+
+\begin{theorem}[counting criterion]\label{thm:count}
+For every quadratic APN permutation $Q$ of $F$, $n$ odd, $n\ge5$,
+\[|\mathrm{Fail}(Q)|\ \le\ \bigl(\rho_n(\le n-2)-1\bigr)+\#\{\zeta\in F^n:\Phi(\zeta)R(\zeta)=0\}
+\ \le\ \rho_n(\le n-2)-1+E_n\,q^{n-1}.\]
+\end{theorem}
+\begin{proof}
+Split $\mathrm{Fail}=\mathrm{Fail}_1\sqcup\mathrm{Fail}_2$ according to whether $\Phi R(\zeta_A)=0$. Since
+$A\mapsto\zeta_A$ is injective, $|\mathrm{Fail}_1|\le\#\{\zeta:\Phi R(\zeta)=0\}$.
+
+Let $A\in\mathrm{Fail}_2$ and $\zeta=\zeta_A$ ($\ne0$). By Lemma~\ref{lem:phieta}, $d(A)=1$ and $\eta(A)=1$; by
+Lemma~\ref{lem:s}, $s(A)=n-\rk\omega(\zeta)$. So $A$ fails iff $\rk\omega(\zeta)\le n-2$. Membership in
+$\mathrm{Fail}_2$ depends only on $[\zeta_A]$: $\Phi R$ is homogeneous, $\omega(t\zeta)=t^{n-2}\omega(\zeta)$ has the
+same $\rk$, and by Lemma~\ref{lem:rank}(b) the $q-1$ maps $A'$ with $\zeta_{A'}\in F^\times\zeta$ are invertible
+(they are $A\circ\mu_t$). Hence $|\mathrm{Fail}_2|=(q-1)\,\#\mathcal S$ with
+$\mathcal S=\{[\zeta_A]:A\in\mathrm{Fail}_2\}$. By Lemma~\ref{lem:inj}, $[\zeta]\mapsto[\omega(\zeta)]$ embeds
+$\mathcal S$ into $\{[w]\in\mathbb P^{n-1}(F):\rk w\le n-2\}$. Since $\ell\mapsto L_\ell$ is a bijection
+$F^n\to\mathrm{End}_{\F_2}(F)\cong M_n(\F_2)$ and $\rk$ is constant on $F^\times$-classes, that set has
+$(\rho_n(\le n-2)-1)/(q-1)$ elements (the $-1$ removes the zero matrix). So $|\mathrm{Fail}_2|\le\rho_n(\le n-2)-1$.
+
+Finally $\Phi R\ne0$ (Propositions~\ref{prop:phinonzero}, \ref{prop:R}; $F[Z]$ is a domain) and
+$\deg\Phi R\le(2n-2)+(n-1)(n-2)=E_n$. A nonzero polynomial of total degree $D$ in $m$ variables over a field $K$ has
+at most $D|S|^{m-1}$ zeros in $S^m$ for every finite $S\subseteq K$ (Ore, Schwartz--Zippel
+\cite{Ore,DeMilloLipton,Zippel,Schwartz}); with $S=F$, $m=n$ this is $E_nq^{n-1}$.
+\end{proof}
+
+\begin{lemma}[the rank strata]\label{lem:rankcount}
+Put $\varpi_n=\prod_{k=1}^n(1-2^{-k})$ and $\Lambda_n=4\varpi_n(1-2^{-n-1})-1$. Then $\rho_n(n)=|\GL_n(\F_2)|=\varpi_nq^n$,
+$\rho_n(n-1)=2(1-2^{-n})\,\varpi_nq^n$, and $\rho_n(n)-\rho_n(\le n-2)=\Lambda_nq^n$.
+\end{lemma}
+\begin{proof}
+$|\GL_n(\F_2)|=\prod_{i<n}(2^n-2^i)=\varpi_n2^{n^2}$ and $2^{n^2}=q^n$. The number of matrices of rank $r$ is
+$\prod_{i<r}(2^n-2^i)^2/\prod_{i<r}(2^r-2^i)$. For $r=n-1$: $\prod_{i<n-1}(2^n-2^i)=|\GL_n|/2^{n-1}$ and
+$\prod_{i<n-1}(2^{n-1}-2^i)=|\GL_{n-1}|$, with $|\GL_n|/|\GL_{n-1}|=2^{n-1}(2^n-1)$; so
+$\rho_n(n-1)=|\GL_n|\,(2^n-1)/2^{n-1}=2(1-2^{-n})|\GL_n|$. Since $\sum_r\rho_n(r)=q^n$,
+$\rho_n(n)-\rho_n(\le n-2)=2\rho_n(n)+\rho_n(n-1)-q^n=\bigl(\varpi_n(4-2^{1-n})-1\bigr)q^n=\Lambda_nq^n$.
+\end{proof}
+
+\begin{theorem}[universal input existence]\label{thm:universal}
+Let $n$ be odd, $n\ge9$, and $Q$ a quadratic APN permutation of $\F_{2^n}$. Then some invertible $\F_2$-linear $A$
+has $s(A)=0$, or $s(A)=1$ and $\eta(A)=1$. More precisely,
+\[|\GL_n(\F_2)|-|\mathrm{Fail}(Q)|\ \ge\ \bigl(\Lambda_n-n(n-1)2^{-n}\bigr)q^n+1\ >\ 0 .\]
+\end{theorem}
+\begin{proof}
+The displayed inequality is Theorem~\ref{thm:count} with Lemma~\ref{lem:rankcount}. It remains to show
+$\Lambda_n>n(n-1)2^{-n}$ for odd $n\ge9$. Since $\prod_{j\ge4}(1-2^{-j})\ge1-\sum_{j\ge4}2^{-j}=\tfrac78$,
+\[\varpi_n\ \ge\ \prod_{j\ge1}(1-2^{-j})\ \ge\ \tfrac12\cdot\tfrac34\cdot\tfrac78\cdot\tfrac78=\tfrac{147}{512},\]
+so for $n\ge9$
+\[\Lambda_n\ \ge\ 4\cdot\tfrac{147}{512}\bigl(1-2^{-10}\bigr)-1=\tfrac{77236}{524288}\ >\ \tfrac{73728}{524288}=\tfrac{72}{512}.\]
+The sequence $n(n-1)2^{-n}$ is strictly decreasing for $n\ge4$ (the ratio of consecutive terms is
+$(n+1)/(2(n-1))<1$), and equals $72/512$ at $n=9$. Hence $\Lambda_n>n(n-1)2^{-n}$ for every $n\ge9$.
+\end{proof}
+
+\begin{remark}[numbers; denominators]\label{rem:numbers}
+The margins $\Lambda_n-E_n/q$ (denominator $q^n=2^{n^2}$, the number of all $n\times n$ binary matrices) are
+$0.015656$ ($n=9$), $0.101724$ ($n=11$), $0.136180$ ($n=13$), and tend to $0.155152$. Relative to $|\GL_n(\F_2)|$ the
+lower bound for the fraction of successful inputs is $0.0541$ at $n=9$ and $0.352$ at $n=11$
+(Corollary~\ref{cor:proportion}). On the Pfaffian route
+(Appendix~\ref{app:pfaff}) the margins are $0.072297$, $0.124184$, $0.144359$. The values for finite $n$ are exact
+rational computations; the limit $0.155152\ldots$ is $4\varpi_\infty-1$ with $\varpi_\infty=\prod_{k\ge1}(1-2^{-k})$,
+enclosed in a rational interval by $\varpi_{40}(1-2^{-40})\le\varpi_\infty\le\varpi_{40}$ (Supplement~S3). They are
+illustrations, and the proof of
+Theorem~\ref{thm:universal} for all $n\ge9$ is the inequality above, not these values. For $n=5,7$ the margins are
+negative ($-0.452$ and $-0.168$ on this route) and Section~\ref{sec:small} is used instead. The formal proof
+(Section~\ref{sec:lean}) contains the inequality $(\rho_n(\le n-2)-1)+n(n-1)q^{n-1}<|\GL_n(\F_2)|$ for all odd $n\ge9$,
+not these numerical values.
+\end{remark}
+
+\begin{remark}[what the proof uses]\label{rem:circ}
+Theorem~\ref{thm:count} uses Theorem~\ref{thm:lin}, the almost-bent property (AB), the Moore determinant (MB),
+injectivity of $Q$ (in Proposition~\ref{prop:phinonzero}), elementary linear algebra and the Schwartz--Zippel bound.
+None of these assumes a good input, an optimal output, or a classification. The argument is a pigeonhole, not an
+average: the rank-$\le n-2$ stratum of $M_n(\F_2)$ ($\approx0.1336\,q^n$) is smaller than the invertible stratum
+($\approx0.2888\,q^n$), and the only loss is the hypersurface $\{\Phi R=0\}$ of degree $n(n-1)$.
+\end{remark}
+
+\begin{corollary}[proportion of good inputs]\label{cor:proportion}
+Let $n\ge9$ be odd and $Q$ a quadratic APN permutation of $\F_{2^n}$. Among the invertible $\F_2$-linear $A$, the
+proportion of those with $\Phi R(\zeta_A)\ne0$ and $s(A)\le1$ (for which $d(A)=1$, $\eta(A)=1$, and the criterion of
+Theorem~\ref{thm:twoinv} holds) is at least
+\[\pi_n=4\bigl(1-2^{-n-1}\bigr)-\frac{1+n(n-1)2^{-n}}{\varpi_n}.\]
+In particular $\pi_9>0.054$, $\pi_{11}>0.352$, $\pi_n>0.35$ for every odd $n\ge11$ (so $\pi_n>0.054$ for every odd
+$n\ge9$), $\pi_n>1/2$ for every odd $n\ge15$, and
+$\pi_n\to4-1/\varpi_\infty=0.5372\ldots$, where $\varpi_\infty=\prod_{k\ge1}(1-2^{-k})$. These are values of the
+lower bound $\pi_n$, not of the proportion itself.
+\end{corollary}
+\begin{proof}
+The proof of Theorem~\ref{thm:count} shows that every invertible $A$ is of this kind unless $\Phi R(\zeta_A)=0$ (at
+most $E_nq^{n-1}$ inputs) or $\rk\omega(\zeta_A)\le n-2$ (at most $\rho_n(\le n-2)-1$ inputs); by Lemma~\ref{lem:phieta}
+and Lemma~\ref{lem:s} the others have $d(A)=1$, $\eta(A)=1$ and $s(A)=n-\rk\omega(\zeta_A)\le1$. Dividing the bound of
+Theorem~\ref{thm:universal} by $|\GL_n(\F_2)|=\varpi_nq^n$ and using $\Lambda_n/\varpi_n=4(1-2^{-n-1})-1/\varpi_n$
+gives $\pi_n$. For odd $n\ge15$: $1-2^{-n-1}\ge1-2^{-16}$; $n(n-1)2^{-n}\le210\cdot2^{-15}$, since the sequence
+decreases for $n\ge4$; and $\varpi_n\ge\varpi_\infty\ge\varpi_{10}\prod_{k>10}(1-2^{-k})\ge\varpi_{10}(1-2^{-10})$.
+Hence $\pi_n\ge4(1-2^{-16})-(1+210\cdot2^{-15})/\bigl(\varpi_{10}(1-2^{-10})\bigr)>0.5149$. Likewise, for odd $n\ge11$,
+$1-2^{-n-1}\ge1-2^{-12}$, $n(n-1)2^{-n}\le110\cdot2^{-11}$ and the same bound for $\varpi_n$ give
+$\pi_n\ge4(1-2^{-12})-(1+110\cdot2^{-11})/\bigl(\varpi_{10}(1-2^{-10})\bigr)>0.35$. These numbers and the values at
+$n=9,11$ are exact rational computations; the limit is enclosed in a rational interval using
+$\varpi_{40}(1-2^{-40})\le\varpi_\infty\le\varpi_{40}$ (Supplement~S3).
+\end{proof}
+
+\begin{remark}[a randomized construction]\label{rem:algorithm}
+Corollary~\ref{cor:proportion} makes the Main Theorem for odd $n\ge9$ effective. Draw inputs $A$ independently and uniformly from $\GL_n(\F_2)$;
+compute the reduced coefficients of $Q\circ A$ from those of $Q$ (at most $1+n+\binom n2$ are nonzero) with $O(n^4)$
+operations in $F$, then $G(\zeta_A)$, $W_A=\ker G(\zeta_A)$ (Theorem~\ref{thm:lin}), $U_A$, $s(A)$ and $\eta(A)$ by
+linear algebra; repeat until $d(A)=1$, $\eta(A)=1$ and $s(A)\le1$. By Corollary~\ref{cor:proportion} each draw succeeds with probability at
+least $\pi_n$, so the expected number of draws is at most $1/\pi_n$ (fewer than $2$ for $n\ge15$). Then $W_A=F\omega(\zeta_A)$ has $q$ elements, and the constructions of
+Propositions~\ref{prop:outC}--\ref{prop:outKL} need parameters in $F$ with explicit trace conditions, found by
+testing at most $q^2$ candidates. Every step is checkable, and the output $L\circ Q\circ A'$ can be verified
+directly. The expected number of operations, including the construction and the final check, is polynomial in
+$q=2^n$, the size of the look-up table of $Q$; it is not polynomial in $n$.
+\end{remark}
+
+\begin{proof}[Proof of the Main Theorem]
+Let $Q$ be a quadratic APN permutation of $\F_{2^n}$, $n$ odd, $n\ge5$. If $n\ge9$, Theorem~\ref{thm:universal} gives
+an invertible $A$ with $s(A)=0$, or $s(A)=1$ and $\eta(A)=1$. If $n\in\{5,7\}$, Proposition~\ref{prop:small} gives an
+invertible $A$ with $s(A)=0$. In both cases Theorem~\ref{thm:twoinv}(iii) gives an optimal $P=L\circ Q\circ A'$
+with $L,A'$ invertible $\F_2$-linear (Remark~\ref{rem:form}). For $n\in\{5,7\}$ the argument depends on the
+classifications cited in Section~\ref{sec:small}.
+\end{proof}
+

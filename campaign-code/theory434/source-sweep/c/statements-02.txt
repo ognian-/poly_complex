@@ -1,0 +1,108 @@
+FILE campaign-code/theory434/source-sweep/c/sources/2610.06987/main_qBPX_Poisson.tex LINE 268
+\begin{lemma}[Finite element error]\label{lem:feerror}
+Suppose $u\in H^2(\Omega)\cap H_0^1(\Omega)$. The Q1 Galerkin approximation satisfies
+\begin{equation}\label{feerror}
+\|u-u_h\|_{L^2}\le C_{\mathrm{FE}}h^2\|u\|_{H^2},
+\qquad C_{\mathrm{FE}}=3.
+\end{equation}
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.06987/main_qBPX_Poisson.tex LINE 368
+\begin{theorem}[Spectral bounds for the preconditioned matrix]\label{thm:bpxspectrum}
+For every $c\ge0$, every nonzero eigenvalue of $A_S$ satisfies
+\begin{equation}\label{bpxspectralbound}
+\frac1L\le\lambda(A_S)\le12dL.
+\end{equation}
+The effective condition number, defined on $\range(A_S)$, is consequently at most $12dL^2$, uniformly in $c$. These nonzero eigenvalues are also the eigenvalues of $B^{1/2}K_{h,d}B^{1/2}$.
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.06987/main_qBPX_Poisson.tex LINE 453
+\begin{lemma}[Matrix arithmetic for generalized block-encodings]\label{lem:arithmeticBE}
+Let $U_1$ be a generalized $(\gamma_1,\varepsilon_1)$-block-encoding of $S_1$ with respect to $(\Pi_0,\Pi_1)$, and let $U_2$ be a generalized $(\gamma_2,\varepsilon_2)$-block-encoding of $S_2$ with respect to $(\Pi_1,\Pi_2)$. Assume that the embeddings can be implemented. Then:
+\begin{enumerate}
+\item \textbf{Adjoint.} $U_1^\dagger$ is a generalized $(\gamma_1,\varepsilon_1)$-block-encoding of $S_1^\dagger$ with respect to $(\Pi_1,\Pi_0)$.
+\item \textbf{Product.} Composing the encodings with separate flags and the intermediate projection gives a generalized $(\gamma_1\gamma_2,\gamma_2\varepsilon_1+\gamma_1\varepsilon_2)$-block-encoding of $S_2S_1$ with respect to $(\Pi_0,\Pi_2)$.
+\item \textbf{Tensor product.} Let $U'_1$ be a generalized $(\gamma'_1,\varepsilon'_1)$-block-encoding of $S'_1$ with respect to $(\Pi'_0,\Pi'_1)$, acting on a disjoint register. Then $U_1\otimes U'_1$ is a generalized $(\gamma_1\gamma'_1,\gamma'_1\varepsilon_1+\gamma_1\varepsilon'_1)$-block-encoding of $S_1\otimes S'_1$ with respect to $(\Pi_0\otimes\Pi'_0,\Pi_1\otimes\Pi'_1)$.
+\item \textbf{Direct sum.} If $U_j$ encodes $S_j$ with parameters $(\gamma,\varepsilon_j)$ for every $j$, then $\sum_j\ket{j}\bra{j}\otimes U_j$ is a generalized $(\gamma,\max_j\varepsilon_j)$-block-encoding of $\bigoplus_jS_j$ with the corresponding direct-sum embeddings.
+\item \textbf{Concatenation.} Let $U_A$ and $U_B$ be generalized $(\gamma_A,\varepsilon_A)$- and $(\gamma_B,\varepsilon_B)$-block-encodings of $A$ and $B$. With a common output embedding, $[A\ B]$ admits a generalized $(\sqrt{\gamma_A^2+\gamma_B^2},\sqrt{\varepsilon_A^2+\varepsilon_B^2})$-block-encoding. With a common input embedding, the same parameters apply to $[A^\dagger\ B^\dagger]^\dagger$. For several blocks, the parameters are the square roots of the corresponding sums of squares.
+\end{enumerate}
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.06987/main_qBPX_Poisson.tex LINE 588
+\begin{lemma}[One-dimensional mass and stiffness factorizations]\label{lem:bpx1dfactors}
+For every level $\ell\ge1$, the matrices defined in \eqref{bpxmatrixentries} satisfy
+\[
+(E_\ell^{\mathrm{1d}})^TE_\ell^{\mathrm{1d}}=M_{h_\ell},\qquad
+(C_\ell^{\mathrm{1d}})^TC_\ell^{\mathrm{1d}}=A_{h_\ell}.
+\]
+In particular, for $v_h=\sum_{j=1}^{2^\ell-1}v_j\phi_j^{(\ell)}$ with nodal coefficient vector $\bm{v}$,
+\[
+\|E_\ell^{\mathrm{1d}}\bm{v}\|_2^2=\|v_h\|_{L^2(0,1)}^2,
+\qquad
+\|C_\ell^{\mathrm{1d}}\bm{v}\|_2^2=\|v_h'\|_{L^2(0,1)}^2.
+\]
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.06987/main_qBPX_Poisson.tex LINE 667
+\begin{lemma}[Commuting identities for the value and gradient maps]\label{lem:bpxcommuting}
+For $1\le \ell\le L$, the transfer maps $T_{\ell\to L}^{(0)}$ and $T_{\ell\to L}$ are isometries, and
+\begin{equation}\label{bpxcommuting}
+E_LP_\ell=T_{\ell\to L}^{(0)}E_\ell,\qquad
+C_LP_\ell=T_{\ell\to L}C_\ell.
+\end{equation}
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.06987/main_qBPX_Poisson.tex LINE 751
+\begin{lemma}[Block encodings of the interlevel transfers]\label{lem:bpxtransferencoding}
+For $1\le\ell\le L$, the matrices $T_{\ell\to L}^{(0)}$ and $T_{\ell\to L}$ admit generalized block encodings with normalization $1$ in the ideal arithmetic model. Their implementations use a number of gates polynomial in $d$ and $L$.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.06987/main_qBPX_Poisson.tex LINE 936
+\begin{lemma}[Normalized value and gradient encodings]\label{lem:bpxnormalizedencoding}
+For $1\le\ell\le L$, the matrices $E_\ell M_\ell^{-1/2}$ and $C_\ell M_\ell^{-1/2}$ admit generalized block encodings with normalizations $1$ and $\sqrt{12d}/h_\ell$, respectively, in the ideal arithmetic model.
+\end{lemma}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.06987/main_qBPX_Poisson.tex LINE 1105
+\begin{theorem}[Block encodings of the reaction--diffusion BPX system]\label{thm:encoding}
+In the ideal arithmetic model, $\mathcal C$, $A_S$, and $\mathcal E$ admit generalized $(\alpha_{\mathcal C},0)$-, $(\alpha_{A_S},0)$-, and $(\alpha_{\mathcal E},0)$-block-encodings, respectively, with
+\begin{equation}\label{normalizations}
+\alpha_{\mathcal C}=\sqrt{12dL},\qquad
+\alpha_{A_S}=12dL,\qquad
+\alpha_{\mathcal E}=\frac1{\sqrt3}.
+\end{equation}
+Moreover, $\|\mathcal E\|\le1/\sqrt3$. These bounds are uniform in $c\ge0$. The circuits use polynomially many gates in $d$, $L$, and the arithmetic bit lengths, including the representation of $c$.
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.06987/main_qBPX_Poisson.tex LINE 1254
+\begin{theorem}[Solution error and query complexity]\label{thm:complexity}
+Assume the stated preconditioned input access. Let $0<\varepsilon\le\|u\|_{L^2}/2$, choose a mesh satisfying $\|u-u_h\|_{L^2}\le\varepsilon/3$, and set
+\begin{equation}\label{deltachoice}
+\delta=\min\Big\{1,\frac{\varepsilon}{\sqrt3\|\bm{b}_S\|_2}\Big\}.
+\end{equation}
+Then $\bm{b}_S\ne0$, and the ideal representative in \eqref{representative} satisfies $\|u-u_h^q\|_{L^2}\le2\varepsilon/3$. With an additional function error of at most $\varepsilon/3$ from circuit implementation, the represented output satisfies \eqref{targetaccuracy}. Its normalized coefficient state in the finest-level local $L^2$-orthonormal basis can be prepared with a success flag and constant success probability using expected
+\begin{equation}\label{queriesratio}
+\mathcal{O}\!\Big(dL^3\frac{\|\bm{b}_S\|_2}{\|u_h\|_{L^2}}\log(2+L/\delta)\Big)
+\end{equation}
+queries. In particular, a bound in terms of the continuous data is
+\begin{equation}\label{queriesdata}
+\mathcal{O}\!\Big(dL^3\frac{\|f\|_{L^2}}{\|u\|_{L^2}}\log\!\Big(2+\frac{L\|f\|_{L^2}}{\varepsilon}\Big)\Big),\qquad L=\log_2(1/h).
+\end{equation}
+For fixed $\|f\|_{L^2}/\|u\|_{L^2}$, this bound has no algebraic inverse-mesh factor and depends logarithmically on $1/\varepsilon$, apart from the choice of mesh required for finite element accuracy.
+\end{theorem}
+
+FILE campaign-code/theory434/source-sweep/c/sources/2610.06987/main_qBPX_Poisson.tex LINE 1359
+\begin{theorem}[Functional error and query complexity]\label{thm:linearfunctional}
+Let $u\in H^2(\Omega)$ be the solution of \eqref{poisson}, let $g\in L^2(\Omega)$, and assume the stated preconditioned input access. Given $\varepsilon>0$, choose the mesh so that
+\begin{equation}\label{linearfeaccuracy}
+3h^2\|u\|_{H^2}\|g\|_{L^2}\le\frac{\varepsilon}{3}.
+\end{equation}
+A direct matrix-element estimator returns $\widehat J$ satisfying $|\widehat J-J(u)|\le\varepsilon$ with probability at least $2/3$, using
+\begin{equation}\label{linearqueries}
+\mathcal{O}\!\Big(dL^2\Big[1+\frac{L\|f\|_{L^2}\|g\|_{L^2}}{\varepsilon}\Big]\log\!\Big[2+L\max\Big\{1,\frac{\|f\|_{L^2}\|g\|_{L^2}}{\varepsilon}\Big\}\Big]\Big)
+\end{equation}
+queries to the multilevel encodings and the two input oracles. Equivalently, suppressing the logarithmic factor, the bound is
+\begin{equation}\label{linearqueriessimplified}
+\widetilde{\mathcal{O}}\!\Big(dL^2+\frac{dL^3\|f\|_{L^2}\|g\|_{L^2}}{\varepsilon}\Big),\qquad L=\log_2(1/h).
+\end{equation}
+The second term dominates when $\varepsilon\le L\|f\|_{L^2}\|g\|_{L^2}$. No restriction relating $\varepsilon$ to $\|u\|_{L^2}$ is required.
+\end{theorem}

@@ -1,0 +1,91 @@
+ITEM 58 2610.22063 Finite Volume Convergence for a Heat Equation with a Measure-Valued Source
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.22063/source/MeasureFVM_EECT2026_revised.tex SHA256 874333557e0ffe32fb16f6a5518939466754ab0f1cdef027f241d2cc3ae5db91 LINES 1133-1161
+1133: The discrete Sobolev inequality $\|v\|_{\infty}\le C(1+|\log h|)^{1/2}\|v\|_{1,h}$ in two dimensions \cite{Bramble1966},
+1134: and the discrete Sobolev inequality $\|v\|_{L^6_h}\le C\|v\|_{1,h}$ combined with the inverse estimate
+1135: $\|v\|_\infty\le h^{-1/2}\|v\|_{L^6_h}$ in three dimensions, give $\max|\partial_{h,i}z_h|\le C\ell_h\|\psi\|_h$.
+1136: Since $|D_e z_h| = h\,|\partial_{h,i}z_h|$ on the faces normal to the $i$-th direction
+1137: ($h/2$ instead of $h$ on boundary faces), \eqref{eq:dualstab} follows.
+1138: \end{proof}
+1139: 
+1140: \begin{theorem}\label{thm:Poisson}
+1141: Let Assumption~(A) hold, let $u$ be the solution of \eqref{poisson},
+1142: and let $u_h$ be its finite volume approximation, identified with a piecewise constant function.
+1143: Then there are constants $C$ and $h_0>0$ independent of $h$ such that for all $h\le h_0$
+1144: \begin{alignat}{2}
+1145: \|u-u_h\|_{L^2(\Omega)} &\le C\,h\,|\log h|^{1/2}, &\qquad& d=2, \label{equ:ResultPois2D}\\
+1146: \|u-u_h\|_{L^2(\Omega)} &\le C\,h^{1/2}, && d=3. \label{equ:ResultPois3D}
+1147: \end{alignat}
+1148: The same bounds hold for the discrete error $\|P_hu-u_h\|_h$.
+1149: \end{theorem}
+1150: 
+1151: \begin{proof}
+1152: We split $u-u_h = (u-P_hu) + e_h$ with $e_h = P_hu-u_h$, and note that
+1153: $h\le h\ell_h$, $h\ell_h = h^{1/2}$ for $d=3$, and $h\ell_h\le C h|\log h|^{1/2}$ for $d=2$ and $h\le h_0<1$.
+1154: 
+1155: \emph{Projection error.} For cells $K$ with $\operatorname{dist}(K,\xx_0)\ge h$,
+1156: the Poincar\'e inequality on $K$ gives $\|u-(P_hu)_K\|_{L^2(K)}\le Ch\|\nabla u\|_{L^2(K)}$, and summation yields
+1157: \[
+1158: \sum_{\operatorname{dist}(K,\xx_0)\ge h}\|u-(P_hu)_K\|_{L^2(K)}^2
+1159: \le C h^2\int_{\Omega\cap\{|\xx-\xx_0|\ge h\}}|\xx-\xx_0|^{2-2d}\,d\xx
+1160: \le C h^2\ell_h^2 .
+1161: \]
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.22063/source/MeasureFVM_EECT2026_revised.tex SHA256 874333557e0ffe32fb16f6a5518939466754ab0f1cdef027f241d2cc3ae5db91 LINES 1454-1482
+1454: \end{equation}
+1455: 
+1456: 
+1457: %\bigskip 
+1458: \section{Finite Volume Error for a Heat Equation with a Persistent Dirac Source}
+1459: \label{sec:HeatErrAnalPersistent}
+1460: 
+1461: \begin{proposition}
+1462: Let $\Omega\subset\mathbb{R}^d$ ($d\ge2$) be a bounded domain and $\xx_0\in\Omega$.
+1463: Consider
+1464: \begin{equation}
+1465: \partial_t u - \Delta u = \delta_{\xx_0}\,\mathbf{1}_{t\ge t_0}
+1466: \quad \text{in } \Omega \times (0,T)
+1467: \qquad
+1468: u=0 \text{ on } \partial\Omega,
+1469: \qquad
+1470: u(0)=0.
+1471: \end{equation}
+1472: 
+1473: Let $\mathcal{T}_h$ be a quasi-uniform admissible finite volume mesh and let $K_0\in\mathcal{T}_h$ be the control volume containing $\xx_0$\rev{;
+1474: for the estimate of the discretization error (Step~5 of the proof), we assume that $\Omega$, $\mathcal{T}_h$, and $\xx_0$
+1475: satisfy Assumption~(A) of Subsection~\ref{subsec:PoisRigorous}}. Define the regularized source
+1476: \[
+1477: \mu_h := \frac{1}{|K_0|}\mathbf{1}_{K_0}.
+1478: \]
+1479: 
+1480: Let $u^{(h)}$ solve
+1481: \begin{equation}
+1482: \partial_t u^{(h)} - \Delta u^{(h)} = \mu_h\,\mathbf{1}_{t\ge t_0},
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.22063/source/MeasureFVM_EECT2026_revised.tex SHA256 874333557e0ffe32fb16f6a5518939466754ab0f1cdef027f241d2cc3ae5db91 LINES 1639-1667
+1639: Standard finite volume consistency yields optimal rates on compact subsets $K\Subset \Omega\setminus\{\xx_0\}$\rev{, which gives the local estimate}.
+1640: 
+1641: \medskip
+1642: Combining both terms gives the result.
+1643: \end{proof}
+1644: 
+1645: 
+1646: \begin{proposition}[Fully discrete FV error with backward Euler]
+1647: Under the assumptions of the previous proposition, consider time steps $\Delta t>0$ and $t_n = n\Delta t$.
+1648: 
+1649: Let $u_h^n$ be defined by the backward Euler finite volume scheme
+1650: \begin{equation}
+1651: \frac{u_h^n - u_h^{n-1}}{\Delta t} - \Delta_h u_h^n = f_h^n,
+1652: \end{equation}
+1653: with
+1654: \[
+1655: f_h^n =
+1656: \begin{cases}
+1657: 0, & t_n < t_0,\\
+1658: \mu_h, & t_n \ge t_0.
+1659: \end{cases}
+1660: \]
+1661: 
+1662: Then for every $\tau>0$ there exists $C>0$ such that for all $t_n\in[t_0+\tau,T]$,
+1663: \begin{align}
+1664: \|u(t_n)-u_h^n\|_{L^1(\Omega)} &\le C (h + \Delta t),\\
+1665: \|u(t_n)-u_h^n\|_{L^2(\Omega)} &\le  \label{equ:ResultHeatPersistent}
+1666: \begin{cases}
+1667: C (h |\log h|^{1/2} + \Delta t), & d=2,\\

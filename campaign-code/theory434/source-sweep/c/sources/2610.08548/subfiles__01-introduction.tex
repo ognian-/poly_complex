@@ -1,0 +1,113 @@
+%============================================================
+\section{Introduction}
+%============================================================
+Locally finitely presentable categories provide a categorical framework for structures built from finitely presented pieces.
+More precisely, a locally small category is \textit{locally finitely presentable} if it is cocomplete and has a small set of finitely presentable objects from which every object is obtained as a filtered colimit, where an object $C\in\C$ is \textit{finitely presentable} if the hom-functor $\C(C,-)$ preserves filtered colimits.
+The latter condition on the existence of the small set is called \textit{finite accessibility} together with the existence of filtered colimits.
+
+An algebraic counterpart is obtained by replacing filtered colimits with \textit{sifted colimits}.
+Recall that filtered colimits are precisely colimits that commute with finite limits in $\Set$, while sifted colimits are colimits that commute with finite products in $\Set$.
+A typical example of a sifted colimit is a \textit{reflexive coequalizer}, which is the coequalizer of a pair of parallel morphisms having a common section.
+Replacing ``filtered'' with ``sifted'' leads to the corresponding notions of \textit{strongly finitely presentable objects} and \textit{finitary algebraic categories}.
+Finitary algebraic categories are, up to equivalence, precisely many-sorted varieties, that is, the categories of models of a many-sorted finitary equational theory \cite{AdamekRosickyVitale2011algebraic}.
+
+It is known that a category is locally finitely presentable precisely when it is finitely accessible and complete; see \cite[Corollary~2.47]{AdamekRosicky1994locally}.
+Broader classes arise by requiring the existence of fewer limits.
+For example, if completeness is replaced by the existence of connected limits, one obtains \textit{locally finitely multi-presentable categories} \cite{Diers1980multipresentable}; if no limits are required, one obtains finitely accessible categories.
+The same relaxation on the sifted side leads from finitary algebraic categories, through \textit{multi-algebraic categories} \cite{Diers1980multialgebraic}, to \textit{generalized varieties} \cite{AdamekRosicky2001sifted}.
+More generally, accessible categories with a class of limits are studied systematically in \cite{LackTendas2024accessiblelimit}.
+
+Generalized varieties thus form the sifted analogue of finitely accessible categories.
+It is known that every finitary algebraic category is locally finitely presentable \cite[Corollary~3.7]{AdamekRosicky1994locally}.
+Additionally, every multi-algebraic category is locally finitely multi-presentable, since the former can be characterized by (finite product, coproduct)-sketches \cite[Lemma~1]{AdamekRosicky2001multivarieties} and the latter by (finite limit, coproduct)-sketches; see \cite[Theorem~4.32]{AdamekRosicky1994locally} and the remark below.
+Whether this passage from the sifted side to the filtered side remains valid without any completeness assumption was first posed as an open problem in \cite[4.9(1)]{AdamekRosicky2001sifted}, and was later reiterated in \cite[Example~4.11(2)]{Tendas2025more}:
+\begin{question*}[{\cite[4.9(1)]{AdamekRosicky2001sifted}}]
+    Is every generalized variety finitely accessible?
+\end{question*}\noindent
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=Stealth, font=\small]
+        %------------------------------------------------
+        % left box
+        %------------------------------------------------
+        \draw (0,0.5) rectangle (6.5,-4.5);
+        \node[above] at (3.25,0.5) {``Sifted Side''};
+
+        \node (gv) at (3.25,0) {generalized variety};
+        \node (ma) at (3.25,-2) {multi-algebraic};
+        \node (falg) at (3.25,-4) {finitary algebraic};
+
+        \draw[->] (ma) -- (gv);
+        \draw[->] (falg) -- (ma);
+
+        %------------------------------------------------
+        % right box
+        %------------------------------------------------
+        \draw (8.5,0.5) rectangle (15,-4.5);
+        \node[above] at (11.75,0.5) {``Filtered Side''};
+
+        \node (facc) at (11.75,0) {finitely accessible};
+        \node (lfmp) at (11.75,-2) {locally finitely multi-presentable};
+        \node (lfp)  at (11.75,-4) {locally finitely presentable};
+        
+        \draw[->] (lfmp) -- (facc);
+        \draw[->] (lfp) -- (lfmp);
+
+        %------------------------------------------------
+        % horizontal arrows
+        %------------------------------------------------
+        \draw[->,dashed] (gv.east) -- node[above] {?} (facc.west);
+        \draw[->] (ma.east) -- (lfmp.west);
+        \draw[->] (falg.east) -- (lfp.west);
+    \end{tikzpicture}
+    \caption{Implications between several classes of accessible categories}
+    \label{fig:implications-sifted-filtered}
+\end{figure}
+
+It is already known that every generalized variety is $\aleph_1$-accessible; see \cite[Remark~4.8(2)]{AdamekRosicky2001sifted} and also \cite[Example~4.11(2)]{Tendas2025more}.
+Thus, the remaining question is whether the accessibility rank can always drop from $\aleph_1$ to $\aleph_0$.
+
+To approach this question, it is useful to work with cocompletions.
+Recall that for a small category $\A$, its cocompletion under any given class of colimits can be constructed as the full subcategory of the presheaf category $\Psh(\A)$ obtained by closing the representables under colimits in that class iteratively.
+Let $\Sind(\A),\Ind(\A)\subseteq\Psh(\A)$ be the cocompletions under sifted and filtered colimits, respectively.
+Explicitly, a presheaf over $\A$ belongs to $\Sind(\A)$ precisely when the category of elements is sifted \cite[Theorem~2.6]{AdamekRosicky2001sifted}, just as it belongs to $\Ind(\A)$ precisely when the category of elements is filtered.
+
+Then, a category is a generalized variety precisely when it is equivalent to $\Sind(\A)$ for some small category $\A$ \cite[Remark~3.9(1)]{AdamekRosicky2001sifted}, just as a category is finitely accessible precisely when it is equivalent to $\Ind(\A)$.
+This formulation enables us to rephrase the question as follows:
+\begin{question*}
+    Is $\Sind(\A)$ finitely accessible for every small category $\A$?
+\end{question*}
+
+Several additional assumptions ensure an affirmative answer.
+If $\A$ is finite, $\Sind(\A)$ becomes essentially finite.
+Since an essentially finite category is finitely accessible if and only if it is Cauchy complete, $\Sind(\A)$ is finitely accessible, hence the answer to the question is positive in this case.
+We will discuss this finite case in \cref{sec:further}.
+
+If a small category $\A$ has finite coproducts or pullbacks, then
+\begin{equation*}
+    \Sind(\A) \simeq \Ind(\Rec(\A)),
+\end{equation*}
+where $\Rec(\A)$ is the cocompletion of $\A$ under reflexive coequalizers.
+This decomposition also leads to the positive answer, showing that $\Sind(\A)$ is finitely accessible.
+The finite-coproduct case first appeared in \cite[Example~2.3(2)]{AdamekRosicky2001sifted}; for a complete proof, see \cite[Corollary~7.4]{AdamekRosickyVitale2011algebraic}.
+The pullback case is due to Chen \cite[Theorem~5.1]{Chen2021sifted}.
+
+The above equivalence can fail for a small category in general, as first shown in \cite[Example~2.3(4)]{AdamekRosicky2001sifted}.
+However, this does not exclude a presentation as $\Ind(\B)$ for some other small category $\B$.
+Indeed, the finite accessibility of $\Sind(\D)$, where $\D$ is the category as in \cref{eg:twin-reflexive-pairs}, does not stem from the Ind--Rec decomposition.
+
+In this paper, we answer the open problem negatively:
+\begin{theorem*}
+    There exists a small category $\A$ such that $\Sind(\A)$ is not finitely accessible.
+\end{theorem*}\noindent
+The category $\A$ witnessing the theorem will be constructed in \cref{def:construction-of-A}.
+In fact, our construction yields not just a single counterexample, but an infinite family of them.
+The construction starts from an arbitrary small sifted category $\S$ that is not filtered, for example, the walking reflexive pair.
+We carry out the construction and prove the theorem in \cref{sec:counterexample}.
+
+Our strategy is to construct $\A$ so that the only finitely presentable objects of $\Sind(\A)$ are the representables, while some objects lie outside their closure under filtered colimits.
+The central idea is to express the terminal presheaf as a chain colimit in $\Sind(\A)$ in two ``orthogonal'' ways.
+Finite presentability forces the unique map from any finitely presentable object to the terminal object to factor through some stage of each chain.
+We arrange the two chains so that these simultaneous factorizations impose a strong restriction, which is illustrated in \cref{fig:two-orthogonal-chains}.
+The key ingredient is \cref{stat:span-implies-represn}.

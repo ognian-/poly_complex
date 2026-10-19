@@ -1,0 +1,95 @@
+%======================================================================
+\section{Definitions and notation}\label{sec:prelim}
+%======================================================================
+
+\subsection{Maps of a finite field}
+Throughout, $n\ge1$, $q=2^n$, $F=\F_q$, and $\Tr=\Tr_{F/\F_2}$. Every map $f:F\to F$ is represented by a unique
+polynomial of degree less than $q$, the Lagrange interpolant; we call it the \emph{reduced representative} and write
+$\red(f)\in F[X]$. Reduction is $F$-linear: $\red(\alpha f+\beta g)=\alpha\,\red(f)+\beta\,\red(g)$ for
+$\alpha,\beta\in F$. The formal derivative of $\red(f)$ is denoted $\red(f)'$; the derivative of $X^e$ is $eX^{e-1}$,
+which vanishes for even $e$. The \emph{binary weight} of an exponent is the number of ones in its binary expansion.
+
+\begin{definition}[differential uniformity; APN]\label{def:apn}
+For $a,b\in F$ let $\delta_f(a,b)=\#\{x\in F:f(x+a)+f(x)=b\}$. The map $f$ is \emph{almost perfect nonlinear}
+(APN)~\cite{Nyberg} if $\delta_f(a,b)\le2$ for all $a\ne0$ and all $b$.
+\end{definition}
+
+\begin{definition}[quadratic; polar form]\label{def:quad}
+The \emph{polar form} of $f$ is $B_f(x,y)=f(x+y)+f(x)+f(y)+f(0)$. The map $f$ is \emph{quadratic} (of algebraic
+degree at most $2$) if $B_f$ is $\F_2$-bilinear; equivalently, every exponent of $\red(f)$ has binary weight at most
+$2$.
+\end{definition}
+
+For quadratic $f$ and $a\ne0$, the map $x\mapsto f(x+a)+f(x)=B_f(x,a)+f(a)+f(0)$ is affine, so $f$ is APN iff the
+$\F_2$-linear map $B_f(\cdot,a)$ has kernel $\{0,a\}$ for every $a\ne0$. All maps below are considered as maps
+$F\to F$; ``linear'' means $\F_2$-linear, and $\GL(F)$ is the group of invertible $\F_2$-linear maps of $F$.
+
+\begin{definition}[equivalences]\label{def:equiv}
+Maps $f,g:F\to F$ are \emph{linearly equivalent} if $g=L\circ f\circ A$ with $L,A\in\GL(F)$, and
+\emph{EA-equivalent} (extended affine) if $g=L\circ f\circ A+C$ with $L,A$ affine bijections and $C$ affine.
+CCZ-equivalence is equivalence of graphs under an affine bijection of $F\times F$~\cite{CCZ98,BCP}.
+\end{definition}
+
+The \emph{Gold functions} are the power maps $x^{2^k+1}$ with $\gcd(k,n)=1$; they are quadratic APN functions, and
+permutations when $n$ is odd. Linear equivalence implies EA-equivalence, which implies CCZ-equivalence. Linear equivalence preserves being
+quadratic, APN and bijective. The formal derivative of the reduced representative is not preserved.
+
+\begin{definition}[optimal]\label{def:opt}
+A quadratic APN permutation $P$ of $F$ is \emph{optimal} if $\red(P)'$ has no zero on $F$ and every nonempty fibre of
+the map $x\mapsto\red(P)'(x)$ on $F$ has exactly two elements.
+\end{definition}
+
+\begin{remark}[optimal maps]\label{rem:optaffine}
+Let $P$ be quadratic. The exponents of $\red(P)$ have weight at most $2$, and the odd ones are $1$ and $1+2^j$,
+$1\le j\le n-1$; so $\red(P)'(X)=c+K(X)$ with $c\in F$ and $K(X)=\sum_{j=1}^{n-1}k_jX^{2^j}$ additive. The fibres of
+$c+K$ are the cosets of $\ker K$. Hence $\red(P)'$ has no zero and all its nonempty fibres have exactly two elements
+iff $\rank_{\F_2}K=n-1$ and $c\notin\im K$; then $\ker K=\{0,r\}$ with $r\ne0$, and $\red(P)'(x)=\red(P)'(y)$ iff
+$y\in\{x,x+r\}$. In words: $\red(P)'$ is exactly two-to-one onto its image, which is a hyperplane coset not
+containing $0$. It is not a map of $F$ onto $F$. If moreover $P$ is an APN permutation, this derivative condition is
+exactly optimality. The derivative condition does not imply the APN property: $X^5+X^3+X$ on $\F_{2^5}$ is a
+quadratic permutation whose derivative $1+X^2+X^4$ satisfies it, but it is not APN
+(Proposition~\ref{prop:dickson} with $u=1$; its differential uniformity is $4$).
+\end{remark}
+
+\subsection{Galois rings}
+For $k\ge2$, $\GR(2^k,n)$ is the Galois ring of characteristic $2^k$ with residue field $F$. A polynomial over
+$\GR(2^k,n)$ \emph{lifts} $f\in F[X]$ if its coefficientwise reduction modulo $2$ is $f$. The differential uniformity
+of a map $\widehat f$ of the ring is defined with the difference of the ring, as in~\cite[Section~3]{RS}:
+\[
+ \delta^R_{\widehat f}(a,b)=\#\{x\in\GR(2^k,n):\widehat f(x+a)-\widehat f(x)=b\},\qquad
+ \Delta^R_{\widehat f}=\max_{a\ne0,\ b}\delta^R_{\widehat f}(a,b).
+\]
+On $F$ the difference and the sum coincide, because $F$ has characteristic $2$, so the same formula on $F$
+gives $\delta_f$ of Definition~\ref{def:apn}; on $\GR(2^k,n)$ with $k\ge2$ they differ (for the identity map of $\GR(4,n)$ the largest
+set $\{x:(x+a)+x=b\}$ has $2^n$ elements, while $\{x:(x+a)-x=a\}$ is the whole ring).
+
+\subsection{Notation for the proof}
+From now on $n\ge5$ is odd and $Q$ is a quadratic APN permutation of $F$.
+
+\emph{Outputs.} For $\ell\in F^n$ put $L_\ell(y)=\sum_{i=0}^{n-1}\ell_iy^{2^i}$ and $m(y)=(y^{2^i})_{i=0}^{n-1}$, so
+that $L_\ell(y)=m(y)\cdot\ell$. The map $\ell\mapsto L_\ell$ is a bijection from $F^n$ onto the $\F_2$-linear maps
+$F\to F$. Write $\rk\ell=\dim_{\F_2}L_\ell(F)$.
+
+\emph{Interpolation data.} For a quadratic map $g$ let $N=N_g$ be the $(n-1)\times n$ matrix with entries
+$N_{j,i}=[X^{1+2^j}]\red(g^{2^i})$, $1\le j\le n-1$, $0\le i<n$, and $p=p_g\in F^n$ the vector with
+$p_i=[X^1]\red(g^{2^i})$. Then
+\[\red(L_\ell\circ g)'=p\cdot\ell+K_\ell,\qquad K_\ell(X)=\sum_{j=1}^{n-1}(N\ell)_jX^{2^j}.\]
+Put $W=\ker_FN$ (a left $F$-space of outputs, via $\ell\mapsto L_\ell$), $d=\dim_FW$,
+$U=\{y\in F:L_\ell(y)=0\text{ for all }\ell\in W\}$, $s=\dim_{\F_2}U$, and $\eta=1$ if $p\notin\row_FN$, $\eta=0$
+otherwise (equivalently, $\eta=1$ iff $\ell\mapsto p\cdot\ell$ is not identically zero on $W$). For an input
+$A\in\GL(F)$ we write $N_A,p_A,W_A,U_A,d(A),s(A),\eta(A)$ for the data of $g=Q\circ A$. Thus $W_A$ is the space of
+outputs $L$ for which $\red(L\circ Q\circ A)'$ is constant, $s(A)$ the dimension of their common kernel, and
+$\eta(A)=1$ iff that constant can be nonzero.
+
+\emph{Inputs.} For $A(x)=\sum_k\alpha_kx^{2^k}$ let $\zeta_A\in F^n$, $(\zeta_A)_c=\alpha_{-c}^{2^c}$ (indices modulo
+$n$; this is column $0$ of the Dickson matrix $\mathcal D_A$ of $A$, Section~\ref{sec:layer2}). The map $A\mapsto\zeta_A$ is a bijection from the
+$\F_2$-linear maps $F\to F$ onto $F^n$.
+
+\emph{The polar tensor of $Q$.} Let $c_e$ be the reduced coefficients of $Q$. Put $\Gamma_{a,c,i}=c_{2^{a-i}+2^{c-i}}^{\,2^i}$
+for $a\ne c$ and $\Gamma_{a,a,i}=0$ (indices modulo $n$), and $\Gamma(\xi,\chi)_i=\sum_{a,c}\xi_a\chi_c\Gamma_{a,c,i}$ for
+$\xi,\chi\in F^n$. Let $G(\zeta)$ be the $n\times n$ matrix with rows $\Gamma(\zeta,e_c)$, and $\bG_\ell$ the
+alternating matrix $\bG_\ell[a,c]=\sum_i\Gamma_{a,c,i}\ell_i$; then $G(\zeta)\ell=\bG_\ell\zeta$. The vector
+$\omega(Z)$ of polynomials and the polynomial $\Phi(Z)$ are defined in Theorem~\ref{thm:lin}.
+
+We distinguish two ranks: $\rank$ is the rank of a matrix over $F$, and $\rk\ell$ is the $\F_2$-rank of the map
+$L_\ell$.

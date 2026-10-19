@@ -1,0 +1,246 @@
+ITEM 45 2610.19161 Remarks on Lattice Actions Corresponding to Automorphism Groups of Smooth Cubic Fourfolds
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.19161/source/main.tex SHA256 3b2eaf40fd52204bfb919d0db7698ca56096f91daff2f29afebfd3a2a0f09eb2 LINES 71-99
+71: 
+72: \section{Introduction}\label{sec:introduction}
+73: The classification of automorphism groups of smooth cubic fourfolds begins with the classification of symplectic groups and their coinvariant lattices by Laza--Zheng \cite{laza2022automorphisms}, using the results of H\"ohn--Mason \cite{hohn2016290}. Koike gives the corresponding projective actions and invariant cubics \cite{KOIKE202512,KOIKE2026}, and Yang--Yu--Zhu classify the finite groups acting faithfully on smooth cubic fourfolds \cite{yang2024automorphism}. The non-symplectic indices are studied in \cite{FWZ26}, and the classification of possible lattice actions is developed in \cite{FZ26}. The resulting classification in \cite{FWZclass} consists of $156$ connected families. We write $\mathscr{F}_i$ for the $i$-th family in \cite[Table~1]{FWZclass}.
+74: 
+75: We complete the lattice calculations of \cite{FZ26} and match the resulting actions with the geometric families in \cite{FWZclass}.
+76: 
+77: For a smooth cubic fourfold $X$ over the complex numbers, write $\Lambda$ and $\Lambda_0$ for the middle integral cohomology and its primitive part, respectively. By the global Torelli theorem, $\Aut(X)$ is isomorphic to the group of integral Hodge isometries of $\Lambda$ fixing the square of the hyperplane class. In this note, we finish the calculation of group actions on these lattices and of the sublattices $S,T,P,K$ and $A$:
+78: \begin{thm}\label{thm:catalogue}
+79: For each of the $156$ families in \cite[Table~1]{FWZclass}, we determine the action of the automorphism group of a very general member on $\Lambda_0$, up to conjugacy in $O(\Lambda_0)$, together with the primitive sublattices $S,T,P,K\subset\Lambda_0$. These data also determine the generic algebraic lattice $A\subset\Lambda$.
+80: \end{thm}
+81: 
+82: See \S~\ref{sec:preliminaries} for explicit definitions of the lattices $S,T,P,K$ and $A$.
+83: 
+84: Many cases with distinguishable groups have already been solved in \cite{FZ26}. We further distinguish the two cubic fourfolds both with symplectic group $M_{10}$, the two families both with automorphism group $L_2(7):2$, and similarly for $S_{3,3}$ and $A_{3,3}$. For five further action-maximal families, we enumerate the lattice actions using characteristic polynomials calculated from the defining equations. We construct the action for the action-maximal family with automorphism group $C_2\times C_4$, and obtain further actions by restriction.
+85: 
+86: The paper is organized as follows. \S\ref{sec:preliminaries} recalls the conventions of lattices, period maps, and previous results, and gives the formulas for calculating characteristic polynomials. \S\ref{sec:two-pairs} distinguishes similar families that can not be identified using plain information like abstract structure of (symplectic) automorphism group or dimension. \S\ref{sec:maximal} determines the six remaining action-maximal cases by enumeration or construction. \S\ref{sec:restriction} obtains the other actions by restriction and treats the special $A_4\times C_2$ family separately. \S\ref{sec:data} lists the discriminant forms of lattices associated to each family.
+87: 
+88: The lattice computations use OSCAR \cite{OSCAR}. The computational files are archived in \cite{FuWangZhengAutcub4fold2026}. The integral actions and algebraic lattices are in \path{remark/catalogue/assembly/lattice_156_with_algebraic.mrdi}. The Gram matrices and the forms $q_P,q_K$ are listed in \path{remark/catalogue/assembly/lattice_156_gram_matrices.txt}. See also the ancillary files of this paper.
+89: 
+90: \medskip\noindent\textbf{Acknowledgements.} The author thanks Zhiwei Zheng for organizing a seminar a year ago and encouraging him to study lattice theory and take part in this series of studies. The author also thanks Shihao Wang for their previous collaboration and for his interest in this paper and helpful discussions, Stevell Muller for his help and advice on OSCAR.jl, and the other contributors to OSCAR.jl. He thanks the organizers and participants of the ICERM program ``Computations on K3 Surfaces and Related Varieties''. The author is grateful to ICERM and Brown University's Center for Computation and Visualization for access to the Oscar computing cluster, where the similarly named OSCAR.jl was used for some calculations.
+91: 
+92: \medskip\noindent\textbf{AI disclosure.} Large language models were used to explore proof strategies, assist in the development and refinement of mathematical arguments, assist in writing and organizing code, and draft and revise the text. The author has checked all mathematical arguments and the full text, and takes responsibility for all results and arguments presented in this paper, as well as for the code and accompanying documentation.
+93: 
+94: 
+95: \section{Preliminaries}\label{sec:preliminaries}
+96: 
+97: \subsection{Lattices and periods}
+98: 
+99: For an integral lattice $L$, write $L^\vee$ for its dual lattice, $A_L=L^\vee/L$ for its discriminant group, and $\disc(L)$ for its discriminant. Then $|A_L|=|\disc(L)|$. For even $L$, write $q_L$ for its discriminant quadratic form.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.19161/source/main.tex SHA256 3b2eaf40fd52204bfb919d0db7698ca56096f91daff2f29afebfd3a2a0f09eb2 LINES 173-201
+173: =\prod_{j=1}^6\frac{1-\lambda_j^{-1}t^2}{1-\lambda_jt}.
+174: \end{equation}
+175: Griffiths' residue formula gives
+176: \[
+177: \tr(M\mid\Lambda_0\otimes\CC)
+178: =\det(M)\sum_{d\in\{0,3,6\}}\tr(M\mid R_{F,d}).
+179: \]
+180: \begin{prop}\label{prop:equation-character}
+181: Let $H\subset\Aut(F)$ be a finite subgroup containing $\mu_3 I_6$, let $H^s=H\cap\SL(6,\CC)$, and write $T_H=\Lambda_0^{H^s}$. For $g\in H$ and $k\geq0$,
+182: \[
+183: \tr(g^k\mid T_H\otimes\CC)
+184: =\frac{1}{|H^s|}\sum_{h\in H^s}
+185: \tr(g^kh\mid\Lambda_0\otimes\CC),
+186: \]
+187: where each trace on the right is computed from \eqref{eq:jacobian-character} and the residue formula. These traces determine the characteristic polynomial of $g|_{T_H}$, and $\chi(g)=\det(g)$. If $H^s$ maps onto $\Auts(X)$, then $T_H=T_X$.
+188: \end{prop}
+189: 
+190: \begin{proof}
+191: Averaging over $H^s$ is the projector onto $T_H\otimes\CC$ and commutes with $g$. Taking its product with $g^k$ gives the stated trace. The traces of all powers determine the eigenvalue multiplicities, and hence the characteristic polynomial.
+192: \end{proof}
+193: 
+194: \section{Distinguishing families}\label{sec:two-pairs}
+195: 
+196: There are two families with symplectic group $M_{10}$ and two with automorphism group $L_2(7):2$. We distinguish them by their primitive embeddings and the involutions induced on $T$ by non-symplectic automorphisms, respectively. The two $S_{3,3}$ and two $A_{3,3}$ symplectic families are distinguished by their groups and traces. We write $x_{ijk}$ for $x_ix_jx_k$.
+197: 
+198: \subsection{The two $M_{10}$ families}
+199: 
+200: There are exactly two smooth cubic fourfolds with symplectic group $M_{10}$ and non-symplectic index one, representing $\mathscr{F}_5$ and $\mathscr{F}_6$ \cite[Theorem~1.8(4)]{laza2022automorphisms}. They have isometric $S$ and $T$, with $T\cong\langle-12\rangle\oplus\langle-30\rangle$, but different primitive embeddings \cite[Proposition~4.2]{FZ26}. We use Koike's equations \cite[(2.3) and (8.6)]{KOIKE202512}\footnote{The coefficients $4,5,8$ in \cite[(2.8)]{KOIKE202512} should be $-4,-5,-8$, respectively.}:
+201: \[
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.19161/source/main.tex SHA256 3b2eaf40fd52204bfb919d0db7698ca56096f91daff2f29afebfd3a2a0f09eb2 LINES 227-255
+227: The conclusion follows.
+228: 
+229: For (2), the map $O(S)\to O(q_S)$ is surjective by \cite[Lemma~4.25]{laza2022automorphisms}, so for a fixed $H_T$ all anti-isometries $A_S\to H_T$ give equivalent gluings. Thus the embedded pair $(S_X,T_X)$ is conjugate to one of the two pairs in (1). We use this identification for the rest of the proof.
+230: 
+231: The map $\iota$ is antiholomorphic and preserves the real orientation because $\dim_{\CC}X=4$, so its pullback preserves the cup product on $\Lambda$. Since $\iota$ normalizes $\Auts(X)$, it preserves $T_X$. Its induced complex-linear action exchanges $H^{3,1}$ and $H^{1,3}$, so it reverses the orientation of $T_X\otimes\mathbb R$. The only such isometries of $\langle-12\rangle\oplus\langle-30\rangle$ reversing orientation are $\pm\operatorname{diag}(1,-1)$. Also, $\iota(h)=-h$ and $\iota(h^2)=h^2$. Since $\Lambda$ is unimodular, $\iota$ acts trivially on $q_{\Lambda_0}$, and further on $H_{T_X}^\perp=\langle e_j/3\rangle$. Therefore $\iota$ fixes $e_j$ and negates the other basis vector of $T$, which implies the conclusion.
+232: \end{proof}
+233: 
+234: \begin{prop}\label{prop:m10-identification}
+235: \begin{enumerate}
+236:     \item The cubic $X^M_+$ is linearly equivalent to $X^1(M_{10})$ in \cite[(4.3)]{laza2022automorphisms}, and $X^M_-$ to its Galois conjugate under $\zeta_{24}\mapsto\zeta_{24}^7$.
+237:     \item Let $X_t=V(f-tg)$ for $t\in \CC$. Then $X_t$ is smooth for $7-3\sqrt{6}\leq t\leq 0$.
+238:     \item Write $\iota_0,\iota_+,\iota_-$ for coordinate-wise complex conjugation on $X_0,X^M_+,X^M_-$, respectively. Under identifications $T_{X^M_\pm}\cong T$, we have $(T_{X^M_+})^{\iota_+}=\langle e_1\rangle$ and $(T_{X^M_-})^{\iota_-}=\langle e_2\rangle$. The pairs $(S_X,T_X)$ for $X=X^M_+$ and $X=X^M_-$ are conjugate in $O(\Lambda_0)$ to $(i_1(S),i_1(T))$ and $(i_2(S),i_2(T))$, respectively.
+239: \end{enumerate}
+240: \end{prop}
+241: 
+242: \begin{proof}
+243: (1) is checked in \path{remark/catalogue/verify_m10_lz_koike_conjugacy.g}. It also checks that $f,g$ are invariant under the two matrices in \cite[(2.7)]{KOIKE202512}.
+244: 
+245: For (2), we show that if $X_t$ is singular for $t\in\CC$, then
+246: \[
+247: (t+1)(4t-1)(t-7)(8t^2+5t+5)=0.
+248: \]
+249: This equation has no root in $[7-3\sqrt6,0]$.
+250: 
+251: A positive-dimensional singular locus must meet the hyperplane $x_1+2x_2+\cdots+6x_6=0$. In each chart $x_k=1$, eliminating the coordinates from the six partial-derivative equations and this hyperplane equation gives $\langle8t^2+5t+5\rangle$; see \path{remark/catalogue/m10_surface_slope_exact.sing}. Thus $8t^2+5t+5=0$ in this case.
+252: 
+253: Otherwise the singular locus is finite. Five general linear combinations of the quadratic partial derivatives have a finite common zero set, so B\'ezout's theorem bounds the number of singular points by $2^5=32$. Thus a singular point has a stabilizer of index at most $32$ in $A_6$, whose preimage in $3.A_6$ preserves the line in $\CC^6$ representing that point. For each conjugacy class of such subgroups, \path{remark/catalogue/m10_projective_subgroups.g} computes the common eigenlines and solves $\nabla f=t\nabla g$ on them. The only finite parameters obtained are $t=-1,1/4,7$.
+254: 
+255: For (3), the cubic $X_0=V(f)$ is the non-Clebsch $A_7$ cubic, with invariant lattice of rank two
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.19161/source/main.tex SHA256 3b2eaf40fd52204bfb919d0db7698ca56096f91daff2f29afebfd3a2a0f09eb2 LINES 288-316
+288: \]
+289: Write $X^L_t=\{F_0+tF_1=0=\sum_i z_i\}$ and $X^L_\pm=X^L_{\pm3\sqrt2/2}$. For the common $L_2(7)$ action on the smooth members, let $T=\Lambda_0^{L_2(7)}$ and $S=T^\perp$. In a basis of $T$, its Gram matrix is
+290: \[
+291: \begin{bmatrix}-2&1&0\\1&10&0\\0&0&-28\end{bmatrix}.
+292: \]
+293: We write vectors as rows in the displayed basis.
+294: 
+295: \begin{prop}\label{prop:l27}
+296: Let $v_1,v_2\in T$ have coordinates $(1,2,0)$ and $(7,-7,3)$, respectively, and let $r_j(x)=x-(x,v_j)v_j/21$ for $x\in T$.
+297: \begin{enumerate}
+298:     \item The involutions $-r_1,-r_2$ preserve $T$, with $T^{-r_j}=\langle v_j\rangle\cong\langle42\rangle$. Their anti-invariant lattices are $\langle-2\rangle\oplus\langle-28\rangle$ and $\langle-4\rangle\oplus\langle-14\rangle$, respectively. In particular, they are not conjugate in $O(T)$.
+299:     \item Let $g_\pm\in\Aut(X^L_\pm)\setminus\Auts(X^L_\pm)$. Their restrictions to $T$ are conjugate in $O(T)$ to $-r_1$ and $-r_2$, respectively. Thus the anti-invariant lattice contains a vector of square $-2$ for $g_+|_T$, but not for $g_-|_T$.
+300: \end{enumerate}
+301: \end{prop}
+302: 
+303: \begin{proof}
+304: For (1), both $v_j$ are primitive, have norm $42$, and have divisibility $21$ in $T$. Thus $-r_j$ is integral, fixes $v_j$, and acts as $-1$ on $v_j^\perp$. The saturated orthogonal complements have bases $(1,0,0),(0,0,1)$ and $(-3,1,0),(2,-2,1)$, respectively. Their Gram matrices are $\diag(-2,-28)$ and $\diag(-14,-4)$. Only the first represents $-2$, so the two involutions are not conjugate. The eigenlattices of the two saved actions are checked in \path{remark/catalogue/verify_l27_split.jl}.
+305: 
+306: For (2), the restrictions of $g_\pm$ to $T$ do not depend on their choice, since $\Auts(X^L_\pm)$ acts trivially on $T$. Write $\iota^L_0,\iota^L_+$ for coordinate-wise complex conjugation on $X^L_0,X^L_+$, respectively. The cubic $X^L_0$ is the Clebsch--Segre fourfold, with
+307: \[
+308: T_{X^L_0}\cong-\begin{bmatrix}2&1\\1&18\end{bmatrix}
+309: \]
+310: by \cite[Corollary~6.9]{laza2022automorphisms}. Its only vectors of square $-2$ are $e$ and $-e$. Let $r_e\in O(T)$ be reflection in $e$, fixing $U=(T_{X^L_0})^\perp\cap T$. The restriction of $\iota^L_0$ to $T_{X^L_0}$ reverses orientation, so it is $r_e|_{T_{X^L_0}}$ or $-r_e|_{T_{X^L_0}}$. Since $A_T$ has no $5$-primary part, the $5$-primary parts of $A_{T_{X^L_0}}$ and $A_U$ are paired by the gluing anti-isometry. The reflection $r_e$ is trivial on $A_{T_{X^L_0}}$, so $\iota^L_0$ acts on $U$ with the same overall sign. Hence $\iota^L_0|_T=r_e$ or $-r_e$.
+311: 
+312: As in Lemma~\ref{prop:m10}(2), $\iota^L_0$ fixes $h^2$ and acts trivially on $A_{\Lambda_0}$. Since $|A_S|=196$ is prime to $3$, the residual subgroup is $A_T[3]\cong A_{\Lambda_0}$. The reflection $r_e$ acts trivially on $A_T$, whereas $-r_e$ negates $A_T[3]$. Thus $\iota^L_0|_T=r_e$.
+313: 
+314: The cubics $X^L_t$ are smooth for $0\le t\le3\sqrt2/2$ by \cite[Table~1]{he2025cubicfourfoldsorder7automorphism}. Parallel transport along this real interval carries $\iota^L_0|_T$ to $\iota^L_+|_T$. Under this identification, $\iota^L_+|_T=r_e$ and $e\in T_{X^L_+}$ still has square $-2$.
+315: 
+316: Let $E$ be the real matrix in \cite[Proposition~3.16 and \S4.2]{he2025cubicfourfoldsorder7automorphism}. It preserves $X^L_+$, is non-symplectic, and satisfies $E^2\in L_2(7)$. We may take $g_+$ to be the automorphism induced by $E^3$. Its restriction to $T$ equals that of $E$, and it commutes with $\iota^L_+$. Thus $g_+$ preserves $\mathbb Qe$, the $-1$-eigenspace of $\iota^L_+|_T$. On $T$, its square is the identity and the period plane lies in its $-1$-eigenspace. Moreover, $g_+|_T\ne-\mathrm{id}_T$ because it fixes $A_T[3]$. Its $+1$-eigenspace in $T\otimes\mathbb R$ is therefore a positive line. Since $e^2=-2$, we have $g_+(e)=-e$.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.19161/source/main.tex SHA256 3b2eaf40fd52204bfb919d0db7698ca56096f91daff2f29afebfd3a2a0f09eb2 LINES 323-351
+323: \subsection{The $S_{3,3}$ and $A_{3,3}$ families}
+324: There are two $S_{3,3}$ symplectic families $\mathscr{F}_{35}$ and $\mathscr{F}_{37}$ of generic non-symplectic index two \cite{KOIKE202512,KOIKE2026}, \cite{FWZ26}. Their generic automorphism groups are $S_{3,3}\times C_2$ and $N_{72}$, with Sylow $2$-subgroups $C_2^3$ and $D_8$, respectively. At index six, the groups are $S_{3,3}\times C_6$ and $N_{72}\times C_3$ for $\mathscr{F}_{36}$ and $\mathscr{F}_{38}$, respectively.
+325: 
+326: The second output of case 15 in \cite{FZ26} belongs to $\mathscr{F}_{36}$, and the first to $\mathscr{F}_{38}$; see \path{remark/catalogue/family_identification_script.md}. Taking the third power of these non-symplectic isometries gives the actions for $\mathscr{F}_{35}$ and $\mathscr{F}_{37}$, respectively.
+327: 
+328: The two $A_{3,3}$ symplectic families $\mathscr{F}_{52}$ and $\mathscr{F}_{55}$ have generic non-symplectic indices one and two, respectively \cite{KOIKE202512}, \cite{FWZ26}. The families $\mathscr{F}_{56}$ and $\mathscr{F}_{57}$ of non-symplectic index six have the same abstract group and dimension, and their moduli images lie in $\mathcal Z_{55}$. Their abstract pairs $(S,T)$ are isometric, but the multisets of traces below differ.
+329: 
+330: \begin{prop}\label{prop:a33-assignment}
+331: Let $X_{56}$ and $X_{57}$ be general members of $\mathscr{F}_{56}$ and $\mathscr{F}_{57}$. For either cubic $X$, let $N=\Auts(X)$ and choose $f\in\Aut(X)$ whose image generates $\Aut(X)/N\cong C_6$.
+332: \begin{enumerate}
+333:     \item The multisets of pairs $(\tr(g\mid\Lambda_0),\tr(g^2\mid\Lambda_0))$, for $g\in fN$, are
+334: \[
+335: \begin{aligned}
+336: X_{56}:\quad&\{(-1,7)^3,(2,-2)^6,(5,-11)^6,(5,7)^3\},\\
+337: X_{57}:\quad&\{(2,-2)^{12},(5,-11)^6\},
+338: \end{aligned}
+339: \]
+340: where superscripts indicate multiplicities. These multisets are independent of the choice of $f$ and distinguish the two families.
+341:     \item The first and second saved actions of case 23 in \cite{FZ26} belong to $\mathscr{F}_{56}$ and $\mathscr{F}_{57}$, respectively.
+342: \end{enumerate}
+343: \end{prop}
+344: 
+345: \begin{proof}
+346: For (1), in each case $|N|=18$ and $|\Aut(X)|=108$. Applying \eqref{eq:jacobian-character} and the residue formula to linear representatives of the elements $g\in fN$ gives the displayed multisets. The quotient $C_6$ has only two generators, so another choice gives $fN$ or $f^{-1}N$. Inversion is a bijection between these cosets. An orthogonal isometry and its inverse have the same trace, as do their squares, so both multisets are independent of this choice.
+347: 
+348: For (2), the discriminant kernel on $S$ for each saved action has order $18$. Adjoining the extra isometry gives a group of order $108$. For every product of the extra isometry with an element of the discriminant kernel, we compute both traces using $\Lambda_0\otimes\mathbb Q=(S\otimes\mathbb Q)\oplus(T\otimes\mathbb Q)$. The first output gives the multiset for $X_{56}$ and the second gives that for $X_{57}$, proving the assignment. See \path{remark/catalogue/a33_case23/result.md} and \path{remark/catalogue/a33_case23/case23_full_coset_comparison.mrdi} for the calculation and its saved result.
+349: \end{proof}
+350: 
+351: \section{Action-maximal families}\label{sec:maximal}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.19161/source/main.tex SHA256 3b2eaf40fd52204bfb919d0db7698ca56096f91daff2f29afebfd3a2a0f09eb2 LINES 455-506
+455: 
+456: \begin{proof}
+457: Let $m$ be the order of the cyclic group. The calculation records $\varphi(m)/2$ classes for each $m\in\{16,24,32,48\}$; see \path{remark/low_rank/maximal_cases/maximal_lattice_actions.md}. For any recorded isometry $g$, the lattice $P=\ker\Phi_m(g)$ has signature $(14,2)$ and positive definite orthogonal complement. Among the subspaces of $P\otimes\mathbb R$ corresponding to primitive eigenvalue pairs, exactly one has negative index two. Write its pair as $\{\zeta_m^a,\zeta_m^{-a}\}$.
+458: 
+459: For $(k,m)=1$, the power $g^k$ generates the same cyclic group. It has the same characteristic polynomial and cyclotomic sublattices as $g$, so it also passes the tests of Algorithm~\ref{alg:five-searches}. The corresponding pair of eigenvalues of $g^k$ is $\{\zeta_m^{ak},\zeta_m^{-ak}\}$. These give $\varphi(m)/2$ distinct pairs, which are invariant under integral conjugacy. The powers of any one recorded isometry therefore account for all the recorded classes.
+460: \end{proof}
+461: 
+462: \begin{prop}\label{prop:five-searches}
+463: Algorithm~\ref{alg:five-searches} determines the integral group actions of $\mathscr{F}_{96}$, $\mathscr{F}_{152}$, $\mathscr{F}_{154}$, $\mathscr{F}_{155}$, and $\mathscr{F}_{156}$ up to conjugacy in $O(\Lambda_0)$. In each case its outputs give one group action after forgetting the choice of generator of the non-symplectic quotient.
+464: \end{prop}
+465: 
+466: \begin{proof}
+467: Proposition~\ref{prop:equation-character} and the Hodge--Riemann relations give the characteristic polynomials and signatures of the geometric actions. These actions satisfy the tests of Algorithm~\ref{alg:five-searches}. The enumeration considers all such isometries and compatible primitive extensions, with isometries on $T$ taken up to coprime powers in the $S_3\times C_{24}$ case.
+468: 
+469: For $S_3\times C_{24}$, we have $\langle\widetilde O(S),f^k\rangle=\langle\widetilde O(S),f\rangle$ whenever $(k,24)=1$. The calculation gives one extension class with a fitting isometry in $\widetilde O(\Lambda_0)$ and the required group; see \path{remark/low_rank/maximal_cases/maximal_lattice_actions.md}. Here \cite[Lemma~5.1]{FZ26} applies because the symplectic family with group $S_3$ is connected and has generic non-symplectic index two. For fixed embedded lattices and action on $T$, two fitting isometries in $\widetilde O(\Lambda_0)$ differ by an element of $\widetilde O(S)$, so they generate the same group with the symplectic subgroup.
+470: 
+471: For the cyclic cases, Lemma~\ref{lem:cyclic-powers} gives one group action. The pair $\{\chi(g_i),\chi(g_i)^{-1}\}$ determines the conjugacy class of the recorded generator up to inversion.
+472: \end{proof}
+473: 
+474: 
+475: \subsection{The $C_2\times C_4$ family}
+476: For $\mathscr{F}_{127}$, recall the matrices
+477: \begin{align*}
+478: g_{127}&=\diag(i,-1,1,1,1,-1),\\
+479: s_{127}&=\diag(1,1,1,1,-1,-1).
+480: \end{align*}
+481: The involution $s_{127}$ generates the symplectic subgroup, and $g_{127}$ maps to a generator of the non-symplectic quotient $C_4$, with $\chi(g_{127})=i$. We construct commuting isometries $g,s\in\widetilde O(\Lambda_0)$ of orders four and two, with $g^2\ne s$, and take periods in the $i$-eigenspace of $g$.
+482: 
+483: The involution $g_{127}^2s_{127}=\diag(-1,1,1,1,-1,-1)$ has Marquand's $\phi_3$ type \cite[Proposition~2.12(3)]{MarquandInvolution}. Its anti-invariant lattice is $Q\cong U\oplus\langle2\rangle\oplus\langle-2\rangle\oplus E_8(2)$ \cite[Lemma~5.13]{MarquandInvolution}, which we use in the construction.
+484: 
+485: \begin{prop}\label{prop:c2c4}
+486: There exist a lattice $L\cong\Lambda_0$ and commuting isometries $g,s\in\widetilde O(L)$ of orders four and two, respectively, with $g^2\ne s$, such that $S=L^{-s}\cong E_8(2)$, $T=L^s$, and
+487: \[
+488: \det(t-g|_T)=\Phi_1\Phi_2^3\Phi_4^5.
+489: \]
+490: The lattice $P=\ker\Phi_4(g|_T)$ has signature $(8,2)$, and $K_{\mathrm{per}}=P^\perp_L$ is positive definite and contains neither short nor long roots. Periods in the $i$-eigenspace of $g$ give a family of dimension four whose very general member has automorphism group $\langle g,s\rangle\cong C_4\times C_2$. This is the lattice action of $\mathscr{F}_{127}$.
+491: \end{prop}
+492: 
+493: \begin{proof}
+494: We choose a primitive $A_0\cong\langle4\rangle^{\oplus2}$ in $Q$ whose orthogonal complement $K_{\mathrm{aux}}$ has signature $(8,2)$ and determinant $2^{10}$. We realize $K_{\mathrm{aux}}$ as the trace lattice of a Hermitian lattice over $\mathbb Z[i]$, on which multiplication by $i$ gives an isometry of order four.
+495: 
+496: Using anti-isometries of discriminant subgroups as in \cite[Proposition~1.5.1]{Nikulin_1980}, equivariant gluing of $A_0\oplus K_{\mathrm{aux}}$ gives $Q$ with index $4$. Gluing $D_6(2)\oplus K_{\mathrm{aux}}$ with index $64$ gives $L'\cong U^{\oplus2}\oplus D_4^{\oplus3}$. Gluing $E_6(2)\oplus L'$ with index $64$ gives $L\cong\Lambda_0$ and commuting isometries $g,s$ with the stated properties. The Gram matrices, gluings, and checks of the actions and roots are recorded in \path{remark/low_rank/maximal_cases/family_127_g13_full_l_postcheck.md}.
+497: 
+498: Since $g,s\in\widetilde O(L)$ and $K_{\mathrm{per}}$ contains neither short nor long roots, \cite[Proposition~4.4]{FZ26} gives periods of smooth cubic fourfolds. The $i$-eigenspace of $g$ in $P_{\mathbb C}$ has dimension $5$, so these periods form an open subset of a complex ball of dimension four. The polarized Torelli theorem realizes $g$ and $s$ as automorphisms \cite[Proposition~2.4]{laza2022automorphisms}.
+499: 
+500: For a very general period, $P$ is the transcendental lattice and the symplectic group is $\widetilde O(K_{\mathrm{per}})$ \cite[Proposition~4.7(1)]{FZ26}. The orders of $O(K_{\mathrm{per}})$ and its image in $O(q_{K_{\mathrm{per}}})$ give
+501: \[
+502: |\widetilde O(K_{\mathrm{per}})|=\frac{8{,}847{,}360}{4{,}423{,}680}=2,
+503: \]
+504: so the symplectic group is generated by $s$. See \path{remark/low_rank/maximal_cases/family_127_g13_saturation_preflight.out}.
+505: 
+506: Let $n=[\Aut(X):\Auts(X)]$ for a very general member. Since $\chi(g)=i$, we have $4\mid n$. By \cite[Corollary~6.2]{laza2022automorphisms}, $\varphi(n)\mid\rk P=10$. Every multiple $n>4$ of four has $4\mid\varphi(n)$, so $n=4$ and $|\Aut(X)|=8$. As $g,s$ commute and $g^2\ne s$,
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.19161/source/main.tex SHA256 3b2eaf40fd52204bfb919d0db7698ca56096f91daff2f29afebfd3a2a0f09eb2 LINES 527-567
+527: 
+528: The restriction gives $T_i=\Lambda_0^{G_i^s}$, $S_i=T_i^\perp$, their embeddings, and the extra isometry. To obtain the restriction from a chosen integral action of $G_j$, we find the subgroup corresponding to the linear inclusion by Algorithm~\ref{alg:subgroup-restriction}, using the isomorphism class of $G_i$, its non-symplectic index, and its traces on $\Lambda_0$.
+529: 
+530: \subsection{Restricting only the non-symplectic part}
+531: 
+532: Let $\Gamma$ be the image of $G_j$ in $O(\Lambda_0)$, let $N$ be its symplectic subgroup, and let $fN$ generate $\Gamma/N$. Subgroups containing $N$ are inverse images of subgroups of this cyclic quotient.
+533: 
+534: \begin{prop}\label{prop:same-part-restriction}
+535: Suppose $\Gamma/N\cong C_m$ and $d\mid m$. The unique subgroup of $\Gamma$ containing $N$ with quotient of order $d$ is $\Gamma_d=\langle N,f^{m/d}\rangle$. If an inclusion of linear groups as in Lemma~\ref{lem:restriction} induces $\Gamma_d$, the corresponding family has the restricted integral action. Its embedded lattices $S$ and $T$ are not changed by restriction.
+536: \end{prop}
+537: 
+538: We take $f^{m/d}$ on $\Lambda_0$ and restrict it to $S$ and $T$. If $d=1$, we use the identity as the extra isometry. The lattices $P_d=\ker\Phi_d(f^{m/d}|_T)$ and $K_d=(P_d)^\perp_{\Lambda_0}$ need not equal the original $P$ and $K$.
+539: 
+540: We apply this to the four cyclic action-maximal families; the powers are recorded in \path{remark/catalogue/cyclic_maximal_power_restrictions_result.md}. We also obtain $\mathscr{F}_{35}$ and $\mathscr{F}_{37}$ from $\mathscr{F}_{36}$ and $\mathscr{F}_{38}$, respectively, and $\mathscr{F}_{55}$ from either $\mathscr{F}_{56}$ or $\mathscr{F}_{57}$; see \path{remark/catalogue/ambient_completion/rank18_16/README.md}.
+541: 
+542: \subsection{Restricting both parts}
+543: 
+544: When the symplectic subgroup changes, we restrict the action of $\Gamma$, rather than only taking a power of its extra isometry. The symplectic subgroup $N$ of $\Gamma$ acts trivially on $T_j$. For an action of $G_j$ on a smooth cubic with $\rk S_j\geq13$, restriction to $S_j$ is faithful \cite[Lemma~4.3]{FZ26}, and the isomorphism class of $\Gamma$ can be computed from this restriction \cite[Lemma~4.5]{FZ26}. We check $\Gamma$ directly when $\rk S_j<13$. For each subgroup, we compare the multiset of $(\operatorname{ord}(g),\operatorname{tr}(g\mid\Lambda_0))$ over all its elements with that obtained from the action of $H_i$ on $\CC^6$ by \eqref{eq:jacobian-character} and the residue formula.
+545: 
+546: \begin{prop}\label{prop:changed-part-restriction}
+547: Suppose $u^{-1}H_i u\subset H_j$, and let $\Gamma\subset O(\Lambda_0)$ be the image of the integral action of $G_j$, with symplectic subgroup $N$. Consider the subgroups of $\Gamma$ isomorphic to $G_i$ and having the non-symplectic index, multiset of pairs of orders and traces, $\rk S$, and period dimension of $\mathscr{F}_i$. If they form one conjugacy class in $\Gamma$, restriction to a representative $B$ gives the lattice action of $\mathscr{F}_i$, up to lattice-theoretic equivalence. Its lattices are $T_B=\Lambda_0^{B\cap N}$ and $S_B=T_B^\perp$.
+548: \end{prop}
+549: 
+550: \begin{proof}
+551: The linear inclusion gives a subgroup satisfying these conditions. Every other such subgroup is conjugate to it in $\Gamma$, hence in $O(\Lambda_0)$. Lemma~\ref{lem:restriction} shows that the restriction is the action of $\mathscr{F}_i$. Its symplectic subgroup is $B\cap N$, giving the stated lattices.
+552: \end{proof}
+553: 
+554: Let $m=|\Gamma/N|$ and let $d\mid m$ be the non-symplectic index of $\mathscr{F}_i$. For $d>1$, every subgroup $B\leq\Gamma$ whose image in $\Gamma/N$ has order $d$ has the form $B=\langle N',b\rangle$, where $N'=B\cap N$ and $b\in Nf^{m/d}$. For $N'\leq N$ and $b$ in this coset,
+555: \[
+556: \langle N',b\rangle\cap N=N'
+557: \quad\Longleftrightarrow\quad
+558: bN'b^{-1}=N'\ \text{and}\ b^d\in N'.
+559: \]
+560: For $d=1$, we have $B=N'$. This proves the completeness of Algorithm~\ref{alg:subgroup-restriction} within the chosen action of $\Gamma$.
+561: 
+562: \begin{algorithm}[htbp]
+563: \caption{Restriction to a smaller symplectic subgroup}\label{alg:subgroup-restriction}
+564: \begin{algorithmic}[1]
+565: \Require $\Gamma=\langle N,f\rangle\subset O(\Lambda_0)$, $m=|\Gamma/N|$, the non-symplectic index $d\mid m$, and the conditions for $\mathscr{F}_i$ in Proposition~\ref{prop:changed-part-restriction}
+566: \ForAll{$N'\leq N$ up to conjugacy in $N$}
+567:     \If{$d=1$}

@@ -1,0 +1,100 @@
+%============================================================
+\section{The cocompletion of finite categories}\label{sec:further}
+%============================================================
+In this section, we remark that the cocompletion of any finite category under sifted colimits is always finitely accessible.
+\begin{definition}
+    We say a category \emph{admits cospans} if for any objects $I$ and $I'$, there exists a cospan $I\arr \cdot \rra I'$.
+\end{definition}
+
+We write $\card{X}$ for the cardinality of a set $X$.
+\begin{lemma}\label{stat:less-than-N-colimit}
+    Let $\I\arr(D)\Set$ be a functor from a small category admitting cospans, and let $X\in\Set$ be its colimit.
+    Suppose there exists $N>0$ such that for every $I\in\I$, $\card{D(I)} < N$ holds.
+    Then, $\card{X} < N$ holds.
+\end{lemma}
+\begin{proof}
+    Take elements $[I_1,x_1],\dots,[I_N,x_N]$ in $X$ represented by $x_1\in D(I_1),\dots,x_N\in D(I_N)$.
+    Since $\I$ admits cospans, we have an object $J\in\I$ and morphisms $I_k\arr(f_k)J$ $(1\le k\le N)$.
+    By $\card{D(J)} <  N$, the elements $D(f_k)(x_k)$ $(1\le k\le N)$ are not distinct, hence so are $[I_k,x_k]=[J, D(f_k)(x_k)]$ $(1\le k\le N)$.
+\end{proof}
+
+The following proposition seems standard, but we include a complete proof for convenience.
+The proof is based on an argument given on MathOverflow \cite{Simon2026filtered}.
+\begin{proposition}\label{stat:finite-accessible}
+    For a finite category $\C$, the following conditions are equivalent:
+    \begin{enumerate}
+        \item\label{stat:finite-accessible/ind}
+            The ind-completion $\C\arr[hook]\Ind(\C)$ is an equivalence. 
+        \item\label{stat:finite-accessible/finacc}
+            $\C$ is finitely accessible.
+        \item\label{stat:finite-accessible/acc}
+            $\C$ is accessible.
+        \item\label{stat:finite-accessible/filtered}
+            $\C$ has filtered colimits.
+        \item\label{stat:finite-accessible/cauchy}
+            $\C$ is Cauchy complete.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    The directions \cref*{stat:finite-accessible/ind} $\implies$ \cref*{stat:finite-accessible/finacc} $\implies$ \cref*{stat:finite-accessible/acc} $\implies$ \cref*{stat:finite-accessible/cauchy} and \cref*{stat:finite-accessible/finacc} $\implies$ \cref*{stat:finite-accessible/filtered} $\implies$ \cref*{stat:finite-accessible/cauchy} are trivial.
+    We show \cref*{stat:finite-accessible/cauchy} $\implies$ \cref*{stat:finite-accessible/ind} below.
+    Consider the Yoneda embedding $\C\arr(\yoneda)[hook]\Psh(\C)$.
+    Let $D\colon\I\to \C$ be a functor from a small filtered category, and let $X\in\Psh(\C)$ be a colimit of $\I\arr(D)\C\arr(\yoneda)[hook]\Psh(\C)$.
+    Our goal is to show $X$ is representable.
+
+    We can show that $X$ is finitely presentable in $\Psh(\C)$ as follows.
+    Since any filtered category admits cospans, \cref{stat:less-than-N-colimit} shows that $X(C)$ is finite for every $C\in\C$.
+    Combining this with the finiteness of $\C$, we conclude that $X$ is finitely presentable.
+    
+    Thus, the identity $X\arr(\id) \Colim_{I\in\I}\yoneda D(I)$ factors through some coprojection.
+    \begin{equation*}
+        \begin{tikzcd}[small]
+            X\ar[rr,equal]\ar[rd,dotted] && X \\
+            & \yoneda D(I)\ar[ru,"\mathrm{coproj}_I"'] &
+        \end{tikzcd}\incat{\Psh(\C)}
+    \end{equation*}
+    Thus, $X$ is a retract of a representable one.
+    Since $\C$ is Cauchy complete, $X$ is representable.
+\end{proof}
+
+\begin{corollary}\label{stat:finite-sind-is-finacc}
+    For every finite category $\C$, $\Sind(\C)$ is essentially finite and finitely accessible.
+\end{corollary}
+\begin{proof}
+    Let $N\coloneq \card{\Mor\C} + 1$.
+    Take $X\in\Sind(\C)$ arbitrarily.
+    Since $X$ is a sifted colimit of representables and any sifted category admits cospans, \cref{stat:less-than-N-colimit} shows $\card{X(C)} < N$.
+    Therefore, $\Sind(\C)$ has only finitely many objects up to isomorphism, and for each pair of objects, there are only finitely many morphisms between them.
+    Since $\Sind(\C)$ is always Cauchy complete, \cref{stat:finite-accessible} implies that $\Sind(\C)$ is finitely accessible.
+\end{proof}
+
+\begin{example}\label{eg:twin-reflexive-pairs}
+    Let $\D$ denote the category obtained by
+    \begin{equation*}
+        \begin{tikzcd}
+            1\ar[rd,shift left=3,"d_0"]\ar[rd,shift right=3,"d_1"']
+                &
+                    &
+                    1'\ar[ld,shift left=3,"d'_1"]\ar[ld,shift right=3,"d'_0"']
+            \\
+                &
+                0\ar[ul,"s"{description}]\ar[ur,"s'"{description}]
+        \end{tikzcd}
+        \quad\text{with}\quad
+        d_i\circ s = \id_0 = d'_i\circ s'
+        \quad (i=0,1).
+    \end{equation*}
+    Since $\D$ is finite, \cref{stat:finite-sind-is-finacc} implies that $\Sind(\D)$ is finitely accessible.
+
+    The finite accessibility of $\Sind(\D)$ does not stem from the Ind--Rec decomposition.
+    Indeed, $\Rec(\D)$ can be obtained by adding coequalizers of both $(d_0,d_1)$ and $(d'_0,d'_1)$, and $\Ind(\Rec(\D)) \simeq \Rec(\D)$ by combining \cref{stat:finite-accessible} and the fact that every idempotent splits in $\Rec(\D)$.
+    However, $\Sind(\D)$ additionally contains the joint coequalizer of $(d_0,d_1)$ and $(d'_0,d'_1)$ since $\D$ itself is sifted as shown in \cite[Example~1.3]{AdamekRosickyVitale2010what}.
+    Therefore, the equivalence $\Sind(\D)\simeq\Ind(\Rec(\D))$ fails for this example.
+\end{example}
+
+The preceding results show that the (essentially) finiteness of $\C$ is sufficient for $\Sind(\C)$ to be finitely accessible.
+It is natural to ask whether this assumption can be weakened from finiteness to finite presentability.
+We end the paper with the following question.
+\begin{openproblem}
+    If $\C$ is a finitely presented category, is $\Sind(\C)$ finitely accessible?
+\end{openproblem}

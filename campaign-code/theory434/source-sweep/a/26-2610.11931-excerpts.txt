@@ -1,0 +1,264 @@
+ITEM 26 2610.11931 Data-Driven Free-Energy Learning from Trajectories via Structure-Preserving Exponential Time Differencing
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.11931/source/data_etd.tex SHA256 77186a6ed7d958cf07a3c6970f43edcaa59f1538c41d0a173c9e24a912906281 LINES 438-466
+438:     \label{eq:positive-quadrature}
+439: \end{equation}
+440: and we write $\norm{v_h}_{\infty,h}:=\max_{j\in\mathcal J_h}|v_j|$. In particular, a pointwise inequality may be multiplied by $\omega_j$ and summed, and $\normh{1}^2=\sum_j\omega_j$ is assumed to be bounded independently of $h$ (it equals $|\Omega|$ for the standard periodic quadrature).
+441: The function $F_\theta$ is applied pointwise to $v_h$.
+442: 
+443: For the maximum-bound result we impose an additional semigroup assumption.
+444: 
+445: \begin{assumption}[Positivity-preserving discrete semigroup]
+446: \label{ass:positive-semigroup}
+447: The discrete operator $\Lop_h$ generates a positivity-preserving $\ell_h^\infty$-contractive semigroup:
+448: \begin{equation}
+449:     \norm{e^{-t\Lop_h}v_h}_{\infty,h}
+450:     \le \norm{v_h}_{\infty,h},
+451:     \qquad t\ge0.
+452:     \label{eq:semigroup-contractivity}
+453: \end{equation}
+454: \end{assumption}
+455: 
+456: For example, this assumption is satisfied by standard second-order finite-difference discretizations of the Laplacian under periodic or suitable Neumann boundary conditions. The energy-dissipation theorem itself does not require the maximum principle; it only requires that the numerical states remain in a set on which the \TIFE{} density has a bounded upper curvature.
+457: \subsection{\TIFE{} parameterization}
+458: Assume that the linear operator $\Lop$ is known, while the nonlinear free-energy density $F$ is unknown. We parameterize a smooth scalar function
+459: \begin{equation}
+460:     F_\theta:\R\to\R
+461: \end{equation}
+462: by a differentiable model, for example a smooth multilayer perceptron, a spline, a polynomial basis, or another $C^2$ representation. The nonlinear force is not inferred independently. Instead, it is defined by
+463: \begin{equation}
+464:     N_\theta(z):=-F_\theta'(z).
+465:     \label{eq:tife-force}
+466: \end{equation}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.11931/source/data_etd.tex SHA256 77186a6ed7d958cf07a3c6970f43edcaa59f1538c41d0a173c9e24a912906281 LINES 634-662
+634:     \delta_{F,{\rm emp}}
+635:     &:={}
+636:     \left[\frac1{N_{\rm data}}\sum_m
+637:     \normh{F_\theta'(U^m)-F'(U^m)}^2\right]^{1/2}.
+638:     \label{eq:empirical-force-error}
+639: \end{align}
+640: 
+641: \begin{theorem}[Response residual controls empirical force error]
+642: \label{thm:response-to-empirical-force}
+643: Suppose that~\eqref{eq:clean-semidiscrete-data}--\eqref{eq:data-regularity-constants}
+644: hold and that $F,F_\theta\in C^2(\Aset_{\rm data})$. Then
+645: \begin{equation}
+646:     \boxed{
+647:     \delta_{F,{\rm emp}}
+648:     \le
+649:     \beta_{\Delta t,h}^{-1}
+650:     \left(
+651:        \mathcal R_D(\theta)
+652:        +\mathfrak N_{{\rm obs},2}
+653:        +\frac12 L_N C_t\Delta t^2
+654:     \right).}
+655:     \label{eq:empirical-force-from-training}
+656: \end{equation}
+657: Consequently, the training loss controls the empirical force error
+658: through~\eqref{eq:normalized-loss-to-residual}, with explicit contributions from
+659: observation error and the finite-step freezing defect.
+660: \end{theorem}
+661: 
+662: \begin{proof}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.11931/source/data_etd.tex SHA256 77186a6ed7d958cf07a3c6970f43edcaa59f1538c41d0a173c9e24a912906281 LINES 891-942
+891: \end{equation}
+892: Assume that every $G\in\mathfrak G$ is Lipschitz continuous on
+893: $\Aset_{\rm data}$ with a common constant $L_{\mathfrak G}$. The class may be
+894: specified through the architecture, regularization, or explicit smoothness and
+895: complexity constraints. Finally, let $c_a>0$ be a fixed scaling constant that
+896: nondimensionalizes the coefficient error.
+897: 
+898: \begin{assumption}[Joint response identifiability]
+899: \label{ass:joint-identifiability}
+900: There exists $C_{\rm id}>0$ such that, for every
+901: $(a,G)\in\mathcal I_a\times\mathfrak G$,
+902: \begin{align}
+903:  &\left[
+904:  c_a^2|a-a_\star|^2
+905:  +\frac1{N_{\rm data}}\sum_m
+906:    \normh{G(\overline U^m)-N(\overline U^m)}^2
+907:  \right]^{1/2}
+908:  \nonumber\\
+909:  &\qquad\le
+910:  C_{\rm id}
+911:  \left[
+912:  \frac1{N_{\rm data}}\sum_m
+913:  \normh{
+914:  \Phi_{\Delta t,h}(a,G;\overline U^m)
+915:  -\Phi_{\Delta t,h}(a_\star,N;\overline U^m)}^2
+916:  \right]^{1/2}.
+917:  \label{eq:joint-identifiability}
+918: \end{align}
+919: \end{assumption}
+920: 
+921: \begin{theorem}[Joint response error controls coefficient and force errors]
+922: \label{thm:joint-response-error}
+923: Suppose that Assumption~\ref{ass:joint-identifiability} holds,
+924: $(a_\alpha,N_\theta)\in\mathcal I_a\times\mathfrak G$, the clean semidiscrete
+925: trajectory remains in $\Aset_{\rm data}$, and $L_N$ and $C_t$ are defined as
+926: in~\eqref{eq:data-regularity-constants}. Set
+927: \begin{equation}
+928:     \mathcal R_{a,F}^{\rm clean}(\alpha,\theta)
+929:     :=\left[
+930:     \frac1{N_{\rm data}}\sum_m
+931:     \normh{
+932:     \Phi_{\Delta t,h}(a_\alpha,N_\theta;\overline U^m)
+933:     -\overline U^{m+1}}^2
+934:     \right]^{1/2}.
+935:     \label{eq:joint-clean-residual}
+936: \end{equation}
+937: Then
+938: \begin{align}
+939:  &\left[
+940:  c_a^2|a_\alpha-a_\star|^2
+941:  +\frac1{N_{\rm data}}\sum_m
+942:  \normh{F_\theta'(\overline U^m)-F'(\overline U^m)}^2
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.11931/source/data_etd.tex SHA256 77186a6ed7d958cf07a3c6970f43edcaa59f1538c41d0a173c9e24a912906281 LINES 1165-1193
+1165: $\Mfun(z)>0$ for $z\ge0$, the operator $\Mfun(\tau L)$ is positive definite.
+1166: \end{proof}
+1167: 
+1168: \section{Maximum-bound principle and unconditional energy stability}
+1169: 
+1170: We next show that the \TIFE{} itself provides the information required to preserve an admissible interval.
+1171: 
+1172: \begin{assumption}[Inward endpoint condition]
+1173: \label{ass:endpoint}
+1174: The \TIFE{} density satisfies
+1175: \begin{equation}
+1176:     F_\theta'(-\beta)\le0,
+1177:     \qquad
+1178:     F_\theta'(\beta)\ge0.
+1179:     \label{eq:endpoint-condition}
+1180: \end{equation}
+1181: \end{assumption}
+1182: 
+1183: \begin{lemma}[Bounded stabilized nonlinearity]
+1184: \label{lem:bounded-nonlinearity}
+1185: Suppose $F_\theta\in C^2([-\beta,\beta])$,
+1186: condition~\eqref{eq:kappa-condition} holds with $\Aset=[-\beta,\beta]$, and
+1187: Assumption~\ref{ass:endpoint} is satisfied. Then
+1188: \begin{equation}
+1189:     |H_{\kappa,\theta}(z)|\le\kappa\beta,
+1190:     \qquad |z|\le\beta.
+1191:     \label{eq:H-bound}
+1192: \end{equation}
+1193: \end{lemma}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.11931/source/data_etd.tex SHA256 77186a6ed7d958cf07a3c6970f43edcaa59f1538c41d0a173c9e24a912906281 LINES 1211-1239
+1211:     \ge H_{\kappa,\theta}(-\beta)
+1212:     =-\kappa\beta-F_\theta'(-\beta)
+1213:     \ge-\kappa\beta.
+1214: \]
+1215: This proves~\eqref{eq:H-bound}.
+1216: \end{proof}
+1217: 
+1218: \begin{theorem}[Unconditional maximum-bound principle]
+1219: \label{thm:mbp}
+1220: Assume Assumption~\ref{ass:positive-semigroup}, Assumption~\ref{ass:endpoint}, and
+1221: \[
+1222:     \kappa\ge\sup_{|z|\le\beta}F_\theta''(z).
+1223: \]
+1224: If
+1225: \[
+1226:     \norm{u_h^0}_{\infty,h}\le\beta,
+1227: \]
+1228: then the \TIFE-based ETD scheme~\eqref{eq:etd1} satisfies
+1229: \begin{equation}
+1230:     \boxed{
+1231:     \norm{u_h^n}_{\infty,h}\le\beta,
+1232:     \qquad n\ge0,
+1233:     }
+1234:     \label{eq:mbp-result}
+1235: \end{equation}
+1236: for every $\tau>0$.
+1237: \end{theorem}
+1238: 
+1239: \begin{proof}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.11931/source/data_etd.tex SHA256 77186a6ed7d958cf07a3c6970f43edcaa59f1538c41d0a173c9e24a912906281 LINES 1307-1335
+1307: \begin{equation}
+1308:     \E_{\theta,h}[v_h]
+1309:     =\frac12\innerh{v_h}{\Lop_{\kappa,h}v_h}
+1310:      +\innerh{G_{\kappa,\theta}(v_h)}{1}.
+1311:     \label{eq:shifted-energy-decomposition}
+1312: \end{equation}
+1313: 
+1314: \begin{theorem}[Unconditional dissipation of the original \TIFE]
+1315: \label{thm:energy}
+1316: Let $\Aset\subset\R$ be a convex interval containing $u_h^n$ and $u_h^{n+1}$ pointwise, and assume
+1317: \begin{equation}
+1318:     F_\theta''(z)\le\kappa,
+1319:     \qquad z\in\Aset.
+1320:     \label{eq:semiconcavity-condition}
+1321: \end{equation}
+1322: Then the \TIFE-based ETD scheme~\eqref{eq:etd1} satisfies
+1323: \begin{align}
+1324:     \E_{\theta,h}[u_h^{n+1}]
+1325:     -\E_{\theta,h}[u_h^n]
+1326:     \le{}&
+1327:     -\tau\innerh{
+1328:     \Mfun(\tau\Lop_{\kappa,h})\dt u_h^{n+1}}
+1329:     {\dt u_h^{n+1}}
+1330:     \nonumber\\
+1331:     &-\frac12
+1332:     \norm{u_h^{n+1}-u_h^n}_{\Lop_{\kappa,h},h}^2
+1333:     \le0,
+1334:     \label{eq:energy-dissipation}
+1335: \end{align}
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.11931/source/data_etd.tex SHA256 77186a6ed7d958cf07a3c6970f43edcaa59f1538c41d0a173c9e24a912906281 LINES 1468-1496
+1468: We first compare the fully discrete \TIFE-based ETD solution with the exact solution of the true gradient flow when the linear operator is supplied,
+1469: \begin{equation}
+1470:     u_t+\Lop u=-F'(u).
+1471:     \label{eq:true-pde-error}
+1472: \end{equation}
+1473: The key point is that the total error naturally separates into discretization error and \TIFE-induced-force inference error.
+1474: 
+1475: \subsection{Assumptions for the error estimate}
+1476: Let $\Ih$ be the grid restriction operator. We assume that there exists a compact convex interval $\Aset$ such that
+1477: \begin{equation}
+1478:     u(x,t)\in\Aset,
+1479:     \qquad
+1480:     u_{h,j}^n\in\Aset,
+1481:     \label{eq:common-admissible-set}
+1482: \end{equation}
+1483: for all $x\in\Omega$, $j\in\mathcal J_h$, $0\le t\le T$, and $t_n\le T$.
+1484: In the MBP setting, the second inclusion follows from
+1485: Theorem~\ref{thm:mbp}.
+1486: 
+1487: Define
+1488: \begin{equation}
+1489:     \delta_F
+1490:     :=\norm{F_\theta'-F'}_{L^\infty(\Aset)},
+1491:     \label{eq:inference-error}
+1492: \end{equation}
+1493: and
+1494: \begin{equation}
+1495:     L_\theta
+1496:     :=\norm{\kappa-F_\theta''}_{L^\infty(\Aset)}.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.11931/source/data_etd.tex SHA256 77186a6ed7d958cf07a3c6970f43edcaa59f1538c41d0a173c9e24a912906281 LINES 1695-1723
+1695:     =S_{\tau,h}e_h^n
+1696:     +B_{\tau,h}
+1697:     \bigl[H_\theta(u_h^n)-H(U_h(t_n))\bigr]
+1698:     -\xi_h^{n+1}.
+1699:     \label{eq:error-equation}
+1700: \end{equation}
+1701: 
+1702: \begin{theorem}[Fully discrete error with force inference error]
+1703: \label{thm:error}
+1704: Assume the common-interval condition~\eqref{eq:common-admissible-set}, the
+1705: spatial-consistency condition~\eqref{eq:spatial-consistency}, the
+1706: regularity condition~\eqref{eq:regularity}, and the restriction-stability
+1707: condition~\eqref{eq:restriction-stability}, with
+1708: $F,F_\theta\in C^2(\Aset)$ and
+1709: \[
+1710:     \delta_F
+1711:     =\norm{F_\theta'-F'}_{L^\infty(\Aset)}<\infty,
+1712:     \qquad
+1713:     L_\theta
+1714:     =\norm{\kappa-F_\theta''}_{L^\infty(\Aset)}<\infty.
+1715: \]
+1716: Then, for $0<\tau\le\tau_0$ and $0<h\le h_0$ with no coupling condition between $\tau$ and $h$,
+1717: \begin{equation}
+1718:     \boxed{
+1719:     \max_{0\le n\le N_T}
+1720:     \normh{u_h^n-\Ih u(t_n)}
+1721:     \le
+1722:     C_T\left(
+1723:     \normh{u_h^0-\Ih u(0)}

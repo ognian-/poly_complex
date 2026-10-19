@@ -1,0 +1,7 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).resolve().parent;p=json.load(open(D/'work2-successor-output-v1.json'));P=PolynomialRing(QQ,'s');s=P.gen();u=vector(QQ,[P(z)(QQ(5)/8)for z in p['scaled324']]);r=QQ(p['radius']);assert max(abs(x)for x in u)==r
+m=[sum(x**k for x in u)for k in range(1,5)];lead=len(u)*m[3]-4*m[2]*m[0]+3*m[1]**2;assert lead>0;assert 2*u!=0
+out=dict(schema='Theory434ActualWork2CompleteStressComparison-v1',status='PASS',actual_anchor='5/8',actual_scaled_coordinates=324,actual_active_bounds=len(p['active_bounds']),actual_energy=str(u*u),ambient_gradient_squared=str(4*(u*u)),ambient_unconstrained_stationarity=False,actual_Work2_objective_degree=2,complete_graph_squared_stress_degree_on_actual_ray=4,complete_graph_quartic_leading_coefficient=str(lead),source06531_guard='Sourcecompletegraph exactsquared-distance stress optimization varies configurations without Work2period equalities, integersectors orboxbounds. Ouractual324coordinateoptimizer has nonzeroambientgradient and positivequadraticHessian; constraints andKKT produce optimality. Completegraph stress along its actualray has nonzeroquarticleadingterm, so sourcecriticalpointtheorem cannot replace thisactualphasebranch.',changed_receiver_valid=True,hostile_source_objective_substitution_rejected=True,automatic_promotions=0)
+(D/'work2-stress-comparison-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS actualWork2 quadratic versus quartic stress',float(lead),flush=True)

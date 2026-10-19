@@ -1,0 +1,260 @@
+ITEM 33 2610.12745 Variational Neural Transport for Aggregation-Diffusion Equations
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.12745/source/Onsager_NN.tex SHA256 9dbc020e079bbab0cbb179882d18822071b1058c8b723882c053082865613b8a LINES 383-411
+383: 
+384: This notation will be used in the following analysis.
+385: Under these assumptions, it is well known (see, e.g., \cite{CMV03,AGS}) that
+386: \eqref{Ori_sys} admits a unique global Wasserstein gradient flow satisfying mass conservation and the energy dissipation identity.
+387: Moreover, when $t \rightarrow \infty$, the solution approaches a stationary equilibrium, whose long-time behavior is characterized by the dissipation of the relative free energy. More precisely, we have the following proposition.
+388: \fi
+389: 
+390: \begin{proposition}\label{KL_sta}
+391: Let $\rho$ be a solution to (\ref{Ori_sys}) and $\pi$ be a stationary solution satisfying
+392: \begin{equation*}
+393: \mu[\pi]={\rm const}. 
+394: %\nabla_x \pi + \pi \nabla_x \cdot (V + W \ast \pi) = 0.
+395: \end{equation*}
+396: Define the relative free energy  
+397: $$
+398: E(\rho \mid \pi)=\int_{\Omega} (H(\rho)-H(\pi) -H'(\pi)(\rho-\pi))dx +\frac{1}{2}\int_{\Omega \times \Omega} 
+399: W(x-y)(\rho-\pi)(x)(\rho-\pi)(y)dxdy. 
+400: $$
+401: If $W$ is positive semi-definite, then $E(\rho\mid \pi) \geq 0$ and is monotonically non-increasing along solutions of  (\ref{Ori_sys}). 
+402: More precisely,  
+403: $$
+404: \frac{d}{dt}E(\rho\mid\pi)=-\int_{\Omega} \rho |\nabla_x \mu [\rho]|^2 dx.  
+405: $$
+406: Consequently, the relative free energy is a Lyapunov functional for \eqref{Ori_sys}.
+407: \end{proposition}
+408: 
+409: A detailed proof is given in Appendix~\ref{AppendixA}.
+410: 
+411: \begin{remark}[Long-time convergence]
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.12745/source/Onsager_NN.tex SHA256 9dbc020e079bbab0cbb179882d18822071b1058c8b723882c053082865613b8a LINES 570-598
+570: 
+571: Here, the density $\rho$ serves as the state variable, the velocity field $v$ acts as the control, and the continuity equation enforces mass conservation. The resulting optimization problem offers a variational characterization of the aggregation–diffusion dynamics, with the minimizer formally recovering the PDE evolution. 
+572: 
+573: \section{Theoretical foundations}
+574: \subsection{Equivalence} We first establish the equivalence between the constrained optimization problem (\ref{opt0}) and problem  (\ref{Ori_sys}).
+575: 
+576: \iffalse
+577: \begin{theorem}\label{E_U}
+578: Assume that the nonlinear aggregation-diffusion equation (\ref{Ori_sys}) admits a unique solution $\rho^*$. Then the constrained optimization problem (\ref{opt0}) admits a unique minimizer $(\rho^*, v^*)$, where 
+579: $$
+580: v^*=-\nabla_x (H'(\rho^*) + V +W*\rho^*) .
+581: $$
+582: Moreover, the minimizer $(\rho^*, v^*)$ satisfies the problem (\ref{Ori_sys}). Conversely every solution of (\ref{Ori_sys}) determines 
+583: the unique minimizer of (\ref{opt0}). Hence, the optimization problem  (\ref{opt0})  is equivalent to the aggregation-diffusion problem (\ref{Ori_sys}). 
+584: \end{theorem}
+585: \begin{proof}
+586:     The proof proceeds in two steps:\\
+587:     \textbf{Step 1} (Existence of the minimizer). Let $\rho^*$ be a solution to (\ref{Ori_sys}). Upon rewriting, we have  
+588:     \begin{equation*}
+589:         \partial_t \rho^* + \nabla_x \cdot (\rho^* v^*) = 0,
+590:     \end{equation*}
+591:     where
+592:     \begin{equation*}
+593:         % v^* = - \nabla_x \log \rho^* - \nabla_x V - \nabla_x(W\ast \rho).
+594:         v^* = - \nabla_x H'(\rho^*) - \nabla_x V - \nabla_x(W\ast \rho^*) = - \nabla_x\mu[\rho^*].
+595:     \end{equation*}
+596:     Also the no-flux boundary condition (\ref{Ori_sys}) reduces to 
+597:     \begin{equation*}
+598:         (\rho^* v^*) \cdot \bm{\mathrm{n}} = 0.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.12745/source/Onsager_NN.tex SHA256 9dbc020e079bbab0cbb179882d18822071b1058c8b723882c053082865613b8a LINES 638-666
+638: which is exactly the aggregation--diffusion equation \eqref{Ori_sys}. By the assumed uniqueness of the solutions to \eqref{Ori_sys}, we conclude that $\rho=\rho^*$. Consequently, $v=-\nabla_x\mu[\rho^*]=v^*$ almost everywhere on the support of $\rho^*$. Hence $(\rho,v)=(\rho^*,v^*)$, proving the uniqueness of the minimizer.
+639: \end{proof}
+640: \fi
+641: 
+642: 
+643: 
+644: {
+645: \begin{theorem}\label{E_U}
+646: Assume that the nonlinear aggregation--diffusion equation (\ref{Ori_sys}) admits a unique solution $\rho^*$. Then the constrained optimization problem (\ref{opt0}) attains its global  minimum value zero at $(\rho^*,v^*)$, where
+647: \[
+648: v^*=-\nabla_x \bigl(H'(\rho^*)+V+W*\rho^*\bigr).
+649: \]
+650: Conversely, any minimizer $(\rho,v)$ of (\ref{opt0}) determines a solution $\rho$ of (\ref{Ori_sys}). Hence, the constrained optimization problem (\ref{opt0}) is equivalent to the aggregation--diffusion problem (\ref{Ori_sys}). Moreover, the density $\rho^*$ is uniquely determined, and the optimal velocity $v^*$ is uniquely determined in $L^2_{\rho^*}((0, T)\times \Omega)$.
+651: %and the corresponding momentum $m^*=\rho^*v^*$ are uniquely determined}.
+652: \end{theorem}
+653: 
+654: \begin{proof}
+655: The proof proceeds in two steps.
+656: 
+657: \noindent\textbf{Step 1.} %(Existence).
+658: Let $\rho^*$ be a solution to (\ref{Ori_sys}). Upon rewriting, we have
+659: \begin{equation*}
+660:     \partial_t \rho^*+\nabla_x\cdot(\rho^*v^*)=0,
+661: \end{equation*}
+662: where
+663: \begin{equation*}
+664:     v^*
+665:     =-\nabla_x H'(\rho^*)-\nabla_x V-\nabla_x(W\ast\rho^*)
+666:     =-\nabla_x\mu[\rho^*].
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.12745/source/Onsager_NN.tex SHA256 9dbc020e079bbab0cbb179882d18822071b1058c8b723882c053082865613b8a LINES 973-1027
+973: % The following lemma shows the relationship between the $L^2$- norm and the KL divergence of $\rho$ and $\rho^*$. 
+974: %The estimate relies on the strict positivity of $\rho^*$, which follows from the principle of parabolic maximum; see \cite[Chapter 2, Theorem 2.9]{Lieberman1996}.
+975: %Chapter 2, Theorem 2.9.
+976: 
+977: 
+978: Combining these lemmas, we obtain the following estimate on the KL divergence:
+979: 
+980: \begin{theorem}\label{KL_control}
+981:     (Time evolution of KL divergence) Let $\rho^*$ be the solution to (\ref{Ori_sys}) with initial density 
+982:     $$
+983:     0<m_0\leq \rho_0 \leq M_0. 
+984:     $$
+985:     Let $v$ be Lipchitz in $x$ and continuous in $t$,  and $\rho$ satisfies  equation (\ref{Model_eq}) subject to  boundary condition (\ref{Model_bc}) and same initial data $\rho_0$, then
+986:     \begin{equation*}
+987:         \frac{d}{dt}D_{KL}(\rho\|\rho^*)\leq \int_\Omega \rho| v + \nabla_x \log \rho + \nabla_x V + \nabla_x( W \ast \rho)|^2 \,dx +  C D_{KL}(\rho\|\rho^*).
+988:     \end{equation*}
+989:     Moreover, 
+990:     \begin{equation}\label{Up_KL}
+991: D_{KL}(\rho\|\rho^*)
+992: \le
+993: e^{CT}
+994: \int_0^T
+995: \left(
+996: \int_\Omega \rho| v + \nabla_x \log \rho + \nabla_x V + \nabla_x( W \ast \rho)|^2 \,dx
+997: \right) dt.
+998: \end{equation}
+999: where $C$ depends on $m_0, M_0, T, \|\nabla_x \cdot v\|_{L^\infty([0, T]\times \Omega)}$ and $\|\nabla_x W\|_{L^1(\Omega)}$.
+1000: \end{theorem}
+1001: The proof details are provided in Appendix~\ref{AppendixA}.
+1002: 
+1003: \iffalse
+1004: As a direct consequence, we can derive an upper bound on the KL divergence over a finite time interval.
+1005: 
+1006: \begin{theorem}\label{KL_control}
+1007:     (Upper bound of KL divergence)  Let $\rho^*$ be the solutions to (\ref{Ori_sys}), and $\rho$ satisfy the model equations (\ref{Model_eq}), corresponding to their boundary conditions in (\ref{Ori_sys},\ref{Model_bc}). Assume $\rho > 0$, we have:
+1008:     \begin{equation}\label{Up_KL}
+1009: D_{KL}(\rho\|\rho^*)
+1010: \le
+1011: e^{CT}
+1012: \int_0^T
+1013: \left(
+1014: \int_\Omega \rho| v + \nabla_x \log \rho + \nabla_x V + \nabla_x( W \ast \rho)|^2 \,dx
+1015: \right) dt.
+1016: \end{equation}
+1017: \end{theorem}
+1018: \fi
+1019: 
+1020: \begin{remark}[Regularization of non-negative initial data] If the initial density $\rho_0$ vanishes at some points, the strict positivity assumption
+1021: in Theorem~\ref{KL_control} is not satisfied. In the numerical
+1022: implementation, we therefore regularize the initial density by adding a small
+1023: positive constant $\delta>0$ and renormalizing to preserve the
+1024: total mass. Specifically, we set
+1025: \[
+1026:     \rho_0^\delta(x)
+1027:     :=
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.12745/source/Onsager_NN.tex SHA256 9dbc020e079bbab0cbb179882d18822071b1058c8b723882c053082865613b8a LINES 2163-2214
+2163: \rho_0(x_0)\,dx_0.
+2164: \end{equation*}
+2165: \end{lemma}
+2166: \fi
+2167: 
+2168: Then we first state the main error estimate.
+2169: 
+2170: \begin{assumption}\label{Ass_thm}
+2171: Let $\rho^*$ denote the strictly positive, smooth solution to \eqref{Ori_sys}, and set
+2172: $s^*:=\nabla_x\log\rho^*.$
+2173: Assume that:
+2174: \begin{itemize}
+2175:     \item[(i)] the potentials are smooth so that
+2176:     \begin{equation*}
+2177:     \nabla_x V\in W^{1,\infty}(\Omega),
+2178:     \qquad
+2179:     \nabla_x W\in L^1(\Omega)\cap W^{1,\infty}(\Omega);
+2180:     \end{equation*}
+2181:     \item[(ii)] for the parameters $\theta$ considered in the error analysis,
+2182:     \begin{equation*}
+2183:     v_\theta,\ \nabla_xv_\theta,\ \nabla_x(\nabla_x\cdot v_\theta)
+2184:     \in L^\infty([0,T]\times\Omega),
+2185:     \end{equation*}
+2186:     and $v_\theta$ is Lipschitz continuous in $t$, uniformly in $x\in\Omega$, i.e.,
+2187:     $\partial_t v_\theta\in L^\infty([0,T]\times\Omega)$.
+2188: \end{itemize}
+2189: \end{assumption}
+2190: 
+2191: The main result is summarized in Theorem \ref{Thm_total_error}.
+2192: 
+2193: \begin{theorem}\label{Thm_total_error}
+2194: Assume that the initial density $\rho_0$ is strictly positive and sufficiently smooth, with total mass $M:=\int_\Omega \rho_0\,dx$.
+2195: Let $\rho^*$ be the smooth solution for \eqref{Ori_sys}. Under Assumption~\ref{Ass_thm}, let $\theta_k$ denote the parameter obtained after $k$ iterations.
+2196: 
+2197: \iffalse
+2198: assume further that, for the parameters considered in the error analysis,
+2199: \begin{equation*}
+2200: v_\theta,\quad
+2201: \nabla_x v_\theta,\quad
+2202: \nabla_x(\nabla_x\cdot v_\theta)
+2203: \in L^\infty([0,T]\times\Omega).
+2204: \end{equation*}
+2205: In addition, assume $v_\theta$ is Lipschitz in $t$, uniformly in $x\in\Omega$, i.e.
+2206: \begin{equation*}
+2207: \partial_t v_\theta \in L^\infty([0,T]\times\Omega).
+2208: \end{equation*}
+2209: \fi
+2210: 
+2211: \iffalse
+2212: Let $\rho^*$ denote the exact solution and
+2213: \begin{equation*}
+2214: s^*:=\nabla_x\log\rho^*.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.12745/source/Onsager_NN.tex SHA256 9dbc020e079bbab0cbb179882d18822071b1058c8b723882c053082865613b8a LINES 2625-2653
+2625: \widetilde C\left(N_p^{-1/2}+\Delta t\right),
+2626: \end{aligned}
+2627: \end{equation*}
+2628: where $\widetilde C>0$ is independent of $N_p$ and $\Delta t$.
+2629: \end{lemma}
+2630: Combined with all estimates, we have the following theorem for the total error:
+2631: 
+2632: \begin{theorem}
+2633: Assume that the assumptions of Lemma \ref{Lemma_LD} - \ref{Lemma_MC} hold. Then
+2634: \begin{equation*}
+2635: L_S(\theta_k)
+2636: \le
+2637: \varepsilon_{\mathrm{app}}
+2638: +
+2639: \varepsilon_{\mathrm{opt}}
+2640: +
+2641: C^\ast\left(N_p^{-1/2}+\Delta t\right),
+2642: \end{equation*}
+2643: where $\varepsilon_{\mathrm{opt}}$ is the optimization error of the training loss, and
+2644: \begin{equation*}
+2645: \begin{aligned}
+2646: \varepsilon_{\mathrm{app}}
+2647: :=\;C_S
+2648: \int_0^T
+2649: \|v_{\theta_S}(t,\cdot)-v^*(t,\cdot)\|^2_{W^{2,\infty}(\Omega)}
+2650: \,dt,
+2651: \end{aligned}
+2652: \end{equation*}
+2653: where $C_S>0$ has the same dependence as in Lemma \ref{Lemma_LD}.
+FILE /home/ogi-agent/github/poly-assist/sources/arxiv/2610.12745/source/Onsager_NN.tex SHA256 9dbc020e079bbab0cbb179882d18822071b1058c8b723882c053082865613b8a LINES 3630-3658
+3630: 
+3631: 
+3632: 
+3633: 
+3634: 
+3635: \iffalse
+3636: 
+3637: \begin{theorem}\label{KL_sta}
+3638:         Let $\rho^*$ be a solution to (\ref{Ori_sys}), and let $\pi$ be a stationary solution satisfying
+3639:         \begin{equation*}
+3640:             \nabla_x \pi + \pi \nabla_x \cdot (V + W \ast \pi) = 0.
+3641:         \end{equation*}
+3642:     Assume that $W$ is symmetric and convex, then
+3643:     \begin{equation*}
+3644:         \frac{d}{dt}D_{KL}(\rho^*\|\pi) \leq 0.
+3645:     \end{equation*}
+3646:     \end{theorem}
+3647: % Proof of Theorem \ref{KL_sta}:
+3648: \begin{proof}
+3649: Recall the definition of $D_{KL}$, differentiating with respect to time yields
+3650: \begin{equation*}
+3651:     \frac{d}{dt} D_{KL}(\rho^* \| \pi) = \int_\Omega\partial_t \rho^* \left(\log \frac{\rho^*}{\pi} +1 \right)\,dx.
+3652: \end{equation*}
+3653: 
+3654: Using (\ref{Ori_sys}), and integration by parts, we obtain 
+3655: \begin{equation*}
+3656:     \frac{d}{dt} D_{KL}(\rho^* \| \pi) = - \int_\Omega\Big( \nabla_x \rho^* + \rho^* \nabla_x (V + W * \rho^*) \Big) \cdot \nabla_x \log \frac{\rho^*}{\pi} \,dx.
+3657: \end{equation*}
+3658: 

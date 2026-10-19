@@ -1,0 +1,424 @@
+\section{Basics: links, diagrams, the band game and RL}
+\label{sec:background}
+
+We work in the $3$-sphere $\S^3$.
+A smooth $\ell$\emph{-component link} in $\S^3$ is a smooth embedding 
+\[
+L \colon \bigcup_{i=1}^{\ell} \S^1 \times \{i\} \hookrightarrow \S^3, 
+\]
+and a \emph{knot} is a $1$-component link.
+We usually identify $L$ with its image, which is a smooth, oriented one-dimensional submanifold of $\S^3$, and we denote its connected components by $K_1, \dots, K_{\ell}$.
+Links are regarded up to \emph{ambient isotopy}, that is, up to a smooth family of diffeomorphisms of $\S^3$ starting at the identity and carrying one link onto the other.
+
+Although links live in $\S^3$, they can be faithfully encoded by $2$-dimensional pictures, called \emph{link diagrams}. A diagram $D$ of $L$ is a projection of $L$ onto a plane, which is an immersion with only transverse double points, called \emph{crossings}, at each of which we record which of the two strands lies above the other.
+The over/under decoration is exactly what is needed to recover $L$ from $D$ up to ambient isotopy, so a diagram encodes the link up to equivalence.
+By Reidemeister's theorem \cite[Theorem 3.8.1]{cromwell2004knots}, two diagrams represent equivalent links if and only if one can be transformed into the other via a sequence of planar isotopies and \emph{Reidemeister moves}, of which there are three.
+
+Diagrams are also convenient from a computational perspective, since they admit a compact encoding known as a \emph{PD code}.
+Let $D$ be an oriented link diagram with $n$ crossings.
+Label each crossing with an integer from $1$ to $n$. Then start from a crossing and walk along the link following the orientation, labelling each segment between two crossings with integers starting from $1$ in increasing order, and repeating for every component, always increasing the segment labels.
+The resulting \emph{Planar Diagram code (PD code)} is the ordered list of $n$ 4-tuples, where the $i$-th tuple corresponds to the $i$-th crossing and encodes the labels of the four segments around the crossing, starting from the incoming under-strand and going around counter-clockwise.
+The isotopy type of a connected link diagram in $S^2$ is uniquely determined by its PD code.
+In $\R^2$, the only ambiguity when reconstructing a connected diagram from a PD code is the choice of the unbounded region.
+A given diagram admits several PD codes, depending on the choice of labels.
+For multi-component links with few crossings on some components, it might happen that the orientation is not uniquely determined, and this problem is avoided by adding the data of crossing signs ($\pm 1$) to the PD code.
+A PD code for the trefoil can be seen in Figure~\ref{fig:PD_trefoil}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3.4cm]{trefoil_PD.pdf}
+    \caption{A PD code of the trefoil is $[(6,3,1,4), (4,1,5,2), (2,5,3,6)]$, where the crossings are labelled as $Ci$ for $i \in \{1,2,3\}$.}
+    \label{fig:PD_trefoil}
+\end{figure}
+
+
+\subsection{The unknotting number and the band path}
+\label{subs:unknotting-num}
+
+The unknotting number, denoted by $\unk$, is a numerical invariant measuring how knotted a link is.
+To define it, we need the notion of \emph{crossing change}, an elementary move that lets the link pass through itself.
+It is a regular homotopy of the link which is an embedding except for a single time when there is exactly one transverse double point, where two strands of the link pass through each other.
+By iterating this move finitely many times, any link can be turned into the unknot; see~\cite[Section~3.1]{adams2004knotbook}.
+We are interested in the minimum number of times we need to perform this move.
+
+\begin{definition}[Unknotting number]
+\label{def:unknotting-number-link}
+    Let $L$ be a link in $\S^3$ with $\ell \geq 1$ components.
+    The \emph{unknotting number} $\unk{L}$ is the minimum number of crossing changes required to turn $L$ into the $\ell$-component unlink.
+\end{definition}
+
+For $\ell \geq 2$, the unknotting number is also called ``unlinking number''. We will call it the unknotting number for both knots and links.
+Computing this value is very difficult, and no general algorithm is currently known.
+Even though the problem is $3$-dimensional in nature, we can recast it in the completely two-dimensional framework of link diagrams.
+Given a crossing $c$ of a diagram $D$, by a crossing change at $c$, we mean the local modification that swaps which of the two strands at $c$ lies above the other, leaving the rest of $D$ unchanged.
+Every diagram $D$ can be turned into a diagram of an unlink by changing at most $c(D)$ crossings, where $c(D)$ is the number of crossings of $D$.
+Write $\unk{D}$ for the minimal number of crossing changes needed to obtain the unlink from $D$.
+This is only an upper bound on $\unk{L}$, as a different diagram may admit a shorter sequence.
+Indeed, for any link $L$, one has
+\[
+\unk{L} = \min_{\substack{D \text{ diagram} \\ \text{for } L }} \unk{D}.
+\]
+While $u(D)$ can be computed by changing all subsets of crossings of size at most $c(D)/2$ (which is still computationally expensive), every link has infinitely many diagrams, and there are links for which the minimum is not achieved by a minimal crossing number diagram.
+
+To remove this dependence on a specific diagram while still working with combinatorial moves in dimension 2, we package the data of ``deforming first, then performing a crossing change'' into a single elementary object called a \emph{band path}.
+
+\begin{definition}[Band path]
+\label{def:band-path}
+    A \emph{band path} on a diagram of $L$ consists of
+    \begin{itemize}
+        \item an edge of the diagram between two neighbouring crossings of $L$;
+        \item a sequence of crossing-increasing Reidemeister~II moves we want to perform on that edge, possibly interleaved with Reidemeister~I moves. This is the ``path'' along which we slide the chosen edge to reach a target edge of the diagram.
+    \end{itemize}
+\end{definition}
+
+At the end of the band path, we are going to perform the crossing change at one of the two new crossings created by the last Reidemeister~II move.
+An example can be seen in Figure~\ref{fig:unknotting_number_trefoil_band}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.20\linewidth, valign=t]{trefoil-band_path_1.pdf}
+    \hspace{15pt}
+    \includegraphics[width=0.20\linewidth, valign=t]{trefoil-band_path_2.pdf}
+    \hspace{15pt}
+    \includegraphics[width=0.20\linewidth, valign=t]{trefoil-band_path_4.pdf}
+    \\[10pt]
+    \includegraphics[width=0.20\linewidth, valign=b]{trefoil-band_path_4b.pdf}
+    \hspace{15pt}
+    \includegraphics[width=0.20\linewidth, valign=b]{trefoil-band_path_5.pdf}
+    \hspace{15pt}
+    \includegraphics[width=0.19\linewidth, valign=b]{unknot.pdf}
+    \caption{The trefoil has unknotting number at most 1: movie with a band.}
+    \label{fig:unknotting_number_trefoil_band}
+\end{figure}
+
+A crossing change on a diagram can be represented by a band path. Indeed, we can perform a single Reidemeister~II move (and possibly one Reidemeister~I move), where the initial and target edges meet at the crossing we want to change, followed by changing one of the two new crossings and then locally simplifying using Reidemeister moves. Again, see Figure~\ref{fig:unknotting_number_trefoil_band}.
+Therefore, from now on, when we say ``we perform a crossing change'', we actually mean that we choose a band path and change one of the two crossings created by the final Reidemeister~II move.
+The unknotting number $\unk{L}$ of a link $L$ is the minimal number of band paths needed to turn a diagram of $L$ into a diagram of the unlink.
+This allows us to work with a fixed diagram instead of having to explore all diagrams of $L$.
+However, there are infinitely many band paths. Our implementation only allows paths that do not intersect themselves and visit each edge, including the initial and target edges, at most once (visiting the same component of the complement of the diagram multiple times is allowed).
+
+\begin{remark}[Orientation independence of $\unk{L}$]
+\label{rmk:u-orientation-independent}
+    The unknotting number is defined purely in terms of crossing changes, and a crossing change simply swaps the overstrand and the understrand at a crossing, independently of any orientation.
+    Therefore, $\unk{L}$ is well defined for \emph{unoriented} links.
+    This is in sharp contrast with many of the invariants we will use to \emph{bound} $\unk{L}$ in Appendix~\ref{sec:bounds}, which do require a choice of orientation.
+\end{remark}
+
+
+\subsection{The slice genus}
+\label{subs:slice-genus}
+
+A central theme in low-dimensional topology is the study of surfaces bounded by a given knot.
+Seifert~\cite{seifert1935geschlecht} gave an algorithm producing, for any knot $K$, a compact, connected, oriented surface $S \subset \S^3$ with $\partial S = K$. The minimal genus of such a surface is an invariant of $K$, called the \emph{Seifert genus} of $K$ and denoted by $\genSeif{K}$.
+Both the algorithm and the definition apply verbatim to a link $L$.
+
+Let $B^4 = \{ x \in \R^4 \mid \norm{x} \leq 1 \}$, so that $\S^3 = \partial B^4$, and fix a knot $K$ in $\S^3$.
+
+\begin{definition}[Slice surface and slice genus]
+\label{def:slice-genus}
+    A \emph{slice surface} for a knot $K$ is a compact, connected, oriented surface $F$ smoothly embedded in $B^4$ such that $\partial F = K$.
+    The \emph{slice genus} $\gen{K}$ of $K$ is the minimal genus of a slice surface for $K$.
+\end{definition}
+
+Note that $\gen{K} \leq \genSeif{K}$, as a Seifert surface can be embedded in $B^4$ to become a slice surface.
+A useful way to visualise a slice surface is as a movie of links.
+Let $r \colon B^4 \to \R$ be the radial function.
+We regard $t := 1 - r$ as time and intersect the surface with successive $3$-dimensional level sets.
+At a regular time, we obtain a link in a copy of $\S^3$, which we represent by a diagram in the plane.
+As $t$ increases, these diagrams change by planar isotopies, Reidemeister moves, and a non-trivial local change called a \emph{band move}, which records a saddle point of the surface with respect to $t$.
+
+The movie starts at $t=0$ with a diagram of our knot $K$ and ends with a diagram of the unlink. Then we glue discs to the components of the final unlink, corresponding to local maxima of $t$ on the surface.
+The whole trace swept out by the moving diagram, together with these final caps, is a compact, oriented surface $F \subset B^4$ with $\partial F = K$; i.e., a slice surface for $K$.
+Its genus is determined entirely by the moves we performed during the movie, so every such movie gives an explicit upper bound on $\gen{K}$.
+
+The slice genus and the unknotting number are related by the inequality $g_4(K) \le u(K)$. This can be seen by smoothing the double points of the immersed surface in $B^4$ that the regular homotopy in $S^3$ from $K$ to the unknot traces out, and noting that each smoothing increases the genus by one.
+It should now be clear that the band framework that we developed for $\unk{K}$ in Section~\ref{subs:unknotting-num} can be reused almost verbatim to produce diagrammatic upper bounds on $\gen{K}$ as well.
+The key is to perform a band move instead of crossing changes at the end of the band: instead of swapping the over/under information at one of the new crossings produced by the final Reidemeister~II move of a band, we identify a target edge, cut the target and the band, and reconnect them in a way that agrees with the orientation of the two edges; see Figure~\ref{fig:band_move_oriented}.
+
+\begin{figure}[ht]
+    \hspace{30pt}
+    \hfill
+    {\begin{minipage}[c]{0.30\textwidth}
+        \centering
+        \includegraphics[width=0.8\linewidth]{band_move_oriented_notwist.pdf}
+    \end{minipage} \hspace{15pt}
+    \begin{minipage}{0.30\textwidth}
+        \centering
+        \includegraphics[width=0.8\linewidth]{band_move_oriented_twist1.pdf} \\
+
+        \vspace{5pt}
+
+        \includegraphics[width=0.8\linewidth]{band_move_oriented_twist2.pdf}
+    \end{minipage}}
+    \hfill
+    \hspace{30pt}
+    \caption{Band move.
+    The top strand (in black) is the target edge and the bottom one (in green) is the final part of the band before the band move takes place.
+    Orientation is crucial. On the left, no twist is needed. On the right, we have two possible cases, which we can think of as performing a final Reidemeister~I move before the band move takes place. This Reidemeister~I move is right-handed in the top picture and left-handed in the bottom picture.}
+    \label{fig:band_move_oriented}
+\end{figure}
+
+We can therefore play exactly the same game as before on a fixed diagram of $K$ (choose a strand to deform, slide it next to a target strand via Reidemeister~II moves, possibly interleaved with Reidemeister~I moves) but now we conclude each band with a band move rather than a crossing change.
+A sequence of such band paths taking a diagram of $K$ to the unknot produces a slice surface for $K$ whose genus is an explicit upper bound on $\gen{K}$.
+
+This unifies the two computations into a single combinatorial game on a fixed diagram of $K$. 
+We choose a sequence of band paths, each ending either in a crossing change or in a band move, that simplifies the diagram to the unknot or an unlink, and try to minimise the upper bound we obtain.
+This is exactly the setup for our agents in Section~\ref{sec:env}.
+
+\begin{example}[Slice surface of genus one for the trefoil]
+\label{ex:trefoil-slice}
+
+As a concrete example, we study the case of the left-handed trefoil $K$.
+Figures~\ref{fig:slice_example1} and~\ref{fig:slice_example2} show a \emph{slice movie} building a slice surface of genus one for the trefoil.
+At time $t \in [0,1]$, we draw the portion $F^t$ of the surface $F$ that we have constructed so far, and above it the link $L_t = \partial F^t \setminus K$ (i.e., the ``bottom boundary'' with respect to the radial function on $B^4$).
+While we represent $L_{t}$ with its actual link diagram, we represent the ``horizontal sections'' of $F^t$ as circles.
+
+\begin{figure}[ht]
+    \centering
+    \begin{subfigure}[b]{0.17\textwidth}
+        \centering
+        \includegraphics[scale=0.14, valign=t]{slice_0a.pdf}\rule[-4.7cm]{0pt}{0pt}
+        \caption{Time $t_a = 0$}
+        \label{subfig:slice1-a}
+    \end{subfigure}
+    \hspace{3pt}
+    \begin{subfigure}[b]{0.17\textwidth}
+        \centering
+        \includegraphics[scale=0.14, valign=t]{slice_1.pdf}\rule[-4.7cm]{0pt}{0pt}
+        \caption{Time $t_b > t_a$}
+        \label{subfig:slice1-b}
+    \end{subfigure}
+    \hspace{3pt}
+    \begin{subfigure}[b]{0.17\textwidth}
+        \centering
+        \includegraphics[scale=0.14, valign=t]{slice_2.pdf}\rule[-4.7cm]{0pt}{0pt}
+        \caption{Time $t_c > t_b$}
+        \label{subfig:slice1-c}
+    \end{subfigure}
+    \hspace{0pt}
+    \begin{subfigure}[b]{0.17\textwidth}
+        \centering
+        \includegraphics[scale=0.14, valign=t]{slice_3.pdf}\rule[-4.7cm]{0pt}{0pt}
+        \caption{Time $t_d > t_c$}
+        \label{subfig:slice1-d}
+    \end{subfigure}
+    \hspace{6pt}
+    \begin{subfigure}[b]{0.17\textwidth}
+        \centering
+        \includegraphics[scale=0.14, valign=t]{slice_5.pdf}\rule[-4.7cm]{0pt}{0pt}
+        \caption{Time $t_e > t_d$}
+        \label{subfig:slice1-e}
+    \end{subfigure}
+    \caption{Building a slice surface for the trefoil: first part.}
+    \label{fig:slice_example1}
+\end{figure}
+
+Let us start with the trefoil $K = L_{0}$ depicted in Figure~\ref{subfig:slice1-a}. Recall that $K$ lives in $\S^3$; i.e., the boundary of $B^4$.
+We push the trefoil from $\S^3$ inside the ball $B^4$, obtaining at time $t_b$ a cylinder with the trefoil as its base; see Figure~\ref{subfig:slice1-b}.
+We select a portion of $L_{t_b}$ highlighted in green in the figure.
+We continue pushing down the link while deforming it with a Reidemeister~II move until we reach the state depicted in Figure~\ref{subfig:slice1-c}.
+At this point, we can perform the \emph{band move} shown in Figure~\ref{subfig:slice1-d}, which corresponds to adding a saddle to $F^{t_d}$ and results in the link $L_{t_e}$ shown in Figure~\ref{subfig:slice1-e}.
+
+\begin{figure}[ht]
+    \centering
+    \begin{subfigure}[b]{0.17\textwidth}
+        \centering
+        \includegraphics[scale=0.12, valign=t]{slice_6.pdf}\rule[-5.45cm]{0pt}{0pt}
+        \setcounter{subfigure}{5}
+        \caption{Time $t_f > t_e$}
+        \label{subfig:slice2-f}
+    \end{subfigure}
+    \hspace{5pt}
+    \begin{subfigure}[b]{0.17\textwidth}
+        \centering
+        \includegraphics[scale=0.12, valign=t]{slice_8.pdf}\rule[-5.45cm]{0pt}{0pt}
+        \caption{Time $t_g > t_f$}
+        \label{subfig:slice2-g}
+    \end{subfigure}
+    \hspace{5pt}
+    \begin{subfigure}[b]{0.17\textwidth}
+        \centering
+        \includegraphics[scale=0.12, valign=t]{slice_10.pdf}\rule[-5.45cm]{0pt}{0pt}
+        \caption{Time $t_h > t_g$}
+        \label{subfig:slice2-h}
+    \end{subfigure}
+    \hspace{5pt}
+    \begin{subfigure}[b]{0.17\textwidth}
+        \centering
+        \includegraphics[scale=0.12, valign=t]{slice_11.pdf}\rule[-5.45cm]{0pt}{0pt}
+        \caption{Time $t_i > t_h$}
+        \label{subfig:slice2-i}
+    \end{subfigure}
+    \hspace{5pt}
+    \begin{subfigure}[b]{0.17\textwidth}
+        \centering
+        \includegraphics[scale=0.12, valign=t]{slice_12.pdf}\rule[-5.45cm]{0pt}{0pt}
+        \caption{Time $t_j > t_i$}
+        \label{subfig:slice2-j}
+    \end{subfigure}
+    \caption{Building a slice surface for the trefoil: second part.}
+    \label{fig:slice_example2}
+\end{figure}
+
+The link $L_{t_e}$ has two components that we colour in red and blue, as shown in Figure~\ref{subfig:slice2-f}.
+As time increases, we simplify $L_{t_e}$ using a Reidemeister~II move and a Reidemeister~I move to obtain $L_{t_g}$, which is the standard diagram of the Hopf link in Figure~\ref{subfig:slice2-g}.
+We now perform another band move on the link, which results in another saddle on the surface; see Figure~\ref{subfig:slice2-h}.
+Note that this saddle fuses the two components into a knot $L_{t_h}$. We can simplify $L_{t_h}$ via two Reidemeister~I moves, obtaining $L_{t_i}$, the unknot shown in Figure~\ref{subfig:slice2-i}.
+At this point, we can cap off the final boundary component by gluing a disc to it, obtaining a surface $F$ embedded in $B^4$ for which $\partial F = K$; this can be seen in Figure~\ref{subfig:slice2-j}. This shows that the slice genus of the trefoil is at most one, concluding our example.
+
+\end{example}
+
+
+\subsubsection{Weak and strong slice genera for links}
+\label{subsubs:slice-genus-links}
+
+There are two extensions of the notion of slice genus to links.
+
+\begin{definition}[Weak and strong slice genera]
+\label{def:weak-strong-genus}
+    Let $L = \cup_{i=1}^{\ell} K_i$ be a link.
+    A \emph{weak slice surface} for $L$ is a compact, connected, oriented surface $F \subset B^4$ such that $\partial F = L$.
+    The \emph{weak slice genus} $\gen{L}$ is the minimal genus of a weak slice surface for $L$.
+
+    A \emph{strong slice surface} for $L$ is a compact, oriented surface $F \subset B^4$ with $\ell$ disjoint components $F_1, \dots, F_\ell$ such that $\partial F_i = K_i$ for $i \in \{1,\dots,\ell\}$.
+    The \emph{strong slice genus} $\sgen{L}$ is the minimal \emph{total} genus of a strong slice surface for $L$; i.e.,
+    \[
+    \sgen{L} = \min \left\{ \sum_{i=1}^{\ell} g(F_i) : F = \bigsqcup_{i=1}^{\ell} F_i \subset B^4 \text{ is a strong slice surface for } L \right\}.
+    \]
+\end{definition}
+
+We could allow disconnected surfaces in the definition of the weak slice genus without changing $\gen{L}$, since one can take the connected sum of the components of a disconnected slice surface without changing the total genus.
+In the literature, the term ``slice genus'' is used for either the weak or the strong slice genus. 
+In this paper, we refer to the weak slice genus as the ``slice genus''.
+
+Note that $\gen{L} \leq \sgen{L}$ for every link $L$.
+Indeed, if we take a strong slice surface for $L$ and remove the discs we attached to the unlink ``on the bottom'', we can attach $\ell-1$ bands between unknots from different connected components and make it connected. This process does not change the boundary or the total genus.
+Not every link bounds a strong slice surface. Indeed, if $\bigsqcup_{i=1}^\ell F_i$ is a strong slice surface for $L$, then $\lk{K_i, K_j} = F_i \cdot F_j = 0$ for any $i$, $j \in \{1,\dots,\ell\}$ with $i \neq j$; see Cavallo~\cite[Lemma~5.1]{cavallo2015links}.
+We call a link $L$ \emph{algebraically split} if $\lk{K_i, K_j} = 0$ for all $i \neq j$, and we set $\sgen{L} = + \infty$ for a link $L$ that is not algebraically split (using $\min(\emptyset) = +\infty$).
+With this convention, $\sgen{L}$ is defined for every link, and it is finite exactly for the algebraically split ones. If $L'$ is obtained from $L$ by reversing the orientation of a component, then $\sgen{L} = \sgen{L'}$; see \cite[Proposition~5.2]{cavallo2015links}.
+
+
+\subsubsection{Ribbon surfaces and the slice--ribbon conjecture}
+\label{subsubs:ribbon}
+
+As we watch  a movie as in Section~\ref{subs:slice-genus}, only two kinds of moves change the topology of the surface we are building: a band move, which adds a saddle, and the birth of a new unknotted component, which adds a local maximum of the radial function on $B^4$.
+Forbidding the second kind singles out a smaller class of surfaces and therefore yields a possibly larger invariant.
+
+\begin{definition}[Ribbon surface and ribbon genus]
+\label{def:ribbon-genus}
+    A \emph{ribbon surface} for $K$ is a slice surface $F \subset B^4$ for $K$ with no local maxima with respect to the radial function of $B^4$.
+    The \emph{ribbon genus} $\rgen{K}$ of $K$ is the minimal genus of a ribbon surface for $K$.
+    \smallskip
+    A knot with $\rgen{K} = 0$ is called a \emph{ribbon knot}; equivalently, it bounds a \emph{ribbon disc} in $B^4$.
+\end{definition}
+
+Every ribbon surface is, in particular, a slice surface, so the minimum defining $\gen{K}$ is taken over a larger set, and
+\[
+\gen{K} \leq \rgen{K}.
+\]
+Whether this inequality can be strict when $\gen{K}=0$ is the content of a long-standing open problem, raised by Fox in 1961.
+
+\begin{conjecture}[Slice--ribbon conjecture, {\cite[Problem 25]{fox1961problems}}]
+\label{conj:slice-ribbon}
+    Every slice knot is ribbon; that is, $\gen{K} = 0$ implies $\rgen{K} = 0$.
+\end{conjecture}
+
+The conjecture is still open. Families of potential counterexamples have been proposed, but none of them have been confirmed.
+See~\cite[Section~8]{gompf2010sliceribbon} for details. The higher-genus version of the conjecture is also open, which states that $\gen{K} = \rgen{K}$ for every knot $K$.
+
+Definition~\ref{def:ribbon-genus} of ribbon surfaces for knots extends to links exactly as Definition~\ref{def:weak-strong-genus} does, by requiring the ribbon surface to be connected in the weak case and to have one component per link component in the strong case. We write $\rgen{L}$ and $\rsgen{L}$ for the two resulting invariants.
+We say that the link $L$ is \emph{ribbon} if $\rsgen{L} = 0$; i.e., when its components bound disjoint ribbon discs.
+
+Conjecture~\ref{conj:slice-ribbon} has a weak and a strong version for links, and both are open.
+The strong genus-zero statement, that every slice link is ribbon, is the one usually meant in the literature (e.g., in~\cite[Section~8]{gompf2010sliceribbon}). It has been verified by Aceto, Kim, Park, and Ray~\cite{aceto2021pretzel} for $4$-stranded $2$-component pretzel links.
+
+Upper bounds on both $\rgen$ and $\rsgen$ are computed by the agents of Section~\ref{sec:env}, where the ribbon frameworks are obtained from the slice ones by removing the birth of an unknotted component from the set of allowed moves.
+
+\subsubsection{Computation of the slice genus from a movie}
+\label{subsubs:computation-slice-genus-from-movie}
+
+We explain how to compute the genus of a slice surface from a movie.
+For a compact, connected, orientable surface $F$ with $\abs{\partial F}$ boundary components,
+\begin{equation}
+    \label{eq:genus-bound-surface}
+    g(F) = \frac{2 - \chi(F) - \abs{\partial F}}{2};
+\end{equation}
+see~\cite[Section 1.1.1]{farb2011mappingclass}.
+Start with an $\ell$-component link $L$ for which we want to build the slice surface, and let $F^t$ be the surface we have built until time $t$.
+Before any births or band attachments, $\chi(F^t) = 0$, as $F^t$ is a disjoint union of annuli.
+Assume we have reached the end of the slice movie, obtaining a compact, connected, orientable surface $F$, which is a cobordism between $L$ and the $m$-component unlink. 
+Therefore, the surface has $\ell+m$ boundary components.
+Each birth increases the Euler characteristic by one, while each band attachment decreases it by one. Denoting by $b$ the number of births and by $\beta$ the number of band attachments, the Euler characteristic of the surface is $b - \beta$, and equation~\eqref{eq:genus-bound-surface} gives
+\begin{equation}\label{eq:genus-link-slice-surf}
+    g(F) = \frac{2 - (b - \beta) - \left( \ell + m \right)}{2}.
+\end{equation}
+By capping the $m$ components of the unlink, we increase the Euler characteristic by $m$ and remove $m$ boundary components; hence, the genus remains the same.
+
+We can actually use the above formula during an episode to compute the ``partial genus'' of the surface we are building.
+This is useful for understanding ``how much genus has been created so far'', since this quantity can only increase as the episode continues.
+When the intermediate surface $F^t$ is disconnected, with components $F_1^t, \dots, F_{c_t}^t$, we define its total genus as $g(F^t) := \sum_{i=1}^{c_t} g(F_i^t)$. 
+By equation~\eqref{eq:genus-link-slice-surf}, if $L_t$ has $m_t$ components and we have encountered $b_t$ births and $\beta_t$ band attachments by time $t$, then
+\begin{equation}\label{eq:genus}
+g(F^t) = \frac{2c_t + \beta_t - b_t - \ell - m_t}{2}.
+\end{equation}
+
+Let $K_1,\dots,K_\ell$ be the components of the link $L$. A strong slice surface $F$ for $L$ is disconnected by definition. Write $F = \sqcup_{j=1}^\ell F_j$, where the $F_j$ are the connected components of the surface and $\partial F_j = K_j$. We compute $g(F_j)$ for each $j \in \{1,\dots,\ell\}$ using equation~\eqref{eq:genus-link-slice-surf}, and the total genus of $F$ as 
+\begin{equation}
+    g(F) := \sum_{j=1}^\ell g(F_j) = \frac{2\ell + \beta - b - \ell - m}{2}.
+\end{equation}
+Note that a movie of $F$ fuses every unknot component that is born into a surface component that intersects $L$. In our implementation, we track every unknot component born separately and discard it if it does not fuse into a component that intersects $L$ by the end of the episode.
+
+\subsection{RL basics}
+\label{subs:rl-basics}
+
+Reinforcement learning (RL) is a machine learning framework for sequential decision problems.
+The first ideas behind RL, the principle of learning from rewards and punishments, go back to the 1950s, but the most striking demonstrations are much more recent.
+In the 1990s, \emph{TD-Gammon}~\cite{TD-gammon} reached near world-class play in backgammon, the first sign that this kind of training could lead to genuine expertise.
+In 2016, \emph{AlphaGo}~\cite{Silver2016} defeated world champion Lee Sedol at Go, a game long considered too complex for computers to play at the highest level.
+In 2017, \emph{AlphaGo Zero}~\cite{Silver2017} learned Go from scratch, without ever looking at a human game, suggesting that the method can discover its own playing style entirely from experience.
+
+The basic picture is that of an \emph{agent} that interacts with an environment by repeatedly choosing actions. Good moves are rewarded with a positive score, while bad moves receive a negative one, and the agent's goal is to maximise its total score over time.
+Through trial and error, an initially random agent gradually learns strategies that lead to higher cumulative rewards.
+
+The interaction is organised as a loop, sketched in Figure~\ref{fig:rl_loop}.
+From a given state, the agent observes the environment and selects one of the available actions according to its current strategy.
+The environment then carries out the action and returns both a reward, quantifying how good that move was, and a new state, which plays the role of ``present state'' in the following iteration. The process repeats until the episode ends.
+The rewards collected along the way are what the agent uses to revise its strategy between episodes, rather than a rule for choosing the next move.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{rl_loop_v2.pdf}
+    \caption{Schematic of the RL loop.}
+    \label{fig:rl_loop}
+\end{figure}
+
+To make this picture more precise, the agent's strategy is encoded by a \emph{policy} $\pi(a \mid s)$, which is a typically probabilistic prescription assigning to each state $s$ a distribution over the available actions $a$.
+The agent does \emph{not} simply pick the action with the highest immediate reward. Rather, its goal is to maximise the \emph{scalar discounted return}
+\[
+\mathbb{E}_{\pi}\!\left[\, \sum_{t \geq 0} \gamma^{t} \, r_t \,\right]
+\]
+collected over an entire episode, where $r_t$ is the reward received at time $t$, and $\gamma \in (0,1]$ is a discount factor.
+When $\gamma < 1$, it weights immediate rewards more than future ones.
+To reason about these long-term consequences, the agent typically estimates a \emph{value function} $V^{\pi}(s)$ (or, alternatively, an \emph{action-value function} $Q^{\pi}(s,a)$), defined as the expected cumulative reward obtained by starting from $s$ (and taking action $a$) and following the policy $\pi$ from then on.
+We instead set $\gamma = 1$.
+Since the setting is episodic with a maximum number of actions, an episode is guaranteed to terminate, and this value for $\gamma$ is allowed.
+Defining $\gamma = 1$ permits creating a reward function that always gives a higher return for a smaller invariant value found.
+More details can be found in Section~\ref{subs:env-reward}.
+During evaluation, the smallest invariant found is retained separately.
+
+A core challenge in reinforcement learning is the \emph{exploration versus exploitation trade-off}: the agent must \emph{exploit} the actions that currently look best while still \emph{exploring} less familiar ones to avoid getting stuck in suboptimal habits.
+The policy is not given in advance, but is \emph{learned} over many episodes.
+In the \emph{deep reinforcement learning} setting used in this work, $\pi$ and $V^{\pi}$ are represented by \emph{neural networks} and updated via gradient-based optimisation.
+This is the approach that powered AlphaGo and underlies the work described in the rest of this article.
+
+\paragraph{Using RL to compute the unknotting number and the slice genus}
+\label{par:rl-and-knot-theory}
+We can phrase the computation of the unknotting number and the slice genus as a game.
+The RL framework is set up as follows.
+
+\begin{itemize}
+    \item \emph{Episode}: starting from a link and trying to reach the unlink.
+    \item \emph{State}: the link diagram, the band path being built, and additional data about the episode in progress.
+    \item \emph{Action}: extending a band path, performing a crossing change (for the unknotting number), or a band move (for the slice genus).
+    \item \emph{Reward}: the smaller the resulting unknotting number or slice genus, the higher the score.
+\end{itemize}

@@ -1,0 +1,61 @@
+LINES 111-170
+\subsection{From continuous to discrete Carleman estimates}\label{intro:transfer}
+
+To derive control bounds for the discrete problem, it is natural to work with the adjoint equation and to seek a discrete counterpart of the continuous observability inequality. Classically, the continuous inequality is deduced from a global parabolic Carleman estimate. A natural attempt is therefore to apply the continuous Carleman estimate directly to a reconstruction of the discrete state and to absorb the consistency error as a small perturbation. However, for fully discrete schemes this direct perturbation argument is not sufficient. The obstruction is twofold: the continuous estimate does not control the highest discrete modes uniformly, and consistency alone does not make the perturbation small over the full discrete space. These difficulties motivate the transfer principle developed in this paper, in which each discrete state is embedded into a shifted continuous auxiliary problem and the continuous Carleman inequality is transferred back to the original scheme through weighted numerical error estimates.
+
+Write $Pp=-\partial_t p-\Delta p+b(t,x)p$ for the continuous adjoint operator. By duality~\cite{Lions1988}, the null controllability of \eqref{intro:heat-model} and the control cost \cref{intro:continuous-cost} are equivalent to an observability estimate for the backward equation
+%
+\begin{align}\label{intro:continuous-adjoint}
+\begin{cases}
+Pp=0,& \text{ in }(0,T)\times\Omega,\\
+p=0,& \text{ on }(0,T)\times\partial\Omega,\\
+p(T)=p_T\in L^2(\Omega).
+\end{cases}
+\end{align}
+%
+Specifically, every solution satisfies
+%
+\begin{align}\label{intro:continuous-observability}
+\|p(0)\|_{L^2(\Omega)}^2
+\leq C\int_0^T\|p(t)\|_{L^2(\omega)}^2\,dt.
+\end{align}
+%
+
+
+At the continuous level, observability is classically obtained from a global parabolic Carleman estimate~\cite{Fursikov1996}. Let $\alpha<0$ and $\xi>0$ be standard parabolic weight functions. For all sufficiently large $s$ and all sufficiently regular functions $p$ vanishing on $(0,T)\times\partial\Omega$, the gradient and zeroth-order terms satisfy
+%
+\begin{align}\label{intro:classical-parabolic-carleman}
+&\int_0^T\!\int_\Omega e^{2s\alpha}
+\bigl(s\xi|\nabla p|^2+s^3\xi^3|p|^2\bigr)\,dx\,dt
+\leq C\int_0^T\!\int_\Omega e^{2s\alpha}|Pp|^2\,dx\,dt
++Cs^3\int_0^T\!\int_\omega e^{2s\alpha}\xi^3|p|^2\,dx\,dt.
+\end{align}
+This, together with an energy estimate,  yields \cref{intro:continuous-observability} and hence null controllability by duality.
+
+These observations suggest a direct route to numerical control. A consistent discretization approximates the continuous operator on smooth functions, so one might try to apply \cref{intro:classical-parabolic-carleman} to a reconstruction of a discrete state and absorb the consistency error as a small perturbation. To recover \cref{intro:control-bounds,intro:terminal-error}, the error must be absorbable over the full discrete space and for a range of $s$ growing as the mesh is refined. As already indicated, two obstructions to this approach are explained in \Cref{sec:elliptic-transfer}.
+
+To overcome these obstructions, we prove an abstract transfer theorem, \cref{thm:main}, for fully discrete schemes satisfying weighted approximation and compatibility assumptions. It yields a Carleman estimate over the full discrete space and applies, in particular, to the finite-element and finite-difference schemes verified in this paper.
+
+To illustrate this general result concretely, we return to the finite-element scheme in \Cref{intro:heat} and define the discrete adjoint operator by
+%
+\begin{align*}
+(P_{h,\delta t}p)^n
+:=\frac{p^n-p^{n+1}}{\delta t}+A_hp^n+\Pi_h(b^{n+1}p^n),
+\qquad 0\leq n<N,
+\end{align*}
+%
+where $\Pi_h$ is the $L^2(\Omega)$ projection onto $V_h$.
+We use regularized weight functions with matching time endpoints and write $\alpha^n(x)=\alpha(n\delta t,x)$ and $\xi^n=\xi(n\delta t)$, with $\max_{[0,T]}\xi=1$. The weight conditions and normalization are specified in \cref{eq:qclass}.
+For sufficiently small $h,\delta t$, \cref{thm:main,cor:scales} give, for every sequence $p^n\in V_h$ with $p^N=p^0$,
+%
+\begin{align}\label{intro:parabolic-discrete-carleman}
+&\delta t\sum_{n=0}^{N-1}\int_\Omega e^{2s\alpha^n}
+\bigl(s\xi^n|\nabla p^n|^2+s^3(\xi^n)^3|p^n|^2\bigr)\,dx
+\notag
+\\
+&
+\leq C\delta t\sum_{n=0}^{N-1}\int_\Omega e^{2s\alpha^n}
+|(P_{h,\delta t}p)^n|^2\,dx
++Cs^3\delta t\sum_{n=0}^{N-1}\int_\omega e^{2s\alpha^n}(\xi^n)^3|p^n|^2\,dx,
+\end{align}
+%

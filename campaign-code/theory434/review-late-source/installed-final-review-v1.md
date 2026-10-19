@@ -1,0 +1,9 @@
+# Independent installed434 final review
+
+PASS. installed-runtime-review-v1.json records114 fixed public checks: all38 exact get calls and38 exact-ID queries; all five checked services through the real dispatcher, each with positive, changed and five hostile JSON cases; standalone info, documented Sage-launcher combined info and service discovery. All current statements, actual receivers, guards and non-native boundaries match root selection. Every new view preserves original_receiver_inferred=false and supplies no undeclared original receiver. Positive/changed inputs produce different preserved child results with admitted contract context. Supplement:installed-final-supplement-v1.json.
+
+The real dispatcher unfiltered list has427services. Installed frozen library counts are4075scoped+249pending=4324; new38 are35scoped+3pending across35declared families. Selected consumer and consumed ordinal unions both cover all89. Static exact-carry and1400-pin receipts remain valid:root-objects-audit-v1.json andcarry-audit-v1.json.
+
+Completed initial CLI outputs were reused from owned receipts after correcting the combined-info command to its documented Sage launcher; they were not rerun as independent evidence. The config remained the exact immutable434 snapshot. This is engineering verification, not new mathematical authority or independent-family credit.
+
+No installed regression was found. Direct417 info with either433 or434 current config rejects the reviewed authority boundary; it is an unsupported invocation, not a regression. The manual explicitly uses the policy-prepared native route. Its436rule/443interface union is declared consistently in the unchanged native extension; root owns documented preparation and native execution after alias activation. No new native service or rule is claimed here.

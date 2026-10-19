@@ -11579,3 +11579,26 @@ unchanged and the live-policy migration is resolved. All three mathematical
 parents,19 explicit facets and275 deferred commitments remain conserved, including
 separate octic and K3 prior-art comparison. The paper detour continues without
 inferred novelty, general Hodge resolution or user acceptance.
+
+## Theory439: actual abelian carrier and stronger integral cycle tests
+
+The specified cyclic-three quotient of elliptic curves is now the actual complex
+Kummer carrier of Y_a for all smooth parameters. The original geometric donor
+marking is compared and a marked CM lattice computed; arithmetic isomorphism
+and coordinate formulas remain open. A complementary plane enlarges the octic
+algebraic sector to primitive rank38. Actual scheme-orbit descent gives a nonzero
+Q-cycle and exhausts the restricted index256 norm image, not full Chow descent.
+
+The moving recipe bound falls from16384 to128 through a scheme stabilizer, and
+all eight retained markings are known. The central integral supports are
+individually obstructed although their total classes cancel at first order.
+An explicit64+16+512-center resolution of the distinct inverse supplies new
+exceptional operands; their marked coefficients remain pending.
+
+See the [synthesis](theory439-synthesis-v1.md),
+[focused paper](campaign-code/theory439/paper/manuscript-v2.md), and
+[complete successor](planning/after-theory439/README.md). Eleven reviewed written
+results and three checked services enrich search; native mathematical contracts
+remain unchanged. All three parents, nineteen facets and275 deferred commitments
+are conserved. The paper detour continues without inferred novelty, general
+Hodge resolution or user acceptance.

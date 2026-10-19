@@ -11498,3 +11498,17 @@ the user considers satisfactory, restore every pending commitment and facet,
 including unfinished detour questions and new discoveries. The pinned supplement
 in `research-frontier-current.json` governs the next opening. No campaign or
 goal is opened by this record.
+
+## Theory435 paper detour: exact octic classes and K3 family extension
+
+Theory435 computes the actual degree128 octic class by global residual linkage,
+including multiplicity4 boundary surfaces: its primitive square is1024, outside
+all fifteen plane spans, with total square3072. Explicit Aoki–Shioda comparison
+prevents a false new-algebraicity claim. The five-cycle Gram has determinant3*2^34;
+primitive saturation and original marking remain. The K3 norm extends across
+all smooth CM fibres, with Picard18/20 and an explicit CM correction. The actual
+moving graph-minus-cones cycle is primitive with square24576; its old24 marking
+remains open. See [Theory435 synthesis](theory435-synthesis-v1.md) and the
+[paper successor](planning/after-theory435/README.md). The full inherited frontier
+is conserved while the user-authorized paper detour continues; no broad parent
+or satisfactory-paper exit is inferred from these scoped results.

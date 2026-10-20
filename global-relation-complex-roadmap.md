@@ -11627,3 +11627,29 @@ and three separately callable checks enrich search, with22 updated historical
 qualifications. All3parents,19facets and275deferred questions remain conserved.
 Native mathematical contracts, novelty and general Hodge claims are unchanged;
 no user acceptance of the paper is inferred.
+
+
+## Theory441: reviewed papers and receiver-specific cycle arithmetic
+
+Two bounded paper packages are ready for specialist feedback: the explicit
+cyclic-three K3/Kummer construction and the octic integral/arithmetic paper,
+including its sixteen-term moving recipe of bound128. Fresh internal whole-paper
+reviews passed; exact-object novelty and external review remain open. The actual
+K3 carrier fits the established HNS (1,3)-polarized model class. Its marked
+period/theta adapter is explicit, while algebraic coordinate comparison and
+full divisor descent remain separate.
+
+The second signed octic plane partition has arithmetic fixed rank43 and orbit
+quotient Z/2 plus Z/8, compared with rank35 and surjectivity for the first.
+Adjoining the actual rational h² class leaves index2. These norm quotients are
+degree-zero Tate cohomology on the specified integral plane modules; they do
+not determine the entire Chow-descent image. Structural relation-module
+calculations and an extra actual rational cycle are the next geometric tests.
+
+Five guarded written entries and two separately callable checks bring the
+current totals to4385 records and447 services; the native436/443 union is
+unchanged. All3partial parents,19facets and275deferred commitments remain,
+including new6074 and inherited watch histories. See
+[the synthesis](theory441-synthesis-v1.md),
+[paper packages](campaign-code/theory441/PAPERS.md), and
+[complete unopened successor](planning/after-theory441/README.md).

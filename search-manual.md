@@ -1,18 +1,18 @@
-# Current atlas search: Theory441 paper comparison and cycle arithmetic
+# Current atlas search: Theory442 marked source comparison and actual period integrality
 
-The frozen campaign configuration is `theory441-search-current-v2.json`.
-It contains 4385 reviewed written records and 447
-separately callable checked services, adding 5 and 2
-respectively to Theory440. The native union remains436 rules and443 interfaces.
+The frozen campaign configuration is `theory442-search-current-v2.json`.
+It contains 4389 reviewed written records and 449
+separately callable checked services, adding 4 and 2
+respectively to Theory441. The native union remains436 rules and443 interfaces.
 
 ## Find current reviewed results
 
 ```sh
-python3 apoly/reviewed_frontier_qualified_435.py --config theory441-search-current-v2.json info
-python3 apoly/reviewed_frontier_qualified_435.py --config theory441-search-current-v2.json get t441-k3-actual-one-three-polarization
-python3 apoly/reviewed_frontier_qualified_435.py --config theory441-search-current-v2.json get t441-octic-signed-partition-arithmetic-contrast
-python3 apoly/reviewed_frontier_qualified_435.py --config theory441-search-current-v2.json get t441-moving-graph-first-reconstruction-source-boundary
-python3 apoly/reviewed_frontier_qualified_435.py --config theory441-search-current-v2.json query 'Theory441' --limit 12
+python3 apoly/reviewed_frontier_qualified_435.py --config theory442-search-current-v2.json info
+python3 apoly/reviewed_frontier_qualified_435.py --config theory442-search-current-v2.json get t442-k3-marked-prior-art-comparison
+python3 apoly/reviewed_frontier_qualified_435.py --config theory442-search-current-v2.json get t442-octic-actual-period-integrality
+python3 apoly/reviewed_frontier_qualified_435.py --config theory442-search-current-v2.json get t442-moving-self-contained-marked-construction
+python3 apoly/reviewed_frontier_qualified_435.py --config theory442-search-current-v2.json query 'Theory442' --limit 12
 ```
 
 The unchanged435 owner validates every admitted record and current qualification
@@ -23,14 +23,14 @@ Exact addresses retrieve particular results. Literal ranking is advisory.
 ## Execute separately callable checks
 
 ```sh
-python3 apoly/checked_source_service_context_429.py --config theory441-search-current-v2.json list --query 'Theory441'
-python3 apoly/checked_source_service_context_429.py --config theory441-search-current-v2.json execute t441-k3-polarization-theta-checked-v1 --input campaign-code/theory441/k3-source/requests-v2/positive.json
-python3 apoly/checked_source_service_context_429.py --config theory441-search-current-v2.json execute t441-octic-partition-cycle-checked-v1 --input campaign-code/theory441/octic/requests/positive.json
-python3 apoly/checked_source_service_context_429.py --config theory441-search-current-v2.json execute t441-k3-polarization-theta-checked-v1 --input campaign-code/theory441/k3-source/requests-v2/changed.json
-python3 apoly/checked_source_service_context_429.py --config theory441-search-current-v2.json execute t441-octic-partition-cycle-checked-v1 --input campaign-code/theory441/octic/requests/changed-partition-h.json
+python3 apoly/checked_source_service_context_429.py --config theory442-search-current-v2.json list --query 'Theory442'
+python3 apoly/checked_source_service_context_429.py --config theory442-search-current-v2.json execute t442-k3-prior-art-checked-v1 --input campaign-code/theory442/k3/requests/positive.json
+python3 apoly/checked_source_service_context_429.py --config theory442-search-current-v2.json execute t442-octic-period-integrality-checked-v1 --input campaign-code/theory442/octic/requests/positive.json
+python3 apoly/checked_source_service_context_429.py --config theory442-search-current-v2.json execute t442-k3-prior-art-checked-v1 --input campaign-code/theory442/k3/requests/changed.json
+python3 apoly/checked_source_service_context_429.py --config theory442-search-current-v2.json execute t442-octic-period-integrality-checked-v1 --input campaign-code/theory442/octic/requests/changed-integral.json
 ```
 
-These routes preserve445 inherited service contracts and their authority.
+These routes preserve447 inherited service contracts and their authority.
 Changed-valid and hostile cases support only each declared finite receiver.
 Written geometry and source-dependent results remain separately adjudicated.
 
@@ -40,22 +40,22 @@ Written geometry and source-dependent results remain separately adjudicated.
 `theory439-search-current-v2.json`. No new filesystem view is prepared. The440
 wrapper delegates native and inherited Source execution through the unchanged438
 policy wrapper and its before/after admission checks. For combined info/query,
-it attaches current441 reviewed results through the unchanged435 owner in the
+it attaches current442 reviewed results through the unchanged435 owner in the
 live repository. Its output names both configuration pins explicitly.
 
 ```sh
-python3 campaign-code/theory440/runtime/split_route_v1.py run --config theory441-search-current-v2.json --directory /home/ogi-agent/github/poly_complex-theory439-independent-v2 -- info
-python3 campaign-code/theory440/runtime/split_route_v1.py run --config theory441-search-current-v2.json --directory /home/ogi-agent/github/poly_complex-theory439-independent-v2 -- query 'Theory441' --limit 4
-python3 campaign-code/theory440/runtime/split_route_v1.py run --config theory441-search-current-v2.json --directory /home/ogi-agent/github/poly_complex-theory439-independent-v2 -- query 'Theory441' --reviewed-only --limit 12
+python3 campaign-code/theory440/runtime/split_route_v1.py run --config theory442-search-current-v2.json --directory /home/ogi-agent/github/poly_complex-theory439-independent-v2 -- info
+python3 campaign-code/theory440/runtime/split_route_v1.py run --config theory442-search-current-v2.json --directory /home/ogi-agent/github/poly_complex-theory439-independent-v2 -- query 'Theory442' --limit 4
+python3 campaign-code/theory440/runtime/split_route_v1.py run --config theory442-search-current-v2.json --directory /home/ogi-agent/github/poly_complex-theory439-independent-v2 -- query 'Theory442' --reviewed-only --limit 12
 ```
 
 Other inherited commands follow the same wrapper syntax. Their output retains
 the439 configuration and qualified dispatch provenance. The live current policy
 still controls native admission. Historical policy bytes cannot replace it.
-Standalone reviewed and service commands above use441 metadata directly.
+Standalone reviewed and service commands above use442 metadata directly.
 
-Actual Theory441 v1 configured execution passed independent review, pinned at
-`campaign-code/theory441/runtime-review/configured-public-review-v1.json` (SHA-256 `b96de92cc56e58a09fc8a04252cb930078dfc48fd89456cac127bdb6190488be`).
+Actual Theory442 v1 configured execution passed independent review, pinned at
+`campaign-code/theory442/runtime-review/configured-public-review-v1.json` (SHA-256 `2af6bba8cb1cc3317f54cf00bd329e243bc3957550e6d45d90247f4915bf7b1a`).
 Final v2 preserves every native, Source, written and service input from v1.
 It changes documentation paths and records that actual v1 verification.
 Final v2 routing is checked separately before current aliases are activated;

@@ -1,0 +1,9 @@
+# One Frobenius character value behind the K3 arithmetic separator
+
+At a=2 the rational j-invariant of E_a is -27*3*35^3/4, which is not an integer. Since CM j-invariants are algebraic integers, E_2 has no complex multiplication; it cannot be geometrically isogenous to the CM curve E_minus. Thus the characteristic-zero abelian surface has Picard rank two, and its rational transcendental representation is H^1(E_2) tensor H^1(E_minus). The degree-three quotient isogeny is defined over Q and does not change rational l-adic cohomology.
+
+At p=5 the two elliptic Frobenius traces are both zero. The tensor trace is their product, hence zero. The rational graph correspondence in the manuscript identifies this rank-four representation with the transcendental summand of Y_tw. For Y itself, the scalar relating the two models satisfies lambda^6=-9. This equation has a solution in Q_5 congruent to1, since f(1)=10 and f'(1)=6 is a5-adic unit. Consequently the same trace calculation holds for Y.
+
+For a smooth projective K3 over F_5, the point formula is #X=1+Tr(Frob_5|H^2)+25. The checked counts96 and56 therefore give H^2 traces70 and30. Subtracting the common rank-four trace0 gives traces70 and30 on the specializations of the characteristic-zero Neron-Severi summands. Dividing by5 removes the Tate factor and gives the finite divisor-action character values14 and6; their difference accounts for all40 points.
+
+This is a single local Frobenius character comparison. It does not determine the full divisor Galois module, a descent cocycle, a minimal field of geometric isomorphism, or nonexistence of another rational Kummer carrier. The transcendental summand here is specialized from characteristic zero. It is not defined as the orthogonal complement of all divisors after reduction, whose Picard rank may jump. This scoped proof is pending independent review and does not promote any atlas record by itself.

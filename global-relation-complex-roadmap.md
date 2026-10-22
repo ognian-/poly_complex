@@ -11653,3 +11653,26 @@ including new6074 and inherited watch histories. See
 [the synthesis](theory441-synthesis-v1.md),
 [paper packages](campaign-code/theory441/PAPERS.md), and
 [complete unopened successor](planning/after-theory441/README.md).
+
+
+## Theory442: marked comparison and actual integral-period execution
+
+The K3 and octic papers are revised against all26required feedback items.
+Exact Hoshi–Miyake/Cardona–Quer comparisons narrow the K3 novelty boundary;
+the marked integral identification remains the focus. At a=2,p=5 the40point
+discrepancy lies in the specialized characteristic-zero divisor summands
+(traces70/30, normalized14/6), while both transcendental traces vanish.
+
+The octic paper centers rank36 ambient saturation and rank37 integral
+realization. An actual normalized-period checker includes the degree-one
+projective complement, returns cycle recipes and exposes the h²/2 affine-only
+false positive. The moving construction now has a self-contained companion.
+Four guarded written records and two checked services yield4389/449totals;
+native436/443 contracts remain unchanged.
+
+See [the synthesis](theory442-synthesis-v1.md),
+[review packages](campaign-code/theory442/packages/README.md), and
+[complete successor](planning/after-theory442/README.md). Eight optional feedback
+questions, all19facets and275deferred commitments remain. Specialist review and
+priority assessment are pending; no paper acceptance or full-parent closure is
+inferred.
